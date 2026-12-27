@@ -1,0 +1,138 @@
+import {
+  Camera,
+  Color,
+  CustomBlending,
+  DoubleSide,
+  HalfFloatType,
+  LinearMipmapLinearFilter,
+  Mesh,
+  OneFactor,
+  RedFormat,
+  Scene,
+  ShaderMaterial,
+  Shape,
+  ShapeGeometry,
+  Vector2,
+  Vector3,
+  WebGLRenderTarget,
+  type WebGLRenderer,
+} from 'three';
+
+const SIZE = 1024;
+/** De lejos se leen reducidas: ni bailan ni cuestan de más. */
+const SMALLER = { generateMipmaps: true, minFilter: LinearMipmapLinearFilter } as const;
+
+/** Mira desde arriba: el lienzo es el cuadrado de las imágenes del suelo, con el norte en la primera fila. */
+const soilVertex = /* glsl */ `
+  uniform float side, grow, low, tall;
+  varying float vUp;
+  void main() {
+    vec4 world = modelMatrix * vec4(position, 1.0);
+    vUp = world.y;
+    float up = (world.y - low) / tall;
+    gl_Position = vec4(world.xz * grow / (side * 0.5), grow > 1.0 ? 0.95 - 0.4 * up : 0.4 - 0.9 * up, 1.0);
+  }
+`;
+
+const soilFragment = /* glsl */ `
+  uniform float base;
+  varying float vUp;
+  void main() { gl_FragColor = vec4(vUp - base, 0.0, 0.0, 1.0); }
+`;
+
+const zoneVertex = /* glsl */ `
+  uniform float side;
+  uniform vec2 nudge;
+  void main() { gl_Position = vec4(position.xy / (side * 0.5) + nudge, 0.0, 1.0); }
+`;
+
+const zoneFragment = /* glsl */ `
+  uniform vec3 which;
+  void main() { gl_FragColor = vec4(which, 1.0); }
+`;
+
+/** Un dibujo suelto, que no se mueve y se tapa por orden. */
+function still(mesh: Mesh, order: number): Mesh {
+  mesh.matrixAutoUpdate = mesh.matrixWorldAutoUpdate = false;
+  mesh.frustumCulled = false;
+  mesh.renderOrder = order;
+  return mesh;
+}
+
+/**
+ * Imagen con la altura del terreno visto desde arriba, contada desde `base`. Con ella el agua sabe qué
+ * fondo tiene debajo a cualquier altura, y la niebla se deshace al tocar el suelo.
+ */
+export function drawBed(renderer: WebGLRenderer, soils: Mesh[], side: number, base: number): WebGLRenderTarget {
+  const target = new WebGLRenderTarget(SIZE, SIZE, { type: HalfFloatType, format: RedFormat, samples: 4, ...SMALLER });
+  const scene = new Scene();
+  let [low, high] = [Infinity, -Infinity];
+  for (const { geometry, matrixWorld } of soils) {
+    geometry.computeBoundingBox();
+    const box = geometry.boundingBox!.clone().applyMatrix4(matrixWorld);
+    [low, high] = [Math.min(low, box.min.y), Math.max(high, box.max.y)];
+  }
+  // Primero, algo agrandado y por debajo: así el último punto antes del borde del disco no queda vacío.
+  for (const [order, grow] of [1.02, 1].entries()) {
+    const uniforms = { side: { value: side }, grow: { value: grow }, low: { value: low }, tall: { value: Math.max(high - low, 1) }, base: { value: base } };
+    const material = new ShaderMaterial({ vertexShader: soilVertex, fragmentShader: soilFragment, uniforms, side: DoubleSide });
+    for (const soil of soils) {
+      const copy = new Mesh(soil.geometry, material);
+      copy.matrixWorld.copy(soil.matrixWorld);
+      scene.add(still(copy, order));
+    }
+  }
+  paint(renderer, scene, target);
+  for (const child of scene.children) ((child as Mesh).material as ShaderMaterial).dispose();
+  return target;
+}
+
+/** Imagen con las zonas del agua que son otra pieza: una en rojo, otra en verde y otra en azul. */
+export function drawZones(renderer: WebGLRenderer, zones: number[][][][], side: number): WebGLRenderTarget {
+  const target = new WebGLRenderTarget(SIZE, SIZE, { samples: 4, depthBuffer: false, ...SMALLER });
+  const scene = new Scene();
+  // Se dibujan ocho veces, cada una corrida un poco, y se suman: así el borde queda suave.
+  const SOFT = 8;
+  zones.forEach((rings, at) => {
+    const which = new Vector3(Number(at === 0), Number(at === 1), Number(at === 2)).divideScalar(SOFT);
+    const shapes = rings.map((ring) => {
+      const shape = new Shape();
+      ring.forEach(([x, z], i) => (i ? shape.lineTo(x, z) : shape.moveTo(x, z)));
+      return shape;
+    });
+    const geometry = new ShapeGeometry(shapes);
+    for (let k = 0; k < SOFT; k++) {
+      const [turn, far] = [(k * Math.PI) / 4, (k % 2 ? 3 : 1.4) / SIZE];
+      const material = new ShaderMaterial({
+        vertexShader: zoneVertex,
+        fragmentShader: zoneFragment,
+        uniforms: { side: { value: side }, which: { value: which }, nudge: { value: new Vector2(Math.cos(turn) * far, Math.sin(turn) * far) } },
+        side: DoubleSide,
+        depthTest: false,
+        transparent: true,
+        blending: CustomBlending,
+        blendSrc: OneFactor,
+        blendDst: OneFactor,
+      });
+      scene.add(still(new Mesh(geometry, material), 0));
+    }
+  });
+  paint(renderer, scene, target);
+  for (const child of scene.children as Mesh[]) {
+    child.geometry.dispose();
+    (child.material as ShaderMaterial).dispose();
+  }
+  return target;
+}
+
+/** Dibuja una escena suelta en una imagen, sobre fondo vacío, y deja la tarjeta como estaba. */
+export function paint(renderer: WebGLRenderer, scene: Scene, target: WebGLRenderTarget) {
+  const color = renderer.getClearColor(new Color());
+  const alpha = renderer.getClearAlpha();
+  renderer.setClearColor(0, 0);
+  renderer.setRenderTarget(target);
+  renderer.clear();
+  renderer.render(scene, new Camera());
+  renderer.setRenderTarget(null);
+  renderer.setClearColor(color, alpha);
+}

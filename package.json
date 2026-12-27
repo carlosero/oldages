@@ -16,7 +16,7 @@
     "content": "node scripts/build-content.mjs",
     "predev": "npm run content",
     "dev": "vite",
-    "prebuild": "npm run content",
+    "prebuild": "npm run content -- --estricto",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "pretest": "npm run content",

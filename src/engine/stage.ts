@@ -2,7 +2,9 @@ import { NeutralToneMapping, PerspectiveCamera, Raycaster, Scene, Vector2, Vecto
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { passGestures, SLACK } from './gestures';
 import { spreadLabels, type Box, type Insets, type Placed as Label } from './labels';
-import { BACKDROP, Maquette, type PieceLook, type Touch } from './maquette';
+import { clipOf, limitsOf, type Limits } from './limits';
+import { Maquette, type Source, type Touch } from './maquette';
+import { ruleFor } from './ruler';
 
 export type { Touch };
 
@@ -25,12 +27,14 @@ export interface StageMarker {
   main: boolean;
 }
 
-export interface Show {
-  base: string;
-  file: string;
-  version: string;
-  looks: PieceLook[];
+export interface Show extends Source {
   view: Shot;
+  /** Dónde está el disco. Si no cambia de una versión a otra, se comparan sin mover la cámara. */
+  ground: string;
+  /** Metros desde los que se mira la pieza que se ve más de cerca. */
+  nearest: number;
+  /** En qué parada empieza el mar. */
+  tide: number;
 }
 
 export interface StageOptions {
@@ -51,10 +55,9 @@ type Marker = StageMarker & Label;
 
 const FOV = 40;
 const HALF_VIEW = Math.tan((FOV * Math.PI) / 360);
-const RADIUS = 1200;
 /** Proporción de la pantalla para la que se pensaron los encuadres. */
 const WIDE = 1.1;
-/** Lo más que baja la cámara, en grados sobre el horizonte. */
+/** Lo más que baja la cámara, en grados sobre el horizonte, si se mira algo a ras de suelo. */
 const LOWEST = 4;
 /** Hasta cuántas veces su vista propia se considera que una pieza ya está cerca. */
 const NEAR_ENOUGH = 1.5;
@@ -80,6 +83,8 @@ export class Stage {
   private readonly listeners = new AbortController();
 
   private maquette: Maquette | null = null;
+  private limits: Limits = limitsOf({ radius: 1000, reach: 1000, low: 0, high: 0, ground: 0 });
+  private ground = '';
   private turn = 0;
   private markers: Marker[] = [];
   private buttons: Element[] = [];
@@ -91,6 +96,9 @@ export class Stage {
   private flight: Flight | null = null;
   private press: { id: number; x: number; y: number; at: number } | null = null;
   private splitGoal = 0;
+  private tideGoal = 0;
+  private ruler: HTMLElement | null = null;
+  private rule = '';
   private picked: string | null = null;
   private frame = 0;
   private last = 0;
@@ -114,12 +122,7 @@ export class Stage {
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.07;
     this.controls.zoomSpeed = 0.8;
-    this.controls.screenSpacePanning = false;
-    this.controls.minDistance = 70;
     this.controls.minPolarAngle = radians(2);
-    this.controls.maxPolarAngle = radians(90 - LOWEST);
-    this.controls.cursor.set(0, 20, 0);
-    this.controls.maxTargetRadius = RADIUS;
     this.controls.addEventListener('start', () => (this.flight = null));
     this.controls.addEventListener('change', this.invalidate);
     this.listen();
@@ -129,35 +132,49 @@ export class Stage {
     this.resize();
   }
 
-  /** Carga una versión. Si ya había otra, la cámara se queda donde está para poder compararlas. */
-  async show({ base, file, version, looks, view }: Show) {
+  /** Carga una versión. Si ocupa el mismo sitio que la anterior, la cámara se queda donde está para poder compararlas. */
+  async show({ view, ground, nearest, tide, ...source }: Show) {
     const turn = ++this.turn;
+    let next: Maquette | null = null;
     try {
-      const next = await Maquette.load(base, file, version, looks);
+      next = await Maquette.load(this.renderer, source);
       if (turn !== this.turn || this.disposed) return next.dispose();
-      const first = !this.maquette;
-      if (first) this.place(view);
-      this.scene.add(next.root);
-      if (this.maquette) this.maquette.root.visible = false;
-      await this.renderer.compileAsync(this.scene, this.camera);
+      next.tide = this.tideGoal = tide;
+      next.split = this.splitGoal;
+      // Se prepara todo antes de enseñarla: mientras tanto se sigue viendo la anterior.
+      await this.renderer.compileAsync(next.root, this.camera, this.scene);
       if (turn !== this.turn || this.disposed) return next.dispose();
+      const stay = this.maquette !== null && ground === this.ground;
       if (this.maquette) {
         this.scene.remove(this.maquette.root);
         this.maquette.dispose();
       }
+      this.scene.add(next.root);
       this.maquette = next;
-      next.split = this.splitGoal;
-      if (first && !reducedMotion()) {
+      this.ground = ground;
+      this.limit(limitsOf(next.extent, nearest));
+      if (!stay) {
         const [azimuth, height, distance] = view.from;
-        this.place({ at: view.at, from: [azimuth - 26, height + 14, distance * 1.35] });
+        this.place(reducedMotion() ? view : { at: view.at, from: [azimuth - 26, height + 14, distance * 1.35] });
         this.flyTo(view, 2600);
       }
       this.stale = true;
       this.invalidate();
       this.options.onReady();
     } catch (error) {
+      if (next && next !== this.maquette) next.dispose();
       if (turn === this.turn && !this.disposed) this.options.onError(error);
     }
+  }
+
+  /** Ajusta la cámara al tamaño de la maqueta. */
+  private limit(limits: Limits) {
+    this.limits = limits;
+    this.controls.minDistance = limits.closest;
+    this.controls.cursor.set(0, limits.middle, 0);
+    this.controls.maxTargetRadius = limits.roam;
+    this.controls.screenSpacePanning = limits.climb;
+    this.frameCamera();
   }
 
   setInsets(insets: Insets, atOnce = false) {
@@ -173,6 +190,20 @@ export class Stage {
     this.markers = markers.map((marker) => ({ ...marker, x: 0, y: 0, width: marker.label?.offsetWidth ?? 0 }));
     this.buttons = buttons;
     this.measureButtons();
+    this.stale = true;
+    this.invalidate();
+  }
+
+  /** Lleva el mar a esa parada, o entre dos, poco a poco. */
+  setTide(position: number) {
+    this.tideGoal = position;
+    this.invalidate();
+  }
+
+  /** La barra de escala. Su largo y su texto siguen a la cámara. */
+  setRuler(element: HTMLElement | null) {
+    this.ruler = element;
+    this.rule = '';
     this.stale = true;
     this.invalidate();
   }
@@ -197,7 +228,7 @@ export class Stage {
     }
     let turn = to.from[0] - from.from[0];
     turn -= Math.round(turn / 360) * 360;
-    const way = Math.hypot(...to.at.map((value, i) => value - from.at[i])) / 900 + Math.abs(turn) / 120 + Math.abs(Math.log(to.from[2] / from.from[2])) / 2;
+    const way = Math.hypot(...to.at.map((value, i) => value - from.at[i])) / this.limits.pace + Math.abs(turn) / 120 + Math.abs(Math.log(to.from[2] / from.from[2])) / 2;
     this.flight = {
       from,
       to: { at: to.at, from: [from.from[0] + turn, to.from[1], to.from[2]] },
@@ -217,7 +248,7 @@ export class Stage {
     const away = Math.hypot(dx, dy, dz);
     if (away < view.from[2] * this.stretch() * NEAR_ENOUGH) return;
     const height = degrees(Math.asin(dy / away));
-    this.flyTo(height < LOWEST ? view : { at: [x, y, z], from: [degrees(Math.atan2(dx, -dz)), height, view.from[2]] });
+    this.flyTo(height < this.lowest(y, away) ? view : { at: [x, y, z], from: [degrees(Math.atan2(dx, -dz)), height, view.from[2]] });
   }
 
   dispose() {
@@ -280,7 +311,8 @@ export class Stage {
     if (!move || event.ctrlKey || event.metaKey || event.altKey) return;
     event.preventDefault();
     const { at, from } = this.flight?.to ?? this.whereAmI();
-    this.flyTo({ at, from: [from[0] + move[0], clamp(from[1] + move[1], LOWEST, 88), from[2] * move[2]] }, 320);
+    const lowest = this.lowest(at[1], from[2] * this.stretch());
+    this.flyTo({ at, from: [from[0] + move[0], clamp(from[1] + move[1], lowest, 88), from[2] * move[2]] }, 320);
   }
 
   /** La pieza bajo el dedo. Alrededor se tantea un poco: la gente mide unos pocos píxeles. */
@@ -292,7 +324,7 @@ export class Stage {
       return ray;
     };
     const straight = maquette.touch(aim(0, 0));
-    if (straight && !BACKDROP.has(straight.piece)) return straight;
+    if (straight && !maquette.isBackdrop(straight.piece)) return straight;
     for (const size of [reach / 2, reach]) {
       for (let k = 0; k < 8; k++) {
         const near = maquette.touch(aim(Math.cos((k * Math.PI) / 4) * size, Math.sin((k * Math.PI) / 4) * size), false);
@@ -345,7 +377,7 @@ export class Stage {
     const { width, height, shift } = this;
     const { w, h } = this.free();
     this.camera.setViewOffset(width, height, -shift.x, -shift.y, width, height);
-    this.controls.maxDistance = (RADIUS * 1.12 * height) / (HALF_VIEW * Math.min(w, h));
+    this.controls.maxDistance = (this.limits.whole * height) / (HALF_VIEW * Math.min(w, h));
   }
 
   private whereAmI(): Shot {
@@ -372,13 +404,20 @@ export class Stage {
     this.invalidate();
   }
 
+  /** Lo más que puede bajar la cámara, en grados. Algo que está en alto se puede mirar desde abajo. */
+  private lowest(height: number, distance: number): number {
+    const above = Math.max(0, height - (this.maquette?.extent.ground ?? 0) - this.limits.gap * 4);
+    return degrees(Math.asin(clamp(Math.sin(radians(LOWEST)) - above / distance, -0.94, 1)));
+  }
+
   /** La cámara nunca se mete bajo el suelo ni dentro de una pirámide. */
-  private keepAbove() {
+  private keepOut() {
     const { position } = this.camera;
-    const floor = (this.maquette?.heights.at(position.x, position.z) ?? -Infinity) + 7;
-    if (position.y >= floor) return;
-    position.y = floor;
-    this.camera.lookAt(this.controls.target);
+    const { target } = this.controls;
+    const free = this.maquette?.heights.escape(position, target, this.limits.gap);
+    if (!free) return;
+    position.copy(free);
+    this.camera.lookAt(target);
   }
 
   // --- Cada cuadro ------------------------------------------------------------------------------
@@ -393,6 +432,8 @@ export class Stage {
     const flying = this.stepFlight(now);
     const sliding = this.stepShift(elapsed);
     const changing = this.stepLooks(elapsed);
+    const { target } = this.controls;
+    this.controls.maxPolarAngle = radians(90 - this.lowest(target.y, this.camera.position.distanceTo(target)));
     const turning = !flying && this.controls.update();
     const busy = flying || sliding || changing || turning;
     const alive = this.maquette !== null && !reducedMotion();
@@ -442,29 +483,51 @@ export class Stage {
     const gap = this.splitGoal - maquette.split;
     if (gap !== 0) maquette.split = Math.abs(gap) <= step ? this.splitGoal : maquette.split + Math.sign(gap) * step;
     const glowing = maquette.highlight(this.picked, step * 2);
-    return gap !== 0 || glowing;
+    const rise = this.tideGoal - maquette.tide;
+    if (rise !== 0) {
+      // Una parada por segundo, más o menos, y más despacio al llegar.
+      const pace = reducedMotion() ? Infinity : elapsed * clamp(Math.abs(rise) * 3, 0.15, 1.6);
+      maquette.tide = Math.abs(rise) <= pace ? this.tideGoal : maquette.tide + Math.sign(rise) * pace;
+    }
+    return gap !== 0 || glowing || rise !== 0;
   }
 
   private draw() {
-    this.keepAbove();
-    const far = this.camera.position.distanceTo(this.controls.target);
-    this.camera.near = clamp(far * 0.02, 1.5, 60);
-    this.camera.far = far + 3600;
-    this.camera.updateProjectionMatrix();
-    this.camera.updateMatrixWorld();
-    this.maquette?.update(this.time);
-    this.renderer.render(this.scene, this.camera);
+    const { maquette, camera } = this;
+    this.keepOut();
+    const { position } = camera;
+    const distance = position.distanceTo(this.controls.target);
+    if (maquette) {
+      [camera.near, camera.far] = clipOf(position, distance, maquette.extent, this.limits.gap, () => maquette.heights.reach(position));
+    }
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+    maquette?.update(this.time, position);
+    this.renderer.render(this.scene, camera);
     this.placeMarkers();
+    this.measure(distance);
+  }
+
+  /** La escala vale a la distancia de lo que se mira: más cerca o más lejos, las cosas se ven a otro tamaño. */
+  private measure(distance: number) {
+    if (!this.ruler) return;
+    const { width, text } = ruleFor((2 * HALF_VIEW * distance) / this.height);
+    const rule = `${Math.round(width)} ${text}`;
+    if (rule === this.rule) return;
+    this.rule = rule;
+    this.ruler.style.width = `${Math.round(width)}px`;
+    this.ruler.textContent = text;
   }
 
   private placeMarkers() {
     const { maquette, camera, point } = this;
     const limit = TOO_FAR * this.stretch();
     const visible = this.markers.filter((marker) => {
-      point.set(...marker.at);
+      const height = maquette?.markerHeight(marker.piece, marker.at[1]) ?? null;
+      point.set(marker.at[0], height ?? 0, marker.at[2]);
       const minor = !marker.main && marker.piece !== this.picked;
       const far = minor && camera.position.distanceTo(point) > marker.near * limit;
-      const behind = maquette?.heights.hides(point, camera.position) ?? true;
+      const behind = height === null || (maquette?.heights.hides(point, camera.position) ?? true);
       point.project(camera);
       const x = ((point.x + 1) / 2) * this.width;
       const y = ((1 - point.y) / 2) * this.height;

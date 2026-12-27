@@ -159,37 +159,85 @@ export function build(markdown, places) {
   return { levels, worlds };
 }
 
-/** Revisa las maquetas y apunta en cada mundo qué versiones se pueden visitar por dentro. */
+const isNumber = (value) => typeof value === 'number' && Number.isFinite(value);
+
+/** Revisa las maquetas y apunta en cada mundo qué versiones se pueden visitar por dentro. Se explican en docs/maquetas.md. */
 export function buildScenes(scenes, worlds) {
   const problems = [];
+  const visitable = [];
   const need = (ok, message) => ok || problems.push(message);
 
   for (const [name, scene] of Object.entries(scenes)) {
     const world = worlds.find(({ id }) => id === scene.world);
     if (!need(world, `la maqueta «${name}» habla de un mundo que no existe: ${scene.world}`)) continue;
-    const [east, north] = scene.center;
     for (const [id, version] of Object.entries(scene.versions)) {
       const at = `${name}/${id}`;
       const option = world.versions.find((other) => other.id === id);
-      if (need(option, `${at}: ${scene.world} no tiene esa versión`)) option.maquette = true;
+      if (need(option, `${at}: ${scene.world} no tiene esa versión`)) visitable.push(option);
       need(version.when && version.intro && version.view, `${at}: falta la fecha, el texto o el encuadre`);
+      // El centro y el radio pueden ir una vez para toda la escena o en cada versión.
+      version.center ??= scene.center;
+      version.radius ??= scene.radius;
+      const { center: [east, north] = [], radius, sea } = version;
+      if (!need(isNumber(east) && isNumber(north) && isNumber(radius), `${at}: falta el centro o el radio`)) continue;
+      need(radius >= 40 && radius <= 15000, `${at}: el radio tiene que ir de 40 a 15.000 metros, y es ${radius}`);
+      if (sea) {
+        need(sea.stops?.length >= 2, `${at}: el mar necesita al menos dos paradas`);
+        for (const stop of sea.stops ?? []) need(stop.label && stop.note && isNumber(stop.level), `${at}: a una parada del mar le falta el nombre, la altura o el texto`);
+        need(Number.isInteger(sea.start ?? 0) && (sea.start ?? 0) >= 0 && (sea.start ?? 0) < sea.stops?.length, `${at}: el mar empieza en una parada que no existe`);
+      }
       const ids = version.pieces.map((piece) => piece.id);
       need(new Set(ids).size === ids.length, `${at}: hay piezas repetidas`);
       // Decisión del proyecto: un relato se muestra siempre con lo que tiene en contra.
       if (option?.level === 'relato') need(version.against?.text && version.against.sources.length, `${at}: falta lo que tiene en contra`);
       for (const piece of version.pieces) {
         const which = `${at}/${piece.id}`;
+        piece.sources ??= [];
         need(LEVELS.includes(piece.level), `${which}: nivel desconocido «${piece.level}»`);
         need(piece.name && piece.text, `${which}: falta el nombre o el texto`);
-        need(piece.level === 'relato' ? piece.against : piece.sources.length, `${which}: falta su fuente o lo que tiene en contra`);
-        for (const source of piece.sources) need(source.name && /^https:\/\//.test(source.url), `${which}: fuente incompleta`);
-        need(piece.pins.length && piece.from.length === 3, `${which}: falta su marca o su encuadre`);
-        for (const [e, n] of piece.pins) need(Math.hypot(e - east, n - north) < scene.radius, `${which}: la marca cae fuera de la maqueta`);
+        // Solo Alterwelt se cita sin enlace, y entonces lleva al lado lo que tiene en contra.
+        if (piece.level === 'relato' && id === 'alterwelt') need(piece.against, `${which}: falta su fuente o lo que tiene en contra`);
+        else need(piece.sources.length, `${which}: falta su fuente`);
+        for (const source of [...piece.sources, ...(piece.againstSources ?? [])]) {
+          need(source.name && /^https:\/\//.test(source.url), `${which}: fuente incompleta`);
+        }
+        need(!piece.againstSources || piece.against, `${which}: hay fuentes en contra, pero no dice qué tiene en contra`);
+        need(piece.pins?.length && piece.from?.length === 3, `${which}: falta su marca o su encuadre`);
+        for (const [e, n] of piece.pins ?? []) need(Math.hypot(e - east, n - north) < radius, `${which}: la marca cae fuera de la maqueta`);
+        if (piece.span) {
+          const [from, to] = piece.span;
+          need(sea, `${which}: tiene «span», pero esa versión no tiene mar`);
+          need(from >= 0 && from < to && to <= (sea?.stops?.length ?? 0) - 1, `${which}: «span» se sale de las paradas del mar`);
+          // El mar solo descansa en las paradas: lo que existe entre dos no llegaría a verse.
+          need(Math.ceil(from) <= Math.floor(to), `${which}: «span» no incluye ninguna parada del mar`);
+        }
       }
     }
   }
   if (problems.length) throw new Error(`Las maquetas no cuadran:\n  - ${problems.join('\n  - ')}`);
+  for (const option of visitable) option.maquette = true;
   return scenes;
+}
+
+/** Lo que guardó el empaquetador dentro del modelo: medidas, luz, recorridos y qué imágenes usa. */
+export function readModel(path) {
+  const data = readFileSync(path);
+  return JSON.parse(data.toString('utf8', 20, 20 + data.readUInt32LE(12)));
+}
+
+/** Añade a cada versión qué imágenes baja. Si le falta algún archivo, se detiene y dice cuál. */
+export function addFiles(name, scene, folder) {
+  for (const version of Object.values(scene.versions)) {
+    const path = join(folder, `${version.file}.glb`);
+    if (!existsSync(path)) throw new Error(`Falta public/scenes/${name}/${version.file}.glb: se hace con blender/README.md`);
+    const { images } = readModel(path).scenes[0].extras;
+    if (!images) throw new Error(`public/scenes/${name}/${version.file}.glb es de antes: vuelve a pasar scripts/pack-scene.mjs`);
+    for (const file of Object.values(images)) {
+      if (!existsSync(join(folder, `${file}.webp`))) throw new Error(`Falta public/scenes/${name}/${file}.webp`);
+    }
+    version.images = images;
+  }
+  return Object.assign(scene, { folder: name, version: stamp(folder) });
 }
 
 /** Marca de los archivos de una maqueta: cambia cuando cambian, para que nadie se quede con los viejos. */
@@ -218,18 +266,17 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const places = JSON.parse(readFileSync(join(ROOT, 'content/mundos.json'), 'utf8'));
   const content = build(markdown, places);
   const folder = join(ROOT, 'content/escenas');
-  const scenes = Object.fromEntries(
-    readdirSync(folder)
-      .filter((file) => file.endsWith('.json'))
-      .map((file) => [file.replace('.json', ''), JSON.parse(readFileSync(join(folder, file), 'utf8'))]),
-  );
-  buildScenes(scenes, content.worlds);
-  for (const [name, scene] of Object.entries(scenes)) {
-    const files = join(ROOT, 'public/scenes', name);
-    for (const { file } of Object.values(scene.versions)) {
-      if (!existsSync(join(files, `${file}.glb`))) throw new Error(`Falta public/scenes/${name}/${file}.glb: se hace con blender/README.md`);
+  const scenes = {};
+  for (const file of readdirSync(folder).filter((entry) => entry.endsWith('.json')).sort()) {
+    const name = file.replace('.json', '');
+    try {
+      const scene = addFiles(name, JSON.parse(readFileSync(join(folder, file), 'utf8')), join(ROOT, 'public/scenes', name));
+      Object.assign(scenes, buildScenes({ [name]: scene }, content.worlds));
+    } catch (error) {
+      // Una maqueta a medias no puede dejar sin sitio a quien trabaja en otra cosa. Las pruebas y la compilación sí la rechazan.
+      if (process.argv.includes('--estricto') || process.env.CI) throw error;
+      console.warn(`\n*** La maqueta «${name}» queda fuera hasta que se arregle esto: ***\n${error.message}\n`);
     }
-    Object.assign(scene, { folder: name, version: stamp(files) });
   }
   const save = (lang, texts) => {
     const target = join(ROOT, 'src/generated', lang);
@@ -248,5 +295,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (translated.problems.length) console.warn(`content/${lang} no está al día:\n  - ${translated.problems.join('\n  - ')}`);
   }
   const versions = content.worlds.reduce((total, world) => total + world.versions.length, 0);
-  console.log(`contenido: ${content.worlds.length} mundos, ${versions} versiones y ${Object.keys(scenes).length} maqueta`);
+  console.log(`contenido: ${content.worlds.length} mundos, ${versions} versiones y maquetas de ${Object.keys(scenes).join(', ') || 'ningún mundo'}`);
 }

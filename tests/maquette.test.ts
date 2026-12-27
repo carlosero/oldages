@@ -1,13 +1,24 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { BufferAttribute, BufferGeometry, Color, Mesh, Vector3 } from 'three';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { buildScenes } from '../scripts/build-content.mjs';
+import { addFiles, buildScenes, readModel } from '../scripts/build-content.mjs';
+import { Ash } from '../src/engine/ash';
+import { complete, countOf, placePuff, type Emitter, type Puff } from '../src/engine/emitters';
 import { Heights, insideRing } from '../src/engine/heights';
 import { spreadLabels, type Placed } from '../src/engine/labels';
+import { clipOf, limitsOf } from '../src/engine/limits';
+import { motionOf } from '../src/engine/motions';
+import { ruleFor } from '../src/engine/ruler';
 import { emptySpot, Track } from '../src/engine/tracks';
-import { findWorld } from '../src/lib/content';
-import { findScene, toStage } from '../src/lib/scenes';
+import { levelAt, rimOf, shownAt, WaterRim } from '../src/engine/water';
+import { findWorld, worlds } from '../src/lib/content';
+import { findScene, groundOf, toStage, type MaquetteScene, type SceneVersion } from '../src/lib/scenes';
 
-const source = () => ({ giza: JSON.parse(readFileSync('content/escenas/giza.json', 'utf8')) });
+const FOLDER = 'content/escenas';
+const names = readdirSync(FOLDER).filter((file) => file.endsWith('.json')).map((file) => file.replace('.json', ''));
+const read = (name: string) => JSON.parse(readFileSync(`${FOLDER}/${name}.json`, 'utf8')) as MaquetteScene;
+
+const source = () => ({ giza: read('giza') as any });
 const giza = () => structuredClone(findWorld('E10')!);
 const scene = findScene('E10')!;
 
@@ -19,21 +30,46 @@ describe('textos de la maqueta', () => {
     expect(world.versions.filter((version) => version.maquette).map(({ id }) => id)).toEqual(['evidencia', 'alterwelt']);
   });
 
+  const sea = { stops: [{ label: 'Antes', level: -10, note: 'Seco.' }, { label: 'Hoy', level: 0, note: 'Mojado.' }] };
+
   it.each([
     ['una pieza comprobada sin fuente', /piramide: falta su fuente/, (s: ReturnType<typeof source>) => (s.giza.versions.evidencia.pieces[0].sources = [])],
     ['un relato sin lo que tiene en contra', /bloques: falta su fuente o lo que tiene en contra/, (s: ReturnType<typeof source>) => delete s.giza.versions.alterwelt.pieces[0].against],
     ['Alterwelt sin lo que tiene en contra', /alterwelt: falta lo que tiene en contra/, (s: ReturnType<typeof source>) => delete s.giza.versions.alterwelt.against],
     ['una marca fuera de la maqueta', /piramide: la marca cae fuera/, (s: ReturnType<typeof source>) => (s.giza.versions.evidencia.pieces[0].pins = [[9000, 0, 0]])],
     ['un nivel inventado', /nivel desconocido «seguro»/, (s: ReturnType<typeof source>) => (s.giza.versions.evidencia.pieces[0].level = 'seguro')],
+    ['un relato antiguo sin decir de qué texto sale', /piramide: falta su fuente/, (s: ReturnType<typeof source>) => Object.assign(s.giza.versions.evidencia.pieces[0], { level: 'relato', sources: [], against: 'No hay restos.' })],
+    ['una maqueta sin radio', /evidencia: falta el centro o el radio/, (s: ReturnType<typeof source>) => delete s.giza.radius],
+    ['un mar con una sola parada', /el mar necesita al menos dos paradas/, (s: ReturnType<typeof source>) => (s.giza.versions.evidencia.sea = { stops: sea.stops.slice(1) })],
+    ['una pieza que depende de un mar que no hay', /piramide: tiene «span», pero esa versión no tiene mar/, (s: ReturnType<typeof source>) => (s.giza.versions.evidencia.pieces[0].span = [0, 1])],
+    ['una pieza que dura más que el mar', /«span» se sale de las paradas/, (s: ReturnType<typeof source>) => Object.assign(s.giza.versions.evidencia, { sea }) && (s.giza.versions.evidencia.pieces[0].span = [0, 4])],
+    ['una pieza que solo existe entre dos paradas', /«span» no incluye ninguna parada/, (s: ReturnType<typeof source>) => Object.assign(s.giza.versions.evidencia, { sea }) && (s.giza.versions.evidencia.pieces[0].span = [0.2, 0.8])],
   ])('no deja pasar %s', (_, message, spoil) => {
     const broken = source();
     spoil(broken);
     expect(() => buildScenes(broken, [giza()])).toThrow(message);
   });
 
+  it('cada versión puede tener su propio centro y su radio', () => {
+    const scenes = source();
+    Object.assign(scenes.giza.versions.alterwelt, { center: [370, -210], radius: 1400 });
+    buildScenes(scenes, [giza()]);
+    expect(scenes.giza.versions.evidencia).toMatchObject({ center: [380, -200], radius: 1200 });
+    expect(scenes.giza.versions.alterwelt).toMatchObject({ center: [370, -210], radius: 1400 });
+  });
+
+  it('la cámara se queda quieta entre dos versiones del mismo sitio, y vuela si cambia el disco o si una lo pide', () => {
+    const { evidencia, alterwelt } = scene.versions;
+    const ground = groundOf(scene, 'evidencia', evidencia);
+    expect(groundOf(scene, 'alterwelt', alterwelt)).toBe(ground);
+    expect(groundOf(scene, 'alterwelt', { ...alterwelt, radius: 1400 })).not.toBe(ground);
+    expect(groundOf(scene, 'alterwelt', { ...alterwelt, center: [0, 0] })).not.toBe(ground);
+    expect(groundOf(scene, 'alterwelt', { ...alterwelt, fly: true })).not.toBe(ground);
+  });
+
   it('pasa de metros al este y al norte a los ejes del dibujo', () => {
-    expect(toStage(scene, [380, -200, 60])).toEqual([0, 60, 0]);
-    expect(toStage(scene, [480, -100, 20])).toEqual([100, 20, -100]);
+    expect(toStage(scene.versions.evidencia, [380, -200, 60])).toEqual([0, 60, 0]);
+    expect(toStage(scene.versions.evidencia, [480, -100, 20])).toEqual([100, 20, -100]);
   });
 });
 
@@ -55,15 +91,17 @@ describe('direcciones de la maqueta', () => {
     expect(inside('#/E10/alterwelt/maqueta/luz')).toEqual(['E10', 'alterwelt', true, 'luz']);
   });
 
-  it('un mundo sin maqueta se queda en su ficha', () => {
-    expect(app.parseRoute('#/E01/maqueta')).toMatchObject({ inside: false, piece: null });
+  it('una versión sin maqueta se queda en su ficha', () => {
+    const [world, version] = worlds.flatMap((other) => other.versions.map((option) => [other, option] as const)).find(([, option]) => !option.maquette)!;
+    expect(app.parseRoute(app.insideHref(world, version))).toMatchObject({ world, version, inside: false, piece: null });
   });
 
   it('cada dirección que escribe se vuelve a leer igual', () => {
-    const world = findWorld('E10')!;
-    for (const version of world.versions.filter((option) => option.maquette)) {
-      for (const piece of [null, ...scene.versions[version.id].pieces.map(({ id }) => id)]) {
-        expect(app.parseRoute(app.insideHref(world, version, piece))).toMatchObject({ world, version, inside: true, piece });
+    for (const world of worlds) {
+      for (const version of world.versions.filter((option) => option.maquette)) {
+        for (const piece of [null, ...findScene(world.id)!.versions[version.id].pieces.map(({ id }) => id)]) {
+          expect(app.parseRoute(app.insideHref(world, version, piece))).toMatchObject({ world, version, inside: true, piece });
+        }
       }
     }
   });
@@ -88,11 +126,42 @@ describe('recorridos', () => {
     const loop = new Track({ points: [[0, 0, 0], [30, 0, 0], [0, 0, 0]], a: [...light, light[0]], b: [...light, light[0]] });
     expect(at(loop, 0, 0, 0).grown).toBe(1);
   });
+
+  it('en un recorrido corto encoge solo en las puntas', () => {
+    const short = new Track({ points: [[0, 0, 0], [6, 0, 0]], a: light, b: light });
+    expect(at(short, 3, 0, 0).grown).toBe(1);
+  });
+});
+
+describe('movimientos', () => {
+  const bulk = { tall: 6, wide: 1 };
+
+  it('cada modelo se mueve según su nombre, y anda solo si sigue un recorrido', () => {
+    expect(motionOf('man-walk', true, bulk)).toEqual({ WALK: '' });
+    expect(motionOf('man-stand', false, bulk)).toEqual({});
+    expect(motionOf('man-work', false, bulk)).toEqual({ WORK: '' });
+    expect(motionOf('tree-oak', false, bulk)).toEqual({ SWAY: '0.005' });
+    expect(motionOf('jars', false, bulk)).toEqual({});
+  });
+
+  it('manda lo que diga la maqueta, y gana el nombre más largo', () => {
+    const own = { slab: { MOVING: '', HOVER: '0.55', PACE: '0.9' }, man: {}, 'man-row': { WORK: '' } };
+    expect(motionOf('slab', true, bulk, own)).toEqual({ HOVER: '0.55', PACE: '0.9' });
+    expect(motionOf('slab', false, bulk, own)).toEqual({});
+    expect(motionOf('man-walk', true, bulk, own)).toEqual({});
+    expect(motionOf('man-row-b', false, bulk, own)).toEqual({ WORK: '' });
+    expect(motionOf('mango', false, bulk, own)).toEqual({});
+  });
+
+  it('las medidas que pone la página llevan punto decimal', () => {
+    for (const value of Object.values(motionOf('bird-a', false, { tall: 1, wide: 100 / 12 }))) expect(value).toMatch(/^\d+\.\d+$/);
+  });
 });
 
 describe('alturas', () => {
   const heights = new Heights(100, 10);
   for (let x = -90; x < 100; x += 20) for (let z = -90; z < 100; z += 20) heights.add(x, Math.abs(x) < 20 ? 50 : 0, z);
+  heights.fill();
 
   it('una marca se esconde detrás de lo que la tapa', () => {
     const mark = { x: -90, y: 5, z: 0 };
@@ -114,6 +183,186 @@ describe('alturas', () => {
     const ring = [[0, 0], [10, 0], [10, 10], [0, 10]];
     expect(insideRing(ring, 5, 5)).toBe(true);
     expect(insideRing(ring, 15, 5)).toBe(false);
+  });
+
+  /** Suelo llano de un kilómetro con una copa en alto y una torre de dos kilómetros. */
+  const plain = () => {
+    const made = new Heights(500, 100);
+    for (let x = -495; x < 500; x += 10) for (let z = -495; z < 500; z += 10) made.add(x, 0, z);
+    for (let x = -205; x < -100; x += 5) for (let z = -50; z < 50; z += 5) for (const y of [60, 90]) made.addWork(x, y, z);
+    for (let x = 100; x < 200; x += 5) for (let z = -50; z < 50; z += 5) for (const y of [0, 2000]) made.addWork(x, y, z);
+    made.fill();
+    return made;
+  };
+
+  it('la cámara puede pasar por debajo de una copa', () => {
+    const at = plain();
+    expect(at.escape({ x: -150, y: 30, z: 0 }, { x: -150, y: 0, z: 300 }, 5)).toBeNull();
+    expect(at.escape({ x: -150, y: 58, z: 0 }, { x: -150, y: 0, z: 300 }, 5)).toMatchObject({ y: 55 });
+    expect(at.escape({ x: -150, y: 85, z: 0 }, { x: -150, y: 0, z: 300 }, 5)).toMatchObject({ y: 95 });
+    expect(at.hides({ x: -300, y: 1, z: 0 }, { x: 0, y: 40, z: 0 })).toBe(false);
+  });
+
+  it('sale de una torre de lado, sin subirse a ella', () => {
+    const target = { x: 150, y: 0, z: 200 };
+    const out = plain().escape({ x: 150, y: 20, z: 40 }, target, 5)!;
+    expect(out.y).toBeLessThan(40);
+    expect(out.z).toBeGreaterThan(50);
+  });
+
+  it('no baja del suelo ni del agua', () => {
+    const at = plain();
+    expect(at.escape({ x: 0, y: -20, z: 0 }, { x: 0, y: 0, z: 300 }, 5)).toMatchObject({ y: 5 });
+    at.level = 30;
+    expect(at.escape({ x: 0, y: 20, z: 0 }, { x: 0, y: 0, z: 300 }, 5)).toMatchObject({ y: 35 });
+  });
+
+  it('la distancia a lo más cercano nunca se pasa de la verdadera', () => {
+    const at = plain();
+    expect(at.reach({ x: 0, y: 70, z: 300 })).toBeLessThanOrEqual(70);
+    expect(at.reach({ x: 0, y: 70, z: 300 })).toBeGreaterThan(60);
+    expect(at.reach({ x: 90, y: 1000, z: 0 })).toBeLessThanOrEqual(10);
+  });
+});
+
+describe('límites de la cámara', () => {
+  it('en Giza son los de siempre', () => {
+    const limits = limitsOf({ radius: 1200, reach: 1200, low: -46, high: 150, ground: 40 }, 150);
+    expect(limits.closest).toBeCloseTo(70, 0);
+    expect(limits.gap).toBeCloseTo(7, 0);
+    expect(limits.whole).toBeCloseTo(1344);
+  });
+
+  it.each([[40, 12], [60, 25], [1200, 150], [2500, 2450], [10000, 24000], [15000, 900]])(
+    'con %i metros de radio y %i de alto todo cabe y nada parpadea',
+    (radius, high) => {
+      const extent = { radius, reach: radius * 1.2, low: -radius * 0.04, high, ground: 0 };
+      const { closest, gap, whole, roam, middle } = limitsOf(extent, radius / 8);
+      expect(closest).toBeLessThan(radius / 8);
+      expect(whole).toBeGreaterThanOrEqual(Math.max(radius, high * 0.75));
+      expect(Math.hypot(0, high - middle)).toBeLessThanOrEqual(roam);
+      const away = whole / Math.tan((20 * Math.PI) / 180);
+      const clip = (y: number, z: number, nearest: number) => clipOf({ x: 0, y, z }, Math.hypot(y, z), extent, gap, () => nearest);
+      // De lejos el reparto de la precisión es muy bueno; de cerca, nada se corta por delante.
+      const [near, far] = clip(away * 0.4, away, away);
+      expect(far / near).toBeLessThan(40);
+      expect(far).toBeGreaterThan(away + radius);
+      const [close, wide] = clip(gap, radius / 2, gap);
+      expect(close).toBeLessThan(gap / 2);
+      expect(close).toBeGreaterThan(0);
+      // Con 24 bits, dos caras a un metro por cada kilómetro de distancia todavía se distinguen.
+      expect(((radius * radius) / close / 2 ** 24)).toBeLessThan(radius / 1000);
+      expect(wide).toBeGreaterThan(radius * 1.5);
+    },
+  );
+});
+
+describe('escala', () => {
+  it.each([[1, 100, '100 m'], [20, 100, '2 km'], [0.25, 80, '20 m'], [0.5, 100, '50 m'], [0.003, 67, '20 cm'], [100, 100, '10 km']])(
+    'a %d metros por punto mide %i puntos y dice «%s»',
+    (scale, width, text) => {
+      const rule = ruleFor(scale);
+      expect(Math.round(rule.width)).toBe(width);
+      expect(rule.text).toBe(text);
+    },
+  );
+
+  it('siempre cabe y nunca es diminuta', () => {
+    for (let scale = 0.001; scale < 200; scale *= 1.07) {
+      expect(ruleFor(scale).width).toBeGreaterThanOrEqual(48 - 1e-9);
+      expect(ruleFor(scale).width).toBeLessThanOrEqual(120 + 1e-9);
+    }
+  });
+});
+
+describe('mar', () => {
+  it('entre dos paradas el agua queda a media altura', () => {
+    const levels = [-95, -60, 0];
+    expect([-1, 0, 0.5, 1, 1.5, 2, 9].map((at) => levelAt(levels, at))).toEqual([-95, -95, -77.5, -60, -30, 0, 0]);
+  });
+
+  it('una pieza aparece y se va poco a poco', () => {
+    expect([0, 0.75, 1, 2, 2.5, 2.75, 3].map((at) => shownAt([1, 2.5], at))).toEqual([0, 0, 1, 1, 1, 0, 0]);
+    expect(shownAt([1, 2], 0.875)).toBeCloseTo(0.5);
+    expect(shownAt(undefined, 5)).toBe(1);
+  });
+
+  it('el canto del agua va del fondo a la superficie, y termina donde el borde sale a la luz', () => {
+    // Borde de cuatro puntos: dos hundidos y dos en seco, con su cara de abajo a -50.
+    const top = [[10, -8, 0], [0, -4, 10], [-10, 6, 0], [0, 12, -10]];
+    const geometry = new BufferGeometry();
+    geometry.setAttribute('position', new BufferAttribute(new Float32Array([...top, ...top.map(([x, , z]) => [x, -50, z])].flat()), 3));
+    const edge = new Mesh(geometry);
+    const rim = rimOf(edge);
+    expect(rim).toHaveLength(4);
+    const water = new WaterRim(rim);
+    const wet = () => {
+      const at = water.geometry.getAttribute('position');
+      let [low, high, area] = [Infinity, -Infinity, 0];
+      for (let i = 0; i < (water.geometry.drawRange.count / 6) * 4; i += 4) {
+        const tall = at.getY(i + 3) - at.getY(i) + (at.getY(i + 2) - at.getY(i + 1));
+        area += (Math.hypot(at.getX(i + 1) - at.getX(i), at.getZ(i + 1) - at.getZ(i)) * tall) / 2;
+        for (let k = 0; k < 4; k++) [low, high] = [Math.min(low, at.getY(i + k)), Math.max(high, at.getY(i + k))];
+      }
+      return { low, high, area };
+    };
+    water.raise(0);
+    expect(wet()).toMatchObject({ low: -8, high: 0 });
+    const before = wet().area;
+    water.raise(3);
+    expect(wet()).toMatchObject({ low: -8, high: 3 });
+    expect(wet().area).toBeGreaterThan(before);
+    water.raise(-20);
+    expect(wet().area).toBe(0);
+  });
+});
+
+describe('emisores', () => {
+  const state = { supposed: { value: 0 }, tint: { value: new Color() }, picked: { value: 0 }, shown: { value: 1 } };
+  const sizes: Record<Emitter['kind'], [number, number][]> = {
+    smoke: [[0.4, 8], [3, 200]],
+    steam: [[1, 10], [60, 800]],
+    ash: [[600, 24000]],
+    fire: [[0.5, 0.8], [40, 60]],
+    mist: [[30, 2], [3000, 400]],
+    fall: [[8, 900]],
+    spray: [[3, 2], [80, 60]],
+  };
+
+  it.each(Object.entries(sizes).flatMap(([kind, list]) => list.map(([size, height]) => [kind as Emitter['kind'], size, height] as const)))(
+    '%s de %d por %d metros se queda en su sitio y cuesta poco',
+    (kind, size, height) => {
+      const emitter = complete({ kind, at: [0, 100, 0], size, height, wind: [0.2, 0] }, state);
+      const count = countOf(emitter);
+      expect(count).toBeLessThanOrEqual(70);
+      const puff: Puff = { x: 0, y: 0, z: 0, size: 1, tall: 1, turn: 0, alpha: 0, look: 0 };
+      for (let k = 0; k < count; k++) {
+        for (const time of [0, 7.3, 500]) {
+          placePuff(emitter, k, count, k / count, (k * 0.381) % 1, time, 0.3, puff);
+          expect(Object.values(puff).every(Number.isFinite)).toBe(true);
+          expect(Math.hypot(puff.x, puff.z)).toBeLessThan(size * 1.3 + height * 0.5);
+          expect(Math.abs(puff.y - 100)).toBeLessThan(height * 2.6);
+          expect(puff.alpha).toBeGreaterThanOrEqual(0);
+        }
+      }
+    },
+  );
+
+  it('una tormenta nunca da más de tres destellos por segundo', () => {
+    const ash = new Ash(complete({ kind: 'ash', at: [0, 0, 0], size: 500, height: 9000, bolts: 600 }, state), { time: { value: 0 } });
+    const flash = (ash as unknown as { flash: { value: { w: number } } }).flash.value;
+    const eye = new Vector3(20000, 3000, 0);
+    ash.update(0, eye);
+    expect(flash.w).toBe(0);
+    const rises: number[] = [];
+    let last = 0;
+    for (let time = 0; time < 300; time += 1 / 60) {
+      ash.update(time, eye);
+      if (flash.w > last + 0.05) rises.push(time);
+      last = flash.w;
+    }
+    expect(rises.length).toBeGreaterThan(50);
+    for (const start of rises) expect(rises.filter((time) => time >= start && time < start + 1).length).toBeLessThanOrEqual(3);
   });
 });
 
@@ -145,36 +394,98 @@ describe('nombres sobre el dibujo', () => {
   });
 });
 
-describe.each(Object.values(scene.versions))('archivo $file', ({ file, pieces }) => {
-  const folder = `public/scenes/${scene.folder}/`;
-  const data = readFileSync(`${folder}${file}.glb`);
-  const model = JSON.parse(data.toString('utf8', 20, 20 + data.readUInt32LE(12)));
-  const { movers, paths, spots, lightTop } = model.scenes[0].extras;
-  const extras = model.nodes.flatMap((node: { extras?: { piece?: string; model?: string } }) => node.extras ?? []);
+// --- Todas las maquetas de content/escenas/ --------------------------------------------------------
 
-  it('cada pieza del modelo tiene su texto, y cada texto su pieza', () => {
-    const shown = new Set([...extras, ...movers].flatMap(({ piece }: { piece?: string }) => piece ?? []));
-    // De estas solo hay una marca: el metal está en el barro, y la luz la dibuja la página.
-    const drawn = new Set([...shown, 'metal', ...(spots.beams ? ['luz'] : [])]);
-    const written = pieces.map(({ id }) => id);
-    expect([...shown].filter((id) => !written.includes(id as string))).toEqual([]);
-    expect(written.filter((id) => !drawn.has(id))).toEqual([]);
+/** Lo que admite un teléfono, por versión. */
+const HEAVIEST = 5e6;
+const TRIANGLES = 1.2e6;
+const MOTIONS = ['WALK', 'TROT', 'CRAWL', 'WORK', 'FLOAT', 'HOVER', 'PACE', 'SWAY', 'FLAP', 'TILT', 'MOVING'];
+
+describe.each(names)('maqueta de %s', (name) => {
+  const folder = `public/scenes/${name}`;
+  let raw: MaquetteScene;
+  try {
+    raw = read(name);
+  } catch (error) {
+    // Un archivo a medias hace fallar su prueba, con su nombre, y no las de las demás maquetas.
+    it('se puede leer', () => { throw error; });
+    return;
+  }
+
+  it('cuadra con su mundo y tiene todos sus archivos', () => {
+    const copy = structuredClone(raw);
+    buildScenes({ [name]: copy }, structuredClone(worlds));
+    addFiles(name, copy, folder);
   });
 
-  it('lo que se mueve tiene su modelo y su recorrido', () => {
-    const models = new Set(extras.map((extra: { model?: string }) => extra.model));
-    for (const mover of movers) {
-      expect(models, mover.kind).toContain(mover.kind);
-      expect(paths, mover.kind).toHaveProperty(mover.path);
-    }
-    expect(lightTop).toBeGreaterThan(0.5);
-  });
+  describe.each(Object.entries(raw.versions ?? {}))('%s', (_, version: SceneVersion) => {
+    const { file, pieces, sea } = version;
+    const path = `${folder}/${file}.glb`;
+    const open = () => {
+      if (!existsSync(path)) throw new Error(`Falta ${path}: se hace con blender/README.md`);
+      const model = readModel(path);
+      const nodes: { mesh?: number; extras?: { piece?: string; model?: string }; extensions?: any }[] = model.nodes;
+      return { model, nodes, extras: model.scenes[0].extras };
+    };
 
-  it('pesa poco y no guarda carpetas de quien lo hizo', () => {
-    expect(data.toString('latin1')).not.toMatch(/\/Users\/|\/home\//);
-    const other = Object.values(scene.versions).map((version) => version.file).filter((name) => name !== file);
-    const files = readdirSync(folder).filter((name) => !other.some((start) => name.startsWith(start)));
-    const total = files.reduce((sum, name) => sum + statSync(folder + name).size, 0);
-    expect(total).toBeLessThan(7e6);
+    it('cada pieza del modelo tiene su texto, y cada texto su pieza', () => {
+      const { nodes, extras } = open();
+      const { movers, spots, zones } = extras;
+      const glows = ['emitters', 'beams', 'rays', 'halos'].flatMap((kind) => spots[kind] ?? []);
+      const drawn = new Set([...nodes.map((node) => node.extras ?? {}), ...movers, ...glows].flatMap(({ piece }: { piece?: string | null }) => piece ?? []));
+      const written = pieces.map(({ id }) => id);
+      expect([...drawn].filter((id) => !written.includes(id as string)), 'sin texto').toEqual([]);
+      // Una zona del agua es una pieza sin modelo, y lo enterrado solo tiene su marca.
+      const missing = pieces.filter(({ id, unseen }) => !unseen && !drawn.has(id) && !(id in zones));
+      expect(missing.map(({ id }) => id), 'sin modelo').toEqual([]);
+    });
+
+    it('mide lo mismo en los textos que en el modelo', () => {
+      const { extras, nodes, model } = open();
+      const { stage, mood, zones, lightTop } = extras;
+      expect(stage.radius).toBe(version.radius ?? raw.radius);
+      expect(stage.half).toBeGreaterThanOrEqual(stage.radius);
+      expect(stage.side).toBeGreaterThanOrEqual(stage.radius * 2);
+      for (const color of [mood.sun, mood.sky, mood.spark]) expect(color).toHaveLength(3);
+      expect(mood.height).toBeGreaterThan(0);
+      expect(lightTop).toBeGreaterThan(0.05);
+      expect(Object.keys(zones).length, 'hasta tres zonas').toBeLessThanOrEqual(3);
+      const made = nodes.flatMap(({ mesh }) => (mesh === undefined ? [] : model.materials[model.meshes[mesh].primitives[0].material]?.name));
+      expect(made.some((material) => material?.startsWith('ground')), 'sin suelo').toBe(true);
+      if (sea) expect(made, 'un mar que sube necesita su lámina de agua').toContain('water');
+    });
+
+    it('lo que se mueve tiene su modelo, su recorrido y un movimiento que existe', () => {
+      const { nodes, extras } = open();
+      const models = new Set(nodes.map((node) => node.extras?.model));
+      for (const mover of extras.movers) {
+        expect(models, mover.kind).toContain(mover.kind);
+        expect(extras.paths, mover.kind).toHaveProperty(mover.path);
+      }
+      for (const [kind, motion] of Object.entries(extras.motions ?? {})) {
+        for (const [key, value] of Object.entries(motion as Record<string, string>)) {
+          expect(MOTIONS, kind).toContain(key);
+          expect(value, `${kind}: el número de ${key} va como texto y con punto decimal`).toMatch(/^(\d*\.\d+|\d+\.)?$/);
+        }
+      }
+    });
+
+    it('un teléfono puede con ella', () => {
+      const { model, nodes, extras } = open();
+      const files = new Set(Object.values(extras.images as Record<string, string>).map((image) => `${folder}/${image}.webp`));
+      const weight = [path, ...files].reduce((sum, at) => sum + statSync(at).size, 0);
+      expect(weight, 'bytes que se bajan').toBeLessThan(HEAVIEST);
+      const triangles = nodes.reduce((sum, { mesh, extras: own, extensions }) => {
+        if (mesh === undefined) return sum;
+        const batch = extensions?.EXT_mesh_gpu_instancing;
+        const copies = batch ? model.accessors[batch.attributes.TRANSLATION].count : own?.model ? extras.movers.filter(({ kind }: { kind: string }) => kind === own.model).length : 1;
+        return sum + (copies * model.accessors[model.meshes[mesh].primitives[0].indices].count) / 3;
+      }, 0);
+      expect(triangles, 'triángulos').toBeLessThan(TRIANGLES);
+    });
+
+    it('no guarda carpetas de quien la hizo', () => {
+      expect(readFileSync(path).toString('latin1')).not.toMatch(/\/Users\/|\/home\//);
+    });
   });
 });

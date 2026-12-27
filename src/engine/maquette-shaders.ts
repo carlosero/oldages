@@ -3,7 +3,13 @@
  * cuentas: se multiplica el color de cada cosa por la luz que le toca.
  *
  * `split` va de 0 (todo junto) a 1 (lo supuesto, aparte y translúcido).
+ *
+ * Partes que solo se compilan si la maqueta las usa: SPAN, una pieza que no está en todo el recorrido
+ * del mar; SEA, el mar sube y baja; ZONES, trozos del agua que son otra pieza; FIRES, hay fuegos que alumbran.
  */
+
+/** Cuántos fuegos alumbran a la vez: los más cercanos a la cámara. */
+export const FIRES = 8;
 
 const VERTEX = /* glsl */ `
   invariant gl_Position;
@@ -16,6 +22,7 @@ const FRAGMENT = /* glsl */ `
   uniform float picked;    // 1 si es la pieza elegida
   uniform vec3 tint;       // color de su nivel
   uniform vec3 toSun, sun, sky;
+  uniform float radius;    // del disco, en metros
   varying vec3 vAt;
 
   /** Dirección a la que mira la cara, siempre hacia la cámara. */
@@ -35,6 +42,34 @@ const FRAGMENT = /* glsl */ `
     c = mix(c, tint * (0.12 + 1.15 * grey(c)), 0.45 * picked) + tint * (0.05 + 0.25 * rim) * picked;
     return vec4(c, mix(1.0, 0.30 + 0.45 * rim, ghost));
   }
+
+  #ifdef FIRES
+    uniform vec4 fires[FIRES];     // sitio de cada fuego y metros que alumbra
+    uniform vec3 fireLight[FIRES]; // su luz, que tiembla
+
+    vec3 firelight(vec3 n) {
+      vec3 sum = vec3(0.0);
+      for (int i = 0; i < FIRES; i++) {
+        vec3 to = fires[i].xyz - vAt;
+        float d = dot(to, to) / (fires[i].w * fires[i].w);
+        float fade = max(0.0, 1.0 - d);
+        sum += fireLight[i] * fade * fade / (1.0 + 18.0 * d) * (0.25 + 0.75 * max(dot(n, normalize(to)), 0.0));
+      }
+      return sum;
+    }
+  #else
+    vec3 firelight(vec3 n) { return vec3(0.0); }
+  #endif
+`;
+
+/** Una pieza que no está en todo el recorrido del mar aparece y se va grano a grano, sin mezclarse con lo de detrás. */
+const APPEAR = /* glsl */ `
+  #ifdef SPAN
+    uniform float shown;
+    void appear() { if (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) >= shown) discard; }
+  #else
+    void appear() {}
+  #endif
 `;
 
 const OUTPUT = /* glsl */ `
@@ -81,6 +116,7 @@ export const worksVertex = /* glsl */ `
 
 export const worksFragment = /* glsl */ `
   ${FRAGMENT}
+  ${APPEAR}
   ${OWN_LIGHT}
   uniform sampler2D stone, lightA, lightB;
   uniform float lightTop;
@@ -88,9 +124,12 @@ export const worksFragment = /* glsl */ `
   varying vec3 vPaint;
 
   void main() {
+    appear();
+    vec3 n = facing();
     // Sin lo supuesto tampoco está su sombra: para eso hay dos luces.
     vec3 light = mix(texture2D(lightA, vLight).rgb, texture2D(lightB, vLight).rgb, split * (1.0 - supposed)) * lightTop;
-    gl_FragColor = finish(shine(vPaint * texture2D(stone, vTile).rgb * light, vPaint), facing());
+    light += firelight(n);
+    gl_FragColor = finish(shine(vPaint * texture2D(stone, vTile).rgb * light, vPaint), n);
     ${OUTPUT}
   }
 `;
@@ -107,26 +146,37 @@ export const groundVertex = /* glsl */ `
 
 export const groundFragment = /* glsl */ `
   ${FRAGMENT}
+  ${APPEAR}
   uniform sampler2D ground, groundA, groundB, gravel, rock;
   uniform float lightTop, side;
-  uniform float barren; // 1 si las plantas son supuestas: al separar, el verde se vuelve arena
+  uniform float grain;  // tamaño del grano que se repite: crece con la maqueta
+  uniform float barren; // 1 si las plantas son supuestas: al separar, el verde se vuelve suelo pelado
+  uniform vec3 bare;
+  #ifdef SEA
+    uniform float level;
+  #endif
 
   void main() {
+    appear();
     vec2 at = vAt.xz / side + 0.5;
     vec3 n = facing();
-    float near = smoothstep(1300.0, 250.0, distance(cameraPosition, vAt));
+    float near = smoothstep(1300.0, 250.0, distance(cameraPosition, vAt) / grain);
     vec3 base = texture2D(ground, at).rgb;
     float green = smoothstep(-0.10, 0.10, (base.g - base.r * 0.86) / max(base.g, 0.01));
-    base = mix(base, vec3(0.36, 0.27, 0.15), green * barren * split);
+    base = mix(base, bare, green * barren * split);
     // La grava solo trae claridad: da grano al suelo de cerca y rompe las manchas grandes de lejos.
-    float fine = texture2D(gravel, vAt.xz / 15.0).r * 2.0;
-    float broad = texture2D(gravel, vAt.zx / 97.0).r * 2.0;
+    float fine = texture2D(gravel, vAt.xz / (15.0 * grain)).r * 2.0;
+    float broad = texture2D(gravel, vAt.zx / (97.0 * grain)).r * 2.0;
     base *= mix(1.0, fine, 0.75 * near) * mix(1.0, broad, 0.45);
     // Vista desde arriba, la imagen se estira en las paredes: ahí se pone roca de lado.
-    vec2 wall = (abs(n.x) > abs(n.z) ? vAt.zy : vAt.xy) / vec2(26.0, 17.0);
+    vec2 wall = (abs(n.x) > abs(n.z) ? vAt.zy : vAt.xy) / (vec2(26.0, 17.0) * grain);
     base = mix(base, texture2D(rock, wall).rgb * 0.82, smoothstep(0.84, 0.62, n.y));
+    #ifdef SEA
+      // Una franja mojada sigue a la orilla, esté donde esté.
+      base *= 1.0 - 0.45 * smoothstep(1.6 * grain, 0.0, vAt.y - level - 0.5 * grain * broad);
+    #endif
     vec3 light = mix(texture2D(groundA, at).rgb, texture2D(groundB, at).rgb, split) * lightTop;
-    gl_FragColor = finish(base * light, n);
+    gl_FragColor = finish(base * (light + firelight(n)), n);
     ${OUTPUT}
   }
 `;
@@ -146,66 +196,101 @@ export const edgeVertex = /* glsl */ `
 export const edgeFragment = /* glsl */ `
   ${FRAGMENT}
   uniform sampler2D layers;
+  uniform float foot; // cara de abajo de la maqueta
   varying vec2 vTile;
 
   void main() {
     vec3 n = facing();
     vec3 light = sun * max(dot(n, toSun), 0.0) + sky * 0.75 + (sun + sky) * 0.07;
     // Se apaga hacia abajo, para que la maqueta flote en la oscuridad del sitio.
-    gl_FragColor = finish(texture2D(layers, vTile).rgb * light * mix(0.35, 1.0, smoothstep(-46.0, 8.0, vAt.y)), n);
+    gl_FragColor = finish(texture2D(layers, vTile).rgb * light * mix(0.35, 1.0, smoothstep(foot, foot + radius * 0.045, vAt.y)), n);
     ${OUTPUT}
   }
 `;
 
 export const waterEdgeFragment = /* glsl */ `
   ${FRAGMENT}
+  ${APPEAR}
+  uniform vec3 shallow, deep;
+  uniform float clear, level;
   void main() {
+    appear();
     vec3 n = facing();
     vec3 light = sun * max(dot(n, toSun), 0.0) * 0.7 + sky * 0.9 + (sun + sky) * 0.08;
-    vec3 c = mix(vec3(0.030, 0.040, 0.026), vec3(0.150, 0.150, 0.085), smoothstep(3.0, 13.5, vAt.y));
+    vec3 c = mix(deep * 0.7, shallow * 1.3, smoothstep(-15.7 * clear, 0.0, vAt.y - level));
     gl_FragColor = finish(c * light, n);
     ${OUTPUT}
   }
 `;
 
 // --- Agua ---------------------------------------------------------------------------------------
+/** Repite un trozo por cada zona. Con listas de GLSL la tarjeta tarda un 15 % más en dibujar toda la maqueta. */
+const eachZone = (part: (i: number, at: string) => string) => ['r', 'g', 'b'].map((at, i) => `\n#if ZONES > ${i}\n${part(i, at)}\n#endif\n`).join('');
+
 export const waterFragment = /* glsl */ `
   ${FRAGMENT}
-  uniform sampler2D ground, groundA, groundB, depths, waves;
+  ${APPEAR}
+  uniform sampler2D ground, groundA, groundB, bed, waves;
   uniform float lightTop, side, time;
-  uniform vec3 canalTint, glint;
-  uniform float pickedCanal;
+  uniform float bedBase;          // altura desde la que se cuenta el fondo
+  uniform vec3 glint, shallow, deep;
+  uniform float clear;            // metros a los que deja de verse el fondo
+  uniform float rough, swell;     // fuerza de las olas y metros que cubre su imagen
+  uniform float foam;             // espuma en la orilla
+  // ABYSS: a cuántas veces \`clear\` empieza lo hondo; FOAM: hay espuma. Solo se compilan si la maqueta los usa.
+  #ifdef ZONES
+    uniform sampler2D zones;
+    ${eachZone((i) => `uniform vec3 zoneTint${i}; uniform vec2 zoneState${i};`)}
+  #endif
   #ifdef BEAMS
-    uniform vec4 beams[BEAMS]; // pie de cada columna de luz y su ancho
+    uniform vec4 beams[BEAMS];     // pie de cada columna de luz y su ancho
+    uniform vec4 beamGlow[BEAMS];  // su color y su alto
   #endif
 
   void main() {
+    appear();
     vec2 at = vAt.xz / side + 0.5;
-    vec3 map = texture2D(depths, at).rgb;
-    float depth = map.r * 10.0;
+    float depth = max(vAt.y - bedBase - texture2D(bed, at).r, 0.0);
     vec3 toEye = cameraPosition - vAt;
     float far = length(toEye);
     vec3 v = toEye / far;
     // Dos capas de olas que se cruzan. De lejos la propia imagen se aplana y no parpadea.
-    vec2 s = texture2D(waves, vAt.xz / 41.0 + time * vec2(0.006, 0.021)).rg - 0.5;
-    s += texture2D(waves, vAt.zx / 113.0 + time * vec2(0.007, -0.005)).rg - 0.5;
-    s *= 0.34 * smoothstep(0.0, 1.8, depth);
+    vec2 s = texture2D(waves, vAt.xz / swell + time * vec2(0.006, 0.021)).rg - 0.5;
+    s += texture2D(waves, vAt.zx / (swell * 2.756) + time * vec2(0.007, -0.005)).rg - 0.5;
+    s *= rough * smoothstep(0.0, 2.7 * clear, depth);
     vec3 n = normalize(vec3(-s.x, 1.0, -s.y));
 
     vec3 light = mix(texture2D(groundA, at).rgb, texture2D(groundB, at).rgb, split) * lightTop;
-    float lit = clamp(grey(light) / grey(sun * toSun.y + sky), 0.0, 1.2);
+    float open = grey(sun * toSun.y + sky);
+    #ifdef FIRES
+      light += firelight(n);
+    #endif
+    #ifdef ABYSS
+      // En lo hondo no se nota el relieve del fondo: queda la sombra de lo grande.
+      vec3 wide = mix(textureLod(groundA, at, 6.0).rgb, textureLod(groundB, at, 6.0).rgb, split) * lightTop;
+      light = mix(light, (sun * toSun.y + sky) * smoothstep(0.15, 0.7, grey(wide) / open), smoothstep(ABYSS * clear, 3.0 * ABYSS * clear, depth));
+    #endif
+    float lit = clamp(grey(light) / open, 0.0, 1.2);
 
-    // Agua de crecida: turbia, con el fondo a la vista solo en la orilla.
-    vec3 bed = texture2D(ground, at).rgb * 0.62;
-    vec3 silt = mix(vec3(0.120, 0.112, 0.062), vec3(0.036, 0.058, 0.046), smoothstep(0.4, 5.0, depth));
-    vec3 body = mix(silt, bed, exp(-depth * 1.5)) * light;
+    // El fondo se ve en la orilla y se pierde con la hondura.
+    vec3 floor_ = texture2D(ground, at).rgb * 0.62;
+    vec3 silt = mix(shallow, deep, smoothstep(0.6 * clear, 7.5 * clear, depth));
+    vec3 body = mix(silt, floor_, exp(-depth / clear)) * light;
 
     float fresnel = 0.02 + 0.98 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
     vec3 r = reflect(-v, n);
     vec3 above = mix(sky * 2.3 + sun * 0.12, sky * 1.2, smoothstep(0.0, 0.6, max(r.y, 0.0)));
-    float spark = pow(max(dot(r, toSun), 0.0), mix(700.0, 60.0, smoothstep(200.0, 2400.0, far)));
+    float spark = pow(max(dot(r, toSun), 0.0), mix(700.0, 60.0, smoothstep(radius / 6.0, radius * 2.0, far)));
     vec3 c = mix(body, above * mix(0.45, 1.0, lit), fresnel * 0.8);
-    c += glint * spark * lit * smoothstep(0.1, 0.8, depth);
+    c += glint * spark * lit * smoothstep(0.15 * clear, 1.2 * clear, depth);
+    #ifdef FOAM
+      // Olas que llegan a la orilla en franjas y se deshacen.
+      float grit = texture2D(waves, vAt.zx / (swell * 0.31) + time * 0.02).g * 0.65 + texture2D(waves, vAt.xz / (swell * 0.83)).r * 0.65;
+      float reachOf = clear * 0.45;
+      float wash = 0.5 + 0.5 * sin(depth / reachOf * 5.0 + time * 0.9 + grit * 5.0);
+      float line = smoothstep(reachOf, 0.0, depth) * smoothstep(0.35, 0.95, wash * 0.6 + grit * 0.75);
+      c = mix(c, light * 0.86, foam * line);
+    #endif
     #ifdef BEAMS
       // Reflejo de cada columna: se mira por dónde pasa el rayo rebotado al llegar a ella.
       for (int i = 0; i < BEAMS; i++) {
@@ -214,18 +299,26 @@ export const waterFragment = /* glsl */ `
         vec2 way = normalize(r.xz);
         float along = dot(way, gap);
         float aside = abs(way.x * gap.y - way.y * gap.x);
+        float tall = beamGlow[i].w;
         float up = vAt.y + r.y / max(length(r.xz), 0.05) * reach - beams[i].y;
         float band = exp(-pow(aside / (beams[i].w * 0.8 + reach * 0.012), 2.0));
-        c += vec3(0.40, 0.28, 0.95) * band * step(0.0, along) * smoothstep(-30.0, 10.0, up) * exp(-max(up, 0.0) / 330.0) * (0.10 + fresnel);
+        c += beamGlow[i].rgb * band * step(0.0, along) * smoothstep(-0.04 * tall, 0.013 * tall, up) * exp(-max(up, 0.0) / (0.435 * tall)) * (0.10 + fresnel);
       }
     #endif
 
-    // La forma del canal y del puerto es un dibujo supuesto: se marca al separar.
-    float drawn = max(map.g, supposed);
-    float hatch = smoothstep(0.38, 0.5, abs(fract((vAt.x + vAt.z) / 26.0) - 0.5));
-    c = mix(c, canalTint * (0.10 + 0.55 * grey(light)) * mix(0.75, 1.15, hatch), 0.58 * split * drawn);
-    c = mix(c, canalTint * (0.10 + 0.7 * grey(light)), 0.45 * pickedCanal * drawn);
-    c = mix(c, tint * (0.08 + 0.55 * grey(light)), 0.40 * picked * (1.0 - map.g));
+    // Una forma dibujada por nosotros, como la de un canal, se marca con rayas al separar.
+    vec3 mark = tint;
+    float drawn = supposed, chosen = picked;
+    #ifdef ZONES
+      vec3 zone = texture2D(zones, at).rgb;
+      ${eachZone((i, at) => `
+        mark = mix(mark, zoneTint${i}, step(0.01, zone.${at}));
+        drawn = mix(drawn, zoneState${i}.x, zone.${at});
+        chosen = mix(chosen, zoneState${i}.y, zone.${at});`)}
+    #endif
+    float hatch = smoothstep(0.38, 0.5, abs(fract((vAt.x + vAt.z) / (radius * 26.0 / 1200.0)) - 0.5));
+    c = mix(c, mark * (0.10 + 0.55 * grey(light)) * mix(0.75, 1.15, hatch), 0.58 * split * drawn);
+    c = mix(c, mark * (0.09 + 0.62 * grey(light)), 0.43 * chosen);
     gl_FragColor = vec4(c, 1.0 - 0.58 * split * supposed);
     ${OUTPUT}
   }
@@ -240,6 +333,10 @@ export const copyVertex = /* glsl */ `
   attribute vec4 _LIGHT_B; // lo mismo sin lo supuesto y, en w, un número propio
   uniform float time, split, supposed, lightTop;
   varying vec3 vPaint, vLight;
+  #if defined(SEA) && defined(FLOAT)
+    uniform sampler2D bed;
+    uniform float side, bedBase, level, rise; // cuánto ha subido el agua desde donde se colocaron los barcos
+  #endif
 
   vec3 stir(vec3 p, float own) {
     float a = own * 6.2831;
@@ -252,6 +349,18 @@ export const copyVertex = /* glsl */ `
     #elif defined(TROT)
       float leg = max(0.62 - p.y, 0.0);
       p.x += sin(time * 5.0 + a) * sign(p.x * p.z) * 0.42 * leg;
+    #elif defined(CRAWL)
+      // Muchas patas: la onda recorre el cuerpo de atrás adelante, y cada lado va a contrapié.
+      float step_ = time * 9.0 + p.x * CRAWL + a + (p.z > 0.0 ? 0.0 : 3.1416);
+      p.x += 0.45 * abs(p.z) * sin(step_);
+      p.y += 0.22 * abs(p.z) * max(0.0, cos(step_));
+    #elif defined(FLAP)
+      // Bate las alas a ratos y entre medias planea.
+      float wing = max(abs(p.z) - FLAP, 0.0);
+      float effort = smoothstep(-0.4, 0.4, sin(time * 0.45 * PACE + a * 3.0));
+      float lift = mix(0.16 + 0.04 * sin(time * 1.1 + a), 0.62 * sin(time * 8.5 * PACE + a), effort);
+      p.y += wing * lift + 0.10 * FLAP * effort * cos(time * 8.5 * PACE + a);
+      p.z -= sign(p.z) * wing * 0.5 * lift * lift;
     #elif defined(WORK)
       // De la cintura para arriba, un golpe de herramienta detrás de otro.
       float beat = 0.16 * sin(time * 3.4 + a) + 0.07 * sin(time * 6.8 + a);
@@ -276,7 +385,16 @@ export const copyVertex = /* glsl */ `
   }
 
   void main() {
-    vec4 world = modelMatrix * instanceMatrix * vec4(stir(position, _LIGHT_B.w), 1.0);
+    vec3 p = stir(position, _LIGHT_B.w);
+    #if defined(SEA) && defined(FLOAT)
+      // Los barcos suben con el mar, y donde no hay agua bastante no están.
+      vec2 berth = (modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xz / side + 0.5;
+      p *= smoothstep(0.3, 1.5, level - bedBase - texture2D(bed, berth).r);
+    #endif
+    vec4 world = modelMatrix * instanceMatrix * vec4(p, 1.0);
+    #if defined(SEA) && defined(FLOAT)
+      world.y += rise;
+    #endif
     vAt = world.xyz;
     vPaint = paint(color) * _LIGHT_A.w * 1.6;
     vec3 l = mix(_LIGHT_A.rgb, _LIGHT_B.rgb, split * (1.0 - supposed));
@@ -287,18 +405,20 @@ export const copyVertex = /* glsl */ `
 
 export const copyFragment = /* glsl */ `
   ${FRAGMENT}
+  ${APPEAR}
   ${OWN_LIGHT}
-  const vec3 SAND = vec3(0.42, 0.31, 0.17);
+  uniform vec3 bounce; // color medio del suelo, que devuelve parte de la luz: arena, hierba, ceniza
   varying vec3 vPaint, vLight;
 
   void main() {
+    appear();
     vec3 n = facing();
     // Solo se midió la luz que cae desde arriba. Se separa en cielo, sol y lo que sobra, que viene de focos cercanos.
     vec3 dome = min(vLight, sky);
     vec3 beam = min(vLight - dome, sun * toSun.y);
     vec3 rest = vLight - dome - beam;
     vec3 light = dome * (0.5 + 0.5 * n.y) + beam * max(dot(n, toSun), 0.0) / toSun.y + rest * 0.85;
-    light += vLight * SAND * (0.5 - 0.5 * n.y); // lo que rebota en la arena
+    light += vLight * bounce * (0.5 - 0.5 * n.y) + firelight(n);
     gl_FragColor = finish(shine(vPaint * light, vPaint), n);
     ${OUTPUT}
   }
@@ -306,43 +426,9 @@ export const copyFragment = /* glsl */ `
 
 /** Gemelo invisible de lo supuesto: marca la superficie de delante para que el vidrio no se amontone. */
 export const veilFragment = /* glsl */ `
-  void main() { gl_FragColor = vec4(0.0); }
-`;
-
-// --- Humo de hornos y hornillos -------------------------------------------------------------------
-export const smokeVertex = /* glsl */ `
-  attribute vec3 source;
-  attribute vec2 puff; // qué lugar ocupa en la columna y un número propio
-  uniform float time;
-  varying vec2 vUv;
-  varying float vAge, vOwn;
-
+  ${APPEAR}
   void main() {
-    float age = fract(puff.x + time * 0.045);
-    vAge = age;
-    vOwn = puff.y;
-    vUv = position.xy;
-    float turn = 6.2831 * puff.y;
-    vec3 at = source + vec3(age * age * 26.0, 1.0 + age * 34.0, -age * 13.0);
-    at.xz += 2.2 * age * vec2(sin(turn + time * 0.4), cos(turn * 1.7 + time * 0.3));
-    vec4 view = viewMatrix * vec4(at, 1.0);
-    float c = cos(turn + age), s = sin(turn + age);
-    view.xy += mat2(c, s, -s, c) * position.xy * (0.9 + 8.5 * age);
-    gl_Position = projectionMatrix * view;
-  }
-`;
-
-export const smokeFragment = /* glsl */ `
-  uniform vec3 toSun, sun, sky;
-  uniform float split;
-  varying vec2 vUv;
-  varying float vAge, vOwn;
-
-  void main() {
-    float d = length(vUv) * 2.0;
-    float soft = smoothstep(1.0, 0.0, d) * (0.75 + 0.25 * sin(vUv.x * 9.0 + vOwn * 40.0) * cos(vUv.y * 8.0));
-    float alpha = soft * 0.22 * smoothstep(0.0, 0.08, vAge) * pow(1.0 - vAge, 1.4) * (1.0 - 0.75 * split);
-    gl_FragColor = vec4((sun * 0.55 + sky) * 0.72, alpha);
-    ${OUTPUT}
+    appear();
+    gl_FragColor = vec4(0.0);
   }
 `;
