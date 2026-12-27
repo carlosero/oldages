@@ -1,7 +1,7 @@
 {
   "E01": {
-    "from": 407e6, "to": 383e6, "moment": 400e6,
-    "place": { "name": "Escocia, entonces al sur del ecuador", "lat": -24.3, "lon": -0.2 },
+    "from": 407e6, "to": 383e6, "moment": 407e6,
+    "place": { "name": "Escocia, entonces al sur del ecuador", "lat": -24.4, "lon": -2.4 },
     "zoom": 1.15,
     "versions": [{ "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena" }]
   },
