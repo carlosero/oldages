@@ -85,7 +85,7 @@
     "zoom": 3,
     "versions": [{ "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena" }],
     "spots": [
-      { "name": "Karahan Tepe", "lat": 37.09, "lon": 39.3, "note": "Más de 266 pilares y una cabeza tallada en la roca", "level": "comprobado" }
+      { "name": "Karahan Tepe", "lat": 37.09, "lon": 39.3, "note": "Salas talladas en la roca, una con una cabeza humana", "level": "comprobado" }
     ]
   },
   "E09": {

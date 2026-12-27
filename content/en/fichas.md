@@ -130,13 +130,14 @@
 
 **9500 to 8000 BC. Proven.**
 
-- **Scene:** a dry hill in Turkey. There are oval enclosures with T-shaped pillars, covered in foxes, vultures and scorpions, and hundreds of people gathered to [dance and feast](https://doi.org/10.1017/s0003598x00047840).
-- **Who lived then:** hunters and gatherers who already [processed cereals](https://doi.org/10.1371/journal.pone.0215214).
+- **Scene:** a dry hill in Turkey. There are oval enclosures with T-shaped pillars, covered in foxes, vultures and scorpions, with round houses around them. The excavators believe that many people came together there to [build and feast](https://doi.org/10.1017/s0003598x00047840).
+- **Who lived then:** hunters and gatherers who already [ground wild cereals](https://doi.org/10.1371/journal.pone.0215214). The [houses found since 2015](https://doi.org/10.34780/efb.v0i2.1012) suggest that some of them lived there.
 - **Why it changes history:** Göbekli Tepe put monuments [before farming](https://doi.org/10.1017/s0003598x00047840). The order used to be taught the other way around.
 - **Stories that match:** Plato’s date, and the survivors who rebuild after the disaster.
-- **Disputed:** one study reads the Vulture Stone as [the date of a celestial event in 10,950 BC](https://www.maajournal.com/index.php/maa/article/view/686). That is its authors’ interpretation, not a consensus.
+- **What has changed:** the excavators no longer speak of “temples” but of [“special buildings”](https://doi.org/10.34780/efb.v0i2.1012). Nor do they think that they were buried on purpose: they find it more likely that [the hillside slid and covered them](https://doi.org/10.34780/n42qpb15). Another researcher thinks that they could have been [very large houses](https://doi.org/10.1515/opar-2022-0317).
+- **Disputed:** one study reads the Vulture Stone as [the date of a comet impact, around 10,950 BC](https://doi.org/10.5281/zenodo.400780). The excavators [reject it](https://doi.org/10.5281/zenodo.581724): that is at least 700 years earlier than the enclosures.
 
-* **Sister site:** [Karahan Tepe](https://en.wikipedia.org/wiki/Karahan_Tepe), 46 km away, from around 9750 to 9400 BC. It has more than 266 pillars seen so far, a human head carved into the rock and perhaps the oldest village known.
+* **Sister site:** [Karahan Tepe](https://dergipark.org.tr/en/download/article-file/1683122), [37 km](https://doi.org/10.34780/n42qpb15) away, from the same period. It has rooms carved into the rock, and a human head juts out from the wall of one of them.
 
 ### E09 · Green Sahara and floods
 

@@ -179,13 +179,14 @@ En la franja caen Göbekli Tepe, la Atlántida de Platón y la fecha de Alterwel
 
 **9500 a 8000 a.C. Comprobado.**
 
-- **Escena:** una colina seca en Turquía. Hay recintos ovalados con pilares en forma de T, cubiertos de zorros, buitres y escorpiones, y cientos de personas reunidas para [danzar y celebrar banquetes](https://doi.org/10.1017/s0003598x00047840).
-- **Quiénes vivían:** cazadores y recolectores que ya [procesaban cereales](https://doi.org/10.1371/journal.pone.0215214).
+- **Escena:** una colina seca en Turquía. Hay recintos ovalados con pilares en forma de T, cubiertos de zorros, buitres y escorpiones, y casas redondas alrededor. Quienes excavan creen que se juntaba mucha gente para [construir y celebrar banquetes](https://doi.org/10.1017/s0003598x00047840).
+- **Quiénes vivían:** cazadores y recolectores que ya [molían cereales silvestres](https://doi.org/10.1371/journal.pone.0215214). Las [casas halladas desde 2015](https://doi.org/10.34780/efb.v0i2.1012) indican que parte de ellos vivía allí.
 - **Por qué cambia la historia:** Göbekli Tepe puso los monumentos [antes de la agricultura](https://doi.org/10.1017/s0003598x00047840). Antes se enseñaba el orden contrario.
 - **Relatos que coinciden:** la fecha de Platón y los sobrevivientes que reconstruyen tras el desastre.
-- **En disputa:** un estudio lee la Piedra del Buitre como [fecha de un evento celeste en 10950 a.C.](https://www.maajournal.com/index.php/maa/article/view/686) Es una interpretación de sus autores, no un consenso.
+- **Lo que ha cambiado:** quienes excavan ya no hablan de «templos», sino de [«edificios especiales»](https://doi.org/10.34780/efb.v0i2.1012). Tampoco creen que los enterraran a propósito: ven más probable que [los cubriera la ladera al deslizarse](https://doi.org/10.34780/n42qpb15). Otro investigador piensa que podían ser [casas muy grandes](https://doi.org/10.1515/opar-2022-0317).
+- **En disputa:** un estudio lee la Piedra del Buitre como [la fecha del choque de un cometa, hacia 10950 a.C.](https://doi.org/10.5281/zenodo.400780) Los excavadores [lo rechazan](https://doi.org/10.5281/zenodo.581724): es al menos 700 años anterior a los recintos.
 
-* **Sitio hermano:** [Karahan Tepe](https://en.wikipedia.org/wiki/Karahan_Tepe), a 46 km, de hacia 9750 a 9400 a.C. Tiene más de 266 pilares vistos, una cabeza humana tallada en la roca y quizá la aldea más antigua conocida.
+* **Sitio hermano:** [Karahan Tepe](https://dergipark.org.tr/en/download/article-file/1683122), a [37 km](https://doi.org/10.34780/n42qpb15), de la misma época. Tiene salas talladas en la roca, y de la pared de una sale una cabeza humana.
 
 ### E09 · Sahara verde y diluvios
 
@@ -510,7 +511,7 @@ Todos aparecen en la [lista de objetos fuera de lugar](https://en.wikipedia.org/
 
 | Lugar | Fecha aceptada | Lo que asombra |
 | --- | --- | --- |
-| [Karahan Tepe](https://en.wikipedia.org/wiki/Karahan_Tepe), Turquía | 9750 a 9400 a.C. | Más de 266 pilares y una cabeza humana tallada en la roca |
+| [Karahan Tepe](https://dergipark.org.tr/en/download/article-file/1683122), Turquía | [Hacia 9400 a 8000 a.C.](https://www.theartnewspaper.com/2025/10/09/discovery-of-11000-year-old-carved-face-in-turkey-offers-new-insight-into-early-human-expression) | Salas talladas en la roca, una con una cabeza humana en la pared |
 | [Derinkuyu](https://en.wikipedia.org/wiki/Derinkuyu_underground_city), Turquía | Desde el siglo VIII a.C. | 85 m de profundidad, espacio para 20.000 personas, puertas de piedra y un túnel de 8 a 9 km a otra ciudad |
 | Nazca, Perú | Las figuras grandes, de [100 a.C. a 650 d.C.](https://doi.org/10.1073/pnas.2407652121) | 430 figuras conocidas, y [303 más halladas con IA](https://doi.org/10.1073/pnas.2407652121) en seis meses |
 | [Sacsayhuamán](https://en.wikipedia.org/wiki/Sacsayhuam%C3%A1n), Perú | Siglos X a XV d.C. | Bloques de 128 a casi 200 toneladas, tan juntos que apenas entra un papel. Cómo se movieron sigue en debate |
