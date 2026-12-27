@@ -93,7 +93,7 @@ def pixels(image):
 def probes(points, name="sondas"):
     """Un cuadradito mirando arriba en cada punto: su único píxel mide la luz que llega."""
     n = int(np.ceil(np.sqrt(len(points))))
-    part, uv, s = Part(), [], 0.12
+    part, uv, s = Part(), [], getattr(P, "PROBE_HALF", 0.12)
     for i, (x, y, z) in enumerate(points):
         part.add([(x - s, y - s, z), (x + s, y - s, z), (x + s, y + s, z), (x - s, y + s, z)], [(0, 1, 2, 3)])
         c, r = i % n, i // n
@@ -276,17 +276,18 @@ def write(crowd, light, starts, models, out, version):
 def save(crowd, version, out, item_light, path_light):
     """Escribe el `raw.json`. Las dos funciones dan la luz de cada copia y de cada punto de un recorrido."""
     r = lambda a, k=3: [round(float(x), k) for x in a]  # noqa: E731
+    fine = 2 if P.RADIUS < 150 else 0  # en los discos pequeños hay animales de milímetros: dos decimales más
     items, paths = [], {}
     for k, i in enumerate(crowd.items):
         a, b = item_light(k)
-        items.append({"kind": str(i["kind"]), "piece": i["piece"], "at": r((i["at"][0] - P.CENTER[0], i["at"][1] - P.CENTER[1], i["at"][2])),
-                      "turn": round(float(i["turn"]) % 360, 1), "scale": r([i["scale"]] * 3 if np.isscalar(i["scale"]) else i["scale"]),
+        items.append({"kind": str(i["kind"]), "piece": i["piece"], "at": r((i["at"][0] - P.CENTER[0], i["at"][1] - P.CENTER[1], i["at"][2]), 3 + fine),
+                      "turn": round(float(i["turn"]) % 360, 1), "scale": r([i["scale"]] * 3 if np.isscalar(i["scale"]) else i["scale"], 3 + fine),
                       "tint": round(float(i["tint"]), 2), "a": r(a), "b": r(b)})
     for name, p in crowd.paths.items():
         both = [path_light(name, k) for k in range(len(p))]
-        paths[name] = {"points": [r((x - P.CENTER[0], y - P.CENTER[1], z), 2) for x, y, z in p], "a": [r(a) for a, _ in both], "b": [r(b) for _, b in both]}
+        paths[name] = {"points": [r((x - P.CENTER[0], y - P.CENTER[1], z), 5 if fine else 2) for x, y, z in p], "a": [r(a) for a, _ in both], "b": [r(b) for _, b in both]}
     movers = [{**{k: (str(v) if k == "kind" else v) for k, v in m.items() if k in ("kind", "path", "piece")},
-               **{k: round(float(m[k]), 3) for k in ("start", "side", "speed", "phase", "tint")}} for m in crowd.movers]
+               **{k: round(float(m[k]), 3 + fine) for k in ("start", "side", "speed", "phase", "tint")}} for m in crowd.movers]
     data = {"items": items, "paths": paths, "movers": movers, **about(crowd, version)}
     (out / f"{version}-raw.json").write_text(json.dumps(data))
 

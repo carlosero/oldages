@@ -84,7 +84,7 @@ def photo(view, path, width, samples):
     a, e = radians(az), radians(el)
     cam = bpy.data.cameras.new("foto")
     cam.angle = radians(40)
-    cam.clip_end = max(9000, P.RADIUS * 8)
+    cam.clip_start, cam.clip_end = min(0.1, dist * 0.02), max(9000, P.RADIUS * 8)
     ob = bpy.data.objects.new("foto", cam)
     ob.location = target + Vector((sin(a) * cos(e), cos(a) * cos(e), sin(e))) * dist
     ob.rotation_euler = (target - ob.location).to_track_quat("-Z", "Y").to_euler()

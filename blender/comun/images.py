@@ -56,7 +56,7 @@ def lights(version):
 def peak(version):
     """Máximo común de las imágenes de luz, sin contar los pocos puntos con ruido ni los pegados a un foco."""
     top = max(np.percentile(np.load(p), 99.97) for p in lights(version))
-    return round(min(float(top) * 1.02, 1.4), 3)
+    return round(min(float(top) * 1.02, getattr(P, "PEAK", 1.4)), 3)
 
 
 def tiles(out):

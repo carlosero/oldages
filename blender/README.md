@@ -124,6 +124,8 @@ mkdir blender/<lugar> && cp blender/comun/plantilla/*.py blender/comun/plantilla
 | `ZONES` | Trozos de agua que son otra pieza: `{pieza: anillo}`, o varios anillos |
 | `GREEN` | `{"piece": …, "bare": color}`: de qué pieza es el verde pintado en el suelo |
 | `GRAIN` | Tamaño del grano del suelo, comparado con Giza. Sin él sale del radio |
+| `PEAK` | Luz más fuerte que guardan las imágenes, 1,4 sin él. Con el sol muy bajo, lo que está de pie recibe mucha más luz que el suelo y hace falta subirlo |
+| `PROBE_HALF` | Medio lado, en metros, del cuadradito que mide la luz de cada copia, 0,12 sin él. Para animales de milímetros, mucho menos |
 
 **3. El terreno.** `relief.py` parte del relieve de hoy y lo cambia. Deja una vista previa en `data/<lugar>/relief-<versión>.png`: mírala antes de seguir.
 
