@@ -26,7 +26,7 @@
 | E10 The age of the pyramids | From 2627 BC | Pyramids on several continents | Proven |
 | E15 Santorini, the island that exploded | Around 1600 BC | A city of three-story houses, left under the ash | Proven |
 | E11 Machines and colossal stones | 1600 BC to 950 AD | Bronze gears and enormous blocks | Proven |
-| E13 The Library of Alexandria | 300 BC to 270 AD | Scholars, scrolls and ships searched for books | Proven |
+| E13 The Library of Alexandria | 300 BC to 272 AD | Scholars, scrolls and ships searched for books | Proven |
 | E12 Cities under the jungle | 500 BC to 1400 AD | Amazonian cities with avenues and canals | Proven |
 | E16 The sunless winter | 536 to 550 AD | A dark summer, empty villages and fifteen years of cold | Proven |
 | M01 The world tree | Mythic time | A tree with every fruit, cut down | Story |
@@ -45,11 +45,11 @@
 
 **407 to 383 million years ago. Proven.**
 
-- **Scene:** wet plains with plants that barely reach your ankle. Above them rise smooth trunks, with no branches or leaves, [up to 8 meters tall](https://doi.org/10.1126/sciadv.aec6277). Much later come the [first forests, 393 to 383 million years ago](https://doi.org/10.1016/j.cub.2019.11.067).
+- **Scene:** wet plains where hardly any plant grows taller than 20 centimeters. Above them, leafless columns [up to 8 meters tall](https://doi.org/10.1126/sciadv.aec6277). They are usually drawn standing, although [none has been found in the position it grew in](https://doi.org/10.1016/j.cub.2025.12.027). The best measured trunk, 8.83 meters long, [had six branches near its tip](https://doi.org/10.3852/13-390). Much later come the [first forests, about 390 million years ago](https://doi.org/10.1144/jgs2023-204).
 - **Who lived then:** [small arthropods](https://doi.org/10.1007/s12052-011-0357-y). There were no large animals on land yet.
 - **Stories that match:** the ancient worlds of colossal trees. This is the real landscape that comes closest to them.
-- **In favor:** the organism is called *Prototaxites*, and it was the first known giant on land.
-- **Unsolved:** what it was. A 2026 study concludes that it does not fit with any fungus and belongs to [a lineage that is entirely extinct](https://doi.org/10.1126/sciadv.aec6277).
+- **In favor:** the organism is called *Prototaxites*, and it was the first known giant on land. Some animal dug tunnels in it while it was still alive: they have been found in [Canada](https://doi.org/10.1017/S2475262200001830) and in [Germany](https://doi.org/10.1127/palb/0091).
+- **Unsolved:** what it was. A 2026 study concludes that it does not fit with any fungus and proposes [a lineage that is entirely extinct](https://doi.org/10.1126/sciadv.aec6277). Another researcher [questioned part of the analysis](https://doi.org/10.5281/zenodo.21726814), and [the authors replied](https://doi.org/10.5281/zenodo.23946573).
 
 ### E02 · A civilization before humans
 
@@ -116,14 +116,15 @@
 
 **14,500 to 11,500 years ago. Possible.**
 
-- **The real scene:** the sea rises [4 centimeters or more a year](https://doi.org/10.1073/pnas.1411762111) for about five centuries. That makes some 20 meters in all: every generation sees its coast disappear.
+- **The real scene:** the sea rises [4 centimeters or more a year](https://doi.org/10.1073/pnas.1411762111) for five centuries or less. That makes between [14](https://doi.org/10.1038/nature10902) and 20 meters in all. In a lifetime of 50 years it comes to about 2 meters: enough to lose the beach you grew up on.
+- **A real island:** at the mouth of the Strait of Gibraltar, the Majuán Bank was once an island of about 6 square kilometers, by our own calculation from the [European map of the sea floor](https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1). The geologist Jacques Collina-Girard [proposed it as Atlantis](https://journals.openedition.org/pm/248) in 2001. Its summit now lies about 71 meters down: it went under about 13,000 years ago or earlier, more than a thousand years before Plato’s date.
 - **Plato’s scene:** a hill surrounded by [two rings of land and three of sea](https://gutenberg.org/cache/epub/1571/pg1571-images.html), with a canal to the ocean. The temple has an ivory ceiling with gold, silver and orichalcum. There are mines, forests and elephants.
 - **The Alterwelt scene:** Atlantis is no longer a continent but the last island left, off the coast of Africa. There are harbors, sailing ships and airships. The island sinks 12,300 years ago and raises a wave hundreds of meters high.
-- **The strongest match:** Plato places the war with Atlantis [9,000 years before](https://classics.mit.edu/Plato/critias.html) Solon, around 9600 BC. That is almost the date when the Ice Age ends and Göbekli Tepe begins.
+- **The strongest match:** Plato places the war with Atlantis [9,000 years before](https://classics.mit.edu/Plato/critias.html) Solon, around 9600 BC. That is almost the date when the Ice Age ends and Göbekli Tepe begins. The sinking, in [a single day and night](https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DTim.%3Asection%3D25d), came later and has no date.
 - **The possible version:** a coastal people with no advanced technology who lost their land, and a memory that grew as it was passed on by word of mouth.
-- **Against:** Atlantis [appears only in Plato](https://www.wikipedia.com/wiki/Atland) and in those who quote him. [The Mid-Atlantic Ridge](https://doi.org/10.1029/2007gc001743) [is not a sunken continent](https://doi.org/10.1038/027025a0).
+- **Against:** Atlantis [appears only in Plato](https://en.wikipedia.org/wiki/Atlantis) and in those who quote him. The floor of the Atlantic [is ocean crust](https://doi.org/10.1029/2007gc001743), not a sunken continent. The philologist Heinz-Günther Nesselrath, who [reviewed the idea of the island in the Strait](https://bmcr.brynmawr.edu/2009/2009.09.64/), thinks it more likely that Plato made the story up.
 - **Disputed:** a [cosmic impact 12,900 years ago](https://doi.org/10.1073/pnas.0706977104). A [2023 review](https://doi.org/10.1016/j.earscirev.2023.104502) rejects it entirely.
-- **Two readings that bring the date closer:** in 1572, Sarmiento de Gamboa counted the 9,000 years as “lunar” and put the sinking in [1320 BC](https://www.gutenberg.org/ebooks/20218). For him, America was what was left of Atlantis. The other reading is E15.
+- **Two readings that bring the date closer:** in 1572, Sarmiento de Gamboa counted the 9,000 years as “lunar” and put the sinking in [1320 BC](https://www.gutenberg.org/ebooks/20218). For him, America was what was left of Atlantis. The other reading is in the card E15.
 
 ### E08 · The first temples
 
@@ -165,9 +166,10 @@
 
 **Around 1600 BC. Proven.**
 
-- **Scene:** Akrotiri, a city of [three-story houses, paved streets and drains](https://en.wikipedia.org/wiki/Akrotiri_%28prehistoric_city%29). On the walls there are blue monkeys, flowers and fishermen. The harbor lives on copper and on the trade between Cyprus and Crete.
-- **How it ends:** the people leave in time, since no victims have been found in the city. Then the volcano explodes and everything is left under the ash. Across the sea, in Turkey, the wave leaves [a person and a dog](https://doi.org/10.1073/pnas.2114213118) among the debris.
-- **Date:** an olive tree buried by the eruption puts it [between 1627 and 1600 BC](https://doi.org/10.1126/science.1125087). The exact year is still debated.
+- **Scene:** Akrotiri, a city of [houses up to three stories high, paved streets and drains](https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf). On the walls there are blue monkeys, flowers and fishermen. The city lives off the sea, and the director of the excavation believes it carried copper from Cyprus to Crete. [Its harbor has not been found](https://doi.org/10.1007/978-3-319-25316-9_15).
+- **How it ends:** an earthquake empties the city. Some come back to clear the rubble, and then they leave too. Then the volcano explodes and everything is left under the ash. [No victims have been found in the excavated part](https://doi.org/10.1016/j.jvolgeores.2020.106868); what became of the people is not known. Across the sea, in Turkey, the wave leaves [a person and a dog](https://doi.org/10.1073/pnas.2114213118) among the debris.
+- **Date:** an olive tree buried by the eruption puts it [between 1627 and 1600 BC](https://doi.org/10.1126/science.1125087). Other studies give [1609 to 1560](https://doi.org/10.1371/journal.pone.0274835) or [1618 to 1584](https://doi.org/10.1017/rdc.2024.44), and [another olive tree](https://doi.org/10.1038/s41598-023-33696-w) points to a later date. The exact year is still debated.
+- **The island was different:** almost a ring of land, with a lagoon and an islet in the middle. Much of it [sank with the eruption](https://doi.org/10.1038/s41598-018-25301-2).
 - **Stories that match:** Atlantis. A [1969 book](https://openalex.org/W1514051859) proposes that it is the memory of this island and of Minoan Crete.
 - **Another sunken city:** Helike, in Greece, went underwater [in 373 BC](https://doi.org/10.1002/gea.20366), after an earthquake and a wave. Plato was alive at the time, and wrote about Atlantis a few years later.
 - **Against:** neither the date nor the place fits. Plato speaks of [9,000 years earlier](https://classics.mit.edu/Plato/critias.html) and of an island in the Atlantic.
@@ -192,7 +194,7 @@
 
 ### E13 · The Library of Alexandria
 
-**300 BC to 270 AD. Proven by documents.**
+**300 BC to 272 AD. Proven by documents.**
 
 - **Scene:** the royal quarter, beside the sea. The scholars live and eat together, paid by the king. When a ship docks, its books are taken and copied, and [the copy is what goes back](https://en.wikipedia.org/wiki/Library_of_Alexandria). The original stays.
 - **Size:** [between 40,000 and 700,000 scrolls](https://en.wikipedia.org/wiki/Library_of_Alexandria), depending on the source.
@@ -308,10 +310,10 @@ The idea has its logic: with the same mass, a larger Earth would have less gravi
 
 **Mythic time. Hebrew story, with a real tower behind it.**
 
-- **Scene:** a plain where everyone speaks the same language. They bake bricks and join them with [asphalt](https://www.gutenberg.org/ebooks/8001) to climb up to heaven.
-- **The tower in Jubilees:** [43 years of work](https://github.com/scrollmapper/bible_databases_deuterocanonical/blob/master/sources/en/book-of-jubilees/book-of-jubilees.md) and 5,433 cubits high, about 2.4 km. That is almost three times the Burj Khalifa. A mighty wind knocks it down, and the ruin is called Overthrow.
+- **Scene:** a plain where everyone speaks the same language. They bake bricks and join them with [asphalt](https://www.gutenberg.org/ebooks/8001) to climb up to heaven. Genesis gives no measurements and does not say that the tower falls: what they leave unfinished is the city.
+- **The tower in Jubilees:** [43 years of work](https://github.com/scrollmapper/bible_databases_deuterocanonical/blob/master/sources/en/book-of-jubilees/book-of-jubilees.md) and 5,433 cubits high, about 2.4 km. That is almost three times the Burj Khalifa. A mighty wind knocks it down, and the ruin is called Overthrow. The other measurements change from one translation to another.
 - **The tower in Josephus:** Nimrod wants it [higher than the Flood](https://www.gutenberg.org/ebooks/2848), with bitumen to keep out the water, so that nobody ever drowns again.
-- **The real tower:** [Etemenanki](https://en.wikipedia.org/wiki/Etemenanki), in Babylon. A tablet makes it 91 meters high; a modern calculation, [66](https://doi.org/10.15366/isimu2005.8.010). Alexander the Great had it torn down so that he could rebuild it, and died first.
+- **The real tower:** [Etemenanki](https://en.wikipedia.org/wiki/Etemenanki), in Babylon. Its base has been excavated: 91.5 meters on each side. How high it rose is disputed. A [stele attributed to the king who finished it](https://doi.org/10.1017/irq.2024.4) suggests another 91.5, and a [2010 calculation](https://cadmo.letras.ulisboa.pt/wp-content/uploads/2022/06/20_16.pdf), about 60. It was already a ruin when Alexander the Great ordered [the rubble cleared away](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/16A%2A.html) so that he could rebuild it, and he died first.
 - **Stories that match:** languages also part ways at Tulan, according to the [Popol Vuh](https://github.com/Multepal/SPAN7559/blob/master/textos/recinos.txt), and at Tiwanaku, according to [the Incas](https://www.gutenberg.org/ebooks/20218).
 - **The Alterwelt version:** it is the memory of a thinking machine, off the coast of Africa. It failed 75,000 years ago and brought down the first civilization.
 

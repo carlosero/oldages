@@ -35,7 +35,7 @@ Las escenas son reconstrucciones hechas a partir de los datos y relatos de cada 
 | E10 La era de las pirámides | Desde 2627 a.C. | Pirámides en varios continentes | Comprobado |
 | E15 Santorini, la isla que explotó | Hacia 1600 a.C. | Una ciudad de tres pisos que queda bajo la ceniza | Comprobado |
 | E11 Máquinas y piedras colosales | 1600 a.C. a 950 d.C. | Engranajes de bronce y bloques enormes | Comprobado |
-| E13 La Biblioteca de Alejandría | 300 a.C. a 270 d.C. | Sabios, rollos y barcos registrados en busca de libros | Comprobado |
+| E13 La Biblioteca de Alejandría | 300 a.C. a 272 d.C. | Sabios, rollos y barcos registrados en busca de libros | Comprobado |
 | E12 Ciudades bajo la selva | 500 a.C. a 1400 d.C. | Urbes amazónicas con avenidas y canales | Comprobado |
 | E16 El invierno sin sol | 536 a 550 d.C. | Un verano oscuro, aldeas vacías y quince años de frío | Comprobado |
 | M01 El árbol del mundo | Tiempo mítico | Un árbol con todos los frutos, talado | Relato |
@@ -84,7 +84,7 @@ En la franja caen Göbekli Tepe, la Atlántida de Platón y la fecha de Alterwel
 | Tres inviernos sin verano, en la Edda (E16) | Quince años de frío desde 536 | [Estudio de 2012](https://doi.org/10.1017/s0003598x00062852) |
 | Islas que salen del mar, en el Pacífico (M09) | Volcanes submarinos y terremotos | [Estudio de 2003](https://doi.org/10.1111/1467-8306.9302006) |
 | El Edén y el diluvio de Noé (E14) | Un valle con cuatro ríos, hoy bajo el Golfo Pérsico | [Juris Zarins](https://en.wikipedia.org/wiki/Garden_of_Eden) para el Edén y un [estudio de 2000](https://doi.org/10.1016/s1040-6182%2800%2900052-5) para el diluvio |
-| La torre de Babel (M04) | Etemenanki, una torre real de unos 66 metros | [Propuesta conocida](https://en.wikipedia.org/wiki/Etemenanki) |
+| La torre de Babel (M04) | Etemenanki, una torre real de 60 a 91 metros | [Propuesta conocida](https://en.wikipedia.org/wiki/Etemenanki) |
 | La Atlántida (E07) | Santorini, hacia 1600 a.C., y Hélice, en 373 a.C. (E15) | [Libro de 1969](https://openalex.org/W1514051859), para Santorini |
 | El fin de la primera civilización de Alterwelt (E04) | El volcán Toba, hace 74.000 años | Este compendio. Solo coincide la fecha |
 
@@ -94,11 +94,11 @@ En la franja caen Göbekli Tepe, la Atlántida de Platón y la fecha de Alterwel
 
 **Hace 407 a 383 millones de años. Comprobado.**
 
-- **Escena:** llanuras húmedas con plantas que apenas llegan al tobillo. Sobre ellas se levantan troncos lisos, sin ramas ni hojas, de [hasta 8 metros](https://doi.org/10.1126/sciadv.aec6277). Mucho después aparecen los [primeros bosques, hace 393 a 383 millones de años](https://doi.org/10.1016/j.cub.2019.11.067).
+- **Escena:** llanuras húmedas donde casi ninguna planta pasa de 20 centímetros. Sobre ellas, columnas sin hojas de [hasta 8 metros](https://doi.org/10.1126/sciadv.aec6277). Se suelen dibujar de pie, aunque [ninguna se ha hallado en la postura en que creció](https://doi.org/10.1016/j.cub.2025.12.027). El tronco mejor medido, de 8,83 metros, [tenía seis ramas cerca de la punta](https://doi.org/10.3852/13-390). Mucho después aparecen los [primeros bosques, hace unos 390 millones de años](https://doi.org/10.1144/jgs2023-204).
 - **Quiénes vivían:** [artrópodos pequeños](https://doi.org/10.1007/s12052-011-0357-y). En tierra todavía no había animales grandes.
 - **Relatos que coinciden:** los mundos antiguos de árboles descomunales. Este es el paisaje real que más se les parece.
-- **A favor:** el organismo se llama *Prototaxites* y fue el primer gigante terrestre conocido.
-- **Sin resolver:** qué era. Un estudio de 2026 concluye que no encaja con ningún hongo y que pertenece a [un linaje extinto por completo](https://doi.org/10.1126/sciadv.aec6277).
+- **A favor:** el organismo se llama *Prototaxites* y fue el primer gigante terrestre conocido. Algún animal excavaba galerías en él cuando aún vivía: las hay en [Canadá](https://doi.org/10.1017/S2475262200001830) y en [Alemania](https://doi.org/10.1127/palb/0091).
+- **Sin resolver:** qué era. Un estudio de 2026 concluye que no encaja con ningún hongo y propone [un linaje extinto por completo](https://doi.org/10.1126/sciadv.aec6277). Otro investigador [discutió parte del análisis](https://doi.org/10.5281/zenodo.21726814) y [los autores respondieron](https://doi.org/10.5281/zenodo.23946573).
 
 ### E02 · Una civilización antes de los humanos
 
@@ -155,7 +155,7 @@ En la franja caen Göbekli Tepe, la Atlántida de Platón y la fecha de Alterwel
 **Hace 30.000 a 5.000 años. Comprobado como paisaje.**
 
 - **Escena:** donde hoy hay mar, un valle verde. Lo riegan [cuatro ríos](https://doi.org/10.1086/657397): el Tigris, el Éufrates, el Karun y el Wadi Batin. Brota agua dulce del suelo, y quizá hay [lagos y pantanos](https://scispace.com/papers/human-populations-and-former-sub-aerial-landscapes-of-the-5b27fwkahg).
-- **Cómo termina:** el mar entra despacio, [entre 14.000 y 3.000 a.C.](https://doi.org/10.2307/602664) Junto a la nueva costa nacen [las primeras ciudades](https://doi.org/10.1080/15564890600586283) de Mesopotamia.
+- **Cómo termina:** el mar entra despacio, [entre 14.000 y 3000 a.C.](https://doi.org/10.2307/602664) Junto a la nueva costa nacen [las primeras ciudades](https://doi.org/10.1080/15564890600586283) de Mesopotamia.
 - **Relatos que coinciden:** el [Edén del Génesis](https://www.gutenberg.org/ebooks/8001) tiene un río que se parte en cuatro: Pisón, Guihón, Tigris y Éufrates. Después la gente queda fuera y no puede volver.
 - **A favor:** un estudio de 2010 lo llama [Oasis del Golfo](https://doi.org/10.1086/657397) y propone que fue refugio de gente en las épocas secas. El arqueólogo Juris Zarins [puso el Edén en la cabecera del Golfo](https://en.wikipedia.org/wiki/Garden_of_Eden). Otro estudio relaciona la entrada del mar con [el diluvio de Noé](https://doi.org/10.1016/s1040-6182%2800%2900052-5).
 - **En contra:** hasta 2013 no se había hallado en Arabia [rastro de gente](https://scispace.com/papers/human-populations-and-former-sub-aerial-landscapes-of-the-5b27fwkahg) de hace 38.000 a 11.000 años.
@@ -165,14 +165,15 @@ En la franja caen Göbekli Tepe, la Atlántida de Platón y la fecha de Alterwel
 
 **Hace 14.500 a 11.500 años. Posible.**
 
-- **Escena real:** el mar sube [4 centímetros o más por año](https://doi.org/10.1073/pnas.1411762111) durante unos cinco siglos. Son unos 20 metros en total: cada generación ve desaparecer su costa.
+- **Escena real:** el mar sube [4 centímetros o más por año](https://doi.org/10.1073/pnas.1411762111) durante cinco siglos o menos. Son entre [14](https://doi.org/10.1038/nature10902) y 20 metros en total. En una vida de 50 años son unos 2 metros: suficiente para perder la playa de la infancia.
+- **Una isla de verdad:** en la boca del estrecho de Gibraltar, el banco Majuán fue una isla de unos 6 kilómetros cuadrados, según nuestro cálculo con el [mapa europeo del fondo del mar](https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1). El geólogo Jacques Collina-Girard la [propuso como la Atlántida](https://journals.openedition.org/pm/248) en 2001. Su cima está hoy a unos 71 metros de hondo: se hundió hace unos 13.000 años o antes, más de mil años antes de la fecha de Platón.
 - **Escena de Platón:** una colina rodeada por [dos anillos de tierra y tres de mar](https://gutenberg.org/cache/epub/1571/pg1571-images.html), con un canal hasta el océano. El templo tiene techo de marfil con oro, plata y oricalco. Hay minas, bosques y elefantes.
 - **Escena de Alterwelt:** la Atlántida ya no es un continente, sino la última isla que queda, frente a África. Hay puertos, veleros y dirigibles. La isla se hunde hace 12.300 años y levanta una ola de cientos de metros.
-- **La coincidencia fuerte:** Platón sitúa la guerra con la Atlántida [9.000 años antes](https://classics.mit.edu/Plato/critias.html) de Solón, hacia 9600 a.C. Es casi la fecha en que termina la Edad de Hielo y empieza Göbekli Tepe.
+- **La coincidencia fuerte:** Platón sitúa la guerra con la Atlántida [9.000 años antes](https://classics.mit.edu/Plato/critias.html) de Solón, hacia 9600 a.C. Es casi la fecha en que termina la Edad de Hielo y empieza Göbekli Tepe. El hundimiento, en [un día y una noche](https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DTim.%3Asection%3D25d), pasó después y no lleva fecha.
 - **La versión posible:** un pueblo costero sin tecnología avanzada que perdió su tierra, y una memoria que creció al pasar de boca en boca.
-- **En contra:** la Atlántida [solo aparece en Platón](https://www.wikipedia.com/wiki/Atland) y en quienes lo citan. [La dorsal atlántica](https://doi.org/10.1029/2007gc001743) [no es un continente hundido](https://doi.org/10.1038/027025a0).
+- **En contra:** la Atlántida [solo aparece en Platón](https://en.wikipedia.org/wiki/Atlantis) y en quienes lo citan. El fondo del Atlántico [es corteza de océano](https://doi.org/10.1029/2007gc001743), no un continente hundido. El filólogo Heinz-Günther Nesselrath, que [revisó la idea de la isla del Estrecho](https://bmcr.brynmawr.edu/2009/2009.09.64/), ve más probable que Platón inventara la historia.
 - **En disputa:** un [impacto cósmico hace 12.900 años](https://doi.org/10.1073/pnas.0706977104). Una [revisión de 2023](https://doi.org/10.1016/j.earscirev.2023.104502) lo rechaza por completo.
-- **Dos lecturas que acercan la fecha:** en 1572, Sarmiento de Gamboa contó los 9.000 años como «lunares» y puso el hundimiento en [1320 a.C.](https://www.gutenberg.org/ebooks/20218) Para él, América era lo que quedó de la Atlántida. La otra lectura es Santorini, en la ficha E15.
+- **Dos lecturas que acercan la fecha:** en 1572, Sarmiento de Gamboa contó los 9.000 años como «lunares» y puso el hundimiento en [1320 a.C.](https://www.gutenberg.org/ebooks/20218) Para él, América era lo que quedó de la Atlántida. La otra lectura está en la ficha E15.
 
 ### E08 · Los primeros templos
 
@@ -216,9 +217,10 @@ La comparación entre pirámides del mundo está en la pestaña Pirámides y obj
 
 **Hacia 1600 a.C. Comprobado.**
 
-- **Escena:** Akrotiri, una ciudad de [casas de tres pisos, calles pavimentadas y desagües](https://en.wikipedia.org/wiki/Akrotiri_%28prehistoric_city%29). En las paredes hay monos azules, flores y pescadores. El puerto vive del cobre y del comercio entre Chipre y Creta.
-- **Cómo termina:** la gente se va a tiempo, porque no se han encontrado víctimas en la ciudad. Luego el volcán estalla y todo queda bajo la ceniza. Al otro lado del mar, en Turquía, la ola deja [una persona y un perro](https://doi.org/10.1073/pnas.2114213118) entre los escombros.
-- **Fecha:** un olivo enterrado por la erupción la pone [entre 1627 y 1600 a.C.](https://doi.org/10.1126/science.1125087) El año exacto sigue en debate.
+- **Escena:** Akrotiri, una ciudad de [casas de hasta tres pisos, calles pavimentadas y desagües](https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf). En las paredes hay monos azules, flores y pescadores. La ciudad vive del mar, y quien dirigió la excavación cree que llevaba cobre de Chipre a Creta. [Su puerto no se ha encontrado](https://doi.org/10.1007/978-3-319-25316-9_15).
+- **Cómo termina:** un terremoto vacía la ciudad. Algunos vuelven a despejar y también se van. Luego el volcán estalla y todo queda bajo la ceniza. [En lo excavado no hay víctimas](https://doi.org/10.1016/j.jvolgeores.2020.106868); qué fue de la gente no se sabe. Al otro lado del mar, en Turquía, la ola deja [una persona y un perro](https://doi.org/10.1073/pnas.2114213118) entre los escombros.
+- **Fecha:** un olivo enterrado por la erupción la pone [entre 1627 y 1600 a.C.](https://doi.org/10.1126/science.1125087) Otros estudios dan [de 1609 a 1560](https://doi.org/10.1371/journal.pone.0274835) o [de 1618 a 1584](https://doi.org/10.1017/rdc.2024.44), y [otro olivo](https://doi.org/10.1038/s41598-023-33696-w) apunta más tarde. El año exacto sigue en debate.
+- **La isla era otra:** casi un anillo de tierra, con una laguna y un islote en medio. Buena parte [se hundió con la erupción](https://doi.org/10.1038/s41598-018-25301-2).
 - **Relatos que coinciden:** la Atlántida. Un [libro de 1969](https://openalex.org/W1514051859) propone que es el recuerdo de esta isla y de la Creta minoica.
 - **Otra ciudad hundida:** Hélice, en Grecia, quedó bajo el agua [en 373 a.C.](https://doi.org/10.1002/gea.20366), tras un terremoto y una ola. Platón vivía, y escribió sobre la Atlántida pocos años después.
 - **En contra:** ni la fecha ni el lugar cuadran. Platón habla de [9.000 años antes](https://classics.mit.edu/Plato/critias.html) y de una isla en el Atlántico.
@@ -243,7 +245,7 @@ La comparación entre pirámides del mundo está en la pestaña Pirámides y obj
 
 ### E13 · La Biblioteca de Alejandría
 
-**300 a.C. a 270 d.C. Comprobado por documentos.**
+**300 a.C. a 272 d.C. Comprobado por documentos.**
 
 - **Escena:** el barrio real, junto al mar. Los sabios viven y comen juntos, pagados por el rey. Cuando atraca un barco, le quitan los libros, los copian y [devuelven la copia](https://en.wikipedia.org/wiki/Library_of_Alexandria). El original se queda.
 - **Tamaño:** [entre 40.000 y 700.000 rollos](https://en.wikipedia.org/wiki/Library_of_Alexandria), según la fuente.
@@ -361,10 +363,10 @@ La idea tiene lógica: con la misma masa, una Tierra más grande tendría menos 
 
 **Tiempo mítico. Relato hebreo, con una torre real detrás.**
 
-- **Escena:** una llanura donde todos hablan la misma lengua. Cuecen ladrillos y los pegan con [asfalto](https://www.gutenberg.org/ebooks/8001) para subir hasta el cielo.
-- **La torre de Jubileos:** [43 años de obra](https://github.com/scrollmapper/bible_databases_deuterocanonical/blob/master/sources/en/book-of-jubilees/book-of-jubilees.md) y 5.433 codos de alto, unos 2,4 km. Es casi tres veces el Burj Khalifa. Un viento enorme la derriba, y a la ruina la llaman Derribo.
+- **Escena:** una llanura donde todos hablan la misma lengua. Cuecen ladrillos y los pegan con [asfalto](https://www.gutenberg.org/ebooks/8001) para subir hasta el cielo. El Génesis no da medidas ni dice que la torre se caiga: lo que dejan a medias es la ciudad.
+- **La torre de Jubileos:** [43 años de obra](https://github.com/scrollmapper/bible_databases_deuterocanonical/blob/master/sources/en/book-of-jubilees/book-of-jubilees.md) y 5.433 codos de alto, unos 2,4 km. Es casi tres veces el Burj Khalifa. Un viento enorme la derriba, y a la ruina la llaman Derribo. Las otras medidas cambian de una traducción a otra.
 - **La torre de Josefo:** Nimrod la quiere [más alta que el diluvio](https://www.gutenberg.org/ebooks/2848), con betún contra el agua, para que nadie vuelva a ahogarse.
-- **La torre real:** [Etemenanki](https://en.wikipedia.org/wiki/Etemenanki), en Babilonia. Una tablilla le da 91 metros de alto; un cálculo moderno, [66](https://doi.org/10.15366/isimu2005.8.010). Alejandro Magno la mandó demoler para rehacerla, y murió antes.
+- **La torre real:** [Etemenanki](https://en.wikipedia.org/wiki/Etemenanki), en Babilonia. Su base está excavada: 91,5 metros de lado. Cuánto subía se discute. Una [estela atribuida al rey que la terminó](https://doi.org/10.1017/irq.2024.4) sugiere otros 91,5, y un [cálculo de 2010](https://cadmo.letras.ulisboa.pt/wp-content/uploads/2022/06/20_16.pdf), unos 60. Ya era una ruina cuando Alejandro Magno mandó [quitar los escombros](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/16A%2A.html) para rehacerla, y murió antes.
 - **Relatos que coinciden:** las lenguas también se separan en Tulán, según el [Popol Vuh](https://github.com/Multepal/SPAN7559/blob/master/textos/recinos.txt), y en Tiahuanaco, según [los incas](https://www.gutenberg.org/ebooks/20218).
 - **Versión de Alterwelt:** es el recuerdo de una máquina pensante, frente a la costa de África. Falló hace 75.000 años y acabó con la primera civilización.
 

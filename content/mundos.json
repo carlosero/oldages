@@ -20,7 +20,7 @@
     "spots": [
       { "name": "Kalambo, Zambia", "lat": -8.6, "lon": 31.24, "note": "Dos troncos ensamblados hace 476.000 años", "level": "comprobado" },
       { "name": "Jebel Irhoud, Marruecos", "lat": 31.85, "lon": -8.87, "note": "Nuestra especie, hace unos 315.000 años", "level": "comprobado" },
-      { "name": "Sur de China", "lat": 22.8, "lon": 107.6, "note": "Gigantopithecus, el primate más grande conocido", "level": "comprobado" },
+      { "name": "Sur de China", "lat": 22.8, "lon": 107.6, "note": "El primate más grande conocido, Gigantopithecus", "level": "comprobado" },
       { "name": "Bruniquel, Francia", "lat": 44.07, "lon": 1.67, "note": "Anillos de estalagmitas hechos por neandertales", "level": "comprobado" },
       { "name": "Luzón, Filipinas", "lat": 17.7, "lon": 121.8, "note": "Otro humano, hace 67.000 años", "level": "comprobado" },
       { "name": "Flores, Indonesia", "lat": -8.53, "lon": 120.44, "note": "Humanos de alrededor de 1 metro", "level": "comprobado" }
@@ -147,7 +147,7 @@
     ]
   },
   "E13": {
-    "from": 2299, "to": 1730, "moment": 2240,
+    "from": 2299, "to": 1678, "moment": 2240,
     "place": { "name": "Alejandría, Egipto", "lat": 31.2, "lon": 29.9 },
     "zoom": 2.6,
     "versions": [
