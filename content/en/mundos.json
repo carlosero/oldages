@@ -1,0 +1,218 @@
+{
+  "E01": {
+    "place": "Scotland, then south of the equator",
+    "versions": { "evidencia": { "name": "The evidence" } }
+  },
+  "E02": {
+    "caveat": "Nobody knows when or where. The globe shows 55 million years ago only as an example.",
+    "versions": { "hipotesis": { "name": "The hypothesis" } }
+  },
+  "E03": {
+    "place": "Africa, Europe and Asia",
+    "versions": { "evidencia": { "name": "The evidence" } },
+    "spots": {
+      "Kalambo, Zambia": { "name": "Kalambo, Zambia", "note": "Two logs joined together 476,000 years ago" },
+      "Jebel Irhoud, Marruecos": { "name": "Jebel Irhoud, Morocco", "note": "Our own species, about 315,000 years ago" },
+      "Sur de China": { "name": "Southern China", "note": "The largest primate known, Gigantopithecus" },
+      "Bruniquel, Francia": { "name": "Bruniquel, France", "note": "Rings of stalagmites made by Neanderthals" },
+      "Luzón, Filipinas": { "name": "Luzon, Philippines", "note": "Another human, 67,000 years ago" },
+      "Flores, Indonesia": { "name": "Flores, Indonesia", "note": "Humans about 1 meter tall" }
+    }
+  },
+  "E04": {
+    "place": "Coast of Antarctica",
+    "versions": {
+      "alterwelt": { "name": "Alterwelt" },
+      "evidencia": { "name": "The evidence", "place": "Northern Australia" }
+    }
+  },
+  "E05": {
+    "place": "Atlantic",
+    "versions": {
+      "alterwelt": { "name": "Alterwelt" },
+      "evidencia": { "name": "The evidence", "place": "Budj Bim, Australia" }
+    },
+    "spots": {
+      "Anamash": { "name": "Anamash", "note": "The Atlantic empire of the story" },
+      "Numash": { "name": "Numash", "note": "Half a million people beside the Orinoco" }
+    }
+  },
+  "E06": {
+    "place": "Sundaland",
+    "caveat": "The globe uses the PaleoMIST reconstruction, which puts the sea 124 m lower. The study cited on this card gives 134 m.",
+    "versions": { "evidencia": { "name": "The evidence" } },
+    "spots": {
+      "Doggerland": { "name": "Doggerland", "note": "From England to Holland on foot, among mammoths" },
+      "Nuevo México": { "name": "New Mexico", "note": "Human footprints from 23,000 to 21,000 years ago" }
+    }
+  },
+  "E14": {
+    "place": "Persian Gulf",
+    "versions": {
+      "evidencia": { "name": "The evidence" },
+      "eden": { "name": "Eden" }
+    }
+  },
+  "E07": {
+    "place": "Atlantic coasts",
+    "versions": {
+      "evidencia": { "name": "The evidence", "place": "Majuán Bank, Strait of Gibraltar" },
+      "posible": { "name": "Possible", "place": "Majuán Bank, Strait of Gibraltar" },
+      "platon": { "name": "Plato", "place": "Off the Pillars of Hercules" },
+      "alterwelt": { "name": "Alterwelt", "place": "Off the coast of Africa" }
+    }
+  },
+  "E08": {
+    "place": "Göbekli Tepe, Turkey",
+    "versions": { "evidencia": { "name": "The evidence" } },
+    "spots": {
+      "Karahan Tepe": { "name": "Karahan Tepe", "note": "More than 266 pillars and a head carved into the rock" }
+    }
+  },
+  "E09": {
+    "place": "Sahara",
+    "versions": {
+      "evidencia": { "name": "The evidence" },
+      "marnegro": { "name": "Black Sea", "place": "Black Sea" },
+      "textos": { "name": "The texts", "place": "From Mesopotamia to India" }
+    },
+    "spots": {
+      "Doggerland": { "name": "Doggerland", "note": "A tsunami strikes it about 8,150 years ago" },
+      "Costa de Australia": { "name": "Coast of Australia", "note": "In 21 places people tell how the sea covered the land" },
+      "Río Amarillo, China": { "name": "Yellow River, China", "note": "A giant flood around 1920 BC" }
+    }
+  },
+  "E10": {
+    "place": "Giza, Egypt",
+    "versions": {
+      "evidencia": { "name": "The evidence" },
+      "alterwelt": { "name": "Alterwelt" }
+    },
+    "spots": {
+      "Caral, Perú": { "name": "Caral, Peru", "note": "From 2627 BC" },
+      "Zigurats de Mesopotamia": { "name": "Ziggurats of Mesopotamia", "note": "From 2100 BC" },
+      "Aguada Fénix, México": { "name": "Aguada Fénix, Mexico", "note": "1000 to 800 BC" },
+      "Meroe, Sudán": { "name": "Meroe, Sudan", "note": "270 BC to 350 AD" },
+      "Xi’an, China": { "name": "Xi’an, China", "note": "From the 3rd century BC" },
+      "Teotihuacán, México": { "name": "Teotihuacan, Mexico", "note": "1st or 3rd century AD" },
+      "Cahokia, Estados Unidos": { "name": "Cahokia, United States", "note": "1050 to 1350 AD" }
+    }
+  },
+  "E15": {
+    "place": "Santorini, Greece",
+    "versions": { "evidencia": { "name": "The evidence" }, "erupcion": { "name": "The eruption" } },
+    "spots": {
+      "Hélice, Grecia": { "name": "Helike, Greece", "note": "Goes underwater in 373 BC" },
+      "Costa de Turquía": { "name": "Coast of Turkey", "note": "The wave leaves a person and a dog among the debris" }
+    }
+  },
+  "E11": {
+    "place": "Antikythera, Greece",
+    "versions": { "evidencia": { "name": "The evidence" } },
+    "spots": {
+      "Baalbek, Líbano": { "name": "Baalbek, Lebanon", "note": "Blocks weighing hundreds of tons" },
+      "Pumapunku, Bolivia": { "name": "Pumapunku, Bolivia", "note": "500 to 950 AD" },
+      "Nebra, Alemania": { "name": "Nebra, Germany", "note": "A map of the sky in metal" },
+      "Delhi, India": { "name": "Delhi, India", "note": "An iron pillar that resists corrosion" }
+    }
+  },
+  "E13": {
+    "place": "Alexandria, Egypt",
+    "versions": {
+      "evidencia": { "name": "The evidence" },
+      "alterwelt": { "name": "Alterwelt" }
+    },
+    "spots": {
+      "Nínive, Irak": { "name": "Nineveh, Iraq", "note": "Falls in 612 BC. The fire helped to save its tablets" },
+      "Xianyang, China": { "name": "Xianyang, China", "note": "Burns with the imperial palace in 206 BC" },
+      "Nalanda, India": { "name": "Nalanda, India", "note": "Sacked in 1193" },
+      "Bagdad, Irak": { "name": "Baghdad, Iraq", "note": "Destroyed by the Mongols in 1258" },
+      "Yucatán, México": { "name": "Yucatán, Mexico", "note": "Where Maya codices were burned in 1562" },
+      "Tombuctú, Malí": { "name": "Timbuktu, Mali", "note": "Set on fire in 2013" }
+    }
+  },
+  "E12": {
+    "place": "Upano Valley, Ecuador",
+    "versions": { "evidencia": { "name": "The evidence" } },
+    "spots": {
+      "Llanos de Mojos, Bolivia": { "name": "Llanos de Mojos, Bolivia", "note": "Conical pyramids up to 22 meters high" }
+    }
+  },
+  "E16": {
+    "place": "Scandinavia",
+    "versions": {
+      "evidencia": { "name": "The evidence" },
+      "ragnarok": { "name": "Ragnarök" }
+    },
+    "spots": {
+      "Ilopango, El Salvador": { "name": "Ilopango, El Salvador", "note": "Erupts around 431 AD" }
+    }
+  },
+  "M01": {
+    "place": "Mount Roraima",
+    "versions": {
+      "pemon": { "name": "Pemon" },
+      "nordico": { "name": "Norse", "place": "Iceland, where it was written down" }
+    }
+  },
+  "M02": {
+    "place": "Valley of Mexico",
+    "versions": {
+      "mexica": { "name": "Mexica" },
+      "quiche": { "name": "Popol Vuh", "place": "K’iche’ lands, Guatemala" }
+    }
+  },
+  "M03": {
+    "place": "Mount Hermon",
+    "versions": {
+      "vigilantes": { "name": "The Watchers" },
+      "sumeria": { "name": "Sumer", "place": "Eridu, Iraq" },
+      "ad": { "name": "The people of ʿĀd", "place": "Southern Arabia" }
+    }
+  },
+  "M04": {
+    "place": "Babylon, Iraq",
+    "versions": {
+      "genesis": { "name": "Genesis" },
+      "jubileos": { "name": "Jubilees" },
+      "josefo": { "name": "Josephus" },
+      "real": { "name": "The real tower" },
+      "alterwelt": { "name": "Alterwelt", "place": "Off the coast of Africa" }
+    }
+  },
+  "M05": {
+    "place": "Edfu, Egypt",
+    "versions": {
+      "isla": { "name": "The island" },
+      "disco": { "name": "The winged disk" }
+    }
+  },
+  "M06": {
+    "place": "Between India and Sri Lanka",
+    "versions": {
+      "lanka": { "name": "Lanka" },
+      "puente": { "name": "The bridge" },
+      "carro": { "name": "The flying palace" }
+    }
+  },
+  "M07": {
+    "place": "K’iche’ lands, Guatemala",
+    "versions": { "quiche": { "name": "Popol Vuh" } }
+  },
+  "M08": {
+    "place": "K’iche’ lands, Guatemala",
+    "versions": {
+      "quiche": { "name": "K’iche’" },
+      "inca": { "name": "Inca", "place": "Isla del Sol, Lake Titicaca" },
+      "hopi": { "name": "Hopi", "place": "Hopi lands, Arizona" }
+    }
+  },
+  "M09": {
+    "place": "Polynesia",
+    "versions": {
+      "maui": { "name": "Maui" },
+      "pascua": { "name": "Easter Island", "place": "Easter Island" },
+      "perdidas": { "name": "Lost islands", "place": "Solomon Islands" }
+    }
+  }
+}

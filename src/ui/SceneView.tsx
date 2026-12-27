@@ -1,11 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Insets } from '../engine/labels';
 import { Stage, type Shot, type StageMarker, type Touch } from '../engine/stage';
-import { t } from '../i18n';
+import { siteUrl, t } from '../i18n';
 import { hrefTo, insideHref, swap } from '../lib/app';
 import { levelMeaning, LEVELS, type Level, type Version, type World } from '../lib/content';
 import { findScene, toStage, type MaquetteScene, type ScenePiece, type SceneVersion, type Source } from '../lib/scenes';
 import { useFontsReady } from './hooks';
+import { LanguageLinks } from './LanguageLinks';
 import { LevelIcon, LevelName } from './LevelIcon';
 
 interface Props {
@@ -88,7 +89,7 @@ export default function SceneView({ world, version, piece, insets, onArrive }: P
     if (!stage.current) return;
     setStatus('loading');
     void stage.current.show({
-      base: new URL(`scenes/${scene.folder}/`, document.baseURI).href,
+      base: siteUrl(`scenes/${scene.folder}/`),
       file: act.file,
       version: scene.version,
       looks: act.pieces.map(({ id, level }) => ({ id, supposed: level !== 'comprobado', color: COLORS[level] })),
@@ -118,7 +119,7 @@ export default function SceneView({ world, version, piece, insets, onArrive }: P
       label: elements[index].querySelector<HTMLElement>('.pin-label'),
       main: item.main ?? false,
     }));
-    stage.current?.setMarkers(markers, [...controls.current!.querySelectorAll('.way-back, .split button, .split-key')]);
+    stage.current?.setMarkers(markers, [...controls.current!.querySelectorAll('.way-back, .languages, .split button, .split-key')]);
   }, [scene, pins, ready, fontsReady, split]);
 
   useEffect(() => {
@@ -156,6 +157,7 @@ export default function SceneView({ world, version, piece, insets, onArrive }: P
           <Arrow />
           {t.maquette.back}
         </a>
+        <LanguageLinks />
         <SplitSwitch levels={act.pieces} on={split} onChange={setSplit} />
       </div>
 

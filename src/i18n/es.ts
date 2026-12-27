@@ -1,8 +1,34 @@
 import type { Level } from '../lib/content';
+import type { Period } from '../lib/time';
 
 /** Textos de la interfaz. Los de cada mundo están en content/compendio.md. */
 export const es = {
   title: 'Eras posibles de la Tierra',
+
+  /** Cómo se escriben los números y las fechas. */
+  time: {
+    locale: 'es',
+    ago: (years: string) => `hace ${years} años`,
+    millionsAgo: (millions: string) => `hace ${millions} ${millions === '1' ? 'millón' : 'millones'} de años`,
+    beforeChrist: (year: string) => `${year} a.C.`,
+    afterChrist: (year: string) => `${year} d.C.`,
+    periods: {
+      ediacaran: 'Ediacárico',
+      cambrian: 'Cámbrico',
+      ordovician: 'Ordovícico',
+      silurian: 'Silúrico',
+      devonian: 'Devónico',
+      carboniferous: 'Carbonífero',
+      permian: 'Pérmico',
+      triassic: 'Triásico',
+      jurassic: 'Jurásico',
+      cretaceous: 'Cretácico',
+      paleogene: 'Paleógeno',
+      neogene: 'Neógeno',
+      quaternary: 'Cuaternario',
+    } satisfies Record<Period, string>,
+  },
+
   modes: { eras: 'Eras con fecha', myths: 'Tiempos míticos', label: 'Qué recorrer' },
   menu: { worlds: 'Los 25 mundos', about: 'Cómo leer el globo', close: 'Cerrar' },
 
@@ -75,6 +101,19 @@ export const es = {
     levels: 'Qué tan seguro es cada mundo',
     levelsIntro: 'Cada mundo, y cada versión de un mundo, lleva uno de estos cuatro niveles.',
     map: 'De dónde sale el mapa',
+    sources: {
+      paleodem: {
+        name: 'PaleoDEM, de Christopher Scotese y Nicky Wright',
+        use: 'Continentes y relieve, de hace 5 a 540 millones de años.',
+        licence: 'CC BY 4.0',
+      },
+      paleomist: {
+        name: 'PaleoMIST 1.0, de Evan Gowan y colegas',
+        use: 'Hielo y nivel del mar en los últimos 80.000 años.',
+        licence: 'CC BY 4.0',
+      },
+      etopo: { name: 'ETOPO 2022, de NOAA', use: 'Relieve y fondo del mar de hoy.', licence: 'Uso libre' },
+    },
     colours: 'Qué es aproximado',
     coloursText:
       'La forma de la tierra, el mar y el hielo de los últimos 80.000 años salen de datos publicados. Los colores no: el proyecto calcula dónde habría selva, desierto o mar congelado a partir del relieve y la latitud. En el pasado remoto también calcula así los casquetes de hielo. Sirven para hacerse una idea, no para medir.',
@@ -97,3 +136,6 @@ export const es = {
 
   credits: { deep: 'Relieve: PaleoDEM', recent: 'Relieve: ETOPO 2022. Hielo y mar: PaleoMIST', colour: 'Color aproximado' },
 };
+
+/** Lo que tiene que traer cada idioma. */
+export type Texts = typeof es;

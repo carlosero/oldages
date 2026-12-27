@@ -1,13 +1,15 @@
 // Une content/compendio.md (los textos) con content/mundos.json (lugares, fechas y
-// versiones) y escribe src/generated/worlds.json, que es lo que lee el sitio.
-// Las maquetas de content/escenas/ van aparte, a src/generated/scenes.json.
+// versiones) y escribe src/generated/es/worlds.json, que es lo que lee el sitio.
+// Las maquetas de content/escenas/ van aparte, a src/generated/es/scenes.json.
+// Los otros idiomas salen de lo mismo, con los textos de content/<idioma>/.
 //
 // Si una ficha cambia de nombre o falta un dato, el proceso se detiene y dice cuál.
 
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { translate } from './translate-content.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const LEVELS = ['comprobado', 'posible', 'especulativo', 'relato'];
@@ -90,16 +92,15 @@ export function parseSection(lines) {
 export function parseCompendium(markdown) {
   const lines = markdown.split(/\r?\n/);
 
+  // Las primeras viñetas definen los niveles, en el orden de LEVELS y con su nombre en cada idioma.
+  const legend = lines.map((line) => line.match(/^- \*\*(.+?):\*\*\s*(.+)$/)).filter(Boolean).slice(0, LEVELS.length);
+  const levels = Object.fromEntries(legend.map(([, , meaning], at) => [LEVELS[at], meaning]));
+  const levelOf = (name) => LEVELS[legend.findIndex((row) => row[1] === name)] ?? name;
+
   const summary = {};
   for (const line of lines) {
     const row = line.match(/^\|\s*([EM]\d\d)\s+(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|$/);
-    if (row) summary[row[1]] = { name: row[2], when: row[3], glimpse: row[4], level: row[5].toLowerCase() };
-  }
-
-  const levels = {};
-  for (const line of lines) {
-    const row = line.match(/^- \*\*(Comprobado|Posible|Especulativo|Relato):\*\*\s*(.+)$/);
-    if (row) levels[row[1].toLowerCase()] ??= row[2];
+    if (row) summary[row[1]] = { name: row[2], when: row[3], glimpse: row[4], level: levelOf(row[5]) };
   }
 
   const sections = {};
@@ -198,6 +199,20 @@ function stamp(folder) {
   return hash.digest('hex').slice(0, 10);
 }
 
+/** Los idiomas además del español: cada carpeta de content/ que tiene fichas. */
+export const languages = () => readdirSync(join(ROOT, 'content')).filter((name) => existsSync(join(ROOT, 'content', name, 'fichas.md')));
+
+export function readTexts(lang) {
+  const folder = join(ROOT, 'content', lang);
+  const read = (file) => readFileSync(join(folder, file), 'utf8');
+  const scenes = readdirSync(join(folder, 'escenas')).filter((file) => file.endsWith('.json'));
+  return {
+    cards: parseCompendium(read('fichas.md')),
+    worlds: JSON.parse(read('mundos.json')),
+    scenes: Object.fromEntries(scenes.map((file) => [file.replace('.json', ''), JSON.parse(read(`escenas/${file}`))])),
+  };
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const markdown = readFileSync(join(ROOT, 'content/compendio.md'), 'utf8');
   const places = JSON.parse(readFileSync(join(ROOT, 'content/mundos.json'), 'utf8'));
@@ -216,10 +231,22 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     }
     Object.assign(scene, { folder: name, version: stamp(files) });
   }
-  const target = join(ROOT, 'src/generated');
-  mkdirSync(target, { recursive: true });
-  writeFileSync(join(target, 'worlds.json'), `${JSON.stringify(content)}\n`);
-  writeFileSync(join(target, 'scenes.json'), `${JSON.stringify(scenes)}\n`);
+  const save = (lang, texts) => {
+    const target = join(ROOT, 'src/generated', lang);
+    mkdirSync(target, { recursive: true });
+    // De una vez: si otro proceso lo está leyendo, ve el archivo de antes o el nuevo, nunca uno a medias.
+    for (const [name, data] of Object.entries({ worlds: texts.content, scenes: texts.scenes })) {
+      const draft = join(target, `.${name}-${process.pid}.json`);
+      writeFileSync(draft, `${JSON.stringify(data)}\n`);
+      renameSync(draft, join(target, `${name}.json`));
+    }
+  };
+  save('es', { content, scenes });
+  for (const lang of languages()) {
+    const translated = translate({ content, scenes }, readTexts(lang));
+    save(lang, translated);
+    if (translated.problems.length) console.warn(`content/${lang} no está al día:\n  - ${translated.problems.join('\n  - ')}`);
+  }
   const versions = content.worlds.reduce((total, world) => total + world.versions.length, 0);
   console.log(`contenido: ${content.worlds.length} mundos, ${versions} versiones y ${Object.keys(scenes).length} maqueta`);
 }

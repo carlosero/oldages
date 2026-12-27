@@ -132,6 +132,22 @@ h1, h2, h4 { font-weight: 500; line-height: 1.2; text-wrap: balance; }
 .menu button:hover { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
 .menu svg { display: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 
+.languages { display: flex; gap: 8px; }
+.languages a {
+  position: relative;
+  padding: 4px 13px 5px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgb(17 23 26 / 0.86);
+  text-decoration: none;
+}
+.languages a:hover { border-color: var(--paper-faint); }
+/* Con el dedo se acierta también un poco fuera del borde. */
+.languages a::after { content: ''; position: absolute; inset: -7px -4px; }
+
 /* ---------- Marcas sobre el globo ---------- */
 
 .pins { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -453,6 +469,12 @@ th:last-child, td:last-child { padding-right: 0; min-width: 9em; }
   font-weight: 500;
 }
 .way-back:hover, .piece-back:hover { text-decoration: underline; text-underline-offset: 3px; }
+.is-inside .languages {
+  position: absolute;
+  z-index: 2;
+  top: calc(22px + env(safe-area-inset-top));
+  right: calc(var(--card-width) + 32px);
+}
 
 .split {
   position: absolute;
@@ -560,6 +582,16 @@ dialog::backdrop { background: rgb(4 6 7 / 0.72); }
   .chips { margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge); margin-top: 10px; min-height: 38px; }
 }
 
+/* Ventanas bajas y teléfonos acostados: debajo de las eras ya está la fecha, así que el resto va al lado. */
+@media (min-width: 760px) and (max-height: 640px) {
+  .masthead { grid-template-columns: auto auto; gap: 4px 14px; }
+  .modes { gap: 14px; }
+  .menu { grid-column: 2; grid-row: 1; gap: 0; }
+  .menu button { padding: 1px 0; color: var(--paper); text-shadow: 0 0 5px #000, 0 0 10px #000; }
+  .languages { grid-column: 2; grid-row: 2; align-self: center; }
+}
+@media (min-width: 760px) and (max-height: 480px) { .reading-date { font-size: 30px; } }
+
 /* ---------- Teléfono ---------- */
 
 @media (max-width: 759px) {
@@ -583,6 +615,7 @@ dialog::backdrop { background: rgb(4 6 7 / 0.72); }
   .menu button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; color: var(--paper); }
   .menu svg { display: block; }
   .menu span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .languages { grid-column: 2; grid-row: 2; justify-self: end; margin-right: 6px; }
 
   .reading-date { font-size: 30px; }
   .reading-ago { font-size: 16px; margin-left: 10px; }
@@ -607,6 +640,7 @@ dialog::backdrop { background: rgb(4 6 7 / 0.72); }
   .has-card .band { visibility: hidden; }
 
   .way-back { top: calc(6px + env(safe-area-inset-top)); }
+  .is-inside .languages { top: calc(10px + env(safe-area-inset-top)); right: 6px; }
   .maquette-card { height: 42dvh; }
   .maquette-card .card-head { padding-top: 10px; }
   .maquette-card .card-when { display: none; }
@@ -623,6 +657,11 @@ dialog::backdrop { background: rgb(4 6 7 / 0.72); }
   .world-list a { grid-template-columns: 13px 1fr; padding: 9px 8px; }
   .world-when { grid-column: 2; }
   .levels div { grid-template-columns: 1fr; gap: 0; }
+}
+/* En los más angostos, el título y el botón de idioma no caben a su tamaño normal. */
+@media (max-width: 345px) {
+  .wordmark { font-size: 19px; }
+  .modes { gap: 14px; font-size: 16px; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 

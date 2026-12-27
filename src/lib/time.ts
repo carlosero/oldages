@@ -1,3 +1,5 @@
+import { t } from '../i18n';
+
 /**
  * El tiempo del sitio se cuenta en años antes del 2000.
  *
@@ -48,8 +50,8 @@ export function toYears(position: number): number {
   return unshare(segment, older, newer, (at - from) / (to - from));
 }
 
-const whole = new Intl.NumberFormat('es', { useGrouping: 'always', maximumFractionDigits: 0 });
-const oneDecimal = new Intl.NumberFormat('es', { useGrouping: 'always', maximumFractionDigits: 1 });
+const whole = new Intl.NumberFormat(t.time.locale, { useGrouping: 'always', maximumFractionDigits: 0 });
+const oneDecimal = new Intl.NumberFormat(t.time.locale, { useGrouping: 'always', maximumFractionDigits: 1 });
 
 /** Redondea a dos o tres cifras, para no fingir una precisión que los datos no tienen. */
 export function roundYears(years: number): number {
@@ -64,12 +66,9 @@ export function formatNumber(value: number): string {
 
 /** «hace 400 millones de años», «hace 20.000 años» */
 export function formatAgo(years: number): string {
-  if (years >= 1e6) {
-    const millions = years / 1e6;
-    const text = millions >= 20 ? whole.format(millions) : oneDecimal.format(millions);
-    return `hace ${text} ${text === '1' ? 'millón' : 'millones'} de años`;
-  }
-  return `hace ${whole.format(roundYears(years))} años`;
+  if (years < 1e6) return t.time.ago(whole.format(roundYears(years)));
+  const millions = years / 1e6;
+  return t.time.millionsAgo((millions >= 20 ? whole : oneDecimal).format(millions));
 }
 
 /** «9600 a.C.», «536 d.C.». Solo tiene sentido en los últimos 12.000 años. */
@@ -77,49 +76,40 @@ export function formatCalendar(years: number): string {
   const year = 2000 - years;
   const step = years > 3000 ? 50 : 10;
   // No hubo año cero: antes del 1 d.C. viene el 1 a.C.
-  if (year < 1) return `${Math.max(1, Math.round((1 - year) / step) * step)} a.C.`;
-  return `${Math.round(year)} d.C.`;
+  if (year < 1) return t.time.beforeChrist(`${Math.max(1, Math.round((1 - year) / step) * step)}`);
+  return t.time.afterChrist(`${Math.round(year)}`);
 }
 
 export const usesCalendar = (years: number) => years < 12100;
 
-/** Marcas de la escala que caben en la línea de tiempo. */
+/** Marcas de la escala que caben en la línea de tiempo: «400 M», «80.000». */
 export const TICKS: ReadonlyArray<readonly [years: number, label: string]> = [
-  [500e6, '500 M'],
-  [400e6, '400 M'],
-  [300e6, '300 M'],
-  [200e6, '200 M'],
-  [100e6, '100 M'],
-  [5e6, '5 M'],
-  [1e6, '1 M'],
-  [200e3, '200.000'],
-  [80e3, '80.000'],
-  [40e3, '40.000'],
-  [20e3, '20.000'],
-  [12e3, '12.000'],
-  [8e3, '8.000'],
-  [5e3, '5.000'],
-  [3e3, '3.000'],
-  [2e3, '2.000'],
-  [1e3, '1.000'],
-];
+  500e6, 400e6, 300e6, 200e6, 100e6, 5e6, 1e6,
+  200e3, 80e3, 40e3, 20e3, 12e3, 8e3, 5e3, 3e3, 2e3, 1e3,
+].map((years) => [years, years >= 1e6 ? `${years / 1e6} M` : whole.format(years)]);
 
-/** Periodos geológicos, con sus límites en años (Comisión Internacional de Estratigrafía). */
-export const PERIODS: ReadonlyArray<readonly [name: string, from: number, to: number]> = [
-  ['Ediacárico', 635e6, 538.8e6],
-  ['Cámbrico', 538.8e6, 485.4e6],
-  ['Ordovícico', 485.4e6, 443.8e6],
-  ['Silúrico', 443.8e6, 419.2e6],
-  ['Devónico', 419.2e6, 358.9e6],
-  ['Carbonífero', 358.9e6, 298.9e6],
-  ['Pérmico', 298.9e6, 251.9e6],
-  ['Triásico', 251.9e6, 201.4e6],
-  ['Jurásico', 201.4e6, 145e6],
-  ['Cretácico', 145e6, 66e6],
-  ['Paleógeno', 66e6, 23e6],
-  ['Neógeno', 23e6, 2.58e6],
-  ['Cuaternario', 2.58e6, 0],
-];
+/** Límites de los periodos geológicos, en años (Comisión Internacional de Estratigrafía). */
+const LIMITS = {
+  ediacaran: [635e6, 538.8e6],
+  cambrian: [538.8e6, 485.4e6],
+  ordovician: [485.4e6, 443.8e6],
+  silurian: [443.8e6, 419.2e6],
+  devonian: [419.2e6, 358.9e6],
+  carboniferous: [358.9e6, 298.9e6],
+  permian: [298.9e6, 251.9e6],
+  triassic: [251.9e6, 201.4e6],
+  jurassic: [201.4e6, 145e6],
+  cretaceous: [145e6, 66e6],
+  paleogene: [66e6, 23e6],
+  neogene: [23e6, 2.58e6],
+  quaternary: [2.58e6, 0],
+} as const;
+
+export type Period = keyof typeof LIMITS;
+
+export const PERIODS: ReadonlyArray<readonly [name: string, from: number, to: number]> = Object.entries(LIMITS).map(
+  ([period, [from, to]]) => [t.time.periods[period as Period], from, to],
+);
 
 export function periodAt(years: number): string | null {
   return PERIODS.find(([, from, to]) => years <= from && years > to)?.[0] ?? null;

@@ -7,24 +7,9 @@ import { LevelIcon, LevelName } from './LevelIcon';
 const REPOSITORY = 'https://github.com/carlosero/oldages';
 
 const SOURCES = [
-  {
-    name: 'PaleoDEM, de Christopher Scotese y Nicky Wright',
-    use: 'Continentes y relieve, de hace 5 a 540 millones de años.',
-    url: 'https://zenodo.org/records/5460860',
-    licence: 'CC BY 4.0',
-  },
-  {
-    name: 'PaleoMIST 1.0, de Evan Gowan y colegas',
-    use: 'Hielo y nivel del mar en los últimos 80.000 años.',
-    url: 'https://doi.pangaea.de/10.1594/PANGAEA.905800',
-    licence: 'CC BY 4.0',
-  },
-  {
-    name: 'ETOPO 2022, de NOAA',
-    use: 'Relieve y fondo del mar de hoy.',
-    url: 'https://www.ncei.noaa.gov/products/etopo-global-relief-model',
-    licence: 'Uso libre',
-  },
+  { ...t.about.sources.paleodem, url: 'https://zenodo.org/records/5460860' },
+  { ...t.about.sources.paleomist, url: 'https://doi.pangaea.de/10.1594/PANGAEA.905800' },
+  { ...t.about.sources.etopo, url: 'https://www.ncei.noaa.gov/products/etopo-global-relief-model' },
 ];
 
 function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
@@ -126,7 +111,7 @@ export function About({ onClose }: { onClose: () => void }) {
       <h2>{t.about.text}</h2>
       <p>
         {t.about.textBody}{' '}
-        <a href={`${REPOSITORY}/blob/main/content/compendio.md`} target="_blank" rel="noopener noreferrer">
+        <a href={`${REPOSITORY}/blob/main/content/compendio.md`} hrefLang="es" target="_blank" rel="noopener noreferrer">
           {t.about.compendium}
         </a>
       </p>

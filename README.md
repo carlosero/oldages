@@ -1,6 +1,6 @@
 # Eras posibles de la Tierra
 
-**Entra en [carlosero.github.io/oldages](https://carlosero.github.io/oldages/).** Corre en el navegador, sin instalar nada.
+**Entra en [carlosero.github.io/oldages](https://carlosero.github.io/oldages/).** Corre en el navegador, sin instalar nada. También está [en inglés](https://carlosero.github.io/oldages/en/).
 
 Un globo para viajar a otras épocas de la Tierra. Arrastras el tiempo y ves moverse los continentes, crecer el hielo y bajar el mar. En el camino hay 25 mundos que puedes abrir: desde los primeros troncos gigantes hasta la Biblioteca de Alejandría, pasando por la Atlántida o la torre de Babel.
 
@@ -38,13 +38,18 @@ Los mapas y la maqueta ya vienen en `public/`, así que no hay que descargar nad
 | `content/compendio.md` | Los textos de los 25 mundos, con sus fuentes |
 | `content/mundos.json` | Dónde y cuándo va cada mundo, y qué versiones tiene |
 | `content/escenas/` | Las piezas de cada maqueta: su texto, su nivel, su fuente y su sitio |
+| `content/en/` | Los textos de los mundos y las maquetas en inglés |
+| `src/i18n/` | Los textos de los botones y los menús, en cada idioma |
 | `src/engine/` | El globo y las maquetas, dibujados con Three.js |
 | `src/ui/` | La línea de tiempo, las fichas y los menús, en React |
 | `pipeline/` | Los programas de Python que convierten los datos científicos en mapas ligeros |
 | `blender/` | Los programas que levantan la maqueta de Giza en Blender y calculan su luz |
 | `docs/decisiones.md` | Qué se decidió, por qué y qué sigue |
 
-Para corregir un texto basta con editar `content/compendio.md`. Si una ficha y su ubicación dejan de coincidir, `npm run content` se detiene y dice cuál es.
+Para corregir un texto basta con editar `content/compendio.md`, y `content/en/fichas.md` en inglés. Si una ficha y su ubicación dejan de coincidir, `npm run content` se detiene y dice cuál es.
+
+El español manda: de ahí salen las fechas, los niveles y los sitios. `content/en/` solo tiene textos, con los mismos enlaces; lo que falte se ve en español y no pasa las pruebas.
+Para añadir otro idioma, copia `content/en/`, `src/i18n/en.ts`, `src/i18n/packs/en.ts` y `en/index.html`, tradúcelos y apunta el idioma en `src/i18n/index.ts` y `vite.config.ts`.
 
 ## De dónde sale el mapa
 
@@ -73,4 +78,4 @@ El código es libre bajo la licencia [MIT](LICENSE). Los textos, mapas y maqueta
 
 ---
 
-**In English.** An interactive globe to visit other ages of the Earth: moving continents, ice sheets and sea level from published data, plus 25 worlds, each labelled as proven, possible, speculative or tale, and a 3D model of Giza under construction. The interface is in Spanish for now; the texts live in `content/` and `src/i18n/`, ready to be translated. Code is MIT; content, maps and models are CC BY 4.0.
+**In English.** Visit it in English at [carlosero.github.io/oldages/en](https://carlosero.github.io/oldages/en/). An interactive globe to travel to other ages of the Earth: moving continents, ice sheets and sea level from published data, plus 25 worlds, each labeled as proven, possible, speculative or a story, and a 3D model of Giza under construction. The English texts live in `content/en/` and `src/i18n/en.ts`; the long compendium with all the sources, `content/compendio.md`, is in Spanish only. Code is MIT; content, maps and models are CC BY 4.0.

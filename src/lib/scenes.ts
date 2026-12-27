@@ -1,4 +1,4 @@
-import data from '../generated/scenes.json';
+import { scenes as data } from '../i18n';
 import type { Level } from './content';
 
 export interface Source {
@@ -42,9 +42,9 @@ export interface MaquetteScene {
   versions: Record<string, SceneVersion>;
 }
 
-const scenes = Object.values(data as unknown as Record<string, MaquetteScene>);
-
-export const findScene = (world: string) => scenes.find((scene) => scene.world === world);
+/** Las maquetas llegan con sus textos al entrar en la primera (loadScenes, en src/i18n). */
+export const findScene = (world: string) =>
+  Object.values(data as Record<string, MaquetteScene>).find((scene) => scene.world === world);
 
 /** De metros al este y al norte a las coordenadas de la maqueta, donde el sur es positivo. */
 export const toStage = ({ center }: MaquetteScene, [east, north, height]: readonly [number, number, number]) =>

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { Globe, type Insets, type Marker } from '../engine/globe';
-import { t } from '../i18n';
+import { siteUrl, t } from '../i18n';
 import { activeIds, clock, hrefTo, manifest, route as routeStore, type Route } from '../lib/app';
 import { eras, myths, placeOf, type Level } from '../lib/content';
 import { useDerived, useStore } from '../lib/store';
@@ -76,7 +76,7 @@ export function GlobeView({ insets, globe, here }: Props) {
     let engine: Globe;
     try {
       engine = new Globe(canvas, {
-        base: new URL('maps/', document.baseURI).href,
+        base: siteUrl('maps/'),
         start,
         onManifest: manifest.set,
         onReady: () => setStatus('ready'),

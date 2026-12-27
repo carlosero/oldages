@@ -1,4 +1,4 @@
-import data from '../generated/worlds.json';
+import { worlds as data } from '../i18n';
 
 export type Level = 'comprobado' | 'posible' | 'especulativo' | 'relato';
 export const LEVELS: readonly Level[] = ['comprobado', 'posible', 'especulativo', 'relato'];
@@ -82,7 +82,7 @@ interface Content {
   worlds: World[];
 }
 
-const content = data as unknown as Content;
+const content = data as Content;
 
 export const levelMeaning = content.levels;
 export const worlds = content.worlds;

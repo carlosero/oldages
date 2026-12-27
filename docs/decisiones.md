@@ -20,6 +20,8 @@ Una página libre donde cualquiera puede ir a distintas épocas de la Tierra, ac
 | Luz de las maquetas | Se calcula en Blender y viaja en imágenes aparte |
 | Primera versión pública | El globo completo y una escena realista: Giza en construcción |
 | Compendio | Se publica entero, sin enlaces directos a la fuente de Alterwelt |
+| Idiomas | Español en `/` e inglés en `/en/`. El español manda: los demás solo cambian los textos. El compendio largo queda en español |
+| A qué idioma se llega | La primera vez, quien no tiene español en su navegador pasa al inglés. Después manda lo que elija, y `/en/` se respeta siempre |
 
 ## Por qué Three.js y Blender, y no uno solo
 
@@ -61,7 +63,6 @@ El detalle está en [blender/README.md](../blender/README.md).
 
 1. **Publicarlo** en una dirección propia.
 2. **Más escenas**, con el mismo taller que Giza. Buenas candidatas: una costa que se hunde (E07) y las columnas gigantes (E01).
-3. **Inglés**, cuando los textos estén firmes.
 
 ## Límites conocidos
 

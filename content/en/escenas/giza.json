@@ -1,0 +1,171 @@
+{
+  "title": "Giza under construction",
+  "versions": {
+    "evidencia": {
+      "when": "Around 2550 BC",
+      "intro": "Giza at the height of the work, during the Nile flood. The model is 2.4 kilometers across and true to scale.",
+      "missing": "The Sphinx and the pyramids of Khafre and Menkaure are not here because they did not exist yet.",
+      "pieces": {
+        "piramide": {
+          "name": "Great Pyramid",
+          "text": "Its base measures 230 meters on each side, and when it was finished it stood about 146.5 meters high. Here it has reached about 60 and already holds almost four fifths of its stone. How high it was in any given year is not known: we chose this one."
+        },
+        "camara": {
+          "name": "Granite chamber",
+          "text": "The granite came by boat from Aswan, hundreds of kilometers upriver. The largest pieces weigh up to 80 metric tons. Today the chamber is sealed inside; with the work still open it could be seen from above."
+        },
+        "caliza": {
+          "name": "White limestone from Tura",
+          "text": "This is the stone of the outer casing. It came by boat from Tura, on the other side of the river, and a scribe of the time left it in writing."
+        },
+        "rampas": {
+          "name": "Ramps",
+          "text": "To the southwest, remains were found of a ramp made of rubble and clay. Which way it climbed is not proven, and there is no consensus. This one starts beside the quarry, reaches the southwest corner and goes on up, leaning on the faces."
+        },
+        "trineos": {
+          "name": "Sleds on wet sand",
+          "text": "With a little water in the sand, a sled slides much more easily: it was measured in a laboratory. The painting that shows someone wetting the ground in front of a sled is from centuries later."
+        },
+        "cantera": {
+          "name": "Quarry",
+          "text": "Almost all the stone came from right here, south of the pyramid. The pit is as much as 30 meters deep, and about 2.76 million cubic meters are missing from it. The pattern of the steps is approximate."
+        },
+        "cuadrillas": {
+          "name": "Work crews",
+          "text": "The papyri found beside the Red Sea name the teams that worked for Khufu and tell of their trips with stone. The figures are a symbol, not a head count."
+        },
+        "tumbas": {
+          "name": "Tombs and queens’ pyramids",
+          "text": "Khufu’s family and court were buried to the east and to the west. Most of these tombs were built during his reign. Which ones were already standing that year is approximate."
+        },
+        "templo": {
+          "name": "Valley temple and causeway",
+          "text": "The temple’s basalt floor was found, 14.5 meters above the sea, and so was the line of the causeway that climbed to the pyramid. The walls are a reconstruction."
+        },
+        "darsena": {
+          "name": "Excavated walls of the harbor basin",
+          "text": "These are three stretches of limestone and basalt wall that came to light in digs beneath the city of today. They are where they were found."
+        },
+        "recinto": {
+          "name": "The rest of the harbor basin",
+          "text": "It joins the three stretches that were found, following the model of the archaeologist Mark Lehner. The whole wall has not been found."
+        },
+        "canal": {
+          "name": "Central canal and shape of the harbor",
+          "text": "Drilling found very deep river mud in front of the plateau, right where a canal would run. The drawing follows Lehner’s model, and he warns that it is almost certainly not exact."
+        },
+        "agua": {
+          "name": "Floodwater",
+          "text": "A branch of the Nile, now dry, reached this far in Khufu’s time. We know from the grains of pollen kept in the mud. The exact shoreline is approximate, and the height of the water comes from the remains of the harbor."
+        },
+        "barcos": {
+          "name": "Boats carrying stone",
+          "text": "The inspector Merer noted down on papyrus the trips of his team, which carried limestone from Tura to Giza by river. The shape of the hull is approximate."
+        },
+        "metal": {
+          "name": "Metal in the harbor mud",
+          "text": "The bottom of the harbor holds traces of copper from that time. It is the mark of a lot of metal being worked nearby."
+        },
+        "taller": {
+          "name": "Copper workshop",
+          "text": "With that much metal there must have been workshops, but where they stood and what they looked like is not known. The furnaces and the sheds are a guess."
+        },
+        "ciudad": {
+          "name": "Workers’ town",
+          "text": "The town excavated to the south, with its bread ovens, is from the next two reigns. Seals of Khufu in a nearby dump suggest that there was another one before it. To the north, remains turned up of a settlement and of a large building from that dynasty."
+        },
+        "animales": {
+          "name": "Donkeys, cattle, sheep and goats",
+          "text": "Bones and reliefs show these animals in that period. There is no find from that exact date in this place."
+        },
+        "plantas": {
+          "name": "Papyrus, palms, willows and grain",
+          "text": "Their pollen is still in the mud of the dry branch. Where each plant stood is our own choice."
+        },
+        "meseta": {
+          "name": "Plateau and desert",
+          "text": "The terrain was measured by a radar in space in the year 2000. We removed today’s city and pyramids by hand, and set the plain at the height it had back then."
+        }
+      }
+    },
+    "alterwelt": {
+      "when": "12,600 years ago, according to the story",
+      "intro": "The same place, at night, as the story tells it. The building work and the columns of light would be a century apart; here they appear together.",
+      "against": "211 radiocarbon measurements place these pharaohs in their known period, thousands of years later. Most specialists put the Sphinx around 2500 BC.",
+      "pieces": {
+        "bloques": {
+          "name": "Blocks that float",
+          "text": "They leave the quarry without touching the ground, guided with vibrating forks of copper and bronze.",
+          "against": "There is a quarry, the remains of a ramp and the diary of a team that brought the stone by boat."
+        },
+        "dirigibles": {
+          "name": "Airships with harnesses",
+          "text": "They set the highest layers in place, where the floating blocks can no longer reach.",
+          "against": "No remains of any craft like these are known."
+        },
+        "piramides": {
+          "name": "Three pyramids with metal tips",
+          "text": "The story tells of them as a single project, with a metal tip to carry energy.",
+          "against": "The second and the third are from reigns after Khufu’s."
+        },
+        "luz": {
+          "name": "Columns of light and purple rays",
+          "text": "At night a column of light rises from each tip, and purple rays carry energy to the obelisks.",
+          "against": "There are no remains or records of anything like it."
+        },
+        "obeliscos": {
+          "name": "Obelisks that share out light",
+          "text": "They take in the rays and share out the energy through the city.",
+          "against": "The oldest obelisk still standing in its place is from the 12th Dynasty, centuries after Khufu."
+        },
+        "casas": {
+          "name": "Basalt houses, lit up",
+          "text": "The houses are built of dark stone and have light at night.",
+          "against": "The houses excavated at Giza are made of mudbrick."
+        },
+        "barcos": {
+          "name": "Ships more than 150 meters long",
+          "text": "They sail with great triangular sails.",
+          "against": "No wooden ship of that length has been confirmed. Khufu’s is 43 meters long."
+        },
+        "esfinge": {
+          "name": "Sphinx with a ruler’s face",
+          "text": "It would already be carved, with the face of whoever ruled at the time.",
+          "against": "Most specialists place it around 2500 BC, because its temple and its causeway are from that period."
+        },
+        "gente": {
+          "name": "People in white robes",
+          "text": "They are the ones who handle the forks and watch over the work.",
+          "against": "There are no records of these people."
+        },
+        "agua": {
+          "name": "Water and plants",
+          "text": "They are placed as in the other version, to compare the same spot.",
+          "against": "The study of the dry branch of the Nile covers 8,000 years and does not reach that date."
+        },
+        "meseta": {
+          "name": "The plateau",
+          "text": "It is the only thing in this version that was measured: the same radar terrain, without the building work."
+        }
+      }
+    }
+  },
+  "sources": {
+    "Ministerio de Antigüedades de Egipto": "Egyptian Ministry of Antiquities",
+    "Wikipedia: Gran Pirámide de Giza": "Wikipedia: Great Pyramid of Giza",
+    "Estudio del diario de Merer": "Study of Merer’s diary",
+    "Sin consenso: Nature, 2017": "No consensus: Nature, 2017",
+    "AERA: la cantera de la Gran Pirámide": "AERA: the Great Pyramid quarry",
+    "Pierre Tallet y Gregory Marouard, 2014": "Pierre Tallet and Gregory Marouard, 2014",
+    "Hader Sheisha y otros, PNAS, 2022": "Hader Sheisha and others, PNAS, 2022",
+    "AERA: la ciudad perdida": "AERA: the Lost City",
+    "AERA: la escombrera de Kromer": "AERA: the Kromer dump",
+    "Relieve SRTM en Terrain Tiles": "SRTM terrain, in Terrain Tiles",
+    "Alturas antiguas: AERAGRAM 2014": "Ancient heights: AERAGRAM 2014",
+    "AERA: la cantera": "AERA: the quarry",
+    "El diario de Merer": "Merer’s diary",
+    "Wikipedia: obelisco": "Wikipedia: Obelisk",
+    "Wikipedia: barcos de madera más largos": "Wikipedia: longest wooden ships",
+    "Wikipedia: Esfinge de Giza": "Wikipedia: Great Sphinx of Giza"
+  }
+}

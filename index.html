@@ -2,18 +2,49 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // Quien llega por primera vez y no lee español pasa a la página en inglés, con la misma vista.
+      // Después manda lo que haya elegido con el botón de idioma (remember, en src/i18n/index.ts).
+      // Al volver, al recargar y al venir de la página en inglés no se toca nada: así nadie queda dando
+      // vueltas. Los buscadores tampoco se mueven, para que encuentren las dos páginas.
+      (function () {
+        var english = new URL('en/', location.href).href;
+        var arrival = performance.getEntriesByType('navigation')[0];
+        if (arrival && arrival.type !== 'navigate') return;
+        if (document.referrer.startsWith(english) || /bot|crawl|spider/i.test(navigator.userAgent)) return;
+        var choice = null;
+        try {
+          choice = localStorage.getItem('oldages:idioma');
+        } catch (error) {
+          // Sin permiso para guardar no hay elección que respetar.
+        }
+        var readsSpanish = navigator.languages.some(function (language) {
+          return /^es\b/i.test(language);
+        });
+        if (choice ? choice !== 'en' : readsSpanish) return;
+        window.stop();
+        location.replace(english + location.search + location.hash);
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Eras posibles de la Tierra</title>
     <meta
       name="description"
       content="Un globo para viajar a otras épocas de la Tierra: los continentes, el hielo y el mar de cada fecha, y qué tan seguro es lo que se cuenta de ella."
     />
+    <link rel="canonical" href="https://carlosero.github.io/oldages/" />
+    <link rel="alternate" hreflang="es" href="https://carlosero.github.io/oldages/" />
+    <link rel="alternate" hreflang="en" href="https://carlosero.github.io/oldages/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://carlosero.github.io/oldages/" />
     <meta property="og:title" content="Eras posibles de la Tierra" />
     <meta
       property="og:description"
       content="Viaja a otras épocas de la Tierra y mira qué está comprobado, qué es posible y qué es un relato."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://carlosero.github.io/oldages/" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta name="theme-color" content="#070a0c" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   </head>

@@ -1,19 +1,20 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Globe, Insets } from './engine/globe';
-import { t } from './i18n';
+import { loadScenes, t } from './i18n';
 import { clock, HOME, hrefTo, MYTHS, route as routeStore, startRouter } from './lib/app';
 import { myths } from './lib/content';
 import { useDerived, useStore } from './lib/store';
 import { About, WorldList } from './ui/Dialogs';
 import { GlobeView } from './ui/GlobeView';
 import { COMPACT, PHONE, useMedia, useSize, useWindowHeight } from './ui/hooks';
+import { LanguageLinks } from './ui/LanguageLinks';
 import { LevelIcon } from './ui/LevelIcon';
 import { Reading } from './ui/Reading';
 import { ActiveWorlds, Timeline } from './ui/Timeline';
 import { WorldCard } from './ui/WorldCard';
 
-// La maqueta trae su propio motor: solo se descarga al entrar en una.
-const SceneView = lazy(() => import('./ui/SceneView'));
+// La maqueta trae su propio motor y sus textos: solo se descargan al entrar en una.
+const SceneView = lazy(() => Promise.all([import('./ui/SceneView'), loadScenes()]).then(([view]) => view));
 
 export function App() {
   const route = useStore(routeStore);
@@ -85,6 +86,7 @@ export function App() {
             <span>{t.menu.about}</span>
           </button>
         </div>
+        <LanguageLinks />
       </header>
 
       {world && version && !inside && (
