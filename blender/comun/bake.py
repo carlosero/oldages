@@ -17,18 +17,19 @@ import bpy
 import numpy as np
 
 import plan as P
-from shapes import Part, to_object
-
-# Altura a la que se mide la luz de cada copia, para que no se haga sombra a sí misma.
-PROBE = {"man": 2.1, "woman": 2.2, "palm": 14.0, "tree": 7.5, "papyrus": 4.6, "boat": 5.4, "skiff": 2.4, "block": 1.4, "awning": 2.9,
-         "jars": 1.0, "timber": 0.7, "sleeper": 0.4, "donkey": 1.9, "cow": 1.9, "sheep": 1.2, "goat": 1.3, "robe": 2.1, "slab": 3.5, "fork": 7.8}
-# Modelos grandes: sus rincones se oscurecen a varios metros de distancia.
-LARGE = {"ship", "airship", "airship-tip", "sphinx", "obelisk"}
+from comun import life, light, place
+from comun.shapes import TILES, Part, role, to_object
 
 
 def structures():
     """Objetos fijos con luz en imagen propia: todo menos suelo, corte y agua."""
     return [o for o in bpy.context.scene.objects if o.type == "MESH" and o.get("solid")]
+
+
+def size_of(ob):
+    """Punto más bajo, más alto y lado más largo de un modelo."""
+    c = np.array(ob.bound_box)
+    return c[:, 2].min(), c[:, 2].max(), np.ptp(c, axis=0).max()
 
 
 def unwrap(objects):
@@ -44,6 +45,15 @@ def unwrap(objects):
     bpy.ops.uv.smart_project(angle_limit=radians(48), island_margin=0.0, scale_to_bounds=False)
     bpy.ops.uv.select_all(action="SELECT")
     bpy.ops.uv.average_islands_scale()
+    dense = [o for o in objects if "density" in o]
+    if dense:  # las obras que piden más detalle por metro
+        bpy.ops.object.mode_set(mode="OBJECT")
+        for o in dense:
+            uv = np.empty(len(o.data.loops) * 2, np.float32)
+            o.data.uv_layers["Light"].data.foreach_get("uv", uv)
+            o.data.uv_layers["Light"].data.foreach_set("uv", uv * o["density"])
+            del o["density"]
+        bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.uv.pack_islands(rotate=True, margin_method="FRACTION", margin=0.0011, shape_method="AABB")
     bpy.ops.object.mode_set(mode="OBJECT")
 
@@ -93,6 +103,12 @@ def probes(points, name="sondas"):
     return ob, n
 
 
+def corners(ob):
+    """A cuántos metros se oscurecen los rincones de un modelo: 1,6 en lo pequeño y más en lo grande."""
+    long = size_of(ob)[2]
+    return life.REACH.get(ob["model"], 1.6 if long < 35 else 7.0 if long < 200 else long * 0.04)
+
+
 def occlusion(models):
     """Oscurece los rincones de los modelos que se repiten, y lo guarda en el color de sus caras."""
     scene = bpy.context.scene
@@ -103,15 +119,16 @@ def occlusion(models):
     ground = to_object(floor, "tabla", "probe", offset=False)
     samples, scene.cycles.samples = scene.cycles.samples, 96
     made = []
-    for large, gap, reach in ((False, 120, 1.6), (True, 260, 7.0)):
-        group = [ob for kind, ob in models.items() if (kind in LARGE) == large]
-        if not group:
-            continue
+    for reach in sorted({corners(ob) for ob in models.values()}):
+        group = [ob for ob in models.values() if corners(ob) == reach]
+        gap = max(120 if reach < 7 else 260, max(size_of(ob)[2] for ob in group) * 1.2 + 2 * reach)
         for i, ob in enumerate(group):
             ao = ob.data.color_attributes.new("AO", "BYTE_COLOR", "CORNER")
             ob.data.color_attributes.active_color = ao
             # Lo que flota se sube, para que la tabla no le haga sombra.
-            ob.location = ((i % 8) * gap - 4 * gap, (i // 8) * gap - 300, 90 if "airship" in ob.name else 0)
+            low, high, _ = size_of(ob)
+            flies = low < -0.4 * (high - low)
+            ob.location = ((i % 8) * gap - 4 * gap, (i // 8) * gap - 300, max(90, 2 * reach - low) if flies else 0)
             scene.collection.objects.link(ob)
         scene.world.light_settings.distance = reach
         bpy.ops.object.select_all(action="DESELECT")
@@ -152,27 +169,35 @@ def brighten(light, points):
     return light
 
 
-def height_of(item):
+def height_of(item, models):
+    """A qué altura sobre su pie se mide la luz de una copia: justo por encima de ella."""
     size = item["scale"] if np.isscalar(item["scale"]) else item["scale"][2]
-    extra = 0.6 if "carry" in item["kind"] else 0.0
-    return PROBE.get(item["kind"].split("-")[0], 2.0) * size + item.get("lift", 0.0) + extra
+    kind, extra = str(item["kind"]), 0.0
+    family = kind.split("-")[0]
+    if kind in life.PROBE:
+        high = life.PROBE[kind]
+    elif family in life.PROBE:
+        high, extra = life.PROBE[family], 0.6 if "carry" in kind else 0.0
+    else:
+        high = size_of(models[kind])[1] + 0.3
+    return high * size + item.get("lift", 0.0) + extra
 
 
-def lights(crowd, still, moving, supposed, out, version, sizes, samples):
+def lights(crowd, still, moving, models, supposed, out, version, sizes, samples):
     """Las dos luces: A con todo y B solo con lo comprobado."""
     scene = bpy.context.scene
     scene.cycles.samples = samples
     solid = structures()
-    unwrap(solid)
-    soil = [o for o in scene.objects if o.type == "MESH" and o.material_slots and o.material_slots[0].material.name.startswith("ground")]
-    soil.sort(key=lambda o: o.name != "meseta")
-    points = [tuple(np.add(i["at"], i.get("probe") or (0, 0, height_of(i)))) for i in crowd.items]
+    if solid:
+        unwrap(solid)
+    soil = [o for o in scene.objects if role(o) == "ground"]
+    points = [tuple(np.add(i["at"], i.get("probe") or (0, 0, height_of(i, models)))) for i in crowd.items]
     starts = {}
     for name, path in crowd.paths.items():
         starts[name] = len(points)
-        points += [(x, y, z + 2.2) for x, y, z in path]
-    probe, n = probes(points)
-    for o in moving + soil[1:] + [o for o in scene.objects if o.name in ("agua", "canto-agua", "corte")]:
+        points += [(x, y, z + crowd.above[name]) for x, y, z in path]
+    probe, n = probes(points) if points else (None, 0)
+    for o in moving + [o for o in scene.objects if role(o) in ("edge", "water", "water-edge")]:
         o.hide_render = True
     result = {}
     for tag in "ab":
@@ -180,53 +205,100 @@ def lights(crowd, still, moving, supposed, out, version, sizes, samples):
             for o in scene.objects:
                 if o.get("piece") in supposed:
                     o.hide_render = True
-        probe.hide_render = True
-        shown = [o for o in solid if tag == "a" or o.get("piece") not in supposed]
-        # Las franjas que tapan la unión con la cantera usan la luz del suelo de al lado.
-        g = bake(soil[:1], (sizes[0],) * 2, f"suelo-{tag}", "Tile", 3)
-        w = bake(shown, (sizes[1],) * 2, f"obras-{tag}", "Light", 4) if shown else None
-        probe.hide_render = False
-        q = bake([probe], (n, n), f"copias-{tag}", "Tile", 0)
-        np.save(out / f"light-{version}-ground-{tag}.npy", pixels(g))
-        if w:
-            np.save(out / f"light-{version}-works-{tag}.npy", pixels(w))
-        # La primera fila de la imagen es la de arriba, y las sondas se contaron desde abajo.
-        result[tag] = brighten(pixels(q)[::-1].reshape(-1, 3)[:len(points)], np.array(points))
+        if probe:
+            probe.hide_render = True
+        g, w = ([o for o in some if tag == "a" or o.get("piece") not in supposed] for some in (soil, solid))
+        for o in g or soil:  # si todo el suelo es supuesto, se alumbra igual: es donde se apoya lo demás
+            o.hide_render = False
+        for part, some, size, layer, margin in (("ground", g or soil, sizes[0], "Tile", 3), ("works", w, sizes[1], "Light", 4)):
+            path = out / f"light-{version}-{part}-{tag}.npy"
+            path.unlink(missing_ok=True)
+            if some:
+                np.save(path, pixels(bake(some, (size,) * 2, f"{part}-{tag}", layer, margin)))
+        if probe:
+            probe.hide_render = False
+            q = bake([probe], (n, n), f"copias-{tag}", "Tile", 0)
+            # La primera fila de la imagen es la de arriba, y las sondas se contaron desde abajo.
+            result[tag] = brighten(pixels(q)[::-1].reshape(-1, 3)[:len(points)], np.array(points))
+        else:
+            result[tag] = np.zeros((0, 3))
     for o in scene.objects:
         o.hide_render = False
-    bpy.data.objects.remove(probe)
+    if probe:
+        bpy.data.objects.remove(probe)
     return result, starts
+
+
+def whole(x):
+    return int(x) if float(x).is_integer() else float(x)
+
+
+def about(crowd, version):
+    """Lo que la página necesita saber de esta versión, además de las copias."""
+    used = {str(q["kind"]) for q in crowd.items + crowd.movers}
+    stones = {o.material_slots[0].material.name for o in structures()}
+    ring = lambda points: [[round(x - P.CENTER[0], 1), round(y - P.CENTER[1], 1)] for x, y in points]  # noqa: E731
+    zones = {name: [ring(r) for r in rings] for name, rings in place.zones(version).items()}
+    data = {
+        # Medida del disco, en metros: lado de las imágenes del suelo, medio lado de las alturas y radio.
+        "stage": {"side": whole(2 * P.HALF), "half": whole(P.HALF), "radius": whole(P.RADIUS)},
+        "mood": light.mood(),
+        "motions": {name: how for name, how in life.MOTIONS.items() if any(k == name or k.startswith(f"{name}-") for k in used)},
+        "stones": sorted(stones & set(TILES)),
+        "spots": crowd.spots,
+        # Partes del agua que son otra pieza: al tocarlas se lee esa y no la del agua.
+        "zones": {name: rings if len(rings) > 1 else rings[0] for name, rings in zones.items()},
+    }
+    if getattr(P, "GRAIN", None):
+        data["stage"]["grain"] = P.GRAIN
+    if getattr(P, "GREEN", None):
+        data["green"] = P.GREEN
+    return data
 
 
 def write(crowd, light, starts, models, out, version):
     """Modelos en glTF y, aparte, la lista de copias y recorridos."""
     scene = bpy.context.scene
-    keep = [o for o in scene.objects if o.get("solid") or o.name in ("meseta", "corte", "agua", "canto-agua")]
+    keep = [o for o in scene.objects if o.get("solid") or role(o) in ("ground", "edge", "water", "water-edge")]
     bpy.ops.object.select_all(action="DESELECT")
     for o in keep:
         o.select_set(True)
-    for kind, ob in models.items():
+    for ob in models.values():
         scene.collection.objects.link(ob)
-        ob["model"] = kind
         ob.select_set(True)
     bpy.context.view_layer.objects.active = keep[0]
     bpy.ops.export_scene.gltf(filepath=str(out / f"{version}-raw.glb"), export_format="GLB", use_selection=True, export_extras=True,
                               export_image_format="NONE", export_vertex_color="ACTIVE", export_all_vertex_colors=False,
                               export_normals=True, export_apply=False, export_animations=False, export_yup=True)
-    n = len(crowd.items)
+    save(crowd, version, out, lambda k: (light["a"][k], light["b"][k]), lambda name, k: (light["a"][starts[name] + k], light["b"][starts[name] + k]))
+
+
+def save(crowd, version, out, item_light, path_light):
+    """Escribe el `raw.json`. Las dos funciones dan la luz de cada copia y de cada punto de un recorrido."""
     r = lambda a, k=3: [round(float(x), k) for x in a]  # noqa: E731
-    data = {
-        "items": [{"kind": str(i["kind"]), "piece": i["piece"], "at": r((i["at"][0] - P.CENTER[0], i["at"][1] - P.CENTER[1], i["at"][2])),
-                   "turn": round(float(i["turn"]) % 360, 1), "scale": r([i["scale"]] * 3 if np.isscalar(i["scale"]) else i["scale"]),
-                   "tint": round(float(i["tint"]), 2), "a": r(light["a"][k]), "b": r(light["b"][k])} for k, i in enumerate(crowd.items)],
-        "paths": {name: {"points": [r((x - P.CENTER[0], y - P.CENTER[1], z), 2) for x, y, z in p],
-                         "a": [r(c) for c in light["a"][starts[name]:starts[name] + len(p)]],
-                         "b": [r(c) for c in light["b"][starts[name]:starts[name] + len(p)]]} for name, p in crowd.paths.items()},
-        "movers": [{**{k: (str(v) if k == "kind" else v) for k, v in m.items() if k in ("kind", "path", "piece")},
-                    **{k: round(float(m[k]), 3) for k in ("start", "side", "speed", "phase", "tint")}} for m in crowd.movers],
-        "spots": getattr(crowd, "spots", {}),
-        # Partes del agua que son un dibujo supuesto: al tocarlas se lee «canal» y no «agua».
-        "zones": {name: [r((x - P.CENTER[0], y - P.CENTER[1]), 1) for x, y in ring] for name, ring in (("canal", P.CANAL), ("marina", P.MARINA))},
-    }
-    assert len(data["items"]) == n
+    items, paths = [], {}
+    for k, i in enumerate(crowd.items):
+        a, b = item_light(k)
+        items.append({"kind": str(i["kind"]), "piece": i["piece"], "at": r((i["at"][0] - P.CENTER[0], i["at"][1] - P.CENTER[1], i["at"][2])),
+                      "turn": round(float(i["turn"]) % 360, 1), "scale": r([i["scale"]] * 3 if np.isscalar(i["scale"]) else i["scale"]),
+                      "tint": round(float(i["tint"]), 2), "a": r(a), "b": r(b)})
+    for name, p in crowd.paths.items():
+        both = [path_light(name, k) for k in range(len(p))]
+        paths[name] = {"points": [r((x - P.CENTER[0], y - P.CENTER[1], z), 2) for x, y, z in p], "a": [r(a) for a, _ in both], "b": [r(b) for _, b in both]}
+    movers = [{**{k: (str(v) if k == "kind" else v) for k, v in m.items() if k in ("kind", "path", "piece")},
+               **{k: round(float(m[k]), 3) for k in ("start", "side", "speed", "phase", "tint")}} for m in crowd.movers]
+    data = {"items": items, "paths": paths, "movers": movers, **about(crowd, version)}
     (out / f"{version}-raw.json").write_text(json.dumps(data))
+
+
+def refresh(crowd, version, source, out):
+    """Reescribe el `raw.json` sin calcular la luz otra vez: vale si no cambió ninguna copia ni recorrido."""
+    old = json.loads((source / f"{version}-raw.json").read_text())
+    items, paths = old["items"], old["paths"]
+    same = len(items) == len(crowd.items) and list(paths) == list(crowd.paths) and all(len(paths[n]["points"]) == len(p) for n, p in crowd.paths.items())
+    for was, now in zip(items, crowd.items if same else ()):
+        spot = (now["at"][0] - P.CENTER[0], now["at"][1] - P.CENTER[1], now["at"][2])
+        same &= was["kind"] == str(now["kind"]) and np.abs(np.subtract(was["at"], spot)).max() < 0.01
+    if not same:
+        raise SystemExit("Las copias o los recorridos ya no son los mismos: hay que calcular la luz con --bake")
+    save(crowd, version, out, lambda k: (items[k]["a"], items[k]["b"]), lambda name, k: (paths[name]["a"][k], paths[name]["b"][k]))

@@ -1,94 +1,18 @@
-"""Lo que da vida a la maqueta: barcos, gente, animales y plantas.
+"""Lo que solo hay en Giza: trineos, barcos de carga, bloques y lo que inventa el relato.
 
-Cada modelo se hace una sola vez, con la base en el origen y mirando hacia +X, y después se
-repite muchas veces. Los colores van en las caras: a esta distancia no hace falta imagen.
+La gente, los animales y las plantas son los de `comun/life.py`. Aquí se dan de alta los demás.
 """
 
-from math import cos, pi, radians, sin
+from math import cos, pi, sin
 
 import numpy as np
 
-from shapes import Part, glowing, srgb
+from comun import life
+from comun.life import DARK_WOOD, REED, ROPE, WOOD, hull, person, vec
+from comun.shapes import Part, glowing, srgb
 
-SKIN = [srgb(150, 98, 66), srgb(128, 82, 54), srgb(166, 112, 78)]
-LINEN = srgb(232, 224, 204)
-HAIR = srgb(34, 27, 24)
-WOOD = srgb(150, 112, 72)
-DARK_WOOD = srgb(104, 76, 50)
-REED = srgb(186, 160, 104)
-ROPE = srgb(170, 146, 104)
 TURA = srgb(236, 228, 210)
 LOCAL = srgb(204, 180, 140)
-
-
-def vec(*a):
-    return np.array(a, float)
-
-
-def limb(part, a, b, r0, r1, color, sides=4):
-    part.tube([a, b], [r0, r1], sides, color, caps=False)
-
-
-# --- Gente ------------------------------------------------------------------------------------
-def person(pose="stand", dress="kilt", seed=0):
-    """Figura de 1,7 m. `pose` decide piernas y brazos; `dress`, la ropa."""
-    p, skin = Part(), SKIN[seed % len(SKIN)]
-    lean = {"pull": 34, "push": 26, "carry": 3, "work": 24}.get(pose, 2)
-    step = {"walk": 0.30, "pull": 0.42, "push": 0.36, "carry": 0.24}.get(pose, 0.07)
-    low = pose in ("sit", "work")
-    hip = vec(0, 0, 0.52 if low else 0.90)
-    up = vec(sin(radians(lean)), 0, cos(radians(lean)))
-    chest, neck = hip + up * 0.42, hip + up * 0.56
-    head = hip + up * 0.74 + vec(0.03, 0, 0)
-    for side in (-1, 1):
-        foot = vec(side * step - (0.12 if pose == "pull" else 0), side * 0.10, 0.03)
-        if low:
-            knee = vec(0.34, side * 0.17, 0.50)
-            limb(p, hip + vec(0, side * 0.09, 0), knee, 0.085, 0.065, skin)
-            limb(p, knee, vec(0.22, side * 0.17, 0.03), 0.062, 0.045, skin)
-        else:
-            limb(p, hip + vec(0, side * 0.08, -0.05), foot, 0.085, 0.05, skin)
-    # Ropa y torso.
-    ring = lambda c, a, b, n=6: [c + vec(a * cos(t), b * sin(t), 0) for t in np.arange(n) / n * 2 * pi]  # noqa: E731
-    if dress == "kilt":
-        hem = 0.30 if low else 0.50
-        p.sheet([ring(vec(0.10 if low else 0, 0, hem), 0.21 + step * 0.35, 0.18), ring(hip + up * 0.12, 0.135, 0.165)], LINEN, closed=True)
-        p.sheet([ring(hip + up * 0.10, 0.12, 0.155), ring(chest, 0.125, 0.20), ring(neck, 0.05, 0.075)], skin, closed=True)
-    else:
-        cloth = LINEN if dress == "gown" else srgb(240, 241, 242)
-        p.sheet([ring(vec(0, 0, 0.12), 0.20, 0.19), ring(hip, 0.15, 0.17), ring(chest, 0.13, 0.20), ring(neck, 0.05, 0.07)], cloth, closed=True)
-    # Brazos.
-    for side in (-1, 1):
-        shoulder = chest + up * 0.08 + vec(0, side * 0.19, 0)
-        if pose in ("pull", "push"):
-            elbow, hand = shoulder + vec(0.18, side * 0.02, -0.16), shoulder + vec(0.40, -side * 0.12, -0.06)
-        elif pose == "carry":
-            elbow, hand = shoulder + vec(0.12, side * 0.16, 0.14), shoulder + vec(0.04, side * 0.02, 0.40)
-        elif pose == "work":
-            elbow, hand = shoulder + vec(0.20, side * 0.05, -0.18), shoulder + vec(0.44, -side * 0.04, -0.22 + 0.28 * (side > 0))
-        elif pose == "sit":
-            elbow, hand = shoulder + vec(0.16, side * 0.05, -0.20), shoulder + vec(0.42, side * 0.02, -0.14)
-        else:
-            swing = side * step * 0.8
-            elbow, hand = shoulder + vec(-swing * 0.5, side * 0.05, -0.27), shoulder + vec(-swing + 0.05, side * 0.06, -0.50)
-        sleeve = skin if dress == "kilt" else (LINEN if dress == "gown" else srgb(240, 241, 242))
-        limb(p, shoulder, elbow, 0.05, 0.042, sleeve)
-        limb(p, elbow, hand, 0.04, 0.032, skin)
-    p.blob(head, (0.105, 0.09, 0.135), 0, 1, skin, 3, 5)
-    p.blob(head + vec(-0.025, 0, 0.035), (0.118, 0.112, 0.125 if dress != "gown" else 0.19), 0, 2, HAIR, 3, 5)
-    if pose == "carry":
-        t = head + vec(0, 0, 0.16)
-        if seed % 2:
-            p.lathe([(0.14, 0), (0.24, 0.14), (0.25, 0.26)], t, 6, REED)
-        else:
-            p.lathe([(0.07, 0), (0.17, 0.18), (0.13, 0.38), (0.06, 0.44)], t, 6, srgb(168, 104, 70))
-    if pose == "staff":
-        limb(p, vec(0.32, -0.3, 0), vec(0.30, -0.3, 1.75), 0.018, 0.018, DARK_WOOD, 3)
-    if pose == "fork":
-        prongs(p, (0.34, -0.3, 0), 1.35, 2.75, 0.20, 0.032)
-    return p
-
-
 COPPER = srgb(206, 118, 62)
 BRONZE = srgb(178, 128, 66)
 
@@ -125,29 +49,6 @@ def rope(length):
 
 
 # --- Barcos -----------------------------------------------------------------------------------
-def hull(length, beam, rise, deck, sections=15, across=9, tone=WOOD):
-    """Casco de río: fondo redondeado y proa y popa levantadas."""
-    p = Part()
-    g, rim = [], []
-    for s in np.linspace(-1, 1, sections):
-        a = abs(s)
-        half = beam / 2 * max(1 - a**2.7, 0.0) ** 0.72 + 0.10
-        gun = deck + rise * a**2.8
-        keel = -1.05 + (deck + rise + 1.05 - 0.55) * a**2.9
-        x = s * length / 2 * (1 + 0.03 * a**6)
-        t = np.linspace(-pi / 2, pi / 2, across)
-        g.append(np.c_[np.full(across, x), half * np.sign(np.sin(t)) * np.abs(np.sin(t)) ** 0.75, gun - (gun - keel) * np.cos(t) ** 0.8])
-        rim.append((x, half, gun))
-    depth = np.abs(np.linspace(-1, 1, across - 1))  # el fondo, más oscuro que la borda
-    tones = [[tuple(np.array(tone) * k) for k in 0.58 + 0.40 * depth**0.8] for _ in range(sections)]
-    p.sheet(g, tones)
-    top = [[(x, -h * 0.94, z - 0.32), (x, -h * 0.45, z - 0.28), (x, h * 0.45, z - 0.28), (x, h * 0.94, z - 0.32)] for x, h, z in rim]
-    p.sheet(top, tuple(np.array(tone) * 1.18), flip=True)
-    for side in (-1, 1):
-        p.tube([(x, side * h, z + 0.05) for x, h, z in rim], 0.12, 4, tuple(np.array(tone) * 0.8), caps=False)
-    return p, rim
-
-
 def cargo_boat(kind="moored"):
     """Barco de carga de unos 27 m. Lleva bloques, camarote de caña y remos de timón."""
     rng = np.random.default_rng(len(kind))
@@ -204,140 +105,10 @@ def cargo_boat(kind="moored"):
     return p
 
 
-def skiff():
-    """Esquife de papiro con un pescador."""
-    p, rim = hull(6.4, 1.35, 0.95, 0.30, 9, 7, srgb(158, 146, 88))
-    for x in (-1.9, -0.9, 0.2, 1.3, 2.1):
-        z = np.interp(x, [q[0] for q in rim], [q[2] for q in rim])
-        h = np.interp(x, [q[0] for q in rim], [q[1] for q in rim])
-        p.tube([(x, -h, z + 0.05), (x, 0, -0.75), (x, h, z + 0.05)], 0.05, 3, srgb(120, 104, 62), caps=False)
-    p.join(person("stand", "kilt", 1), (-1.2, 0, 0.0))
-    p.tube([(-0.7, 0.35, 2.7), (-2.3, 0.75, -1.2)], 0.03, 3, DARK_WOOD, caps=False)
-    return p
-
-
-# --- Animales ---------------------------------------------------------------------------------
-def beast(length, height, bulk, tone, belly=None, neck=(0.42, 0.34), head=0.42, horns=0.0, ears=0.0, load=False, tail=0.5, seed=0):
-    """Cuadrúpedo: sirve de burro, vaca, oveja o cabra según las medidas."""
-    p = Part()
-    l, h, b = length, height, bulk
-    leg = h * 0.52
-    mid = leg + b * 0.48
-    belly = belly or tone
-    rings = []
-    for x, rx, rz, dz in ((-0.5, 0.18, 0.22, 0.04), (-0.42, 0.40, 0.46, 0.02), (0.0, 0.46, 0.50, -0.03), (0.34, 0.42, 0.50, 0.0), (0.48, 0.20, 0.28, 0.06)):
-        rings.append([(x * l, rx * b * cos(t), mid + dz * b + rz * b * sin(t)) for t in np.arange(6) / 6 * 2 * pi + 0.5])
-    p.sheet(rings, tone, closed=True)
-    p.add(rings[0], [tuple(range(6))], tone)
-    p.add(rings[-1], [tuple(reversed(range(6)))], tone)
-    for x in (-0.38, 0.34):
-        for side in (-1, 1):
-            limb(p, vec(x * l, side * b * 0.26, leg + b * 0.1), vec(x * l + 0.03, side * b * 0.25, 0), b * 0.13, b * 0.07, belly, 3)
-    a = vec(0.40 * l, 0, mid + b * 0.22)
-    c = a + vec(neck[0] * h * 0.62, 0, neck[1] * h)
-    limb(p, a, c, b * 0.24, b * 0.15, tone, 5)
-    n = c + vec(head * h * 0.62, 0, -head * h * 0.30)
-    limb(p, c + vec(-0.05, 0, 0.03), n, b * 0.19, b * 0.10, tone, 5)
-    p.add([n + vec(0, y, z) for y, z in ((-0.07, -0.05), (0.07, -0.05), (0, 0.09))], [(0, 1, 2)], srgb(60, 48, 42))
-    for side in (-1, 1):
-        if horns:
-            p.tube([c + vec(0, side * 0.07, 0.10), c + vec(0.02, side * horns * 0.7, 0.10 + horns * 0.5), c + vec(0.05, side * horns * 0.55, 0.12 + horns * 1.1)], [0.035, 0.026, 0.008], 3, srgb(214, 204, 180), caps=False)
-        if ears:
-            p.add([c + vec(-0.03, side * 0.05, 0.08), c + vec(0.05, side * 0.07, 0.08), c + vec(-0.05, side * (0.10 + ears * 0.2), 0.08 + ears)], [(0, 1, 2), (2, 1, 0)], tone)
-    limb(p, vec(-0.5 * l, 0, mid + b * 0.25), vec(-0.54 * l, 0, mid + b * 0.25 - tail * h), 0.03, 0.045, tone, 3)
-    if load:
-        for side in (-1, 1):
-            p.blob((-0.04 * l, side * b * 0.62, mid + b * 0.12), (l * 0.24, b * 0.26, b * 0.40), 0.05, 3, REED, 4, 6)
-        p.box((-0.04 * l, 0, mid + b * 0.46), (l * 0.42, b * 0.95, 0.06), 0, 0.9, srgb(150, 60, 44))
-    return p
-
-
-# --- Plantas ----------------------------------------------------------------------------------
-def palm(seed=0, height=10.5):
-    """Palmera datilera: tronco algo curvo y hojas plumosas que caen."""
-    rng = np.random.default_rng(seed)
-    p = Part()
-    bend = rng.uniform(0.3, 1.3)
-    t = np.linspace(0, 1, 5)
-    trunk = np.c_[bend * t**2, 0.3 * np.sin(t * 2), height * t]
-    p.tube(trunk, [0.34, 0.25, 0.23, 0.22, 0.27], 4, srgb(124, 98, 70), caps=False)
-    top = trunk[-1]
-    n = 13
-    for k in range(n):
-        a = 2 * pi * k / n * 2.4 + rng.normal(0, 0.12)
-        lift = rng.uniform(0.15, 1.0) if k < 9 else rng.uniform(-0.45, 0.05)
-        size = rng.uniform(3.6, 4.7) * (1 if k < 9 else 0.86)
-        d, side = vec(cos(a), sin(a), 0), vec(-sin(a), cos(a), 0)
-        rib = [top + d * size * s * (1 - 0.10 * s) + vec(0, 0, size * (lift * s - (0.62 + 0.30 * lift) * s * s)) for s in np.linspace(0, 1, 5)]
-        tone = np.array(srgb(96, 116, 58)) * rng.uniform(0.75, 1.2) if k < 9 else np.array(srgb(142, 126, 74)) * rng.uniform(0.8, 1.1)
-        wide = np.array([0.12, 0.92, 1.0, 0.78, 0.05]) * size * 0.18
-        for s in range(4):
-            q0, q1 = rib[s], rib[s + 1]
-            for z in (-1, 1):
-                # Dos dientes por tramo: de lejos se leen como hojas sueltas.
-                o0 = q0 + side * z * wide[s] + (q1 - q0) * 0.45 + vec(0, 0, -wide[s] * 0.5)
-                o1 = q1 + side * z * wide[s + 1] * 0.8 + (q1 - q0) * 0.25 + vec(0, 0, -wide[s + 1] * 0.5)
-                f = (0, 1, 2, 3) if z < 0 else (3, 2, 1, 0)
-                p.add([q0, q1, o1, o0], [f], tuple(tone * (0.88 + 0.07 * s) * (1.06 if z > 0 else 0.94)))
-    for k in range(2):
-        a = 2.6 * k + 0.4
-        p.blob(top + vec(0.55 * cos(a), 0.55 * sin(a), -0.75), (0.28, 0.28, 0.55), 0.1, k, srgb(168, 96, 46), 2, 5)
-    return p
-
-
-def tree(seed=0, size=1.0, tone=(94, 112, 58)):
-    """Sauce o sicómoro: tronco corto y copa en varios bultos."""
-    rng = np.random.default_rng(seed)
-    p = Part()
-    h = 2.6 * size
-    p.tube([(0, 0, 0), (0.15, 0.1, h * 0.6), (0.1, -0.1, h * 1.2)], [0.34 * size, 0.24 * size, 0.18 * size], 5, srgb(112, 90, 66), caps=False)
-    for k in range(5):
-        a = 2 * pi * k / 5 + rng.normal(0, 0.3)
-        r = (1.7 if k else 0.2) * size
-        c = np.array(srgb(*tone)) * rng.uniform(0.75, 1.2)
-        p.blob((r * cos(a), r * sin(a), h + (1.2 if k else 2.3) * size + rng.normal(0, 0.25)), np.array([2.0, 2.0, 1.5]) * size * rng.uniform(0.8, 1.1), 0.2, seed * 7 + k, tuple(c), 4, 7)
-    return p
-
-
-def papyrus(seed=0):
-    """Mata de papiro de unos tres metros, con sus penachos."""
-    rng = np.random.default_rng(seed)
-    p = Part()
-    for _ in range(9):
-        a, r = rng.uniform(0, 2 * pi), rng.uniform(0.05, 0.75)
-        base = vec(r * cos(a), r * sin(a), -0.6)
-        tip = base * vec(1.9, 1.9, 0) + vec(rng.normal(0, 0.2), rng.normal(0, 0.2), rng.uniform(2.0, 3.3))
-        green = np.array(srgb(104, 124, 58)) * rng.uniform(0.8, 1.2)
-        side = vec(-sin(a), cos(a), 0) * 0.05
-        p.add([base - side, base + side, tip + side * 0.6, tip - side * 0.6], [(0, 1, 2, 3)], tuple(green))
-        s = rng.uniform(0.40, 0.60)
-        ring = [tip + vec(s * cos(t + a), s * sin(t + a), 0.16) for t in np.arange(5) / 5 * 2 * pi]
-        p.add([tip + vec(0, 0, -0.10), *ring], [(0, 1 + k, 1 + (k + 1) % 5) for k in range(5)], tuple(np.array(srgb(152, 160, 86)) * rng.uniform(0.85, 1.15)))
-    return p
-
-
 # --- Cosas de la obra -------------------------------------------------------------------------
 def block(tone=TURA, seed=0):
     p = Part()
     p.box((0, 0, 0), (1.45, 1.15, 0.95), 0, 0.985, tone, bottom=False)
-    return p
-
-
-def awning(seed=0):
-    """Toldo de lino sobre cuatro palos."""
-    p = Part()
-    for x, y in ((-2, -1.5), (2, -1.5), (2, 1.5), (-2, 1.5)):
-        limb(p, vec(x, y, 0), vec(x * 0.98, y * 0.98, 2.3), 0.06, 0.05, DARK_WOOD, 4)
-    g = [[(x * 2.2, y * 1.7, 2.3 - 0.28 * (1 - x * x) - 0.18 * (1 - y * y)) for x in np.linspace(-1, 1, 4)] for y in np.linspace(-1, 1, 4)]
-    p.sheet(g, srgb(222, 208, 178))
-    p.sheet(np.array(g) - [0, 0, 0.03], srgb(180, 164, 134), flip=True)
-    return p
-
-
-def jars():
-    p = Part()
-    for x, y, s in ((0, 0, 1.0), (0.55, 0.15, 0.85), (0.2, 0.6, 0.95), (-0.45, 0.4, 0.8)):
-        p.lathe([(0.10 * s, 0), (0.24 * s, 0.28 * s), (0.20 * s, 0.58 * s), (0.09 * s, 0.72 * s)], (x, y, 0), 6, srgb(172, 110, 76))
     return p
 
 
@@ -356,7 +127,6 @@ def sleeper():
     return p
 
 
-# --- Alterwelt: nada de esto está comprobado ---------------------------------------------------
 def big_fork():
     """Horquilla de pie, de siete metros, sobre una base de basalto."""
     p = Part()
@@ -365,6 +135,7 @@ def big_fork():
     return p
 
 
+# --- Alterwelt --------------------------------------------------------------------------------
 def big_block():
     """Bloque de unas cien toneladas, con las aristas matadas."""
     p = Part()
@@ -507,52 +278,38 @@ def sphinx():
     return sculpt.sphinx()
 
 
-MODELS = {
-    "man-stand": lambda: person("stand", "kilt", 0),
-    "man-walk": lambda: person("walk", "kilt", 1),
-    "man-pull": lambda: person("pull", "kilt", 2),
-    "man-push": lambda: person("push", "kilt", 0),
-    "man-carry": lambda: person("carry", "kilt", 1),
-    "man-carry-jar": lambda: person("carry", "kilt", 2),
-    "man-work": lambda: person("work", "kilt", 0),
-    "man-staff": lambda: person("staff", "kilt", 1),
-    "woman": lambda: person("walk", "gown", 0),
-    "woman-carry": lambda: person("carry", "gown", 2),
-    "sledge": lambda: sledge(True),
-    "sledge-empty": lambda: sledge(False),
-    "rope": lambda: rope(12.0),
-    "boat-moored": lambda: cargo_boat("moored"),
-    "boat-sail": lambda: cargo_boat("sail"),
-    "boat-rowed": lambda: cargo_boat("rowed"),
-    "skiff": skiff,
-    "donkey": lambda: beast(1.35, 1.25, 0.52, srgb(138, 124, 108), srgb(196, 184, 166), (0.40, 0.36), 0.46, ears=0.24, load=True),
-    "cow": lambda: beast(2.1, 1.45, 0.78, srgb(134, 82, 52), None, (0.40, 0.18), 0.42, horns=0.44),
-    "cow-pied": lambda: beast(2.1, 1.45, 0.78, srgb(208, 194, 172), srgb(96, 62, 44), (0.40, 0.18), 0.42, horns=0.44),
-    "sheep": lambda: beast(1.05, 0.80, 0.50, srgb(204, 190, 162), srgb(120, 96, 74), (0.36, 0.22), 0.40, horns=0.16),
-    "goat": lambda: beast(1.0, 0.82, 0.40, srgb(96, 72, 54), None, (0.36, 0.34), 0.38, horns=0.20),
-    "palm-a": lambda: palm(1, 11.0),
-    "palm-b": lambda: palm(2, 8.6),
-    "palm-c": lambda: palm(5, 13.0),
-    "tree-a": lambda: tree(1, 1.0),
-    "tree-b": lambda: tree(2, 0.8, (112, 122, 70)),
-    "papyrus": lambda: papyrus(1),
-    "papyrus-b": lambda: papyrus(4),
-    "block-white": lambda: block(TURA),
-    "block-local": lambda: block(LOCAL),
-    "awning": awning,
-    "jars": jars,
-    "timber": lever,
-    "sleeper": sleeper,
-    "robe-stand": lambda: person("stand", "robe", 0),
-    "robe-walk": lambda: person("walk", "robe", 1),
-    "robe-fork": lambda: person("fork", "robe", 2),
-    "robe-sit": lambda: person("sit", "robe", 1),
-    "fork": big_fork,
-    "slab": big_block,
-    "obelisk": obelisk,
-    "lamp": lamp,
-    "ship": great_ship,
-    "airship": lambda: airship("block"),
-    "airship-tip": lambda: airship("tip"),
-    "sphinx": sphinx,
-}
+def fork_bearer():
+    """Quien maneja los bloques: bata blanca y una horquilla de pie."""
+    p = person("stand", "robe", 2)
+    prongs(p, (0.34, -0.3, 0), 1.35, 2.75, 0.20, 0.032)
+    return p
+
+
+for name, build, probe in (
+    ("sledge", lambda: sledge(True), None),
+    ("sledge-empty", lambda: sledge(False), None),
+    ("rope", lambda: rope(12.0), None),
+    ("boat-moored", lambda: cargo_boat("moored"), None),
+    ("boat-sail", lambda: cargo_boat("sail"), None),
+    ("boat-rowed", lambda: cargo_boat("rowed"), None),
+    ("block-white", lambda: block(TURA), 1.4),
+    ("block-local", lambda: block(LOCAL), 1.4),
+    ("timber", lever, 0.7),
+    ("sleeper", sleeper, 0.4),
+    ("robe-stand", lambda: person("stand", "robe", 0), None),
+    ("robe-walk", lambda: person("walk", "robe", 1), None),
+    ("robe-fork", fork_bearer, None),
+    ("fork", big_fork, 7.8),
+    ("slab", big_block, 3.5),
+    ("obelisk", obelisk, None),
+    ("lamp", lamp, None),
+    ("ship", great_ship, None),
+    ("airship", lambda: airship("block"), None),
+    ("airship-tip", lambda: airship("tip"), None),
+    ("sphinx", sphinx, None),
+):
+    life.add(name, build, probe)
+
+# Los bloques solo flotan mientras vuelan; los posados se quedan quietos.
+life.MOTIONS.update(palm={"SWAY": "0.0016"}, tree={"SWAY": "0.004"}, papyrus={"SWAY": "0.004"},
+                    airship={"HOVER": "1.6", "PACE": "0.32"}, slab={"MOVING": "", "HOVER": "0.55", "PACE": "0.9"})

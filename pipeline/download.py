@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Baja a data/raw/ los datos científicos que necesita el globo.
+"""Baja a data/raw/ los datos científicos que necesita el globo y los materiales de las maquetas.
 
-    python -I pipeline/download.py                 # todo (unos 650 MB)
+    python -I pipeline/download.py                 # todo lo de sources.json (unos 650 MB)
     python -I pipeline/download.py etopo           # una sola fuente
     python -I pipeline/download.py paleomist:0     # un solo archivo de una fuente
+    python -I pipeline/download.py santorini       # todo lo de blender/santorini/fuentes.json
+
+Las fuentes de una maqueta también se pueden pedir de una en una, por su nombre. A sus archivos no hace
+falta ponerles tamaño ni md5: se anotan solos la primera vez que se bajan.
 
 PaleoMIST se publica como un zip de 3,7 GB del que aquí se usan dos archivos. En vez
 de bajarlo entero, se lee su índice y se pide solo el trozo de cada archivo.
@@ -22,6 +26,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RAW = HERE.parent / "data" / "raw"
+BLENDER = HERE.parent / "blender"
 TRIES = 8
 
 
@@ -96,38 +101,68 @@ def fetch_file(item: dict, partial: Path, target: Path) -> None:
 
     if resumable and partial.stat().st_size != item["bytes"]:
         raise SystemExit(f"{target.name}: el tamaño no coincide; borra {partial} y repite")
-    if "md5" in item:
-        digest = hashlib.md5()
-        with partial.open("rb") as handle:
-            for block in iter(lambda: handle.read(1 << 20), b""):
-                digest.update(block)
-        if digest.hexdigest() != item["md5"]:
-            raise SystemExit(f"{target.name}: la suma md5 no coincide; borra {partial} y repite")
+    if "md5" in item and md5_of(partial) != item["md5"]:
+        raise SystemExit(f"{target.name}: la suma md5 no coincide; borra {partial} y repite")
     partial.rename(target)
 
 
-def fetch(item: dict) -> None:
+def md5_of(path: Path) -> str:
+    digest = hashlib.md5()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def fetch(item: dict, quiet: bool = False) -> None:
     target = RAW / item["to"]
     if target.exists():
-        print(f"ya estaba: {item['to']}", flush=True)
+        if not quiet:
+            print(f"ya estaba: {item['to']}", flush=True)
         return
     target.parent.mkdir(parents=True, exist_ok=True)
     partial = target.with_name(target.name + ".part")
     (fetch_member if "member" in item else fetch_file)(item, partial, target)
-    print(f"listo: {item['to']} ({target.stat().st_size / 1e6:.0f} MB)", flush=True)
+    if not quiet:
+        print(f"listo: {item['to']} ({target.stat().st_size / 1e6:.0f} MB)", flush=True)
+
+
+def sign(path: Path) -> None:
+    """Anota el tamaño y la suma md5 de los archivos ya bajados de una maqueta que aún no los tienen."""
+    book, changed = json.loads(path.read_text(encoding="utf-8")), False
+    for item in (item for source in book.values() for item in source["files"]):
+        target = RAW / item["to"]
+        if "md5" not in item and "member" not in item and target.exists():
+            item.update(bytes=target.stat().st_size, md5=md5_of(target))
+            changed = True
+    if changed:
+        path.write_text(json.dumps(book, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def main() -> None:
-    sources = json.loads((HERE / "sources.json").read_text(encoding="utf-8"))
+    general = json.loads((HERE / "sources.json").read_text(encoding="utf-8"))
+    books = {path.parent.name: path for path in sorted(BLENDER.glob("*/fuentes.json"))}
+    places = {place: json.loads(path.read_text(encoding="utf-8")) for place, path in books.items()}
+    sources = dict(general)
+    for place, book in places.items():
+        for name in book:
+            if name in sources:
+                raise SystemExit(f"Hay dos fuentes que se llaman {name}; la de blender/{place}/fuentes.json necesita otro nombre")
+        sources |= book
     queue = []
-    for wanted in sys.argv[1:] or list(sources):
+    for wanted in sys.argv[1:] or list(general):
         name, _, index = wanted.partition(":")
+        if name in places and name not in sources:
+            queue += [item for source in places[name].values() for item in source["files"]]
+            continue
         if name not in sources:
-            raise SystemExit(f"No conozco {name}. Opciones: {', '.join(sources)}")
+            raise SystemExit(f"No conozco {name}. Opciones: {', '.join([*sources, *places])}")
         files = sources[name]["files"]
         queue += [files[int(index)]] if index else files
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(fetch, queue))
+    for path in books.values():
+        sign(path)
 
 
 if __name__ == "__main__":

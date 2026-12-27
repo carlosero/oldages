@@ -3,7 +3,7 @@
 import numpy as np
 import openvdb
 
-from shapes import Part, srgb
+from comun.shapes import Part, srgb
 
 STONE = srgb(206, 180, 138)
 OCHRE = srgb(172, 100, 68)

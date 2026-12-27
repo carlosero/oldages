@@ -9,8 +9,9 @@ from math import cos, radians, sin
 import numpy as np
 
 import plan as P
-from shapes import Part, glowing, srgb, to_object
-from works import shade, slope_faces
+from comun.light import bulb
+from comun.shapes import Part, glowing, shade, srgb, to_object
+from works import slope_faces
 
 BASALT = srgb(128, 130, 142)
 COPPER = srgb(206, 124, 70)
@@ -140,3 +141,40 @@ def city(relief):
         lamps.append((x, y, float(relief.height(x, y))))
     to_object(part, "ciudad-basalto", "casing", "casas")
     return lamps
+
+
+# --- Luces de la noche ----------------------------------------------------------------------------
+VIOLET, WARM = (0.36, 0.28, 1.0), (1.0, 0.60, 0.27)
+
+
+def lights(rays, beams, lamps):
+    """Enciende las puntas, los rayos, los obeliscos y la ciudad. La luna está en el plan."""
+    for b in beams:
+        x, y, z = b["at"]
+        for up, share in ((9, 1.0), (60, 0.8), (150, 0.6)):
+            bulb((x, y, z + up), 4.4e5 * share * b["width"] / 28, VIOLET, 7, "luz")
+    for r in rays:
+        a, b = np.array(r["start"]), np.array(r["end"])
+        # Un foco cada 60 metros: más separados dejarían charcos de luz.
+        n = max(3, int(np.linalg.norm(b - a) / 60))
+        for t in (np.arange(n) + 0.5) / n:
+            x, y, z = a + (b - a) * t
+            bulb((x, y, z + r["bow"] * 4 * t * (1 - t)), 1.1e4 * r["width"], VIOLET, 8, "luz")
+    for x, y in P.OBELISKS:
+        bulb((x, y, P.OBELISK_TOP + 17.5), 6.0e4, VIOLET, 3, "obeliscos")
+    for x, y, z in lamps:
+        bulb((x, y, z + 5.0), 5.2e3, WARM, 1.0, "casas")
+
+
+def glow(rays, beams):
+    """Columnas y rayos de mentira para las fotos de prueba. Los de la página los dibuja Three.js."""
+    part = Part()
+    for b in beams:
+        x, y, z = b["at"]
+        part.tube([(x, y, z), (x, y, z + b["height"])], b["width"] * 0.08, 10, glowing(214, 190, 255))
+    for r in rays:
+        a, b = np.array(r["start"]), np.array(r["end"])
+        line = [a + (b - a) * t + np.array([0, 0, r["bow"] * 4 * t * (1 - t)]) for t in np.linspace(0, 1, 24)]
+        part.tube(line, r["width"] * 0.55, 6, glowing(190, 130, 255))
+    ob = to_object(part, "resplandor", "plain")
+    ob.visible_diffuse = ob.visible_shadow = False

@@ -1,0 +1,13 @@
+{
+  "versions": {
+    "evidencia": {
+      "pieces": [
+        { "id": "terreno", "level": "comprobado" },
+        { "id": "agua", "level": "comprobado" },
+        { "id": "casa", "level": "posible" },
+        { "id": "plantas", "level": "posible" },
+        { "id": "gente", "level": "posible" }
+      ]
+    }
+  }
+}

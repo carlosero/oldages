@@ -1,7 +1,8 @@
 """Herramientas para levantar modelos con código: cajas, muros, tubos y superficies.
 
-Todo se escribe con las coordenadas del plano (metros desde la Gran Pirámide). Al pasar a
-Blender se resta el centro del disco, así que la maqueta gira alrededor de su propio centro.
+Todo se escribe con las coordenadas del plano de cada maqueta (metros al este y al norte de su
+punto cero). Al pasar a Blender se resta el centro del disco, así que la maqueta gira alrededor
+de su propio centro.
 """
 
 from math import ceil, cos, pi, radians, sin, sqrt
@@ -10,10 +11,9 @@ import bpy
 import numpy as np
 
 import plan as P
+from comun.place import DATA
 
-# Metros que cubre cada imagen que se repite.
-TILES = {"casing": 26.0, "masonry": 22.0, "adobe": 9.0, "rock": 15.0, "earth": 14.0}
-SHIFT = np.array([P.CENTER[0], P.CENTER[1], 0.0])
+TILES = getattr(P, "TILES", {})  # metros que cubre cada imagen que se repite
 
 
 def srgb(*c):
@@ -162,12 +162,15 @@ class Part:
         return self.sheet(g, color, closed=True)
 
 
+def has_image(name):
+    """Las piedras que se repiten, el suelo y el corte llevan imagen; lo demás, solo el color de sus caras."""
+    return name in TILES or name.startswith("ground") or name == "edge"
+
+
 def material(name):
     """Material de Blender: imagen que se repite, multiplicada por el color de cada cara."""
     if name in bpy.data.materials:
         return bpy.data.materials[name]
-    from pathlib import Path
-
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     m.use_backface_culling = False
@@ -177,7 +180,7 @@ def material(name):
     bsdf = t.nodes.new("ShaderNodeBsdfDiffuse")
     tint = t.nodes.new("ShaderNodeVertexColor")
     tint.layer_name = "Color"
-    image = Path(__file__).resolve().parents[2] / "data/giza" / f"{name}.png"
+    image = DATA / f"{name}.png"
     # Lo que tiene luz propia solo se ve en las fotos de prueba: al calcular la luz lo alumbran focos.
     own, mix, seen = t.nodes.new("ShaderNodeEmission"), t.nodes.new("ShaderNodeMixShader"), t.nodes.new("ShaderNodeLightPath")
     power = t.nodes.new("ShaderNodeMath")
@@ -190,7 +193,9 @@ def material(name):
     t.links.new(own.outputs[0], mix.inputs[1])
     t.links.new(bsdf.outputs[0], mix.inputs[2])
     t.links.new(mix.outputs[0], out.inputs[0])
-    if name in TILES or name.startswith("ground") or name == "edge":
+    if has_image(name) and not image.exists():
+        print("FALTA LA IMAGEN", image.name, "- de momento se ve solo el color de las caras")
+    if has_image(name) and image.exists():
         tex = t.nodes.new("ShaderNodeTexImage")
         tex.image = bpy.data.images.load(str(image), check_existing=True)
         mul = t.nodes.new("ShaderNodeMix")
@@ -226,11 +231,16 @@ def box_map(v, faces, tile, shift=(0.0, 0.0), given=None):
     return np.vstack(out)
 
 
-def to_object(part, name, mat, piece=None, smooth=False, uv=None, shift=(0.0, 0.0), offset=True):
-    """Convierte una pieza en objeto de Blender."""
+def to_object(part, name, mat, piece=None, smooth=False, uv=None, shift=(0.0, 0.0), offset=True, density=1.0):
+    """Convierte una pieza en objeto de Blender.
+
+    `mat` es una imagen de `TILES` o «plain», que es solo color. `piece` es el id de la pieza en los
+    textos. `density` reparte la imagen de luz: con 3, esta obra recibe tres veces más detalle por
+    metro que las demás. Hace falta cuando conviven casas y algo de cientos de metros.
+    """
     v = np.vstack(part.v)
     mesh = bpy.data.meshes.new(name)
-    mesh.from_pydata((v - SHIFT if offset else v).tolist(), [], part.f)
+    mesh.from_pydata((v - np.array([*P.CENTER, 0.0]) if offset else v).tolist(), [], part.f)
     layer = mesh.uv_layers.new(name="Tile")
     coords = uv if uv is not None else box_map(v, part.f, TILES.get(mat, 10.0), shift, part.t)
     layer.data.foreach_set("uv", np.asarray(coords, np.float32).ravel())
@@ -246,31 +256,9 @@ def to_object(part, name, mat, piece=None, smooth=False, uv=None, shift=(0.0, 0.
     bpy.context.scene.collection.objects.link(ob)
     if piece:
         ob["piece"] = piece
+    if density != 1.0:
+        ob["density"] = density
     return ob
-
-
-# --- Terreno ----------------------------------------------------------------------------------
-class Relief:
-    """Alturas ya preparadas por relief.py."""
-
-    def __init__(self, name):
-        from pathlib import Path
-
-        d = np.load(Path(__file__).resolve().parents[2] / "data/giza" / f"relief-{name}.npz")
-        self.z, self.shore, self.rock = d["z"], d["shore"], d["rock"]
-        self.n = self.z.shape[0]
-
-    def sample(self, grid, x, y):
-        s = (self.n - 1) / (2 * P.HALF)
-        c = np.clip((np.asarray(x, float) - P.CENTER[0] + P.HALF) * s, 0, self.n - 1.001)
-        r = np.clip((P.CENTER[1] + P.HALF - np.asarray(y, float)) * s, 0, self.n - 1.001)
-        i, j = r.astype(int), c.astype(int)
-        a, b = r - i, c - j
-        return (grid[i, j] * (1 - a) * (1 - b) + grid[i, j + 1] * (1 - a) * b
-                + grid[i + 1, j] * a * (1 - b) + grid[i + 1, j + 1] * a * b)
-
-    def height(self, x, y):
-        return self.sample(self.z, x, y)
 
 
 def offset(path, distance):
@@ -292,3 +280,23 @@ def resample(path, step):
         n = max(1, ceil(np.linalg.norm((b - a)[:2]) / step))
         out += [a + (b - a) * k / n for k in range(1, n + 1)]
     return np.array(out)
+
+
+def turned(k, points):
+    """Gira puntos en cuartos de vuelta: las cuatro caras de una torre o una pirámide salen de una sola."""
+    c, s = [(1, 0), (0, 1), (-1, 0), (0, -1)][k]
+    p = np.asarray(points, float)
+    return np.stack([p[..., 0] * c - p[..., 1] * s, p[..., 0] * s + p[..., 1] * c, p[..., 2]], -1)
+
+
+def shade(rng, low=0.88, high=1.08, base=(1.0, 0.98, 0.95)):
+    """Tono al azar para una cara o una casa. Multiplica al color de la imagen."""
+    return tuple(np.array(base) * rng.uniform(low, high))
+
+
+def role(ob):
+    """Qué es un objeto, según su material: suelo, corte, agua, su canto, bulto que solo da sombra u obra."""
+    if ob.type != "MESH" or not ob.material_slots:
+        return None
+    name = ob.material_slots[0].material.name
+    return "ground" if name.startswith("ground") else name if name in ("edge", "water", "water-edge", "veil") else "works"

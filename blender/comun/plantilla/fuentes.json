@@ -1,0 +1,23 @@
+{
+  "taller-relieve": {
+    "title": "Terrain Tiles: relieve del lugar",
+    "authors": "Mapzen, con datos de USGS (SRTM y GMTED), NOAA (ETOPO1) y agencias de cada país",
+    "covers": "Relieve de hoy alrededor de 36.954, -1.899",
+    "license": "Uso libre con atribución: https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "page": "https://registry.opendata.aws/terrain-tiles/",
+    "files": [
+      {
+        "to": "taller/relieve/14_8105_6379.png",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8105/6379.png",
+        "bytes": 62912,
+        "md5": "0a46a5e4ed5652cd9a60163e5d5f1548"
+      },
+      {
+        "to": "taller/relieve/14_8105_6380.png",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/8105/6380.png",
+        "bytes": 46924,
+        "md5": "82b46fe8a606909bc563faa8ca93a4d9"
+      }
+    ]
+  }
+}

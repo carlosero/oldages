@@ -1,75 +1,16 @@
-"""Reparto de «Lo medido»: dónde va cada persona, barco, animal, planta y bloque.
+"""Reparto de Giza: dónde va cada persona, barco, animal, planta y bloque.
 
 Las cantidades son simbólicas. Lo que se mueve no se coloca aquí: sigue unos recorridos.
 """
 
 from math import atan2, cos, degrees, pi, radians, sin
 
-import bpy
 import numpy as np
-from mathutils import Vector
 
 import plan as P
-from shapes import resample
+from comun.scatter import Crowd, loop, mask, path_length
+from comun.shapes import resample
 from works import ramp_path
-
-
-class Crowd:
-    """Lista de copias. Apoya cada una en lo que haya debajo."""
-
-    def __init__(self, relief, seed=100):
-        self.relief, self.rng = relief, np.random.default_rng(seed)
-        self.items, self.paths, self.movers = [], {}, []
-        self.graph = bpy.context.evaluated_depsgraph_get()
-        self.scene = bpy.context.scene
-
-    def floor(self, x, y, top=400.0):
-        """Altura de la primera superficie que se encuentra bajando."""
-        hit, at, *_ = self.scene.ray_cast(self.graph, Vector((x - P.CENTER[0], y - P.CENTER[1], top)), Vector((0, 0, -1)))
-        return at.z if hit else float(self.relief.height(x, y))
-
-    def put(self, kind, x, y, turn=None, piece="cuadrillas", scale=1.0, z=None, tint=None, top=400.0, lift=0.0, probe=None):
-        if np.hypot(x - P.CENTER[0], y - P.CENTER[1]) > P.RADIUS - 6:
-            return
-        z = self.floor(x, y, top) if z is None else z
-        turn = self.rng.uniform(0, 360) if turn is None else turn
-        tint = self.rng.uniform(0.86, 1.1) if tint is None else tint
-        self.items.append({"kind": kind, "at": (x, y, z), "turn": turn, "scale": scale, "tint": tint, "piece": piece, "lift": lift, "probe": probe})
-
-    def spread(self, count, area, kinds, piece, ok=None, gap=1.6, **more):
-        """Reparte copias al azar dentro de un rectángulo, sin que se pisen."""
-        (x0, y0), (x1, y1) = area
-        done = []
-        for _ in range(count * 30):
-            if len(done) >= count:
-                break
-            x, y = self.rng.uniform(x0, x1), self.rng.uniform(y0, y1)
-            if (ok and not ok(x, y)) or any((x - a) ** 2 + (y - b) ** 2 < gap * gap for a, b in done):
-                continue
-            done.append((x, y))
-            self.put(self.rng.choice(kinds), x, y, piece=piece, **more)
-
-    def path(self, name, points, step=6.0, water=False):
-        """Recorrido apoyado en el suelo: por él se mueven trineos, caminantes y barcos."""
-        p = resample([(q[0], q[1]) for q in points], step)
-        z = [P.FLOOD if water else self.floor(*q) for q in p]
-        z = np.convolve(np.r_[[z[0]] * 1, z, [z[-1]] * 1], [0.25, 0.5, 0.25], "valid")
-        self.paths[name] = np.c_[p, z]
-
-    def air(self, name, points, step=8.0):
-        """Recorrido por el aire: la altura viene dada y se suaviza."""
-        p = np.array(points, float)
-        run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
-        s = np.linspace(0, run[-1], max(8, int(run[-1] / step)))
-        q = np.stack([np.interp(s, run, p[:, k]) for k in range(3)], 1)
-        for _ in range(3):
-            q[1:-1] = (q[:-2] + 2 * q[1:-1] + q[2:]) / 4
-        self.paths[name] = q
-
-    def move(self, kind, path, start, side, speed, piece, phase=0.0, tint=1.0):
-        self.movers.append({"kind": kind, "path": path, "start": start, "side": side, "speed": speed,
-                            "phase": phase, "tint": tint, "piece": piece})
-
 
 MEN = ["man-stand", "man-walk", "man-carry", "man-work", "man-push", "man-carry-jar"]
 
@@ -131,7 +72,7 @@ def yards(c):
     c.spread(74, ((-90, -246), (215, -130)), MEN, "cuadrillas", free, 3.0)
     c.spread(10, ((-66, -244), (205, -136)), ["jars", "timber"], "cuadrillas", free, 12)
     c.spread(7, ((-60, -240), (200, -140)), ["donkey"], "animales", free, 12)
-    pit = lambda x, y: quarry_inside(x, y) > 6  # noqa: E731
+    pit = lambda x, y: inside_quarry(c.relief, x, y) > 6  # noqa: E731
     c.spread(120, ((-90, -575), (345, -250)), ["man-work", "man-work", "man-stand", "man-push", "man-carry", "man-staff"], "cuadrillas", pit, 5)
     c.spread(120, ((-90, -575), (345, -250)), ["block-local"], "cantera", pit, 5)
     c.spread(9, ((-90, -575), (345, -250)), ["awning"], "cuadrillas", pit, 30)
@@ -142,14 +83,12 @@ def yards(c):
     c.spread(12, ((128, -30), (170, 30)), MEN, "cuadrillas", None, 3)
 
 
-def quarry_inside(x, y):
-    n = c_grid["quarry"].shape[0]
+def inside_quarry(relief, x, y):
+    """Metros hasta el borde de la cantera, positivos dentro."""
+    n = relief.n
     j = int(round((x - P.CENTER[0] + P.HALF) / (2 * P.HALF) * (n - 1)))
     i = int(round((P.CENTER[1] + P.HALF - y) / (2 * P.HALF) * (n - 1)))
-    return c_grid["quarry"][min(max(i, 0), n - 1), min(max(j, 0), n - 1)]
-
-
-c_grid = {}
+    return relief.quarry[min(max(i, 0), n - 1), min(max(j, 0), n - 1)]
 
 
 def port(c):
@@ -197,22 +136,7 @@ def people_of_town(c):
 
 def plants(c, name="measured", piece="plantas", palms=290, trees=96, reeds=520):
     """Vegetación según la mancha verde pintada en el suelo."""
-    from pathlib import Path
-
-    im = bpy.data.images.load(str(Path(__file__).resolve().parents[2] / f"data/giza/lush-{name}.png"))
-    w, h = im.size
-    a = np.empty(w * h * 4, np.float32)
-    im.pixels.foreach_get(a)
-    lush = a.reshape(h, w, 4)[::-1, :, 0]
-    r = c.relief
-
-    def green(x, y):
-        j, i = int((x - P.CENTER[0] + P.HALF) / (2 * P.HALF) * w), int((P.CENTER[1] + P.HALF - y) / (2 * P.HALF) * h)
-        return lush[min(max(i, 0), h - 1), min(max(j, 0), w - 1)]
-
-    def clear(x, y):
-        return c.floor(x, y) < float(r.height(x, y)) + 0.4
-
+    r, green = c.relief, mask(f"lush-{name}")
     done = []
     # Palmerales: las copias salen en grupos.
     for _ in range(60000):
@@ -225,7 +149,7 @@ def plants(c, name="measured", piece="plantas", palms=290, trees=96, reeds=520):
             x, y = c.rng.uniform(150, 1570), c.rng.uniform(-1390, 990)
         if np.hypot(x - P.CENTER[0], y - P.CENTER[1]) > P.RADIUS - 8 or r.sample(r.shore, x, y) < 5 or green(x, y) < 0.30:
             continue
-        if any((x - b) ** 2 + (y - d) ** 2 < 24 for b, d in done) or not clear(x, y):
+        if any((x - b) ** 2 + (y - d) ** 2 < 24 for b, d in done) or not c.clear(x, y):
             continue
         done.append((x, y))
         c.put(c.rng.choice(["palm-a", "palm-b", "palm-c"]), x, y, None, piece, c.rng.uniform(0.8, 1.15), float(r.height(x, y)) - 0.1)
@@ -234,7 +158,7 @@ def plants(c, name="measured", piece="plantas", palms=290, trees=96, reeds=520):
         if n >= trees:
             break
         x, y = c.rng.uniform(300, 1570), c.rng.uniform(-1390, 990)
-        if np.hypot(x - P.CENTER[0], y - P.CENTER[1]) > P.RADIUS - 8 or r.sample(r.shore, x, y) < 4 or green(x, y) < 0.4 or not clear(x, y):
+        if np.hypot(x - P.CENTER[0], y - P.CENTER[1]) > P.RADIUS - 8 or r.sample(r.shore, x, y) < 4 or green(x, y) < 0.4 or not c.clear(x, y):
             continue
         n += 1
         c.put(c.rng.choice(["tree-a", "tree-b"]), x, y, None, piece, c.rng.uniform(0.75, 1.35), float(r.height(x, y)) - 0.15)
@@ -280,11 +204,9 @@ def traffic(c):
             kind = c.rng.choice(["man-walk", "man-walk", "man-carry", "man-carry-jar", "woman", "woman-carry", "donkey"])
             c.move(kind, name, c.rng.uniform(0, size), way * c.rng.uniform(0.6, 2.2), way * speed * c.rng.uniform(0.85, 1.15),
                    "animales" if kind == "donkey" else "cuadrillas", c.rng.uniform(0, 6.28), c.rng.uniform(0.9, 1.08))
-    loop = lambda cx, cy, rx, ry, turn, n=40: [  # noqa: E731
-        (cx + rx * cos(t) * cos(turn) - ry * sin(t) * sin(turn), cy + rx * cos(t) * sin(turn) + ry * sin(t) * cos(turn)) for t in np.linspace(0, 2 * pi, n + 1)]
-    c.path("canal-entrada", loop(1010, -505, 330, 34, radians(9)), 10, True)
-    c.path("darsena-vuelta", loop(1110, 250, 150, 92, radians(62)), 10, True)
-    c.path("llanura", loop(560, 640, 330, 200, radians(20)), 12, True)
+    c.path("canal-entrada", loop(1010, -505, 330, 34, 9), 10, True)
+    c.path("darsena-vuelta", loop(1110, 250, 150, 92, 62), 10, True)
+    c.path("llanura", loop(560, 640, 330, 200, 20), 12, True)
     for kind, name, share, speed in (("boat-sail", "canal-entrada", 0.05, 1.5), ("boat-rowed", "canal-entrada", 0.30, 1.4), ("boat-rowed", "canal-entrada", 0.56, 1.4),
                                      ("boat-sail", "canal-entrada", 0.80, 1.5), ("boat-sail", "darsena-vuelta", 0.2, 1.2), ("boat-rowed", "darsena-vuelta", 0.7, 1.2),
                                      ("boat-sail", "llanura", 0.1, 1.6), ("skiff", "llanura", 0.45, 0.9), ("skiff", "llanura", 0.75, 0.9)):
@@ -309,14 +231,7 @@ def team(c, path, s, side, speed, loaded):
         c.move("man-staff", path, s + way * 9, side + 2.3, speed, tag, 2.0)
 
 
-def path_length(p):
-    return float(np.linalg.norm(np.diff(p[:, :2], axis=0), axis=1).sum())
-
-
 def measured(relief, half):
-    from pathlib import Path
-
-    c_grid["quarry"] = np.load(Path(__file__).resolve().parents[2] / "data/giza/relief-measured.npz")["quarry"]
     c = Crowd(relief)
     for x, y, z, turn, size in half:
         c.put("block-local", x, y, turn, "cantera", size, z)
@@ -345,7 +260,7 @@ def tale(relief, lamps):
     low = lambda x, y: land(x, y) and c.floor(x, y) < float(relief.height(x, y)) + 0.6  # noqa: E731
     # Bloques en vuelo, en dos filas.
     c.air("vuelo", P.FLIGHT)
-    size = float(np.linalg.norm(np.diff(c.paths["vuelo"][:, :2], axis=0), axis=1).sum())
+    size = path_length(c.paths["vuelo"])
     for k in range(26):
         side = 6.5 if k % 2 else -6.5
         c.move("slab", "vuelo", size * (k + 0.5) / 26 + c.rng.normal(0, 2), side + c.rng.normal(0, 0.8), 2.0, "bloques", c.rng.uniform(0, 6.28), c.rng.uniform(0.92, 1.06))

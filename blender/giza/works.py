@@ -5,22 +5,11 @@ from math import cos, degrees, radians, sin
 import numpy as np
 
 import plan as P
-from shapes import Part, offset, resample, srgb, to_object
+from comun.houses import LIMEWASH, house, yard
+from comun.shapes import Part, offset, resample, shade, srgb, to_object, turned
 
 GRANITE = srgb(172, 140, 126)
 BASALT = np.array(srgb(113, 111, 113)) / (0.78, 0.70, 0.60)  # sin el tono de la piedra con la que se multiplica
-LIMEWASH = (1.28, 1.26, 1.2)
-
-
-def shade(rng, low=0.88, high=1.08, base=(1.0, 0.98, 0.95)):
-    return tuple(np.array(base) * rng.uniform(low, high))
-
-
-def turned(k, points):
-    """Gira puntos en cuartos de vuelta: las cuatro caras de una pirámide salen de una sola."""
-    c, s = [(1, 0), (0, 1), (-1, 0), (0, -1)][k]
-    p = np.asarray(points, float)
-    return np.stack([p[..., 0] * c - p[..., 1] * s, p[..., 0] * s + p[..., 1] * c, p[..., 2]], -1)
 
 
 def slope_faces(part, z0, z1, base_level, rows, cols, seed, jitter=0.16, half=P.half_at, tint=(1, 1, 1), at=(0, 0)):
@@ -315,38 +304,6 @@ def tombs(relief):
                     part.box((x + w / 2 + 0.9, y - d * 0.3, z), (2.6, 4.6, h * 0.62), 0, 0.96, shade(rng, 0.88, 1.0))
     to_object(part, "tumbas", "masonry", "tumbas")
     to_object(pale, "tumbas-forradas", "casing", "tumbas")
-
-
-def house(part, rng, x, y, z, w, d, h, turn, white=0.15):
-    """Casa de adobe con pretil, a veces con patio y un cuarto en la azotea."""
-    tone = shade(rng, 0.9, 1.12)
-    if rng.random() < white:
-        tone = tuple(np.array(LIMEWASH) * rng.uniform(0.95, 1.05))
-    c, s = cos(radians(turn)), sin(radians(turn))
-    put = lambda a, b: (x + a * c - b * s, y + a * s + b * c)  # noqa: E731
-    part.box((x, y, z - 0.8), (w, d, h + 0.8), turn, 0.985, tone, top=False)
-    lip = 0.45
-    q = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
-    outer = [(*put(a * w / 2 * 0.985, b * d / 2 * 0.985), z + h) for a, b in q]
-    rim = [(*put(a * (w / 2 - lip), b * (d / 2 - lip)), z + h) for a, b in q]
-    deep = [(px, py, z + h - 0.75) for px, py, _ in rim]
-    part.add(outer + rim, [(k, (k + 1) % 4, 4 + (k + 1) % 4, 4 + k) for k in range(4)], tone)
-    part.add(rim + deep, [(k, (k + 1) % 4, 4 + (k + 1) % 4, 4 + k) for k in range(4)], tuple(np.array(tone) * 0.9))
-    part.add(deep, [(0, 1, 2, 3)], tuple(np.array(tone) * rng.uniform(0.86, 1.0)))
-    if rng.random() < 0.35 and min(w, d) > 6:
-        part.box((*put(w * 0.22, d * 0.2), z + h - 0.75), (w * 0.4, d * 0.42, 2.7), turn, 0.98, tone)
-    # Puerta en sombra.
-    side = rng.choice([-1, 1])
-    a = put(rng.uniform(-0.25, 0.25) * w, side * (d / 2 + 0.03))
-    part.box((*a, z - 0.1), (1.0, 0.12, 1.95), turn, 1.0, (0.17, 0.13, 0.10))
-
-
-def yard(part, rng, x, y, z, w, d, h, turn, tone):
-    """Cerca de adobe con una entrada."""
-    c, s = cos(radians(turn)), sin(radians(turn))
-    put = lambda a, b: (x + a * c - b * s, y + a * s + b * c)  # noqa: E731
-    for a, b, sx, sy in ((0, d / 2, w, 0.7), (-w / 2, 0, 0.7, d), (w / 2, 0, 0.7, d), (-w * 0.28, -d / 2, w * 0.44, 0.7), (w * 0.3, -d / 2, w * 0.4, 0.7)):
-        part.box((*put(a, b), z - 0.6), (sx, sy, h + 0.6), turn, 1.0, tone)
 
 
 def town(relief):

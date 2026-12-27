@@ -20,7 +20,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "pretest": "npm run content",
-    "test": "vitest run",
+    "test": "vitest run --dir tests",
     "typecheck": "tsc --noEmit",
     "privacy": "node scripts/check-privacy.mjs",
     "prepare": "git config core.hooksPath .githooks || true"

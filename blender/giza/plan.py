@@ -15,14 +15,20 @@ Lo que no lleva sigla es una elección del proyecto para que la escena se entien
 
 from math import radians, tan
 
+PLACE = "giza"
+ORIGIN = (29.979175, 31.134358)  # latitud y longitud del punto (0, 0)
+
 # --- El disco -------------------------------------------------------------------------------
 CENTER = (380.0, -200.0)
 RADIUS = 1200.0
 HALF = 1216.0  # media anchura del cuadrado que cubren las imágenes del terreno
 FLOOR = -46.0  # cara de abajo de la maqueta
+EDGE_TOP = 90.0  # altura a la que llega la imagen del corte
+# Metros que cubre cada imagen que se repite sobre las obras.
+TILES = {"casing": 26.0, "masonry": 22.0, "adobe": 9.0, "rock": 15.0, "earth": 14.0}
 
 # --- Agua [L14] -----------------------------------------------------------------------------
-FLOOD = 13.5
+FLOOD = WATER = 13.5
 PLAIN = 12.0
 CANAL_BED = 4.0
 MARINA_BED = (7.3, 4.1)  # norte y sur
@@ -41,7 +47,6 @@ MENKAURE = {"at": (-574.4, -739.2), "base": 104.6, "height": 65.0, "level": 71.0
 def half_at(z: float) -> float:
     """Media anchura de la Gran Pirámide a una altura sobre su base."""
     return HALF_BASE * (1 - z / HEIGHT)
-
 
 # --- Pirámides de las reinas [M15] ----------------------------------------------------------
 QUEENS = [
@@ -81,6 +86,7 @@ CANAL = [(470, -432), (600, -432), (622, -475), (800, -472), (940, -468), (1012,
          (1300, -150), (1345, -190), (1420, -225), (1800, -190), (1800, -430), (1480, -485), (1405, -560), (1390, -760),
          (1240, -800), (1080, -745), (1010, -640), (920, -580), (795, -560), (655, -580), (592, -640), (596, -735),
          (465, -732), (466, -600)]
+ZONES = {"canal": [CANAL, MARINA]}  # agua dibujada a partir de una hipótesis: al tocarla se lee «canal»
 
 # --- Dársena [M15] [L14] --------------------------------------------------------------------
 DIKES = [
@@ -143,11 +149,23 @@ OBELISK_TOP = 41.5
 # Vuelo de los bloques: del patio de piedra a la cima, con la altura en metros sobre el mar.
 FLIGHT = [(112.0, -520.0, 52.0), (100.0, -478.0, 62.0), (78.0, -418.0, 84.0), (44.0, -330.0, 112.0), (18.0, -232.0, 146.0),
           (2.0, -140.0, 174.0), (-2.0, -62.0, 190.0), (0.0, -14.0, 187.0)]
-MOON_AZIMUTH = 212.0
-MOON_HEIGHT = 41.0
 
-# --- Sol del equinoccio, a media tarde ----------------------------------------------------------
-SUN_AZIMUTH = 226.0
-SUN_HEIGHT = 47.0
+# --- Lo que cambia de una versión a otra ----------------------------------------------------------
+NILE = {"shallow": (0.12, 0.112, 0.062), "deep": (0.036, 0.058, 0.046), "clear": 0.6667, "rough": 0.34, "waves": 41}
+BARE = (0.36, 0.27, 0.15)  # el color del suelo donde se quita el verde
+VERSIONS = {
+    "measured": {
+        # Sol del equinoccio, a media tarde.
+        "LIGHT": {"azimuth": 226, "height": 47, "sun": (1.0, 0.90, 0.74), "power": 3.1, "disc": 0.9,
+                  "sky": (0.50, 0.66, 1.0), "glow": 0.30, "spark": (9, 7.6, 5.6), "water": NILE},
+        "GREEN": {"piece": "plantas", "bare": BARE},
+    },
+    "tale": {
+        # Noche de luna.
+        "LIGHT": {"azimuth": 212, "height": 41, "sun": (0.46, 0.66, 1.0), "power": 1.30, "disc": 1.2,
+                  "sky": (0.36, 0.52, 1.0), "glow": 0.20, "spark": (1, 1.4, 2.1), "water": NILE},
+        "GREEN": {"piece": "agua", "bare": BARE},
+    },
+}
 
 assert abs(tan(radians(SLOPE)) - HEIGHT / HALF_BASE) < 0.01

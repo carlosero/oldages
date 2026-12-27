@@ -12,103 +12,13 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
-from pydelatin import Delatin
-from scipy import ndimage as ndi
 
-sys.path.insert(0, str(Path(__file__).parent))
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent)]
 import plan as P  # noqa: E402
-
-ROOT = Path(__file__).resolve().parents[2]
-TILES = ROOT / "data/raw/giza/relieve"
-OUT = ROOT / "data/giza"
-STEP = 2.0
-N = int(round(2 * P.HALF / STEP)) + 1
-
-east = P.CENTER[0] - P.HALF + STEP * np.arange(N)
-north = P.CENTER[1] + P.HALF - STEP * np.arange(N)
-E, Y = np.meshgrid(east, north)
-
-
-def smoothstep(a, b, x):
-    t = np.clip((x - a) / (b - a), 0, 1)
-    return t * t * (3 - 2 * t)
-
-
-def blur(a, metres):
-    return ndi.gaussian_filter(a, metres / STEP, mode="nearest")
-
-
-def fill(points):
-    """Máscara de un polígono, en metros."""
-    k = 3
-    im = Image.new("L", (N * k, N * k))
-    q = [((e - east[0]) / STEP * k + k / 2, (north[0] - y) / STEP * k + k / 2) for e, y in points]
-    ImageDraw.Draw(im).polygon(q, fill=1)
-    return np.asarray(im.resize((N, N), Image.BOX), np.float32) > 0.5
-
-
-def signed(mask):
-    """Distancia al borde en metros, positiva hacia dentro."""
-    return (ndi.distance_transform_edt(mask) - ndi.distance_transform_edt(~mask)) * STEP
-
-
-def near_line(points, closed=False):
-    """Distancia a una línea quebrada y avance (0 a 1) del punto más cercano."""
-    pts = [np.array(p[:2], float) for p in points] + ([np.array(points[0][:2], float)] if closed else [])
-    total = sum(np.linalg.norm(b - a) for a, b in zip(pts, pts[1:]))
-    best, where, run = np.full((N, N), 1e9), np.zeros((N, N)), 0.0
-    for a, b in zip(pts, pts[1:]):
-        d = b - a
-        size = np.linalg.norm(d)
-        t = np.clip(((E - a[0]) * d[0] + (Y - a[1]) * d[1]) / size**2, 0, 1)
-        dist = np.hypot(E - a[0] - t * d[0], Y - a[1] - t * d[1])
-        hit = dist < best
-        best[hit], where[hit] = dist[hit], (run + t[hit] * size) / total
-        run += size
-    return best, where
-
-
-def noise(seed, metres, slope=2.0):
-    """Ruido suave con manchas de hasta `metres` de ancho, entre -1 y 1 aproximadamente."""
-    rng = np.random.default_rng(seed)
-    f = np.hypot(*np.meshgrid(np.fft.fftfreq(N, STEP), np.fft.fftfreq(N, STEP)))
-    power = 1 / np.maximum(f, 1 / metres) ** slope
-    power[0, 0] = 0
-    a = np.fft.ifft2(np.fft.fft2(rng.standard_normal((N, N))) * power).real
-    return a / a.std() / 2
-
-
-def radar():
-    """Alturas del SRTM llevadas a la cuadrícula de la maqueta."""
-    rows = [np.hstack([np.asarray(Image.open(TILES / f"14_{x}_{y}.png").convert("RGB"), float) for x in (9608, 9609, 9610)])
-            for y in (6759, 6760, 6761)]
-    c = np.vstack(rows)
-    h = c[..., 0] * 256 + c[..., 1] + c[..., 2] / 256 - 32768
-    lat, lon, n = 29.979175, 31.134358, 2**14 * 256
-    px = (lon + 180) / 360 * n - 9608 * 256
-    py = (1 - np.arcsinh(np.tan(np.radians(lat))) / np.pi) / 2 * n - 6759 * 256
-    res = 2 * np.pi * 6378137 / n * np.cos(np.radians(lat))
-    return ndi.map_coordinates(h, [py - Y / res, px + E / res], order=3, mode="nearest")
-
-
-def erase(h, spots):
-    """Quita lo construido y rellena el hueco con la forma de alrededor."""
-    hole = np.zeros((N, N), bool)
-    for e, y, r in spots:
-        hole |= np.hypot(E - e, Y - y) < r
-    k = 4
-    small, gap = h[::k, ::k].copy(), hole[::k, ::k]
-    small[gap] = np.nan
-    idx = ndi.distance_transform_edt(np.isnan(small), return_distances=False, return_indices=True)
-    small = small[tuple(idx)]
-    for _ in range(4000):
-        m = (np.roll(small, 1, 0) + np.roll(small, -1, 0) + np.roll(small, 1, 1) + np.roll(small, -1, 1)) / 4
-        small[gap] = m[gap]
-    full = ndi.map_coordinates(small, np.mgrid[0:N, 0:N] / k, order=1, mode="nearest")
-    w = blur(hole.astype(float), 12)
-    w = np.maximum(w, hole)
-    return h * (1 - w) + full * w
-
+from comun import relief as R  # noqa: E402
+from comun.fields import smoothstep  # noqa: E402
+from comun.relief import N, STEP, E, Y, blur, disc, east, fill, flatten, near_line, noise, north, signed, square  # noqa: E402
 
 # Donde el radar ve terreno de verdad. Fuera de aquí está la ciudad de hoy.
 NATURAL = [(-1700, 1500), (-900, 1000), (-700, 800), (-480, 760), (-330, 640), (-210, 560), (-90, 455), (50, 372),
@@ -119,8 +29,9 @@ NATURAL = [(-1700, 1500), (-900, 1000), (-700, 800), (-480, 760), (-330, 640), (
 
 def base():
     """La meseta y el desierto bajo, sin obras."""
-    h = erase(radar(), [(0, 0, 178), (-334, -354, 168), (-574, -739, 100), (-560, 400, 60), (185, -95, 95),
-                        (318, -432, 55), (-650, -860, 60), (-560, -845, 40), (-610, -855, 40)])
+    built = [(0, 0, 178), (-334, -354, 168), (-574, -739, 100), (-560, 400, 60), (185, -95, 95),
+             (318, -432, 55), (-650, -860, 60), (-560, -845, 40), (-610, -855, 40)]
+    h = R.refill(R.today(), np.any([disc((e, y), r) for e, y, r in built], axis=0))
     h = blur(h, 13)
     w = blur(fill(NATURAL).astype(float), 22)
     shore = fill(P.SHORE)
@@ -156,18 +67,6 @@ def strata(z, w):
     return out, slope
 
 
-def flatten(z, points, level, margin, inner=0.0):
-    d = signed(fill(points)) - inner
-    t = smoothstep(-margin, 0, d)
-    return z * (1 - t) + level * t
-
-
-def square(at, half, angle=0.0):
-    c, s = np.cos(np.radians(angle)), np.sin(np.radians(angle))
-    hx, hy = (half, half) if np.isscalar(half) else half
-    return [(at[0] + x * c - y * s, at[1] + x * s + y * c) for x, y in ((-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy))]
-
-
 def water_bed(z, d):
     """Excava el canal y la dársena en la llanura inundada."""
     for pts, bed in ((P.CANAL, P.CANAL_BED), (P.MARINA, None)):
@@ -200,12 +99,7 @@ def build(works: bool):
         z = flatten(z, [(ax - 52, ay - 26), (ax + 60, ay - 30), (ax + 60, ay + 24), (ax - 52, ay + 20)], P.SPHINX["level"], 5)
         return z, d, w, slope, roads, crest
     # Camino de arrastre.
-    dist, t = near_line(P.HAUL_ROAD)
-    pts = np.array(P.HAUL_ROAD)
-    run = np.r_[0, np.cumsum(np.hypot(*np.diff(pts[:, :2], axis=0).T))]
-    level = np.interp(t, run / run[-1], pts[:, 2])
-    k = smoothstep(30, 7, dist)
-    z = z * (1 - k) + level * k
+    z, dist = R.road(z, P.HAUL_ROAD, 7, 30)
     roads = np.maximum(roads, smoothstep(13, 5, dist + 2.5 * noise(31, 30, 1.6)))
     # Calzada que baja de la meseta al templo del valle.
     dist, _ = near_line(P.CAUSEWAY)
@@ -245,17 +139,14 @@ def quarry_cells(z):
     cx, cy = (a[:-1, :-1] + a[1:, :-1] + a[1:, 1:] + a[:-1, 1:] for a in (X, Y2))
     cx, cy = cx / 4, cy / 4
 
-    def at(grid, e, n):
-        return ndi.map_coordinates(grid, [(north[0] - n) / STEP, (e - east[0]) / STEP], order=1)
-
-    deep, top, rim = at(q, cx, cy), at(z, cx, cy), at(z, X, Y2)
+    deep, top, rim = R.at(q, cx, cy), R.at(z, cx, cy), R.at(z, X, Y2)
     # Ningún bancal asoma por encima del terreno que lo rodea.
     around = np.min([top, rim[:-1, :-1], rim[1:, :-1], rim[1:, 1:], rim[:-1, 1:]], axis=0)
     benches = np.floor((deep + rng.normal(0, 4.0, cx.shape)) / 13.5 + 0.45)
     floor = P.QUARRY_FLOOR + rng.choice([0, 0, 0, 1.6, -1.4], cx.shape) - 0.016 * np.maximum(cx - 120, 0)
     level = np.minimum(np.maximum(top - 5.4 * np.maximum(benches, 0) + rng.choice([0, 0, 1.8, -1.8], cx.shape), floor), around - 0.4)
     level[deep < 2.5] = np.nan
-    np.savez_compressed(OUT / "quarry.npz", x=X, y=Y2, level=level, rim=rim)
+    np.savez_compressed(R.OUT / "quarry.npz", x=X, y=Y2, level=level, rim=rim)
     return X, Y2, level
 
 
@@ -269,50 +160,9 @@ def cells_mask(X, Y2, level):
     return np.asarray(im.resize((N, N), Image.BOX), np.float32) > 0.02
 
 
-def mesh(z, error, name):
-    """Triangula las alturas: pocos triángulos en lo llano y muchos en las laderas."""
-    far = np.hypot(E - P.CENTER[0], Y - P.CENTER[1]) > P.RADIUS + 14
-    z = np.where(far, 0.0, z)
-    tin = Delatin(z.astype(np.float32), max_error=error)
-    v, f = tin.vertices, tin.triangles
-    # Delatin cuenta las filas desde abajo o desde arriba según la versión: se comprueba.
-    i, j = v[:, 0].astype(int), v[:, 1].astype(int)
-    flip = np.abs(z[N - 1 - j, i] - v[:, 2]).mean() < np.abs(z[j, i] - v[:, 2]).mean()
-    row = N - 1 - j if flip else j
-    xyz = np.c_[east[i], north[row], z[row, i]]
-    a, b, c = (xyz[f[:, k]] for k in range(3))
-    up = np.cross(b - a, c - a)[:, 2] < 0
-    f = f.copy()
-    f[up] = f[up][:, ::-1]
-    keep = np.min([np.hypot(p[:, 0] - P.CENTER[0], p[:, 1] - P.CENTER[1]) for p in (a, b, c)], axis=0) < P.RADIUS + 4
-    f = f[keep]
-    used, f = np.unique(f, return_inverse=True)
-    f = f.reshape(-1, 3)
-    np.savez_compressed(OUT / f"ground-{name}.npz", v=xyz[used].astype(np.float32), f=f.astype(np.int32))
-    print(name, "vértices", len(used), "triángulos", len(f))
-
-
-def shade(z, d, path):
-    gy, gx = np.gradient(z, STEP)
-    n = np.dstack([-gx, gy, np.ones_like(z)])
-    n /= np.linalg.norm(n, axis=2, keepdims=True)
-    a, e = np.radians(P.SUN_AZIMUTH), np.radians(P.SUN_HEIGHT)
-    sun = np.array([np.sin(a) * np.cos(e), np.cos(a) * np.cos(e), np.sin(e)])
-    s = np.clip(n @ sun, 0, 1)
-    c = np.dstack([s * 235 + 15, s * 215 + 15, s * 175 + 18])
-    wet = z < P.FLOOD
-    deep = np.clip((P.FLOOD - z) / 9, 0, 1)
-    c[wet] = np.c_[90 - 60 * deep[wet], 140 - 70 * deep[wet], 150 - 50 * deep[wet]]
-    Image.fromarray(np.clip(c, 0, 255).astype(np.uint8)).save(path)
-
-
 if __name__ == "__main__":
-    OUT.mkdir(parents=True, exist_ok=True)
     for name, works in (("measured", True), ("tale", False)):
+        R.use(name)
         z, d, w, slope, roads, crest = build(works)
         quarry = signed(cells_mask(*quarry_cells(z))) if works else np.full((N, N), -1e3)
-        np.savez_compressed(OUT / f"relief-{name}.npz", z=z.astype(np.float32), shore=d.astype(np.float32),
-                            rock=w.astype(np.float32), roads=roads.astype(np.float32), crest=crest.astype(np.float32),
-                            quarry=quarry.astype(np.float32))
-        shade(z, d, OUT / f"relief-{name}.png")
-        mesh(z, 0.33, name)
+        R.save(name, z, shore=d, rock=w, roads=roads, crest=crest, quarry=quarry)
