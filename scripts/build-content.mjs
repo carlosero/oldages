@@ -1,0 +1,225 @@
+// Une content/compendio.md (los textos) con content/mundos.json (lugares, fechas y
+// versiones) y escribe src/generated/worlds.json, que es lo que lee el sitio.
+// Las maquetas de content/escenas/ van aparte, a src/generated/scenes.json.
+//
+// Si una ficha cambia de nombre o falta un dato, el proceso se detiene y dice cuál.
+
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+export const LEVELS = ['comprobado', 'posible', 'especulativo', 'relato'];
+
+/** Convierte **negrita**, *cursiva*, [enlaces](url) y menciones como E15 en trozos que el sitio puede pintar. */
+export function inline(source) {
+  const out = [];
+  const token = /\[([^\]]+)\]\(<?([^)>\s]+)>?\)|\*\*([^*]+)\*\*|\*([^*]+)\*|\b([EM]\d\d)\b/g;
+  let last = 0;
+  for (const match of source.matchAll(token)) {
+    if (match.index > last) out.push(source.slice(last, match.index));
+    if (match[1] !== undefined) out.push({ text: match[1].replace(/\*/g, ''), href: match[2] });
+    else if (match[3] !== undefined) out.push({ text: match[3], strong: true });
+    else if (match[4] !== undefined) out.push({ text: match[4], em: true });
+    else out.push({ text: match[5], world: match[5] });
+    last = match.index + match[0].length;
+  }
+  if (last < source.length) out.push(source.slice(last));
+  return out;
+}
+
+const cells = (row) => row.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((cell) => cell.trim());
+
+/** Lee los bloques de una ficha: viñetas con etiqueta, párrafos, tablas y subtítulos. */
+export function parseSection(lines) {
+  const notes = [];
+  const extras = [];
+  let extra = null;
+
+  const push = (block) => {
+    if (!extra) extras.push((extra = { title: null, blocks: [] }));
+    extra.blocks.push(block);
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line.trim()) continue;
+
+    const heading = line.match(/^####\s+(.*)$/);
+    if (heading) {
+      extras.push((extra = { title: heading[1].trim(), blocks: [] }));
+      continue;
+    }
+
+    if (line.startsWith('|')) {
+      const rows = [];
+      while (i < lines.length && lines[i].startsWith('|')) rows.push(cells(lines[i++]));
+      i--;
+      const table = { head: rows[0].map(inline), rows: rows.slice(2).map((row) => row.map(inline)) };
+      // Si la viñeta anterior termina en dos puntos, la tabla es su continuación.
+      const last = extra ? null : notes.at(-1);
+      const ending = last?.text.at(-1);
+      if (typeof ending === 'string' && ending.trimEnd().endsWith(':')) last.table = table;
+      else push({ kind: 'table', ...table });
+      continue;
+    }
+
+    const bullet = line.match(/^[-*]\s+(.*)$/);
+    if (bullet) {
+      const labelled = bullet[1].match(/^\*\*(.+?):\*\*\s*(.*)$/);
+      const note = labelled
+        ? // «libre.» le habla a quien diseñe la escena, no a quien visita el sitio.
+          { label: labelled[1], text: inline(labelled[2].replace(/^libre\.\s+/i, '')) }
+        : { label: null, text: inline(bullet[1]) };
+      const items = [];
+      while (/^\s+[-*]\s+/.test(lines[i + 1] ?? '')) items.push(inline(lines[++i].replace(/^\s+[-*]\s+/, '')));
+      if (items.length) note.items = items;
+      if (extra?.title) extra.blocks.push({ kind: 'note', ...note });
+      else notes.push(note);
+      continue;
+    }
+
+    // «está en la pestaña X» habla del documento original, no del sitio.
+    if (!/\bpestaña\b/.test(line)) push({ kind: 'text', text: inline(line.trim()) });
+  }
+  return { notes, extras };
+}
+
+/** Devuelve las fichas (E01, M01...) y la tabla maestra del compendio. */
+export function parseCompendium(markdown) {
+  const lines = markdown.split(/\r?\n/);
+
+  const summary = {};
+  for (const line of lines) {
+    const row = line.match(/^\|\s*([EM]\d\d)\s+(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|$/);
+    if (row) summary[row[1]] = { name: row[2], when: row[3], glimpse: row[4], level: row[5].toLowerCase() };
+  }
+
+  const levels = {};
+  for (const line of lines) {
+    const row = line.match(/^- \*\*(Comprobado|Posible|Especulativo|Relato):\*\*\s*(.+)$/);
+    if (row) levels[row[1].toLowerCase()] ??= row[2];
+  }
+
+  const sections = {};
+  for (let i = 0; i < lines.length; i++) {
+    const heading = lines[i].match(/^###\s+([EM]\d\d)\s+·\s+(.+)$/);
+    if (!heading) continue;
+    const body = [];
+    while (i + 1 < lines.length && !/^#{1,3}\s/.test(lines[i + 1])) body.push(lines[++i]);
+    const subtitle = body.findIndex((line) => /^\*\*.+\*\*$/.test(line.trim()));
+    sections[heading[1]] = { title: heading[2].trim(), ...parseSection(body.filter((_, at) => at !== subtitle)) };
+  }
+  return { summary, levels, sections };
+}
+
+export function build(markdown, places) {
+  const { summary, levels, sections } = parseCompendium(markdown);
+  const problems = [];
+  const need = (ok, message) => ok || problems.push(message);
+
+  for (const level of LEVELS) need(levels[level], `falta la definición del nivel «${level}»`);
+  for (const id of Object.keys(places)) need(summary[id], `${id} está en mundos.json pero no en la tabla del compendio`);
+
+  const worlds = Object.entries(summary).map(([id, row]) => {
+    const section = sections[id];
+    const place = places[id];
+    if (!need(section, `${id} no tiene ficha en el compendio`) || !need(place, `${id} no está en mundos.json`)) return null;
+    need(LEVELS.includes(row.level), `${id}: el nivel «${row.level}» no se usa en el sitio`);
+
+    const labels = new Set(section.notes.map((note) => note.label));
+    const dated = id.startsWith('E');
+    if (dated) need(place.from > place.to && place.moment <= place.from && place.moment >= place.to, `${id}: fechas en desorden`);
+
+    for (const version of place.versions) {
+      const at = `${id}/${version.id}`;
+      need(LEVELS.includes(version.level), `${at}: nivel desconocido «${version.level}»`);
+      need(labels.has(version.scene), `${at}: no encuentro la viñeta «${version.scene}»`);
+      for (const label of version.against ?? []) need(labels.has(label), `${at}: no encuentro la viñeta «${label}»`);
+    }
+    // Decisión del proyecto: Alterwelt se muestra siempre con lo que tiene en contra.
+    for (const version of place.versions.filter((option) => option.id === 'alterwelt')) {
+      need(version.against?.length, `${id}/alterwelt: falta lo que tiene en contra`);
+    }
+    for (const spot of [place.place, ...(place.spots ?? []), ...place.versions.map((version) => version.place)]) {
+      if (spot) need(Math.abs(spot.lat) <= 90 && Math.abs(spot.lon) <= 180, `${id}: coordenadas imposibles en ${spot.name}`);
+    }
+    for (const spot of place.spots ?? []) {
+      need(LEVELS.includes(spot.level), `${id}: nivel desconocido en ${spot.name}`);
+      need(!spot.version || place.versions.some((version) => version.id === spot.version), `${id}: ${spot.name} apunta a una versión que no existe`);
+    }
+
+    return { id, dated, ...row, title: section.title, ...place, notes: section.notes, extras: section.extras };
+  });
+
+  need(worlds.length === 25, `esperaba 25 mundos y hay ${worlds.length}`);
+  if (problems.length) throw new Error(`El contenido no cuadra:\n  - ${problems.join('\n  - ')}`);
+  return { levels, worlds };
+}
+
+/** Revisa las maquetas y apunta en cada mundo qué versiones se pueden visitar por dentro. */
+export function buildScenes(scenes, worlds) {
+  const problems = [];
+  const need = (ok, message) => ok || problems.push(message);
+
+  for (const [name, scene] of Object.entries(scenes)) {
+    const world = worlds.find(({ id }) => id === scene.world);
+    if (!need(world, `la maqueta «${name}» habla de un mundo que no existe: ${scene.world}`)) continue;
+    const [east, north] = scene.center;
+    for (const [id, version] of Object.entries(scene.versions)) {
+      const at = `${name}/${id}`;
+      const option = world.versions.find((other) => other.id === id);
+      if (need(option, `${at}: ${scene.world} no tiene esa versión`)) option.maquette = true;
+      need(version.when && version.intro && version.view, `${at}: falta la fecha, el texto o el encuadre`);
+      const ids = version.pieces.map((piece) => piece.id);
+      need(new Set(ids).size === ids.length, `${at}: hay piezas repetidas`);
+      // Decisión del proyecto: un relato se muestra siempre con lo que tiene en contra.
+      if (option?.level === 'relato') need(version.against?.text && version.against.sources.length, `${at}: falta lo que tiene en contra`);
+      for (const piece of version.pieces) {
+        const which = `${at}/${piece.id}`;
+        need(LEVELS.includes(piece.level), `${which}: nivel desconocido «${piece.level}»`);
+        need(piece.name && piece.text, `${which}: falta el nombre o el texto`);
+        need(piece.level === 'relato' ? piece.against : piece.sources.length, `${which}: falta su fuente o lo que tiene en contra`);
+        for (const source of piece.sources) need(source.name && /^https:\/\//.test(source.url), `${which}: fuente incompleta`);
+        need(piece.pins.length && piece.from.length === 3, `${which}: falta su marca o su encuadre`);
+        for (const [e, n] of piece.pins) need(Math.hypot(e - east, n - north) < scene.radius, `${which}: la marca cae fuera de la maqueta`);
+      }
+    }
+  }
+  if (problems.length) throw new Error(`Las maquetas no cuadran:\n  - ${problems.join('\n  - ')}`);
+  return scenes;
+}
+
+/** Marca de los archivos de una maqueta: cambia cuando cambian, para que nadie se quede con los viejos. */
+function stamp(folder) {
+  const hash = createHash('sha1');
+  for (const file of readdirSync(folder).sort()) hash.update(file).update(readFileSync(join(folder, file)));
+  return hash.digest('hex').slice(0, 10);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const markdown = readFileSync(join(ROOT, 'content/compendio.md'), 'utf8');
+  const places = JSON.parse(readFileSync(join(ROOT, 'content/mundos.json'), 'utf8'));
+  const content = build(markdown, places);
+  const folder = join(ROOT, 'content/escenas');
+  const scenes = Object.fromEntries(
+    readdirSync(folder)
+      .filter((file) => file.endsWith('.json'))
+      .map((file) => [file.replace('.json', ''), JSON.parse(readFileSync(join(folder, file), 'utf8'))]),
+  );
+  buildScenes(scenes, content.worlds);
+  for (const [name, scene] of Object.entries(scenes)) {
+    const files = join(ROOT, 'public/scenes', name);
+    for (const { file } of Object.values(scene.versions)) {
+      if (!existsSync(join(files, `${file}.glb`))) throw new Error(`Falta public/scenes/${name}/${file}.glb: se hace con blender/README.md`);
+    }
+    Object.assign(scene, { folder: name, version: stamp(files) });
+  }
+  const target = join(ROOT, 'src/generated');
+  mkdirSync(target, { recursive: true });
+  writeFileSync(join(target, 'worlds.json'), `${JSON.stringify(content)}\n`);
+  writeFileSync(join(target, 'scenes.json'), `${JSON.stringify(scenes)}\n`);
+  const versions = content.worlds.reduce((total, world) => total + world.versions.length, 0);
+  console.log(`contenido: ${content.worlds.length} mundos, ${versions} versiones y ${Object.keys(scenes).length} maqueta`);
+}

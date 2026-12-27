@@ -1,0 +1,42 @@
+# Dependencias y compilados
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+coverage/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Datos crudos: pesan varios GB y se bajan con pipeline/download.py
+/data/
+
+# Blender
+*.blend1
+*.blend2
+
+# Original privado del compendio. La edición pública es content/compendio.md
+/Compendio de las eras posibles de la Tierra.md
+/images/
+
+# Notas de trabajo, solo en esta computadora
+/notas/
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/
+
+# Sistema y editores
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Se genera con npm run content
+/src/generated/

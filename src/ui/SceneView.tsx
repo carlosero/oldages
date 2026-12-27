@@ -1,0 +1,328 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { Insets } from '../engine/labels';
+import { Stage, type Shot, type StageMarker, type Touch } from '../engine/stage';
+import { t } from '../i18n';
+import { hrefTo, insideHref, swap } from '../lib/app';
+import { levelMeaning, LEVELS, type Level, type Version, type World } from '../lib/content';
+import { findScene, toStage, type MaquetteScene, type ScenePiece, type SceneVersion, type Source } from '../lib/scenes';
+import { useFontsReady } from './hooks';
+import { LevelIcon, LevelName } from './LevelIcon';
+
+interface Props {
+  world: World;
+  version: Version;
+  /** Pieza elegida, si la dirección la nombra. */
+  piece: string | null;
+  insets: Insets;
+  /** La maqueta ya se ve: el globo puede soltar la memoria. */
+  onArrive: () => void;
+}
+
+type Status = 'loading' | 'ready' | 'failed' | 'offline';
+
+const COLORS: Record<Level, string> = { comprobado: '#8fd0b5', posible: '#e3b45c', especulativo: '#b7c0cc', relato: '#ee7d62' };
+
+const shotOf = (scene: MaquetteScene, view: SceneVersion['view']): Shot => ({ at: toStage(scene, view.at), from: view.from });
+const shotOfPiece = (scene: MaquetteScene, { pins, from }: ScenePiece): Shot => ({ at: toStage(scene, pins[0]), from });
+
+/** La maqueta de un mundo: el dibujo, sus marcas, el botón que separa lo supuesto y la ficha. */
+export default function SceneView({ world, version, piece, insets, onArrive }: Props) {
+  const scene = findScene(world.id)!;
+  const act = scene.versions[version.id];
+  const holder = useRef<HTMLDivElement>(null);
+  const pinBox = useRef<HTMLDivElement>(null);
+  const controls = useRef<HTMLDivElement>(null);
+  const stage = useRef<Stage>(null);
+  const [status, setStatus] = useState<Status>('loading');
+  const [split, setSplit] = useState(false);
+  const fontsReady = useFontsReady();
+  const chosen = act.pieces.find(({ id }) => id === piece) ?? null;
+
+  const select = (id: string | null) => swap(insideHref(world, version, id));
+  const touched = useRef<string | null>(null);
+  const touch = (at: Touch | null) => {
+    const item = act.pieces.find(({ id }) => id === at?.piece);
+    touched.current = item?.id ?? null;
+    if (at && item) stage.current?.approach(at.point, shotOfPiece(scene, item));
+    select(item?.id ?? null);
+  };
+  const latest = useRef({ insets, onArrive, select, touch });
+  latest.current = { insets, onArrive, select, touch };
+
+  useEffect(() => {
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('role', 'application');
+    canvas.setAttribute('aria-label', t.maquette.label);
+    canvas.tabIndex = 0;
+    holder.current!.prepend(canvas);
+    let engine: Stage;
+    try {
+      engine = new Stage(canvas, {
+        onReady: () => {
+          setStatus('ready');
+          latest.current.onArrive();
+        },
+        onError: (error) => {
+          console.error(error);
+          setStatus('offline');
+        },
+        onTouch: (at) => latest.current.touch(at),
+      });
+    } catch (error) {
+      console.error(error);
+      canvas.remove();
+      setStatus('failed');
+      return;
+    }
+    stage.current = engine;
+    if (import.meta.env.DEV) Object.assign(window, { stage: engine });
+    engine.setInsets(latest.current.insets, true);
+    return () => {
+      engine.dispose();
+      canvas.remove();
+      stage.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!stage.current) return;
+    setStatus('loading');
+    void stage.current.show({
+      base: new URL(`scenes/${scene.folder}/`, document.baseURI).href,
+      file: act.file,
+      version: scene.version,
+      looks: act.pieces.map(({ id, level }) => ({ id, supposed: level !== 'comprobado', color: COLORS[level] })),
+      view: shotOf(scene, act.view),
+    });
+  }, [scene, act]);
+
+  useLayoutEffect(() => stage.current?.setInsets(insets), [insets]);
+  useEffect(() => stage.current?.setSplit(split), [split]);
+
+  const ready = status === 'ready';
+  useEffect(() => {
+    stage.current?.select(chosen?.id ?? null);
+    // La que se tocó en el dibujo ya está a la vista. A la elegida en la lista hay que ir.
+    if (chosen && ready && chosen.id !== touched.current) stage.current?.flyTo(shotOfPiece(scene, chosen));
+    touched.current = null;
+  }, [scene, chosen, ready]);
+
+  const pins = useMemo(() => act.pieces.flatMap((item) => item.pins.map((at, index) => ({ item, at, index }))), [act]);
+  useLayoutEffect(() => {
+    const elements = [...(pinBox.current?.children ?? [])] as HTMLElement[];
+    const markers: StageMarker[] = pins.map(({ item, at }, index) => ({
+      piece: item.id,
+      at: toStage(scene, at),
+      near: item.from[2],
+      element: elements[index],
+      label: elements[index].querySelector<HTMLElement>('.pin-label'),
+      main: item.main ?? false,
+    }));
+    stage.current?.setMarkers(markers, [...controls.current!.querySelectorAll('.way-back, .split button, .split-key')]);
+  }, [scene, pins, ready, fontsReady, split]);
+
+  useEffect(() => {
+    const close = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return;
+      if (chosen) latest.current.select(null);
+      else location.hash = hrefTo(world, version);
+    };
+    addEventListener('keydown', close);
+    return () => removeEventListener('keydown', close);
+  }, [world, version, chosen]);
+
+  return (
+    <>
+      <div className={`maquette is-${status}`} ref={holder}>
+        <div className="pins" ref={pinBox}>
+          {pins.map(({ item, index }) => (
+            <div key={`${item.id}-${index}`} className={`pin is-${item.level}${item.main ? ' is-main' : ''}${item === chosen ? ' is-chosen' : ''}`}>
+              <PieceLink world={world} version={version} piece={item}>
+                <LevelIcon level={item.level} size={item.main ? 13 : 10} />
+                <span className="pin-label">{item.name}</span>
+              </PieceLink>
+            </div>
+          ))}
+        </div>
+      </div>
+      {status !== 'ready' && (
+        <p className={`globe-status maquette-status is-${status}`} role="status">
+          {t.maquette[status]}
+        </p>
+      )}
+
+      <div ref={controls}>
+        <a className="way-back" href={hrefTo(world, version)}>
+          <Arrow />
+          {t.maquette.back}
+        </a>
+        <SplitSwitch levels={act.pieces} on={split} onChange={setSplit} />
+      </div>
+
+      <article className={`card maquette-card is-${version.level}`} aria-labelledby="scene-title">
+        <header className="card-head">
+          <p className="card-when">{act.when}</p>
+          <h1 id="scene-title">{scene.title}</h1>
+          <a className="close" href={hrefTo(world, version)} aria-label={t.maquette.back}>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+              <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+            </svg>
+          </a>
+          <nav className="versions" aria-label={t.card.versions}>
+            {world.versions
+              .filter((option) => option.maquette)
+              .map((option) => (
+                <a
+                  key={option.id}
+                  href={insideHref(world, option)}
+                  className={`version is-${option.level}`}
+                  aria-current={option === version ? 'true' : undefined}
+                >
+                  <LevelIcon level={option.level} size={11} />
+                  {option.name}
+                </a>
+              ))}
+          </nav>
+        </header>
+        {chosen ? (
+          <PieceText key={chosen.id} piece={chosen} back={() => latest.current.select(null)} />
+        ) : (
+          <Overview world={world} version={version} act={act} onWhole={() => stage.current?.flyTo(shotOf(scene, act.view))} />
+        )}
+      </article>
+    </>
+  );
+}
+
+function PieceLink({ world, version, piece, children }: { world: World; version: Version; piece: ScenePiece; children: React.ReactNode }) {
+  const href = insideHref(world, version, piece.id);
+  return (
+    <a
+      href={href}
+      onClick={(event) => {
+        event.preventDefault();
+        swap(href);
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+
+function SplitSwitch({ levels, on, onChange }: { levels: ScenePiece[]; on: boolean; onChange: (on: boolean) => void }) {
+  const present = LEVELS.filter((level) => levels.some((piece) => piece.level === level));
+  return (
+    <div className="split">
+      <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)}>
+        <span className="split-track" aria-hidden="true" />
+        {t.maquette.split}
+      </button>
+      <p className="split-key">
+        {present.map((level) => (
+          <span key={level}>
+            <LevelName level={level} />
+            {on && <span className="split-look">, {level === 'comprobado' ? t.maquette.solid : t.maquette.glass}</span>}
+          </span>
+        ))}
+      </p>
+    </div>
+  );
+}
+
+function Overview({ world, version, act, onWhole }: { world: World; version: Version; act: SceneVersion; onWhole: () => void }) {
+  const tale = version.level === 'relato';
+  return (
+    <div className="card-body" tabIndex={-1}>
+      {tale && (
+        <p className="level-line">
+          <LevelName level={version.level} />
+          <span>: {levelMeaning[version.level]}</span>
+        </p>
+      )}
+      {act.against && (
+        <section className="against">
+          <h2>{t.card.against}</h2>
+          <p>
+            {act.against.text} <Sources sources={act.against.sources} />
+          </p>
+        </section>
+      )}
+      <p className={`scene${tale ? ' is-tale' : ''}`}>{act.intro}</p>
+      {act.missing && <p className="caveat">{act.missing}</p>}
+      <section className="pieces">
+        <h2>{t.maquette.pieces}</h2>
+        <ul>
+          {act.pieces.map((piece) => (
+            <li key={piece.id}>
+              <PieceLink world={world} version={version} piece={piece}>
+                <LevelIcon level={piece.level} size={11} />
+                <span>{piece.name}</span>
+              </PieceLink>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <button type="button" className="place" onClick={onWhole}>
+        <LevelIcon level={version.level} size={12} />
+        <span>{t.maquette.whole}</span>
+      </button>
+    </div>
+  );
+}
+
+function PieceText({ piece, back }: { piece: ScenePiece; back: () => void }) {
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => title.current?.focus({ preventScroll: true }), []);
+  return (
+    <div className={`card-body piece is-${piece.level}`} tabIndex={-1}>
+      <button type="button" className="piece-back" onClick={back}>
+        <Arrow />
+        {t.maquette.all}
+      </button>
+      <div>
+        <h2 ref={title} tabIndex={-1}>
+          {piece.name}
+        </h2>
+        <p className="level-line">
+          <LevelName level={piece.level} />
+          <span>: {levelMeaning[piece.level]}</span>
+        </p>
+      </div>
+      <p className={`scene${piece.level === 'relato' ? ' is-tale' : ''}`}>{piece.text}</p>
+      {piece.against && (
+        <section className="against">
+          <h2>{t.card.against}</h2>
+          <p>
+            {piece.against} <Sources sources={piece.sources} />
+          </p>
+        </section>
+      )}
+      <p className="piece-source">
+        {piece.level === 'relato' ? (
+          t.maquette.noSource
+        ) : (
+          <>
+            {piece.sources.length > 1 ? t.maquette.sources : t.maquette.source}: <Sources sources={piece.sources} />
+          </>
+        )}
+      </p>
+    </div>
+  );
+}
+
+function Sources({ sources }: { sources: Source[] }) {
+  return sources.map(({ name, url }, at) => (
+    <span key={url}>
+      {at > 0 && '; '}
+      <a href={url} target="_blank" rel="noopener noreferrer">
+        {name}
+      </a>
+    </span>
+  ));
+}
+
+const Arrow = () => (
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);

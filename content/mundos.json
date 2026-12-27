@@ -1,0 +1,260 @@
+{
+  "E01": {
+    "from": 407e6, "to": 383e6, "moment": 400e6,
+    "place": { "name": "Escocia, entonces al sur del ecuador", "lat": -24.3, "lon": -0.2 },
+    "zoom": 1.15,
+    "versions": [{ "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena" }]
+  },
+  "E02": {
+    "from": 383e6, "to": 1e6, "moment": 55e6, "undated": true,
+    "caveat": "Nadie sabe cuándo ni dónde. El globo muestra hace 55 millones de años solo como ejemplo.",
+    "place": null,
+    "zoom": 0.95,
+    "versions": [{ "id": "hipotesis", "name": "La hipótesis", "level": "especulativo", "scene": "Escena", "against": ["En contra"] }]
+  },
+  "E03": {
+    "from": 480000, "to": 50000, "moment": 67500,
+    "place": { "name": "África, Europa y Asia", "lat": 29, "lon": 40 },
+    "zoom": 1.1,
+    "versions": [{ "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena" }],
+    "spots": [
+      { "name": "Kalambo, Zambia", "lat": -8.6, "lon": 31.24, "note": "Dos troncos ensamblados hace 476.000 años", "level": "comprobado" },
+      { "name": "Jebel Irhoud, Marruecos", "lat": 31.85, "lon": -8.87, "note": "Nuestra especie, hace unos 315.000 años", "level": "comprobado" },
+      { "name": "Sur de China", "lat": 22.8, "lon": 107.6, "note": "Gigantopithecus, el primate más grande conocido", "level": "comprobado" },
+      { "name": "Bruniquel, Francia", "lat": 44.07, "lon": 1.67, "note": "Anillos de estalagmitas hechos por neandertales", "level": "comprobado" },
+      { "name": "Luzón, Filipinas", "lat": 17.7, "lon": 121.8, "note": "Otro humano, hace 67.000 años", "level": "comprobado" },
+      { "name": "Flores, Indonesia", "lat": -8.53, "lon": 120.44, "note": "Humanos de alrededor de 1 metro", "level": "comprobado" }
+    ]
+  },
+  "E04": {
+    "from": 150000, "to": 50000, "moment": 75000, "openStart": true,
+    "place": { "name": "Costa de la Antártida", "lat": -68, "lon": 42 },
+    "zoom": 1.15,
+    "versions": [
+      { "id": "alterwelt", "name": "Alterwelt", "level": "relato", "scene": "Escena", "against": ["En contra"] },
+      { "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Qué pasaba según la evidencia", "moment": 65000, "place": { "name": "Norte de Australia", "lat": -12.5, "lon": 132.9 } }
+    ]
+  },
+  "E05": {
+    "from": 40000, "to": 32000, "moment": 32500, "openStart": true,
+    "place": { "name": "Atlántico", "lat": 26, "lon": -40 },
+    "zoom": 1.2,
+    "versions": [
+      { "id": "alterwelt", "name": "Alterwelt", "level": "relato", "scene": "Escena", "against": ["En contra"] },
+      { "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Qué pasaba según la evidencia", "moment": 36900, "place": { "name": "Budj Bim, Australia", "lat": -38.12, "lon": 141.76 } }
+    ],
+    "spots": [
+      { "name": "Anamash", "lat": 32, "lon": -38, "note": "El imperio atlántico del relato", "level": "relato", "version": "alterwelt" },
+      { "name": "Numash", "lat": 8.1, "lon": -64.4, "note": "Medio millón de habitantes junto al Orinoco", "level": "relato", "version": "alterwelt" }
+    ]
+  },
+  "E06": {
+    "from": 29000, "to": 16500, "moment": 20000,
+    "place": { "name": "Sundalandia", "lat": 1, "lon": 108 },
+    "zoom": 1.6,
+    "caveat": "El globo usa la reconstrucción PaleoMIST, que calcula el mar 124 m más abajo. El estudio citado en la ficha da 134 m.",
+    "versions": [{ "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena" }],
+    "spots": [
+      { "name": "Doggerland", "lat": 54.6, "lon": 3, "note": "De Inglaterra a Holanda a pie, entre mamuts", "level": "comprobado" },
+      { "name": "Nuevo México", "lat": 32.78, "lon": -106.33, "note": "Huellas humanas de hace 23.000 a 21.000 años", "level": "comprobado" }
+    ]
+  },
+  "E14": {
+    "from": 30000, "to": 5000, "moment": 15000,
+    "place": { "name": "Golfo Pérsico", "lat": 27, "lon": 51.4 },
+    "zoom": 3,
+    "versions": [
+      { "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena" },
+      { "id": "eden", "name": "El Edén", "level": "relato", "scene": "Relatos que coinciden", "against": ["En contra"] }
+    ]
+  },
+  "E07": {
+    "from": 14500, "to": 11500, "moment": 12500,
+    "place": { "name": "Costas del Atlántico", "lat": 38, "lon": -16 },
+    "zoom": 1.6,
+    "versions": [
+      { "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena real", "moment": 14500 },
+      { "id": "posible", "name": "Lo posible", "level": "posible", "scene": "La versión posible" },
+      { "id": "platon", "name": "Platón", "level": "relato", "scene": "Escena de Platón", "against": ["En contra"], "moment": 11600, "place": { "name": "Frente a las Columnas de Hércules", "lat": 34.5, "lon": -14 } },
+      { "id": "alterwelt", "name": "Alterwelt", "level": "relato", "scene": "Escena de Alterwelt", "against": ["En contra"], "moment": 12300, "place": { "name": "Frente a África", "lat": 27, "lon": -22 } }
+    ]
+  },
+  "E08": {
+    "from": 11500, "to": 10000, "moment": 11000,
+    "place": { "name": "Göbekli Tepe, Turquía", "lat": 37.22, "lon": 38.92 },
+    "zoom": 3,
+    "versions": [{ "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena" }],
+    "spots": [
+      { "name": "Karahan Tepe", "lat": 37.09, "lon": 39.3, "note": "Más de 266 pilares y una cabeza tallada en la roca", "level": "comprobado" }
+    ]
+  },
+  "E09": {
+    "from": 11000, "to": 5000, "moment": 8200,
+    "place": { "name": "Sahara", "lat": 20, "lon": 12 },
+    "zoom": 1.7,
+    "versions": [
+      { "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena" },
+      { "id": "marnegro", "name": "El mar Negro", "level": "posible", "scene": "El posible diluvio", "moment": 7600, "place": { "name": "Mar Negro", "lat": 43.4, "lon": 34 } },
+      { "id": "textos", "name": "Los textos", "level": "relato", "scene": "Tres escenas de los textos", "against": ["En contra"], "moment": 5000, "place": { "name": "De Mesopotamia a la India", "lat": 28, "lon": 58 } }
+    ],
+    "spots": [
+      { "name": "Doggerland", "lat": 54.6, "lon": 3, "note": "Un tsunami la golpea hace unos 8.150 años", "level": "comprobado" },
+      { "name": "Costa de Australia", "lat": -38.1, "lon": 144.8, "note": "En 21 lugares se cuenta que el mar cubrió la tierra", "level": "comprobado" },
+      { "name": "Río Amarillo, China", "lat": 35.83, "lon": 102.8, "note": "Una inundación gigante hacia 1920 a.C.", "level": "comprobado" }
+    ]
+  },
+  "E10": {
+    "from": 4626, "to": 4400, "moment": 4560, "openEnd": true,
+    "place": { "name": "Giza, Egipto", "lat": 29.98, "lon": 31.13 },
+    "zoom": 2.6,
+    "versions": [
+      { "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena" },
+      { "id": "alterwelt", "name": "Alterwelt", "level": "relato", "scene": "Escena de Alterwelt", "against": ["En contra de fechas más antiguas"], "moment": 12600 }
+    ],
+    "spots": [
+      { "name": "Caral, Perú", "lat": -10.89, "lon": -77.52, "note": "Desde 2627 a.C.", "level": "comprobado", "version": "evidencia" },
+      { "name": "Zigurats de Mesopotamia", "lat": 30.96, "lon": 46.1, "note": "Desde 2100 a.C.", "level": "comprobado", "version": "evidencia" },
+      { "name": "Aguada Fénix, México", "lat": 17.7, "lon": -91.3, "note": "1000 a 800 a.C.", "level": "comprobado", "version": "evidencia" },
+      { "name": "Meroe, Sudán", "lat": 16.94, "lon": 33.75, "note": "270 a.C. a 350 d.C.", "level": "comprobado", "version": "evidencia" },
+      { "name": "Xi’an, China", "lat": 34.38, "lon": 109.25, "note": "Desde el siglo III a.C.", "level": "comprobado", "version": "evidencia" },
+      { "name": "Teotihuacán, México", "lat": 19.69, "lon": -98.84, "note": "Siglo I o III d.C.", "level": "comprobado", "version": "evidencia" },
+      { "name": "Cahokia, Estados Unidos", "lat": 38.66, "lon": -90.06, "note": "1050 a 1350 d.C.", "level": "comprobado", "version": "evidencia" }
+    ]
+  },
+  "E15": {
+    "from": 3626, "to": 3599, "moment": 3610,
+    "place": { "name": "Santorini, Grecia", "lat": 36.35, "lon": 25.4 },
+    "zoom": 3.4,
+    "versions": [{ "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena" }],
+    "spots": [
+      { "name": "Hélice, Grecia", "lat": 38.22, "lon": 22.13, "note": "Queda bajo el agua en 373 a.C.", "level": "comprobado" },
+      { "name": "Costa de Turquía", "lat": 38.32, "lon": 26.3, "note": "La ola deja una persona y un perro entre los escombros", "level": "comprobado" }
+    ]
+  },
+  "E11": {
+    "from": 3599, "to": 1050, "moment": 2100,
+    "place": { "name": "Anticitera, Grecia", "lat": 35.87, "lon": 23.31 },
+    "zoom": 2.2,
+    "versions": [{ "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena" }],
+    "spots": [
+      { "name": "Baalbek, Líbano", "lat": 34.01, "lon": 36.2, "note": "Bloques de cientos de toneladas", "level": "comprobado" },
+      { "name": "Pumapunku, Bolivia", "lat": -16.56, "lon": -68.68, "note": "500 a 950 d.C.", "level": "comprobado" },
+      { "name": "Nebra, Alemania", "lat": 51.28, "lon": 11.52, "note": "Un mapa del cielo en metal", "level": "comprobado" },
+      { "name": "Delhi, India", "lat": 28.52, "lon": 77.18, "note": "Un pilar de hierro que resiste la corrosión", "level": "comprobado" }
+    ]
+  },
+  "E13": {
+    "from": 2299, "to": 1730, "moment": 2240,
+    "place": { "name": "Alejandría, Egipto", "lat": 31.2, "lon": 29.9 },
+    "zoom": 2.6,
+    "versions": [
+      { "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena" },
+      { "id": "alterwelt", "name": "Alterwelt", "level": "relato", "scene": "Relato de Alterwelt", "against": ["La versión posible"] }
+    ],
+    "spots": [
+      { "name": "Nínive, Irak", "lat": 36.36, "lon": 43.15, "note": "Cae en 612 a.C. El fuego ayudó a salvar sus tablillas", "level": "comprobado", "version": "evidencia" },
+      { "name": "Xianyang, China", "lat": 34.35, "lon": 108.7, "note": "Arde con el palacio imperial en 206 a.C.", "level": "comprobado", "version": "evidencia" },
+      { "name": "Nalanda, India", "lat": 25.14, "lon": 85.44, "note": "Saqueada en 1193", "level": "comprobado", "version": "evidencia" },
+      { "name": "Bagdad, Irak", "lat": 33.34, "lon": 44.39, "note": "Destruida por los mongoles en 1258", "level": "comprobado", "version": "evidencia" },
+      { "name": "Yucatán, México", "lat": 20.39, "lon": -89.39, "note": "Códices mayas quemados en 1562", "level": "comprobado", "version": "evidencia" },
+      { "name": "Tombuctú, Malí", "lat": 16.77, "lon": -3.01, "note": "Incendiada en 2013", "level": "comprobado", "version": "evidencia" }
+    ]
+  },
+  "E12": {
+    "from": 2499, "to": 600, "moment": 1500,
+    "place": { "name": "Valle del Upano, Ecuador", "lat": -2.2, "lon": -78.1 },
+    "zoom": 2.2,
+    "versions": [{ "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena" }],
+    "spots": [
+      { "name": "Llanos de Mojos, Bolivia", "lat": -14.9, "lon": -64.6, "note": "Pirámides cónicas de hasta 22 metros", "level": "comprobado" }
+    ]
+  },
+  "E16": {
+    "from": 1464, "to": 1450, "moment": 1464,
+    "place": { "name": "Escandinavia", "lat": 60.5, "lon": 15.5 },
+    "zoom": 2.2,
+    "versions": [
+      { "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena" },
+      { "id": "ragnarok", "name": "El Ragnarök", "level": "relato", "scene": "Escena del Ragnarök", "against": ["En contra"] }
+    ],
+    "spots": [
+      { "name": "Ilopango, El Salvador", "lat": 13.67, "lon": -89.05, "note": "Estalla hacia 431 d.C.", "level": "comprobado", "version": "evidencia" }
+    ]
+  },
+  "M01": {
+    "place": { "name": "Monte Roraima", "lat": 5.14, "lon": -60.76 },
+    "zoom": 2.4,
+    "versions": [
+      { "id": "pemon", "name": "Pemón", "level": "relato", "scene": "Escena" },
+      { "id": "nordico", "name": "Nórdico", "level": "relato", "scene": "Otro árbol del mundo", "place": { "name": "Islandia, donde se escribió", "lat": 64.6, "lon": -18.5 } }
+    ]
+  },
+  "M02": {
+    "place": { "name": "Valle de México", "lat": 19.43, "lon": -99.13 },
+    "zoom": 2.6,
+    "versions": [
+      { "id": "mexica", "name": "Mexica", "level": "relato", "scene": "Escena" },
+      { "id": "quiche", "name": "Popol Vuh", "level": "relato", "scene": "Escena del Popol Vuh", "place": { "name": "Tierras quichés, Guatemala", "lat": 15.03, "lon": -91.15 } }
+    ]
+  },
+  "M03": {
+    "place": { "name": "Monte Hermón", "lat": 33.42, "lon": 35.86 },
+    "zoom": 3,
+    "versions": [
+      { "id": "vigilantes", "name": "Los Vigilantes", "level": "relato", "scene": "Escena de los Vigilantes", "against": ["Sin resolver"] },
+      { "id": "sumeria", "name": "Sumeria", "level": "relato", "scene": "Escena sumeria", "against": ["Sin resolver"], "place": { "name": "Eridu, Irak", "lat": 30.82, "lon": 46 } },
+      { "id": "ad", "name": "El pueblo de ʿĀd", "level": "relato", "scene": "Escena árabe", "against": ["Sin resolver"], "place": { "name": "Sur de Arabia", "lat": 18.3, "lon": 52.5 } }
+    ]
+  },
+  "M04": {
+    "place": { "name": "Babilonia, Irak", "lat": 32.54, "lon": 44.42 },
+    "zoom": 3,
+    "versions": [
+      { "id": "genesis", "name": "Génesis", "level": "relato", "scene": "Escena" },
+      { "id": "jubileos", "name": "Jubileos", "level": "relato", "scene": "La torre de Jubileos" },
+      { "id": "josefo", "name": "Josefo", "level": "relato", "scene": "La torre de Josefo" },
+      { "id": "real", "name": "La torre real", "level": "comprobado", "scene": "La torre real" },
+      { "id": "alterwelt", "name": "Alterwelt", "level": "relato", "scene": "Versión de Alterwelt", "against": ["La torre real"], "place": { "name": "Frente a la costa de África", "lat": 16, "lon": -24 } }
+    ]
+  },
+  "M05": {
+    "place": { "name": "Edfu, Egipto", "lat": 24.98, "lon": 32.87 },
+    "zoom": 2.8,
+    "versions": [
+      { "id": "isla", "name": "La isla", "level": "relato", "scene": "Escena", "against": ["Cuidado"] },
+      { "id": "disco", "name": "El disco con alas", "level": "relato", "scene": "Otra escena del mismo templo" }
+    ]
+  },
+  "M06": {
+    "place": { "name": "Entre la India y Sri Lanka", "lat": 9.1, "lon": 79.6 },
+    "zoom": 3,
+    "versions": [
+      { "id": "lanka", "name": "Lanka", "level": "relato", "scene": "Escena" },
+      { "id": "puente", "name": "El puente", "level": "relato", "scene": "El puente", "against": ["En contra"] },
+      { "id": "carro", "name": "El palacio volador", "level": "relato", "scene": "El carro Pushpaka" }
+    ]
+  },
+  "M07": {
+    "place": { "name": "Tierras quichés, Guatemala", "lat": 15.4, "lon": -90.8 },
+    "zoom": 3,
+    "versions": [{ "id": "quiche", "name": "Popol Vuh", "level": "relato", "scene": "Escena" }]
+  },
+  "M08": {
+    "place": { "name": "Tierras quichés, Guatemala", "lat": 15.03, "lon": -91.15 },
+    "zoom": 2.2,
+    "versions": [
+      { "id": "quiche", "name": "Quiché", "level": "relato", "scene": "Escena quiché" },
+      { "id": "inca", "name": "Inca", "level": "relato", "scene": "Escena inca", "place": { "name": "Isla del Sol, Titicaca", "lat": -16.02, "lon": -69.17 } },
+      { "id": "hopi", "name": "Hopi", "level": "relato", "scene": "Escena hopi", "against": ["Cuidado"], "place": { "name": "Tierras hopi, Arizona", "lat": 35.9, "lon": -110.6 } }
+    ]
+  },
+  "M09": {
+    "place": { "name": "Polinesia", "lat": -14, "lon": -160 },
+    "zoom": 1.2,
+    "versions": [
+      { "id": "maui", "name": "Maui", "level": "relato", "scene": "Escena", "against": ["En contra"] },
+      { "id": "pascua", "name": "Isla de Pascua", "level": "relato", "scene": "La tierra que se hunde", "against": ["En contra"], "place": { "name": "Isla de Pascua", "lat": -27.12, "lon": -109.35 } },
+      { "id": "perdidas", "name": "Islas perdidas", "level": "posible", "scene": "Islas que quizá sí desaparecieron", "place": { "name": "Islas Salomón", "lat": -10.3, "lon": 161.8 } }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+import type { Level } from '../lib/content';
+
+/** Textos de la interfaz. Los de cada mundo están en content/compendio.md. */
+export const es = {
+  title: 'Eras posibles de la Tierra',
+  modes: { eras: 'Eras con fecha', myths: 'Tiempos míticos', label: 'Qué recorrer' },
+  menu: { worlds: 'Los 25 mundos', about: 'Cómo leer el globo', close: 'Cerrar' },
+
+  levels: {
+    comprobado: 'Comprobado',
+    posible: 'Posible',
+    especulativo: 'Especulativo',
+    relato: 'Relato',
+  } satisfies Record<Level, string>,
+
+  globe: {
+    label: 'Globo terráqueo. Arrastra para girarlo y usa la rueda o dos dedos para acercarte.',
+    loading: 'Cargando el relieve de la Tierra',
+    failed: 'Este navegador no pudo dibujar el globo, que necesita WebGL 2. Las fichas de los mundos sí funcionan.',
+    offline: 'No se pudieron cargar los mapas. Revisa la conexión y vuelve a cargar la página.',
+  },
+
+  timeline: {
+    label: 'Fecha que muestra el globo',
+    hint: 'Arrastra la línea para viajar',
+    now: 'En esta época',
+    seaCurve: 'nivel del mar',
+  },
+
+  reading: {
+    ago: (text: string) => text.charAt(0).toUpperCase() + text.slice(1),
+    seaLower: (metres: string) => `El mar estaba ${metres} m más abajo`,
+    seaHigher: (metres: string) => `El mar estaba ${metres} m más arriba`,
+    seaSame: 'El mar estaba casi donde hoy',
+    coast: 'La línea clara es la costa de hoy',
+    noSea: 'No hay mapas del hielo ni del mar para esta fecha: se ve la costa de hoy',
+    deep: (period: string) => `${period}. Los continentes estaban en otro lugar`,
+    deepNear: (period: string) => `${period}. Los continentes ya estaban casi donde hoy`,
+    myth: 'Fuera del tiempo',
+    mythNote: 'Estos relatos no tienen fecha. El mapa es el de hoy y marca dónde se cuentan.',
+  },
+
+  card: {
+    versions: 'Versiones de este mundo',
+    against: 'Lo que tiene en contra',
+    places: 'También en el mapa',
+    before: 'Más antiguo',
+    after: 'Más reciente',
+    previous: 'Anterior',
+    next: 'Siguiente',
+    go: (place: string) => `Ver ${place} en el globo`,
+  },
+
+  maquette: {
+    enter: 'Entrar a la maqueta',
+    enterNote: 'Gírala, acércate y toca sus piezas',
+    back: 'Volver al globo',
+    label: 'Maqueta en tres dimensiones. Arrastra para girarla, usa la rueda o dos dedos para acercarte y toca una pieza para saber qué es. También puedes usar las flechas y las teclas más y menos.',
+    loading: 'Levantando la maqueta',
+    failed: 'Este navegador no pudo dibujar la maqueta, que necesita WebGL 2. Los textos sí funcionan.',
+    offline: 'No se pudo cargar la maqueta. Revisa la conexión y vuelve a cargar la página.',
+    split: 'Separar lo supuesto',
+    solid: 'sólido',
+    glass: 'translúcido',
+    pieces: 'Qué hay en la maqueta',
+    all: 'Todas las piezas',
+    sources: 'Fuentes',
+    source: 'Fuente',
+    noSource: 'Relato Alterwelt, resumido en el compendio',
+    whole: 'Ver la maqueta entera',
+  },
+
+  about: {
+    title: 'Cómo leer el globo',
+    levels: 'Qué tan seguro es cada mundo',
+    levelsIntro: 'Cada mundo, y cada versión de un mundo, lleva uno de estos cuatro niveles.',
+    map: 'De dónde sale el mapa',
+    colours: 'Qué es aproximado',
+    coloursText:
+      'La forma de la tierra, el mar y el hielo de los últimos 80.000 años salen de datos publicados. Los colores no: el proyecto calcula dónde habría selva, desierto o mar congelado a partir del relieve y la latitud. En el pasado remoto también calcula así los casquetes de hielo. Sirven para hacerse una idea, no para medir.',
+    gapText:
+      'Entre hace 80.000 años y hace 5 millones no hay mapas del hielo ni del mar en estas fuentes, así que el globo muestra la costa de hoy y lo avisa.',
+    text: 'De dónde salen los textos',
+    textBody:
+      'Las 25 fichas vienen de un compendio con enlaces a sus fuentes. Lo que la evidencia contradice aparece como «Relato», con lo que tiene en contra a la vista.',
+    compendium: 'Leer el compendio completo',
+    code: 'El código es libre',
+    codeText: 'Todo el proyecto está en GitHub, para usarlo, corregirlo o llevarlo a otro idioma.',
+    repository: 'Abrir el repositorio',
+  },
+
+  list: {
+    title: 'Los 25 mundos',
+    eras: 'Eras con fecha',
+    myths: 'Tiempos míticos, sin fecha',
+  },
+
+  credits: { deep: 'Relieve: PaleoDEM', recent: 'Relieve: ETOPO 2022. Hielo y mar: PaleoMIST', colour: 'Color aproximado' },
+};

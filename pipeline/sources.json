@@ -1,0 +1,160 @@
+{
+  "paleodem": {
+    "title": "PALEOMAP Paleodigital Elevation Models (PaleoDEMS) for the Phanerozoic",
+    "authors": "Scotese, C. R. y Wright, N. (2018)",
+    "covers": "Relieve de los últimos 540 millones de años, cada 5 millones",
+    "license": "CC BY 4.0",
+    "page": "https://doi.org/10.5281/zenodo.5460860",
+    "files": [
+      {
+        "to": "paleodem/PaleoDEMS_6min_nc.zip",
+        "url": "https://zenodo.org/api/records/5460860/files/Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip/content",
+        "bytes": 207273848,
+        "md5": "89eb50d8645707ab221b023078535bda"
+      }
+    ]
+  },
+  "paleomist": {
+    "title": "Global ice sheet reconstruction for the past 80000 years (PaleoMIST 1.0)",
+    "authors": "Gowan, E. J. (2019), con el artículo de Gowan y colegas (2021)",
+    "covers": "Hielo y nivel del mar de los últimos 80.000 años, cada 2.500",
+    "license": "CC BY 4.0",
+    "page": "https://doi.org/10.1594/PANGAEA.905800",
+    "files": [
+      {
+        "to": "paleomist/reconstruction_1_degree.nc",
+        "url": "https://hs.pangaea.de/Maps/Global_Ice_Sheets/Gowan_ice_reconstruction.zip",
+        "member": "ice_reconstruction/global_grid/reconstruction_1_degree.nc"
+      },
+      {
+        "to": "paleomist/reconstruction_0.25_degree.nc",
+        "url": "https://hs.pangaea.de/Maps/Global_Ice_Sheets/Gowan_ice_reconstruction.zip",
+        "member": "ice_reconstruction/global_grid/reconstruction_0.25_degree.nc"
+      }
+    ]
+  },
+  "etopo": {
+    "title": "ETOPO 2022 Global Relief Model (superficie del hielo), un punto cada 3 minutos de arco",
+    "authors": "NOAA National Centers for Environmental Information (2022)",
+    "covers": "Relieve actual de la tierra y del fondo del mar",
+    "license": "Uso y redistribución libres, según NOAA",
+    "page": "https://doi.org/10.25921/fd45-gt74",
+    "files": [
+      {
+        "to": "etopo/etopo_3min_0.nc",
+        "url": "https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.nc?z%5B0:3:2699%5D%5B0:3:21599%5D"
+      },
+      {
+        "to": "etopo/etopo_3min_1.nc",
+        "url": "https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.nc?z%5B2700:3:5399%5D%5B0:3:21599%5D"
+      },
+      {
+        "to": "etopo/etopo_3min_2.nc",
+        "url": "https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.nc?z%5B5400:3:8099%5D%5B0:3:21599%5D"
+      },
+      {
+        "to": "etopo/etopo_3min_3.nc",
+        "url": "https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.nc?z%5B8100:3:10799%5D%5B0:3:21599%5D"
+      }
+    ]
+  },
+  "giza-materiales": {
+    "title": "Seis materiales de Poly Haven: arena, grava, tierra pisada, pared de roca y caliza",
+    "authors": "Poly Haven (Rob Tuytel, Dario Barresi, Amal Kumar, Dimitrios Savva, Rico Cilliers)",
+    "covers": "Color del suelo y la piedra en la maqueta de Giza",
+    "license": "CC0",
+    "page": "https://polyhaven.com/license",
+    "files": [
+      {
+        "to": "giza/materiales/coast_sand_01_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/coast_sand_01/coast_sand_01_diff_2k.jpg",
+        "bytes": 3552676,
+        "md5": "bde59bb3bcdd8d4e9d6fcadc19f038fa"
+      },
+      {
+        "to": "giza/materiales/gravelly_sand_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravelly_sand/gravelly_sand_diff_2k.jpg",
+        "bytes": 4402825,
+        "md5": "b90aa766dac59af8c136321149ca86bc"
+      },
+      {
+        "to": "giza/materiales/dirt_aerial_03_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirt_aerial_03/dirt_aerial_03_diff_2k.jpg",
+        "bytes": 1115831,
+        "md5": "d67e26f08c08aa095235d49015e48baf"
+      },
+      {
+        "to": "giza/materiales/marble_cliff_04_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_cliff_04/marble_cliff_04_diff_2k.jpg",
+        "bytes": 3810176,
+        "md5": "8f7cbd509b70caf243a8c270fdff20d1"
+      },
+      {
+        "to": "giza/materiales/rock_boulder_dry_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_boulder_dry/rock_boulder_dry_diff_2k.jpg",
+        "bytes": 3437626,
+        "md5": "fbc9cf377db427f54381f463c0639e1f"
+      },
+      {
+        "to": "giza/materiales/sandstone_cracks_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sandstone_cracks/sandstone_cracks_diff_2k.jpg",
+        "bytes": 2870078,
+        "md5": "bc08fe111536bf9b12fa89b43ae90561"
+      }
+    ]
+  },
+  "giza-relieve": {
+    "title": "Terrain Tiles: relieve de Giza, nueve baldosas de nivel 14",
+    "authors": "Mapzen, con datos SRTM del U.S. Geological Survey",
+    "covers": "Relieve actual de la meseta de Giza, medido por radar en el año 2000",
+    "license": "Dominio público (SRTM). Pide citar: «SRTM terrain data courtesy of the U.S. Geological Survey»",
+    "page": "https://registry.opendata.aws/terrain-tiles/",
+    "files": [
+      {
+        "to": "giza/relieve/14_9608_6759.png",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9608/6759.png",
+        "bytes": 78240
+      },
+      {
+        "to": "giza/relieve/14_9608_6760.png",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9608/6760.png",
+        "bytes": 85883
+      },
+      {
+        "to": "giza/relieve/14_9608_6761.png",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9608/6761.png",
+        "bytes": 100557
+      },
+      {
+        "to": "giza/relieve/14_9609_6759.png",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9609/6759.png",
+        "bytes": 82377
+      },
+      {
+        "to": "giza/relieve/14_9609_6760.png",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9609/6760.png",
+        "bytes": 82609
+      },
+      {
+        "to": "giza/relieve/14_9609_6761.png",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9609/6761.png",
+        "bytes": 99648
+      },
+      {
+        "to": "giza/relieve/14_9610_6759.png",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9610/6759.png",
+        "bytes": 85323
+      },
+      {
+        "to": "giza/relieve/14_9610_6760.png",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9610/6760.png",
+        "bytes": 79290
+      },
+      {
+        "to": "giza/relieve/14_9610_6761.png",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9610/6761.png",
+        "bytes": 96157
+      }
+    ]
+  }
+}

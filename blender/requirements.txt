@@ -1,0 +1,2 @@
+-r ../pipeline/requirements.txt
+pydelatin==0.4.0

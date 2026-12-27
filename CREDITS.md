@@ -1,0 +1,58 @@
+# Créditos y licencias
+
+## Lo que hace este proyecto
+
+| Parte | Licencia |
+| --- | --- |
+| Código (`src/`, `scripts/`, `pipeline/`, `blender/`, `tests/`) | [MIT](LICENSE) |
+| Textos (`content/`, `docs/`) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) |
+| Mapas procesados (`public/maps/`) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es), citando también las fuentes de abajo |
+| Maquetas (`public/scenes/`) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es), citando también las fuentes de abajo |
+
+Los textos enlazan a artículos, museos y traducciones. Esas obras son de sus autores y no están cubiertas por estas licencias.
+
+## Datos
+
+### PaleoDEM
+
+Scotese, C. R. y Wright, N. M. (2018). *PALEOMAP Paleodigital Elevation Models (PaleoDEMS) for the Phanerozoic*. [Zenodo](https://zenodo.org/records/5460860). Licencia CC BY 4.0.
+
+**Cambios:** se redujo la resolución a 1024 × 512, se reemplazaron las dos primeras y las dos últimas filas, que traían valores dañados en los polos, y se comprimió.
+
+### PaleoMIST 1.0
+
+Gowan, E. J. (2019). *Global ice sheet reconstruction for the past 80000 years*. [PANGAEA](https://doi.pangaea.de/10.1594/PANGAEA.905800). Licencia CC BY 4.0.
+
+Acompaña al artículo de Gowan, E. J. y colegas (2021), *A new global ice sheet reconstruction for the past 80 000 years*, [Nature Communications 12, 1199](https://doi.org/10.1038/s41467-021-21469-w).
+
+**Cambios:** se redujo la resolución, se pasó de nodos a celdas, se extendió la altura del hielo unos grados más allá de su borde y se comprimió.
+
+### ETOPO 2022
+
+NOAA National Centers for Environmental Information (2022). *ETOPO 2022 15 Arc-Second Global Relief Model*. [NCEI](https://www.ncei.noaa.gov/products/etopo-global-relief-model). NOAA permite usarlo y redistribuirlo libremente. No sirve para navegar.
+
+**Cambios:** se redujo la resolución a 4096 × 2048 y se subió a tierra firme lo que está bajo el nivel del mar sin ser mar, como el Mar Muerto.
+
+### Relieve de Giza
+
+[Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), de Mapzen. En Giza el dato viene del radar SRTM, que es de dominio público: *SRTM terrain data courtesy of the U.S. Geological Survey*.
+
+**Cambios:** se quitaron la ciudad y las pirámides de hoy, y se puso la llanura a la altura que tenía hace 4.500 años.
+
+## Materiales
+
+El suelo y la piedra de la maqueta de Giza salen de seis fotos de [Poly Haven](https://polyhaven.com/license), de uso libre (CC0): Coast Sand 01, Gravelly Sand, Dirt Aerial 03, Marble Cliff 04, Rock Boulder Dry y Sandstone Cracks. Son de Rob Tuytel, Dario Barresi, Amal Kumar, Dimitrios Savva y Rico Cilliers.
+
+**Cambios:** se mezclaron, se cambiaron de color y se les pintaron encima juntas y bloques.
+
+Los edificios, barcos, plantas, animales y personas son modelos propios. No se usó ninguno de otra parte.
+
+## Letras
+
+[Alegreya y Alegreya Sans](https://github.com/huertatipografica/Alegreya), de Juan Pablo del Peral para Huerta Tipográfica. Licencia SIL Open Font 1.1.
+
+## Programas
+
+En la página: [Three.js](https://threejs.org) y [React](https://react.dev), con licencia MIT. Three.js incluye el descompresor de [meshoptimizer](https://github.com/zeux/meshoptimizer), también MIT.
+
+Para hacerla: [Vite](https://vite.dev), [glTF Transform](https://gltf-transform.dev), meshoptimizer y [pydelatin](https://github.com/kylebarron/pydelatin), con licencia MIT, y [Blender](https://www.blender.org), con licencia GPL. La licencia de Blender no afecta a los modelos que se hacen con él.
