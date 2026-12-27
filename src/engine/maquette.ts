@@ -1,4 +1,5 @@
 import {
+  Box3,
   BufferAttribute,
   BufferGeometry,
   Color,
@@ -7,83 +8,101 @@ import {
   DynamicDrawUsage,
   Group,
   InstancedBufferAttribute,
-  InstancedBufferGeometry,
   InstancedMesh,
-  Matrix4,
   Mesh,
   NoColorSpace,
   RepeatWrapping,
   ShaderMaterial,
+  Sphere,
   SRGBColorSpace,
   TextureLoader,
+  Vector2,
   Vector3,
   Vector4,
   type Intersection,
   type Object3D,
   type Raycaster,
   type Texture,
+  type WebGLRenderer,
+  type WebGLRenderTarget,
 } from 'three';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { buildGlow, type Beam, type Halo, type Ray } from './glow';
+import { drawBed, drawZones } from './bed';
+import { drawClouds } from './clouds';
+import { complete, Emitters, emptyFires, type Emitter, type Uniforms } from './emitters';
+import { BEAM, buildGlow, type Beam, type Halo, type Ray } from './glow';
 import { Heights, insideRing } from './heights';
+import type { Extent } from './limits';
 import {
   copyFragment,
   copyVertex,
   edgeFragment,
   edgeVertex,
+  FIRES,
   groundFragment,
   groundVertex,
-  smokeFragment,
-  smokeVertex,
   veilFragment,
   waterEdgeFragment,
   waterFragment,
   worksFragment,
   worksVertex,
 } from './maquette-shaders';
+import { motionOf, type Bulk, type Motion } from './motions';
 import { emptySpot, Track, type Mover, type TrackData } from './tracks';
-
-/** Lado del cuadrado que cubren las imágenes del suelo, en metros. */
-const SIDE = 2432;
-/** Medio lado de la cuadrícula de alturas: el disco entero. */
-const HALF = 1216;
+import { levelAt, rimOf, sheetOf, shownAt, WaterRim } from './water';
 
 export interface PieceLook {
   id: string;
   supposed: boolean;
   color: string;
+  /** Terreno o agua: si el dedo cae al lado de algo más pequeño, gana lo pequeño. */
+  backdrop?: boolean;
+  /** En qué parte del recorrido del mar existe, en paradas. */
+  span?: readonly [number, number];
 }
 
-/** Luz de cada versión, igual que en Blender: hacia dónde está el sol o la luna y cuánto alumbra. */
+type Triple = [number, number, number];
+
+/** La luz con la que se calculó la maqueta en Blender: hacia dónde está el sol o la luna y cuánto alumbra. */
 interface Mood {
   azimuth: number;
   height: number;
-  sun: [number, number, number];
-  sky: [number, number, number];
-  spark: [number, number, number];
+  sun: Triple;
+  sky: Triple;
+  spark: Triple;
+  water?: { shallow?: Triple; deep?: Triple; clear?: number; rough?: number; waves?: number; foam?: number };
 }
 
-const MOODS: Record<string, Mood> = {
-  measured: { azimuth: 226, height: 47, sun: [0.987, 0.888, 0.73], sky: [0.15, 0.198, 0.3], spark: [9, 7.6, 5.6] },
-  tale: { azimuth: 212, height: 41, sun: [0.19, 0.273, 0.414], sky: [0.072, 0.104, 0.2], spark: [1, 1.4, 2.1] },
-};
+/** Agua turbia de crecida: lo que se pone si la maqueta no dice otra cosa. */
+const WATER = { shallow: [0.12, 0.112, 0.062], deep: [0.036, 0.058, 0.046], clear: 2 / 3, rough: 0.34, foam: 0 } as const;
 
+/** Lo que viaja dentro del modelo. Lo escribe `scripts/pack-scene.mjs`. */
 interface Extras {
+  /** Metros: lado de las imágenes del suelo, medio lado de la cuadrícula de alturas y radio del disco. */
+  stage: { side: number; half: number; radius: number; grain?: number };
+  mood: Mood;
   lightTop: number;
   tileRange: number;
+  motions?: Record<string, Motion>;
+  /** De qué pieza es el verde pintado en el suelo, y de qué color queda sin él. */
+  green?: { piece: string; bare: Triple };
   paths: Record<string, TrackData>;
   movers: Mover[];
-  zones: Record<string, number[][]>;
-  spots: { smoke?: number[][]; beams?: Beam[]; rays?: Ray[]; halos?: Halo[] };
+  /** Trozos del agua que son otra pieza. */
+  zones: Record<string, number[][][]>;
+  spots: { emitters?: Emitter[]; beams?: Beam[]; rays?: Ray[]; halos?: Halo[] };
 }
-
-type Uniforms = Record<string, { value: unknown }>;
 
 interface Piece {
   supposed: { value: number };
   tint: { value: Color };
   picked: { value: number };
+  shown: { value: number };
+  span?: readonly [number, number];
+  backdrop: boolean;
+  /** Solo cambian de altura con el mar las piezas que flotan y la propia agua. */
+  afloat: boolean;
 }
 
 interface Troop {
@@ -97,122 +116,213 @@ export interface Touch {
   point: Vector3;
 }
 
-/** Piezas de fondo: si el dedo cae al lado de algo más pequeño, gana lo pequeño. */
-export const BACKDROP = new Set(['meseta', 'agua', 'canal', 'cantera']);
+export interface Source {
+  base: string;
+  file: string;
+  version: string;
+  /** Nombre de cada imagen y su archivo. */
+  images: Record<string, string>;
+  looks: PieceLook[];
+  /** Altura del agua en cada parada, si el mar sube y baja. */
+  sea?: number[];
+}
+
+/** A cuántas veces la distancia en que deja de verse el fondo empieza el agua honda. */
+const ABYSS = 16;
+
+/** Imágenes que son de una versión y no se repiten. */
+const WHOLE = new Set(['ground', 'groundA', 'groundB', 'lightA', 'lightB']);
+/** Imágenes que no son colores, sino medidas. */
+const PLAIN = new Set(['waves', 'gravel']);
 
 const radians = (degrees: number) => (degrees * Math.PI) / 180;
+const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 
-/** Cómo se mueve cada modelo. Los que andan solo lo hacen si siguen un recorrido. */
-function motionOf(kind: string, moving: boolean): Record<string, string> {
-  if (moving && /^(man|woman|robe)/.test(kind)) return { WALK: '' };
-  if (moving && /^(donkey|cow)/.test(kind)) return { TROT: '' };
-  if (/^man-work/.test(kind)) return { WORK: '' };
-  if (/^(boat|skiff|ship)/.test(kind)) return { FLOAT: '' };
-  if (moving && kind === 'slab') return { HOVER: '0.55', PACE: '0.9' };
-  if (/^airship/.test(kind)) return { HOVER: '1.6', PACE: '0.32' };
-  if (/^palm/.test(kind)) return { SWAY: '0.0016' };
-  if (/^(tree|papyrus)/.test(kind)) return { SWAY: '0.004' };
-  return {};
+/**
+ * Ajusta la bola con la que se mira si una pieza se ve. Como cada eje lleva su propia escala, la que
+ * calcula Three.js sale más grande de la cuenta y se dibujarían piezas que quedan fuera.
+ */
+function tighten(mesh: Mesh) {
+  const { geometry, matrixWorld } = mesh;
+  const position = geometry.getAttribute('position');
+  const center = new Box3().setFromObject(mesh).getCenter(new Vector3());
+  const point = new Vector3();
+  let radius = 0;
+  for (let i = 0; i < position.count; i++) radius = Math.max(radius, point.fromBufferAttribute(position, i).applyMatrix4(matrixWorld).distanceTo(center));
+  const local = center.applyMatrix4(matrixWorld.clone().invert());
+  Object.assign(mesh, { boundingSphere: new Sphere(local, radius / matrixWorld.getMaxScaleOnAxis()) });
+}
+
+/** Color medio del suelo, dentro del disco. */
+function averageOf(ground: Texture, reach: number): Color {
+  const SIZE = 32;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = SIZE;
+  const context = canvas.getContext('2d', { willReadFrequently: true })!;
+  context.drawImage(ground.image as CanvasImageSource, 0, 0, SIZE, SIZE);
+  const { data } = context.getImageData(0, 0, SIZE, SIZE);
+  const sum = new Color(0, 0, 0);
+  let count = 0;
+  for (let i = 0; i < SIZE * SIZE; i++) {
+    if (Math.hypot((i % SIZE) + 0.5 - SIZE / 2, Math.floor(i / SIZE) + 0.5 - SIZE / 2) > reach * SIZE - 1) continue;
+    sum.add(new Color().setRGB(data[i * 4] / 255, data[i * 4 + 1] / 255, data[i * 4 + 2] / 255, SRGBColorSpace));
+    count++;
+  }
+  return sum.multiplyScalar(1 / count);
 }
 
 /** La maqueta de una versión: carga los modelos, les pone material y los mueve. */
 export class Maquette {
   readonly root = new Group();
-  readonly heights = new Heights(HALF);
+  readonly heights: Heights;
+  readonly extent: Extent;
 
   private readonly shared: Uniforms;
   private readonly pieces = new Map<string, Piece>();
   private readonly tracks: Record<string, Track>;
   private readonly troops: Troop[] = [];
-  private readonly veils: Object3D[] = [];
+  private readonly veils: Mesh[] = [];
   private readonly touchable: Object3D[] = [];
+  private readonly spanned: [mesh: Mesh, piece: Piece][] = [];
   private readonly spot = emptySpot();
-  private readonly matrix = new Matrix4();
+  private readonly drawings: WebGLRenderTarget[] = [];
+  /** Zonas del agua que existen en esta versión. */
+  private readonly zones: [id: string, rings: number[][][]][];
+  /** La lámina que sube y baja, con su gemelo si es supuesta. */
+  private sheets: Mesh[] = [];
+  private rim: WaterRim | null = null;
+  private emitters: Emitters | null = null;
+  /** Altura a la que venía el agua en el modelo. */
+  private resting = -Infinity;
+  private position = 0;
 
   private constructor(
     private readonly extras: Extras,
-    mood: Mood,
     private readonly textures: Record<string, Texture>,
     looks: PieceLook[],
+    private readonly sea: number[] | undefined,
   ) {
+    const { mood, stage } = extras;
+    this.heights = new Heights(stage.half);
+    this.extent = { radius: stage.radius, reach: stage.radius, low: Infinity, high: -Infinity, ground: 0 };
     const flat = Math.cos(radians(mood.height));
     const toSun = new Vector3(
       Math.sin(radians(mood.azimuth)) * flat,
       Math.sin(radians(mood.height)),
       -Math.cos(radians(mood.azimuth)) * flat,
     );
-    this.shared = {
-      split: { value: 0 },
-      time: { value: 0 },
-      toSun: { value: toSun },
-      sun: { value: new Color(...mood.sun) },
-      sky: { value: new Color(...mood.sky) },
-      glint: { value: new Color(...mood.spark) },
-      lightTop: { value: extras.lightTop },
-      tileRange: { value: extras.tileRange },
-      side: { value: SIDE },
-      ...Object.fromEntries(Object.entries(textures).map(([name, value]) => [name, { value }])),
+    const water = { ...WATER, ...mood.water };
+    // Lo que se repite crece con la maqueta: visto entero, un disco de 60 metros y otro de 10 kilómetros llenan lo mismo.
+    const scale = stage.radius / 1200;
+    const uniforms = {
+      split: 0,
+      time: 0,
+      toSun,
+      sun: new Color(...mood.sun),
+      sky: new Color(...mood.sky),
+      glint: new Color(...mood.spark),
+      lightTop: extras.lightTop,
+      tileRange: extras.tileRange,
+      side: stage.side,
+      radius: stage.radius,
+      grain: stage.grain ?? clamp(scale, 0.25, 8),
+      bare: new Color(...(extras.green?.bare ?? ([0.36, 0.27, 0.15] as const))),
+      bounce: averageOf(textures.ground, stage.radius / stage.side),
+      shallow: new Color(...water.shallow),
+      deep: new Color(...water.deep),
+      clear: water.clear,
+      rough: water.rough,
+      swell: water.waves ?? 41 * clamp(Math.sqrt(scale), 0.2, 6),
+      foam: water.foam,
+      foot: 0,
+      bed: null,
+      clouds: null,
+      bedBase: 0,
+      level: -1e6,
+      rise: 0,
+      ...textures,
     };
-    for (const { id, supposed, color } of looks) {
-      this.pieces.set(id, { supposed: { value: supposed ? 1 : 0 }, tint: { value: new Color(color) }, picked: { value: 0 } });
+    this.shared = Object.fromEntries(Object.entries(uniforms).map(([name, value]) => [name, { value }]));
+    for (const { id, supposed, color, span, backdrop = false } of looks) {
+      const piece = { supposed: { value: supposed ? 1 : 0 }, tint: { value: new Color(color) }, picked: { value: 0 }, shown: { value: 1 } };
+      this.pieces.set(id, { ...piece, span, backdrop, afloat: false });
     }
+    this.zones = Object.entries(extras.zones).filter(([id]) => this.pieces.has(id));
     this.tracks = Object.fromEntries(Object.entries(extras.paths).map(([name, data]) => [name, new Track(data)]));
   }
 
-  static async load(base: string, file: string, version: string, looks: PieceLook[]): Promise<Maquette> {
+  static async load(renderer: WebGLRenderer, { base, file, version, images, looks, sea }: Source): Promise<Maquette> {
     const url = (name: string) => `${base}${name}?v=${version}`;
-    const images = new TextureLoader();
-    const image = async (name: string, repeat = false, plain = false) => {
-      const texture = await images.loadAsync(url(`${name}.webp`));
+    const loader = new TextureLoader();
+    // Un archivo puede servir para dos cosas: se baja una vez.
+    const files = new Map<string, Promise<Texture>>();
+    const image = async ([name, file]: [string, string]) => {
+      if (!files.has(file)) files.set(file, loader.loadAsync(url(`${file}.webp`)));
+      const texture = await files.get(file)!;
       texture.flipY = false;
-      texture.colorSpace = plain ? NoColorSpace : SRGBColorSpace;
+      texture.colorSpace = PLAIN.has(name) ? NoColorSpace : SRGBColorSpace;
       texture.anisotropy = 8;
-      if (repeat) texture.wrapS = texture.wrapT = RepeatWrapping;
-      return texture;
+      if (!WHOLE.has(name)) texture.wrapS = texture.wrapT = RepeatWrapping;
+      return [name, texture] as const;
     };
-    // Si de lo construido nada está comprobado, al separar no queda obra que alumbrar: sobra la segunda luz.
-    const proven = looks.some(({ id, supposed }) => !supposed && id !== 'meseta');
-    const names: [string, Promise<Texture>][] = [
-      ['ground', image(`${file}-ground`)],
-      ['groundA', image(`${file}-ground-a`)],
-      ['groundB', image(`${file}-ground-b`)],
-      ['lightA', image(`${file}-works-a`)],
-      ...(proven ? [['lightB', image(`${file}-works-b`)] as [string, Promise<Texture>]] : []),
-      ['depths', image(`${file}-water`, false, true)],
-      ['layers', image('edge', true)],
-      ['waves', image('waves', true, true)],
-      ['gravel', image('gravel', true, true)],
-      ['casing', image('casing', true)],
-      ['masonry', image('masonry', true)],
-      ['adobe', image('adobe', true)],
-      ['rock', image('rock', true)],
-      ['earth', image('earth', true)],
-    ];
     const model = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url(`${file}.glb`));
-    const [gltf, ...loaded] = await Promise.all([model, ...names.map(([, texture]) => texture)]);
+    const [gltf, ...loaded] = await Promise.all([model, ...Object.entries(images).map(image)]);
     const white = new DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
     white.needsUpdate = true;
-    const textures: Record<string, Texture> = { plain: white, ...Object.fromEntries(names.map(([name], at) => [name, loaded[at]])) };
-    textures.lightB ??= textures.lightA;
-    const maquette = new Maquette(gltf.scene.userData as Extras, MOODS[file], textures, looks);
-    maquette.dress(gltf.scene);
+    // Si no hay obras, tampoco hay imagen con su luz.
+    const textures: Record<string, Texture> = { plain: white, lightA: white, lightB: white, ...Object.fromEntries(loaded) };
+    const maquette = new Maquette(gltf.scene.userData as Extras, textures, looks, sea);
+    try {
+      maquette.dress(gltf.scene, renderer);
+    } catch (error) {
+      maquette.dispose();
+      throw error;
+    }
     return maquette;
   }
 
   /** De 0 a 1: cuánto se separa lo supuesto. */
   set split(value: number) {
     this.shared.split.value = value;
-    for (const veil of this.veils) veil.visible = value > 0;
+    this.showVeils();
   }
 
   get split(): number {
     return this.shared.split.value as number;
   }
 
-  /** Mueve a la gente y al agua. `time` son segundos desde que se entró. */
-  update(time: number) {
+  /** En qué parada del mar se está. Entre dos paradas el agua queda a media altura. */
+  set tide(position: number) {
+    if (!this.sea) return;
+    this.position = position;
+    const level = levelAt(this.sea, position);
+    this.shared.level.value = this.heights.level = level;
+    this.shared.rise.value = level - this.resting;
+    for (const sheet of this.sheets) sheet.matrix.elements[13] = sheet.matrixWorld.elements[13] = level;
+    this.rim?.raise(level);
+    for (const { span, shown } of this.pieces.values()) shown.value = shownAt(span, position);
+    for (const [mesh, piece] of this.spanned) mesh.visible = piece.shown.value > 0;
+    this.showVeils();
+  }
+
+  get tide(): number {
+    return this.position;
+  }
+
+  /** Mueve a la gente, el agua y el humo. `time` son segundos desde que se entró. */
+  update(time: number, eye: Vector3) {
     this.shared.time.value = time;
-    for (const troop of this.troops) this.march(troop, time);
+    for (const troop of this.troops) if (troop.mesh.visible) this.march(troop, time);
+    this.emitters?.update(time, eye);
+    this.markZones();
+  }
+
+  /** Dice al agua cómo están sus zonas. */
+  private markZones() {
+    this.zones.forEach(([id], i) => {
+      const { supposed, picked } = this.piece(id);
+      (this.shared[`zoneState${i}`].value as Vector2).set(supposed.value, picked.value);
+    });
   }
 
   /** Acerca el brillo de cada pieza al que le toca. Devuelve si alguna sigue cambiando. */
@@ -227,16 +337,33 @@ export class Maquette {
     return busy;
   }
 
+  isBackdrop(piece: string): boolean {
+    return this.pieces.get(piece)?.backdrop ?? false;
+  }
+
+  /** Dónde va la marca de una pieza ahora, o nada si la pieza no existe todavía o está bajo el agua. */
+  markerHeight(piece: string, height: number): number | null {
+    const { shown, afloat } = this.pieces.get(piece) ?? {};
+    if (shown && shown.value < 0.5) return null;
+    if (!this.sea) return height;
+    if (afloat) return height + (this.shared.rise.value as number);
+    return height < (this.shared.level.value as number) - this.extent.radius * 0.002 ? null : height;
+  }
+
   /** La pieza que toca ese rayo. Sin el fondo es unas diez veces más rápido: el terreno es lo que más cuesta. */
   touch(ray: Raycaster, backdrop = true): Touch | null {
-    const among = backdrop ? this.touchable : this.touchable.filter(({ userData }) => !BACKDROP.has(userData.piece as string));
+    const among = backdrop ? this.touchable : this.touchable.filter(({ userData }) => !this.isBackdrop(userData.piece as string));
     const hits: Intersection[] = ray.intersectObjects(among, false);
-    const hit = hits.find(({ object }) => object.visible);
-    if (!hit) return null;
-    const { zones } = this.extras;
+    const seen = hits.filter(({ object: { visible, userData } }) => visible && this.piece(userData.piece as string).shown.value > 0.5);
+    const [first] = seen;
+    if (!first) return null;
+    // El humo y la niebla dejan pasar el dedo si detrás hay algo hecho, pero ganan al terreno.
+    const solid = seen.find(({ object }) => !object.userData.airy);
+    const hit = first === solid || !solid || this.isBackdrop(solid.object.userData.piece as string) ? first : solid;
     let piece = hit.object.userData.piece as string;
-    const drawn = Object.values(zones).some((ring) => insideRing(ring, hit.point.x, hit.point.z));
-    if (piece === 'agua' && drawn && this.pieces.has('canal')) piece = 'canal';
+    if (hit.object.userData.water) {
+      piece = this.zones.find(([, rings]) => rings.some((ring) => insideRing(ring, hit.point.x, hit.point.z)))?.[0] ?? piece;
+    }
     return { piece, point: hit.point };
   }
 
@@ -247,28 +374,64 @@ export class Maquette {
       (object.material as ShaderMaterial).dispose();
       if (object instanceof InstancedMesh) object.dispose();
     });
+    this.emitters?.dispose();
+    for (const drawing of this.drawings) drawing.dispose();
     for (const texture of Object.values(this.textures)) texture.dispose();
   }
 
   // --- Vestir los modelos ---------------------------------------------------------------------
 
-  private dress(scene: Group) {
+  private dress(scene: Group, renderer: WebGLRenderer) {
     scene.updateMatrixWorld(true);
     const models = new Map<string, BufferGeometry>();
     const meshes: Mesh[] = [];
     scene.traverse((object) => object instanceof Mesh && meshes.push(object));
+    const made = (mesh: Mesh) => (mesh.material as { name: string }).name;
+    const solid = meshes.filter((mesh) => !(mesh.userData as { model?: string }).model && !(mesh instanceof InstancedMesh));
+    const soils = solid.filter((mesh) => made(mesh).startsWith('ground'));
+    const waters = solid.filter((mesh) => made(mesh) === 'water');
+    this.measureAll(solid.filter((mesh) => !waters.includes(mesh)));
+    this.fillWater(waters, solid.find((mesh) => made(mesh) === 'edge'));
+
+    const { spots, mood, stage } = this.extras;
+    const bed = drawBed(renderer, soils, stage.side, this.shared.bedBase.value as number);
+    this.drawings.push(bed);
+    this.shared.bed.value = bed.texture;
+    if (this.zones.length) {
+      const zones = drawZones(renderer, this.zones.map(([, rings]) => rings), stage.side);
+      this.drawings.push(zones);
+      this.shared.zones = { value: zones.texture };
+      this.zones.forEach(([id], i) => {
+        this.shared[`zoneTint${i}`] = this.piece(id).tint;
+        // Si es supuesta y si está elegida.
+        this.shared[`zoneState${i}`] = { value: new Vector2() };
+      });
+    }
+    if (spots.emitters?.length) {
+      const clouds = drawClouds(renderer);
+      this.drawings.push(clouds);
+      this.shared.clouds.value = clouds.texture;
+      Object.assign(this.shared, emptyFires());
+      const ambient = { supposed: { value: 0 }, tint: { value: new Color(...mood.sun) }, picked: { value: 0 }, shown: { value: 1 } };
+      this.emitters = new Emitters(spots.emitters.map((emitter) => complete(emitter, emitter.piece ? this.piece(emitter.piece) : ambient)), this.shared);
+    }
+
     for (const mesh of meshes) {
       const { model } = mesh.userData as { model?: string };
       if (model) models.set(model, mesh.geometry);
       else if (mesh instanceof InstancedMesh) this.addCopies(mesh);
-      else this.addSolid(mesh);
+      else this.addSolid(mesh, made(mesh));
     }
-    this.heights.fill();
     this.addTroops(models);
-    const { spots } = this.extras;
-    if (spots.smoke?.length) this.addSmoke(spots.smoke);
-    if (spots.beams) this.addGlow();
-    this.update(0);
+    this.addGlow();
+    if (this.emitters) {
+      const { shown, touchable, bounds } = this.emitters;
+      this.root.add(...shown);
+      this.touchable.push(...touchable);
+      this.stretch(bounds.reach, bounds.low, bounds.high);
+    }
+    this.tide = 0;
+    this.update(0, new Vector3(0, this.extent.high + stage.radius, 0));
   }
 
   private piece(id: string): Piece {
@@ -277,22 +440,34 @@ export class Maquette {
     return piece;
   }
 
-  private material(id: string, vertexShader: string, fragmentShader: string, more: Uniforms = {}, defines = {}): ShaderMaterial {
-    const piece = this.piece(id);
-    const solid = piece.supposed.value === 0;
+  /** Lo que ocupa la maqueta crece con lo que se le añade. */
+  private stretch(reach: number, low: number, high: number) {
+    const { extent } = this;
+    extent.reach = Math.max(extent.reach, reach);
+    extent.low = Math.min(extent.low, low);
+    extent.high = Math.max(extent.high, high);
+  }
+
+  private material(id: string, vertexShader: string, fragmentShader: string, more: Uniforms = {}, defines: Record<string, unknown> = {}): ShaderMaterial {
+    const { supposed, tint, picked, shown, span } = this.piece(id);
     return new ShaderMaterial({
       vertexShader,
       fragmentShader,
-      defines,
-      uniforms: { ...this.shared, ...(piece as unknown as Uniforms), ...more },
+      defines: {
+        ...defines,
+        ...(span && { SPAN: '' }),
+        ...(this.sea && { SEA: '' }),
+        ...(this.emitters?.lights && { FIRES }),
+      },
+      uniforms: { ...this.shared, supposed, tint, picked, shown, ...more },
       side: DoubleSide,
       // Lo supuesto va siempre en la tanda de lo transparente: así separar no obliga a compilar nada.
-      transparent: !solid,
+      transparent: supposed.value > 0,
     });
   }
 
   /** Añade el gemelo que solo escribe la profundidad, visible al separar. */
-  private veil(mesh: Mesh) {
+  private veil(mesh: Mesh): Mesh {
     const { vertexShader, uniforms, defines } = mesh.material as ShaderMaterial;
     const material = new ShaderMaterial({ vertexShader, fragmentShader: veilFragment, uniforms, defines, side: DoubleSide, transparent: true, colorWrite: false });
     let twin: Mesh;
@@ -309,55 +484,161 @@ export class Maquette {
     twin.renderOrder = 1;
     mesh.renderOrder = 2;
     twin.visible = false;
+    twin.userData = mesh.userData;
     this.veils.push(twin);
     this.root.add(twin);
+    return twin;
   }
 
-  private place(mesh: Mesh, piece: string) {
+  private showVeils() {
+    for (const veil of this.veils) veil.visible = this.split > 0 && this.piece(veil.userData.piece as string).shown.value > 0;
+  }
+
+  private place(mesh: Mesh, piece: string): Mesh | null {
     mesh.userData = { piece };
     mesh.matrixAutoUpdate = false;
     mesh.matrix.copy(mesh.matrixWorld);
     this.root.add(mesh);
     this.touchable.push(mesh);
-    if (this.piece(piece).supposed.value) this.veil(mesh);
+    const look = this.piece(piece);
+    if (look.span) this.spanned.push([mesh, look]);
+    return look.supposed.value ? this.veil(mesh) : null;
   }
 
-  private addSolid(mesh: Mesh) {
+  private addSolid(mesh: Mesh, stone: string) {
     const { piece } = mesh.userData as { piece: string };
-    const stone = (mesh.material as { name: string }).name;
+    tighten(mesh);
     if (stone.startsWith('ground')) {
-      const plants = this.pieces.get('plantas') ?? this.pieces.get('agua');
-      mesh.material = this.material(piece, groundVertex, groundFragment, { barren: { value: plants?.supposed.value ?? 0 } });
-    } else if (stone === 'edge') mesh.material = this.material(piece, edgeVertex, edgeFragment);
-    else if (stone === 'water-edge') mesh.material = this.material(piece, groundVertex, waterEdgeFragment);
-    else if (stone === 'water') {
-      const canal = this.pieces.get('canal');
-      const { beams = [] } = this.extras.spots;
-      const more = {
-        canalTint: canal?.tint ?? this.piece(piece).tint,
-        pickedCanal: canal?.picked ?? { value: 0 },
-        beams: { value: beams.map(({ at, width }) => new Vector4(at[0], at[1], at[2], width)) },
-      };
-      mesh.material = this.material(piece, groundVertex, waterFragment, more, beams.length ? { BEAMS: beams.length } : {});
-    } else mesh.material = this.material(piece, worksVertex, worksFragment, { stone: { value: this.textures[stone] ?? this.textures.plain } });
-    this.place(mesh, piece);
-    if (stone !== 'water' && stone !== 'water-edge' && stone !== 'edge') this.measure(mesh);
+      const green = this.pieces.get(this.extras.green?.piece ?? '');
+      mesh.material = this.material(piece, groundVertex, groundFragment, { barren: { value: green?.supposed.value ?? 0 } });
+      this.place(mesh, piece);
+    } else if (stone === 'edge') {
+      mesh.material = this.material(piece, edgeVertex, edgeFragment);
+      this.place(mesh, piece);
+    } else if (stone === 'water') this.addWater(mesh, piece);
+    else {
+      mesh.material = this.material(piece, worksVertex, worksFragment, { stone: { value: this.textures[stone] ?? this.textures.plain } });
+      this.place(mesh, piece);
+    }
   }
 
-  /** Apunta las alturas de una pieza fija. */
-  private measure(mesh: Mesh) {
-    const position = mesh.geometry.getAttribute('position');
-    const point = new Vector3();
-    for (let i = 0; i < position.count; i++) {
-      point.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
-      this.heights.add(point.x, point.y, point.z);
+  /** Apunta las alturas de las piezas fijas y lo que ocupan. */
+  private measureAll(meshes: Mesh[]) {
+    const [a, b, c, point] = [new Vector3(), new Vector3(), new Vector3(), new Vector3()];
+    const { heights } = this;
+    for (const mesh of meshes) {
+      const { name } = mesh.material as { name: string };
+      const box = new Box3().setFromObject(mesh);
+      this.stretch(0, box.min.y, box.max.y);
+      if (name === 'edge') this.shared.foot.value = box.min.y;
+      if (name === 'edge' || this.piece((mesh.userData as { piece: string }).piece).span) continue;
+      const soil = name.startsWith('ground');
+      const position = mesh.geometry.getAttribute('position');
+      const index = mesh.geometry.getIndex()!;
+      // Una pared entera pueden ser dos triángulos: se mira también por dentro de cada uno.
+      for (let i = 0; i < index.count; i += 3) {
+        a.fromBufferAttribute(position, index.getX(i)).applyMatrix4(mesh.matrixWorld);
+        b.fromBufferAttribute(position, index.getX(i + 1)).applyMatrix4(mesh.matrixWorld);
+        c.fromBufferAttribute(position, index.getX(i + 2)).applyMatrix4(mesh.matrixWorld);
+        const long = Math.max(Math.hypot(a.x - b.x, a.z - b.z), Math.hypot(b.x - c.x, b.z - c.z), Math.hypot(c.x - a.x, c.z - a.z));
+        const steps = Math.min(48, Math.max(1, Math.ceil(long / heights.cell)));
+        for (let u = 0; u <= steps; u++) {
+          for (let v = 0; v <= steps - u; v++) {
+            const [s, t] = [u / steps, v / steps];
+            point.set(a.x + (b.x - a.x) * s + (c.x - a.x) * t, a.y + (b.y - a.y) * s + (c.y - a.y) * t, a.z + (b.z - a.z) * s + (c.z - a.z) * t);
+            if (soil) heights.add(point.x, point.y, point.z);
+            else heights.addWork(point.x, point.y, point.z);
+          }
+        }
+      }
     }
+    heights.fill();
+    this.extent.ground = heights.mean();
+  }
+
+  // --- Agua -------------------------------------------------------------------------------------
+
+  /** Mira qué agua hay: la lámina más grande es la que toca el borde del disco y la que sube con el mar. */
+  private fillWater(waters: Mesh[], edge?: Mesh) {
+    const wide = (mesh: Mesh) => {
+      const size = new Box3().setFromObject(mesh).getSize(new Vector3());
+      return size.x * size.z;
+    };
+    const [main] = [...waters].sort((a, b) => wide(b) - wide(a));
+    this.shared.bedBase.value = this.extent.ground;
+    if (!main) {
+      if (this.sea) throw new Error('La maqueta tiene un mar que sube, pero no trae agua');
+      return;
+    }
+    const { min, max } = new Box3().setFromObject(main);
+    this.resting = (min.y + max.y) / 2;
+    this.shared.bedBase.value = this.resting;
+    this.shared.level.value = this.heights.level = this.resting;
+    this.sheets = [main];
+    if (this.sea) {
+      // Para subir y bajar tiene que cubrir el disco entero, no solo lo que hoy está mojado.
+      main.geometry = sheetOf(this.extent.radius);
+      main.removeFromParent();
+      main.matrixAutoUpdate = false;
+      main.matrix.makeTranslation(0, this.resting, 0);
+      main.updateMatrixWorld(true);
+      this.stretch(0, Math.min(...this.sea), Math.max(...this.sea));
+    }
+    if (edge) this.rim = new WaterRim(rimOf(edge));
+  }
+
+  private addWater(mesh: Mesh, piece: string) {
+    const main = this.sheets.includes(mesh);
+    this.piece(piece).afloat ||= main;
+    const { beams = [] } = this.extras.spots;
+    const more = {
+      beams: { value: beams.map(({ at, width }) => new Vector4(at[0], at[1], at[2], width)) },
+      beamGlow: { value: beams.map(({ color = BEAM, height }) => new Vector4(...new Color(color).toArray(), height)) },
+    };
+    const { clear, foam, level } = this.shared as Record<string, { value: number }>;
+    const deepest = (this.sea ? Math.max(...this.sea) : level.value) - this.heights.lowest();
+    const defines = {
+      ...(beams.length && { BEAMS: beams.length }),
+      ...(this.zones.length && { ZONES: this.zones.length }),
+      ...(foam.value > 0 && { FOAM: '' }),
+      ...(deepest > ABYSS * clear.value && { ABYSS: ABYSS.toFixed(1) }),
+    };
+    mesh.material = this.material(piece, groundVertex, waterFragment, more, defines);
+    const twin = this.place(mesh, piece);
+    mesh.userData.water = true;
+    // Es lo más caro de dibujar: va después del terreno, y así no se calcula la que queda debajo.
+    if (!twin) mesh.renderOrder = 0.5;
+    if (!main) return;
+    if (twin) this.sheets.push(twin);
+    if (!this.rim) return;
+    this.rim.raise(this.resting);
+    this.place(new Mesh(this.rim.geometry, this.material(piece, groundVertex, waterEdgeFragment)), piece);
+  }
+
+  // --- Copias -----------------------------------------------------------------------------------
+
+  private bulkOf(geometry: BufferGeometry): Bulk {
+    geometry.computeBoundingBox();
+    const { min, max } = geometry.boundingBox!;
+    return { tall: max.y, wide: Math.max(-min.z, max.z) };
+  }
+
+  /** Material de unas copias. Las que flotan suben con el mar, y sus marcas también. */
+  private copyMaterial(kind: string, piece: string, moving: boolean, geometry: BufferGeometry) {
+    const { TILT, ...motion } = motionOf(kind, moving, this.bulkOf(geometry), this.extras.motions);
+    if ('FLOAT' in motion) this.piece(piece).afloat = true;
+    return { material: this.material(piece, copyVertex, copyFragment, {}, motion), tilts: TILT !== undefined };
   }
 
   private addCopies(mesh: InstancedMesh) {
     const { piece, copies } = mesh.userData as { piece: string; copies: string };
-    mesh.material = this.material(piece, copyVertex, copyFragment, {}, motionOf(copies, false));
+    mesh.material = this.copyMaterial(copies, piece, false, mesh.geometry).material;
+    mesh.computeBoundingBox();
+    const { min, max } = mesh.boundingBox!.clone().applyMatrix4(mesh.matrixWorld);
+    this.stretch(0, min.y, max.y);
     mesh.computeBoundingSphere();
+    // Con el mar cambian de altura: la bola que dice si se ven tiene que cubrir todo el recorrido.
+    if (this.sea) mesh.boundingSphere!.radius += Math.max(...this.sea.map((level) => Math.abs(level - this.resting)));
     this.place(mesh, piece);
   }
 
@@ -377,66 +658,64 @@ export class Maquette {
         geometry.getAttribute('_LIGHT_A').setW(i, mover.tint / 1.6);
         geometry.getAttribute('_LIGHT_B').setW(i, mover.phase / (2 * Math.PI));
       });
-      const mesh = new InstancedMesh(geometry, this.material(piece, copyVertex, copyFragment, {}, motionOf(kind, true)), movers.length);
+      const { material, tilts } = this.copyMaterial(kind, piece, true, geometry);
+      const mesh = new InstancedMesh(geometry, material, movers.length);
       mesh.instanceMatrix.setUsage(DynamicDrawUsage);
       // Van de un lado a otro: calcular si se ven costaría más que dibujarlos.
       mesh.frustumCulled = false;
-      this.troops.push({ mesh, movers, tilts: /^(sledge|rope)/.test(kind) });
+      this.troops.push({ mesh, movers, tilts });
       this.place(mesh, piece);
+      const tall = this.bulkOf(geometry).tall;
+      for (const path of new Set(movers.map((mover) => mover.path))) {
+        const heights = this.extras.paths[path].points.map(([, y]) => y);
+        this.stretch(0, Infinity, Math.max(...heights) + tall);
+      }
     }
   }
 
   private march({ mesh, movers, tilts }: Troop, time: number) {
-    const { spot, matrix } = this;
+    const { spot } = this;
     const a = mesh.geometry.getAttribute('_LIGHT_A') as BufferAttribute;
     const b = mesh.geometry.getAttribute('_LIGHT_B') as BufferAttribute;
+    const { array: m } = mesh.instanceMatrix;
     const top = this.extras.lightTop;
-    movers.forEach((mover, i) => {
-      this.tracks[mover.path].at(mover, time, spot);
+    for (let i = 0; i < movers.length; i++) {
+      this.tracks[movers[i].path].at(movers[i], time, spot);
       const { dx, dz, grown: g } = spot;
       const up = tilts ? spot.slope : 0;
-      const long = g / Math.hypot(1, up);
-      // Columnas: hacia delante, hacia arriba y hacia la derecha.
-      matrix.set(
-        dx * long, -dx * up * long, -dz * g, spot.x,
-        up * long, long, 0, spot.y,
-        dz * long, -dz * up * long, dx * g, spot.z,
-        0, 0, 0, 1,
-      );
-      mesh.setMatrixAt(i, matrix);
+      const long = g / Math.sqrt(1 + up * up);
+      // Se escribe derecho en la lista, que para cientos de copias por imagen se nota. Hacia delante…
+      const at = i * 16;
+      m[at] = dx * long;
+      m[at + 1] = up * long;
+      m[at + 2] = dz * long;
+      // …hacia arriba…
+      m[at + 4] = -dx * up * long;
+      m[at + 5] = long;
+      m[at + 6] = -dz * up * long;
+      // …hacia la derecha, y el sitio. Lo demás ya está a cero desde el principio.
+      m[at + 8] = -dz * g;
+      m[at + 10] = dx * g;
+      m[at + 12] = spot.x;
+      m[at + 13] = spot.y;
+      m[at + 14] = spot.z;
       a.setXYZ(i, Math.sqrt(spot.a[0] / top), Math.sqrt(spot.a[1] / top), Math.sqrt(spot.a[2] / top));
       b.setXYZ(i, Math.sqrt(spot.b[0] / top), Math.sqrt(spot.b[1] / top), Math.sqrt(spot.b[2] / top));
-    });
+    }
     mesh.instanceMatrix.needsUpdate = a.needsUpdate = b.needsUpdate = true;
     mesh.boundingSphere = null;
   }
 
-  /** Columnas, rayos y halos. Todos son la pieza «luz». */
+  /** Columnas, rayos y halos. */
   private addGlow() {
-    const { shown, touchable } = buildGlow(this.extras.spots, { ...this.shared, ...(this.piece('luz') as unknown as Uniforms) });
-    for (const mesh of touchable) {
-      mesh.userData = { piece: 'luz' };
-      mesh.updateMatrixWorld();
-    }
+    const { spots, stage } = this.extras;
+    const { shown, touchable } = buildGlow(spots, stage.radius / 1200, (id) => {
+      const { supposed, tint, picked, shown } = this.piece(id);
+      return { ...this.shared, supposed, tint, picked, shown };
+    });
+    if (!shown.length) return;
     this.root.add(...shown, ...touchable);
     this.touchable.push(...touchable);
-  }
-
-  private addSmoke(sources: number[][]) {
-    const PUFFS = 8;
-    const geometry = new InstancedBufferGeometry();
-    geometry.setAttribute('position', new BufferAttribute(new Float32Array([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0]), 3));
-    geometry.setIndex([0, 1, 2, 0, 2, 3]);
-    const puffs = sources.flatMap((source, at) => Array.from({ length: PUFFS }, (_, k) => ({ source, puff: [(k + at * 0.37) / PUFFS, (at * 0.618 + k * 0.381) % 1] })));
-    geometry.setAttribute('source', new InstancedBufferAttribute(new Float32Array(puffs.flatMap(({ source }) => source)), 3));
-    geometry.setAttribute('puff', new InstancedBufferAttribute(new Float32Array(puffs.flatMap(({ puff }) => puff)), 2));
-    const smoke = new Mesh(
-      geometry,
-      new ShaderMaterial({ vertexShader: smokeVertex, fragmentShader: smokeFragment, uniforms: this.shared, transparent: true, depthWrite: false }),
-    );
-    smoke.frustumCulled = false;
-    smoke.renderOrder = 3;
-    this.root.add(smoke);
+    for (const { at, height } of spots.beams ?? []) this.stretch(0, at[1], at[1] + height * 0.6);
   }
 }
-

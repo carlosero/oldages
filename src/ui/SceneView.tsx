@@ -4,9 +4,10 @@ import { Stage, type Shot, type StageMarker, type Touch } from '../engine/stage'
 import { t } from '../i18n';
 import { hrefTo, insideHref, swap } from '../lib/app';
 import { levelMeaning, LEVELS, type Level, type Version, type World } from '../lib/content';
-import { findScene, toStage, type MaquetteScene, type ScenePiece, type SceneVersion, type Source } from '../lib/scenes';
+import { findScene, groundOf, toStage, type ScenePiece, type SceneVersion, type SeaStop, type Source } from '../lib/scenes';
 import { useFontsReady } from './hooks';
 import { LevelIcon, LevelName } from './LevelIcon';
+import { SeaControl } from './SeaControl';
 
 interface Props {
   world: World;
@@ -22,8 +23,15 @@ type Status = 'loading' | 'ready' | 'failed' | 'offline';
 
 const COLORS: Record<Level, string> = { comprobado: '#8fd0b5', posible: '#e3b45c', especulativo: '#b7c0cc', relato: '#ee7d62' };
 
-const shotOf = (scene: MaquetteScene, view: SceneVersion['view']): Shot => ({ at: toStage(scene, view.at), from: view.from });
-const shotOfPiece = (scene: MaquetteScene, { pins, from }: ScenePiece): Shot => ({ at: toStage(scene, pins[0]), from });
+const shotOf = (act: SceneVersion): Shot => ({ at: toStage(act, act.view.at), from: act.view.from });
+const shotOfPiece = (act: SceneVersion, { pins, from }: ScenePiece): Shot => ({ at: toStage(act, pins[0]), from });
+
+/** La parada más cercana en la que existe esa pieza. */
+function tideFor({ span }: ScenePiece, tide: number): number {
+  if (!span) return tide;
+  const [from, to] = span;
+  return Math.min(Math.floor(to), Math.max(Math.ceil(from), tide));
+}
 
 /** La maqueta de un mundo: el dibujo, sus marcas, el botón que separa lo supuesto y la ficha. */
 export default function SceneView({ world, version, piece, insets, onArrive }: Props) {
@@ -35,6 +43,14 @@ export default function SceneView({ world, version, piece, insets, onArrive }: P
   const stage = useRef<Stage>(null);
   const [status, setStatus] = useState<Status>('loading');
   const [split, setSplit] = useState(false);
+  const start = act.sea?.start ?? 0;
+  const [tide, setTide] = useState(start);
+  const [shownAct, setShownAct] = useState(act);
+  if (shownAct !== act) {
+    setShownAct(act);
+    setTide(start);
+  }
+  const ruler = useRef<HTMLParagraphElement>(null);
   const fontsReady = useFontsReady();
   const chosen = act.pieces.find(({ id }) => id === piece) ?? null;
 
@@ -43,7 +59,7 @@ export default function SceneView({ world, version, piece, insets, onArrive }: P
   const touch = (at: Touch | null) => {
     const item = act.pieces.find(({ id }) => id === at?.piece);
     touched.current = item?.id ?? null;
-    if (at && item) stage.current?.approach(at.point, shotOfPiece(scene, item));
+    if (at && item) stage.current?.approach(at.point, shotOfPiece(act, item));
     select(item?.id ?? null);
   };
   const latest = useRef({ insets, onArrive, select, touch });
@@ -77,6 +93,7 @@ export default function SceneView({ world, version, piece, insets, onArrive }: P
     stage.current = engine;
     if (import.meta.env.DEV) Object.assign(window, { stage: engine });
     engine.setInsets(latest.current.insets, true);
+    engine.setRuler(ruler.current);
     return () => {
       engine.dispose();
       canvas.remove();
@@ -91,35 +108,44 @@ export default function SceneView({ world, version, piece, insets, onArrive }: P
       base: new URL(`scenes/${scene.folder}/`, document.baseURI).href,
       file: act.file,
       version: scene.version,
-      looks: act.pieces.map(({ id, level }) => ({ id, supposed: level !== 'comprobado', color: COLORS[level] })),
-      view: shotOf(scene, act.view),
+      images: act.images,
+      looks: act.pieces.map(({ id, level, backdrop, span }) => ({ id, supposed: level !== 'comprobado', color: COLORS[level], backdrop, span })),
+      sea: act.sea?.stops.map(({ level }) => level),
+      tide: act.sea?.start ?? 0,
+      view: shotOf(act),
+      ground: groundOf(scene, version.id, act),
+      nearest: Math.min(...act.pieces.map(({ from }) => from[2])),
     });
-  }, [scene, act]);
+  }, [scene, act, version]);
 
   useLayoutEffect(() => stage.current?.setInsets(insets), [insets]);
   useEffect(() => stage.current?.setSplit(split), [split]);
+  useEffect(() => stage.current?.setTide(tide), [tide]);
 
   const ready = status === 'ready';
   useEffect(() => {
     stage.current?.select(chosen?.id ?? null);
     // La que se tocó en el dibujo ya está a la vista. A la elegida en la lista hay que ir.
-    if (chosen && ready && chosen.id !== touched.current) stage.current?.flyTo(shotOfPiece(scene, chosen));
+    if (chosen && ready && chosen.id !== touched.current) {
+      stage.current?.flyTo(shotOfPiece(act, chosen));
+      setTide((now) => tideFor(chosen, now));
+    }
     touched.current = null;
-  }, [scene, chosen, ready]);
+  }, [act, chosen, ready]);
 
   const pins = useMemo(() => act.pieces.flatMap((item) => item.pins.map((at, index) => ({ item, at, index }))), [act]);
   useLayoutEffect(() => {
     const elements = [...(pinBox.current?.children ?? [])] as HTMLElement[];
     const markers: StageMarker[] = pins.map(({ item, at }, index) => ({
       piece: item.id,
-      at: toStage(scene, at),
+      at: toStage(act, at),
       near: item.from[2],
       element: elements[index],
       label: elements[index].querySelector<HTMLElement>('.pin-label'),
       main: item.main ?? false,
     }));
-    stage.current?.setMarkers(markers, [...controls.current!.querySelectorAll('.way-back, .split button, .split-key')]);
-  }, [scene, pins, ready, fontsReady, split]);
+    stage.current?.setMarkers(markers, [...controls.current!.querySelectorAll('.way-back, .split button, .scale, .split-key, .sea')]);
+  }, [act, pins, ready, fontsReady, split]);
 
   useEffect(() => {
     const close = (event: KeyboardEvent) => {
@@ -156,7 +182,13 @@ export default function SceneView({ world, version, piece, insets, onArrive }: P
           <Arrow />
           {t.maquette.back}
         </a>
-        <SplitSwitch levels={act.pieces} on={split} onChange={setSplit} />
+        <div className="tools">
+          {act.sea && <SeaControl stops={act.sea.stops} at={tide} onChange={setTide} />}
+          <SplitSwitch levels={act.pieces} on={split} onChange={setSplit}>
+            {/* La escala solo vale para quien ve el dibujo. */}
+            <p className="scale" ref={ruler} aria-hidden="true" />
+          </SplitSwitch>
+        </div>
       </div>
 
       <article className={`card maquette-card is-${version.level}`} aria-labelledby="scene-title">
@@ -187,7 +219,7 @@ export default function SceneView({ world, version, piece, insets, onArrive }: P
         {chosen ? (
           <PieceText key={chosen.id} piece={chosen} back={() => latest.current.select(null)} />
         ) : (
-          <Overview world={world} version={version} act={act} onWhole={() => stage.current?.flyTo(shotOf(scene, act.view))} />
+          <Overview world={world} version={version} act={act} stop={act.sea?.stops[Math.round(tide)]} onWhole={() => stage.current?.flyTo(shotOf(act))} />
         )}
       </article>
     </>
@@ -209,7 +241,7 @@ function PieceLink({ world, version, piece, children }: { world: World; version:
   );
 }
 
-function SplitSwitch({ levels, on, onChange }: { levels: ScenePiece[]; on: boolean; onChange: (on: boolean) => void }) {
+function SplitSwitch({ levels, on, onChange, children }: { levels: ScenePiece[]; on: boolean; onChange: (on: boolean) => void; children: React.ReactNode }) {
   const present = LEVELS.filter((level) => levels.some((piece) => piece.level === level));
   return (
     <div className="split">
@@ -217,6 +249,7 @@ function SplitSwitch({ levels, on, onChange }: { levels: ScenePiece[]; on: boole
         <span className="split-track" aria-hidden="true" />
         {t.maquette.split}
       </button>
+      {children}
       <p className="split-key">
         {present.map((level) => (
           <span key={level}>
@@ -229,7 +262,7 @@ function SplitSwitch({ levels, on, onChange }: { levels: ScenePiece[]; on: boole
   );
 }
 
-function Overview({ world, version, act, onWhole }: { world: World; version: Version; act: SceneVersion; onWhole: () => void }) {
+function Overview({ world, version, act, stop, onWhole }: { world: World; version: Version; act: SceneVersion; stop?: SeaStop; onWhole: () => void }) {
   const tale = version.level === 'relato';
   return (
     <div className="card-body" tabIndex={-1}>
@@ -245,6 +278,12 @@ function Overview({ world, version, act, onWhole }: { world: World; version: Ver
           <p>
             {act.against.text} <Sources sources={act.against.sources} />
           </p>
+        </section>
+      )}
+      {stop && (
+        <section className="sea-note" aria-live="polite">
+          <h2>{stop.label}</h2>
+          <p>{stop.note}</p>
         </section>
       )}
       <p className={`scene${tale ? ' is-tale' : ''}`}>{act.intro}</p>
@@ -293,12 +332,12 @@ function PieceText({ piece, back }: { piece: ScenePiece; back: () => void }) {
         <section className="against">
           <h2>{t.card.against}</h2>
           <p>
-            {piece.against} <Sources sources={piece.sources} />
+            {piece.against} <Sources sources={piece.againstSources ?? []} />
           </p>
         </section>
       )}
       <p className="piece-source">
-        {piece.level === 'relato' ? (
+        {piece.sources.length === 0 ? (
           t.maquette.noSource
         ) : (
           <>

@@ -34,6 +34,7 @@ export interface Spot {
   b: number[];
 }
 
+/** Metros que tarda en crecer y encoger, si el recorrido es largo. */
 const EDGE = 9;
 
 export class Track {
@@ -75,7 +76,8 @@ export class Track {
     out.dx = dx * way;
     out.dz = dz * way;
     out.slope = ((q[1] - p[1]) / span) * way;
-    out.grown = this.closed ? 1 : Math.min(1, s / EDGE, (length - s) / EDGE);
+    const edge = Math.min(EDGE, length * 0.08);
+    out.grown = this.closed ? 1 : Math.min(1, s / edge, (length - s) / edge);
     for (let k = 0; k < 3; k++) {
       out.a[k] = a[low][k] + (a[high][k] - a[low][k]) * t;
       out.b[k] = b[low][k] + (b[high][k] - b[low][k]) * t;
