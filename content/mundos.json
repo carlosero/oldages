@@ -122,10 +122,13 @@
     ]
   },
   "E15": {
-    "from": 3626, "to": 3599, "moment": 3610,
-    "place": { "name": "Santorini, Grecia", "lat": 36.35, "lon": 25.4 },
+    "from": 3629, "to": 3549, "moment": 3599,
+    "place": { "name": "Santorini, Grecia", "lat": 36.3515, "lon": 25.4035 },
     "zoom": 3.4,
-    "versions": [{ "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena" }],
+    "versions": [
+      { "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena" },
+      { "id": "erupcion", "name": "La erupción", "level": "comprobado", "scene": "Cómo termina" }
+    ],
     "spots": [
       { "name": "Hélice, Grecia", "lat": 38.22, "lon": 22.13, "note": "Queda bajo el agua en 373 a.C.", "level": "comprobado" },
       { "name": "Costa de Turquía", "lat": 38.32, "lon": 26.3, "note": "La ola deja una persona y un perro entre los escombros", "level": "comprobado" }
