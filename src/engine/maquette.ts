@@ -544,7 +544,7 @@ export class Maquette {
       uniforms: { ...this.shared, supposed, tint, picked, shown, ...more },
       side: DoubleSide,
       // Lo supuesto va siempre en la tanda de lo transparente: así separar no obliga a compilar nada.
-      transparent: supposed.value > 0,
+      transparent: supposed.value > 0 && !('LAND' in defines),
     });
   }
 
@@ -584,19 +584,20 @@ export class Maquette {
     this.touchable.push(mesh);
     const look = this.piece(piece);
     if (look.span) this.spanned.push([mesh, look]);
-    return look.supposed.value ? this.veil(mesh) : null;
+    return (mesh.material as ShaderMaterial).transparent ? this.veil(mesh) : null;
   }
 
   private addSolid(mesh: Mesh, stone: string) {
     const { piece } = mesh.userData as { piece: string };
+    const land = this.piece(piece).supposed.value ? { LAND: '' } : {};
     tighten(mesh);
     if (stone.startsWith('ground')) {
       const green = this.pieces.get(this.extras.green?.piece ?? '');
       mesh.geometry.setAttribute('least', leastFlat(mesh));
-      mesh.material = this.material(piece, soilVertex, groundFragment, { barren: { value: green?.supposed.value ?? 0 } });
+      mesh.material = this.material(piece, soilVertex, groundFragment, { barren: { value: green?.supposed.value ?? 0 } }, land);
       this.place(mesh, piece);
     } else if (stone === 'edge') {
-      mesh.material = this.material(piece, edgeVertex, edgeFragment);
+      mesh.material = this.material(piece, edgeVertex, edgeFragment, {}, land);
       this.place(mesh, piece);
     } else if (stone === 'water') this.addWater(mesh, piece);
     else {

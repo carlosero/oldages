@@ -43,7 +43,7 @@ Al lado del modelo va su foto para la lista «Visitar en 3D»: `public/scenes/<l
 
 Las posiciones son siempre **este, norte, altura**, en metros. `from` es **rumbo, grados y metros**: desde qué lado se mira (0 es el norte, 90 el este), a cuántos grados sobre el horizonte y a qué distancia. Con grados negativos se mira hacia arriba.
 
-Una marca se esconde si algo la tapa desde donde está la cámara, así que va encima de su pieza o por fuera de ella, nunca dentro. También puede ir en el corte del disco o en algo que cuelgue por debajo. Al separar, lo supuesto deja de tapar y se puede atravesar.
+Una marca se esconde si algo la tapa desde donde está la cámara, así que va encima de su pieza o por fuera de ella, nunca dentro. También puede ir en el corte del disco o en algo que cuelgue por debajo. Al separar, lo supuesto deja de tapar y se puede atravesar. El suelo no, porque debajo no hay nada: si es supuesto, sigue macizo, pero liso y con algo del color de su nivel.
 
 Lo que puede llevar una pieza, además:
 

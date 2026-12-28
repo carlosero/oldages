@@ -37,10 +37,18 @@ const FRAGMENT = /* glsl */ `
 
   float grey(vec3 c) { return dot(c, vec3(0.3, 0.59, 0.11)); }
 
+  /** El suelo supuesto, al separar, queda liso como barro sin pintar. */
+  vec3 plain(vec3 base) { return mix(base, vec3(0.22), 0.85 * split); }
+
   /** Lo supuesto se vuelve vidrio del color de su nivel, y la pieza elegida se tiñe un poco. */
   vec4 finish(vec3 c, vec3 n) {
     float rim = pow(1.0 - abs(dot(n, normalize(cameraPosition - vAt))), 2.0);
     float ghost = split * supposed;
+    #ifdef LAND
+      // Debajo del suelo no hay nada que enseñar: sigue macizo, y solo toma algo del color de su nivel.
+      c = mix(c, tint * (0.02 + 0.5 * sqrt(grey(c))), 0.6 * ghost);
+      ghost = 0.0;
+    #endif
     vec3 glass = tint * (0.10 + 0.95 * sqrt(grey(c)) + 0.35 * rim);
     c = mix(c, glass, 0.88 * ghost);
     c = mix(c, tint * (0.12 + 1.15 * grey(c)), 0.45 * picked) + tint * (0.05 + 0.25 * rim) * picked;
@@ -220,7 +228,14 @@ export const groundFragment = /* glsl */ `
       // Una franja mojada sigue a la orilla, esté donde esté.
       base *= 1.0 - 0.45 * smoothstep(1.6 * grain, 0.0, vAt.y - level - 0.5 * grain * broad);
     #endif
-    vec3 light = mix(texture2D(groundA, at).rgb, texture2D(groundB, at).rgb, split) * lightTop;
+    #ifdef LAND
+      // En la luz de lo comprobado no está este suelo: al separar sigue con la otra, sin sus sombras pequeñas.
+      base = plain(base);
+      vec3 apart = textureLod(groundA, at, 4.0).rgb;
+    #else
+      vec3 apart = texture2D(groundB, at).rgb;
+    #endif
+    vec3 light = mix(texture2D(groundA, at).rgb, apart, split) * lightTop;
     gl_FragColor = finish(base * (light + firelight(n)), n);
     ${OUTPUT}
   }
@@ -247,8 +262,12 @@ export const edgeFragment = /* glsl */ `
   void main() {
     vec3 n = facing();
     vec3 light = sun * max(dot(n, toSun), 0.0) + sky * 0.75 + (sun + sky) * 0.07;
+    vec3 base = texture2D(layers, vTile).rgb;
+    #ifdef LAND
+      base = plain(base);
+    #endif
     // Se apaga hacia abajo, para que la maqueta flote en la oscuridad del sitio.
-    gl_FragColor = finish(texture2D(layers, vTile).rgb * light * mix(0.35, 1.0, smoothstep(foot, foot + radius * 0.045, vAt.y)), n);
+    gl_FragColor = finish(base * light * mix(0.35, 1.0, smoothstep(foot, foot + radius * 0.045, vAt.y)), n);
     ${OUTPUT}
   }
 `;
