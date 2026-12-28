@@ -1,0 +1,143 @@
+{
+  "arbol-materiales": {
+    "title": "Materiales de Poly Haven: cortezas, roca con líquenes, hierba y nieve vista desde arriba",
+    "authors": "Poly Haven (Charlotte Baglioni, Rob Tuytel, Rico Cilliers)",
+    "covers": "Grano de la corteza de los dos árboles, de la cima del Roraima, de la sabana y del hielo",
+    "license": "CC0",
+    "page": "https://polyhaven.com/license",
+    "files": [
+      {
+        "to": "arbol/materiales/bark_willow_02_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_willow_02/bark_willow_02_diff_2k.jpg",
+        "bytes": 4010319,
+        "md5": "c6bc363160c1e91d7af4b579dd0345f4"
+      },
+      {
+        "to": "arbol/materiales/bark_willow_02_height.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_willow_02/bark_willow_02_disp_2k.jpg",
+        "bytes": 1639832,
+        "md5": "c4668773e5fbe7ad5d4f209c130db433"
+      },
+      {
+        "to": "arbol/materiales/tree_bark_03_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/tree_bark_03/tree_bark_03_diff_2k.jpg",
+        "bytes": 3807797,
+        "md5": "5ca9ee65b42be92e1c7800385721ff56"
+      },
+      {
+        "to": "arbol/materiales/tree_bark_03_height.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/tree_bark_03/tree_bark_03_disp_2k.jpg",
+        "bytes": 1027696,
+        "md5": "c2afc215933d7765323f522434bb5169"
+      },
+      {
+        "to": "arbol/materiales/lichen_rock_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lichen_rock/lichen_rock_diff_2k.jpg",
+        "bytes": 4010129,
+        "md5": "5625c90a7b55058b7d89e180376a7cda"
+      },
+      {
+        "to": "arbol/materiales/leafy_grass_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_diff_2k.jpg",
+        "bytes": 4766204,
+        "md5": "8014f4dace676a62ed71b3dd76119dae"
+      },
+      {
+        "to": "arbol/materiales/snow_field_aerial_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_field_aerial/snow_field_aerial_col_2k.jpg",
+        "bytes": 2769596,
+        "md5": "04a96090ba01fc40f2c5009436d52035"
+      }
+    ]
+  },
+  "arbol-ambientcg": {
+    "title": "Materiales de ambientCG: musgo y roca con capas",
+    "authors": "ambientCG (Lennart Demes)",
+    "covers": "Grano del follaje visto desde arriba y de las paredes de arenisca",
+    "license": "CC0",
+    "page": "https://docs.ambientcg.com/license/",
+    "files": [
+      {
+        "to": "arbol/materiales/moss002_color.jpg",
+        "url": "https://ambientcg.com/get?file=Moss002_2K-JPG.zip",
+        "member": "Moss002_2K-JPG_Color.jpg"
+      },
+      {
+        "to": "arbol/materiales/moss002_height.jpg",
+        "url": "https://ambientcg.com/get?file=Moss002_2K-JPG.zip",
+        "member": "Moss002_2K-JPG_Displacement.jpg"
+      },
+      {
+        "to": "arbol/materiales/rock023_color.jpg",
+        "url": "https://ambientcg.com/get?file=Rock023_2K-JPG.zip",
+        "member": "Rock023_2K-JPG_Color.jpg"
+      },
+      {
+        "to": "arbol/materiales/rock023_height.jpg",
+        "url": "https://ambientcg.com/get?file=Rock023_2K-JPG.zip",
+        "member": "Rock023_2K-JPG_Displacement.jpg"
+      }
+    ]
+  },
+  "arbol-copernicus": {
+    "title": "Copernicus DEM GLO-30",
+    "authors": "ESA; producido con datos WorldDEM-30 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, cedidos a Copernicus por la Unión Europea y la ESA",
+    "covers": "Relieve del Roraima y del valle de Reykholt",
+    "license": "Uso libre con atribución (licencia de Copernicus DEM GLO-30)",
+    "page": "https://registry.opendata.aws/copernicus-dem/",
+    "files": [],
+    "note": "Se leen solo los trozos que hacen falta, con blender/arbol/recortes.py: por eso no están en «files»",
+    "crops": [
+      {
+        "to": "arbol/recortes/roraima.npz",
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N05_00_W061_00_DEM/Copernicus_DSM_COG_10_N05_00_W061_00_DEM.tif",
+        "bytes": 5203597,
+        "md5": "b963ffe019153e876d691c8b40614bec"
+      },
+      {
+        "to": "arbol/recortes/reykholt.npz",
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N64_00_W022_00_DEM/Copernicus_DSM_COG_10_N64_00_W022_00_DEM.tif",
+        "bytes": 634477,
+        "md5": "c6c8f578fe86de1beeea7e1b6265bcf9"
+      }
+    ]
+  },
+  "arbol-worldcover": {
+    "title": "ESA WorldCover: mosaicos de Sentinel-2 de 2020 y 2021, y mapa de vegetación de 2021",
+    "authors": "© ESA WorldCover project; contiene datos modificados de Copernicus Sentinel (2020 y 2021) procesados por el consorcio ESA WorldCover",
+    "covers": "Color del suelo y dónde hay selva alrededor del Roraima",
+    "license": "CC BY 4.0",
+    "page": "https://esa-worldcover.org/en/data-access",
+    "files": [],
+    "note": "Se leen solo los trozos que hacen falta, con blender/arbol/recortes.py: por eso no están en «files»",
+    "crops": [
+      {
+        "to": "arbol/recortes/s2_2020.npz",
+        "url": "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2020/N05/ESA_WorldCover_10m_2020_v100_N05W061_S2RGBNIR.tif",
+        "bytes": 17143349,
+        "md5": "53b1cc4a02d3c2dfb7fb4029be648fd4"
+      },
+      {
+        "to": "arbol/recortes/s2_2021.npz",
+        "url": "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N05/ESA_WorldCover_10m_2021_v200_N05W061_S2RGBNIR.tif",
+        "bytes": 16743341,
+        "md5": "d980463eb1bbab450e1faae8b3266835"
+      },
+      {
+        "to": "arbol/recortes/wc_2021.npz",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N03W063_Map.tif",
+        "bytes": 123455,
+        "md5": "8aff0ef0502277793acd93caadb1cc38"
+      }
+    ]
+  },
+  "arbol-icesat": {
+    "title": "ICESat-2, producto ATL08: alturas medidas con láser",
+    "authors": "NASA; consultado en OpenAltimetry",
+    "covers": "Altura de las cimas del Roraima y del Kukenán, que en los mapas de relieve salen hundidas",
+    "license": "Dominio público (NASA)",
+    "page": "https://openaltimetry.earthdatacloud.nasa.gov/",
+    "files": [],
+    "note": "Son 18 consultas pequeñas a la web, guardadas en data/raw/arbol/recortes/icesat2/. De ahí salen las dos subidas de LIFT, en blender/arbol/plan.py"
+  }
+}

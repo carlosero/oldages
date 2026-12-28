@@ -1,0 +1,694 @@
+{
+  "world": "M01",
+  "title": "El árbol del mundo",
+  "versions": {
+    "pemon": {
+      "file": "pemon",
+      "when": "En el tiempo del relato",
+      "intro": "El monte Roraima, donde se juntan Venezuela, Brasil y Guyana. Los pueblos que viven alrededor cuentan que es el tocón de un árbol que daba todos los frutos. Pulsa «Separar lo supuesto» y quedará la montaña sola. El disco mide 17 kilómetros de ancho.",
+      "missing": "No salen los otros dos árboles que cayeron con este, el gran incendio que vino después del agua ni la gente nueva, hecha de barro.",
+      "against": {
+        "text": "La montaña es arena convertida en roca, en capas casi horizontales. Debajo hay ceniza de volcanes de 1.873 millones de años. No es madera: no tiene anillos ni fibras.",
+        "sources": [
+          {
+            "name": "Reis y otros (2017): las rocas del Supergrupo Roraima",
+            "url": "https://doi.org/10.1590/2317-4889201720160139"
+          },
+          {
+            "name": "Santos y otros (2003): la edad del Supergrupo Roraima",
+            "url": "https://rigeo.sgb.gov.br/handle/doc/507"
+          }
+        ]
+      },
+      "center": [
+        0,
+        0
+      ],
+      "radius": 8500,
+      "view": {
+        "at": [
+          0,
+          0,
+          5000
+        ],
+        "from": [
+          200,
+          8,
+          26000
+        ]
+      },
+      "pieces": [
+        {
+          "id": "arbol",
+          "name": "El árbol de todos los frutos",
+          "level": "relato",
+          "text": "Daba todos los frutos buenos que hay. Los arekuna y los macuxi lo llaman Wazaká; los taurepang, Wadaka; los ingarikó, Wayaka. Nadie dio sus medidas: lo dibujamos naciendo del contorno real de la montaña, que es el tocón que quedó.",
+          "against": "El árbol más alto que se conocía en 2004 medía 112,7 metros, y un estudio puso el límite entre 122 y 130. Este tendría más de 9.000. Y la montaña es arena hecha roca, no madera.",
+          "sources": [
+            {
+              "name": "Koch-Grünberg (1924): Vom Roroima zum Orinoco, tomo II, páginas 33 a 39",
+              "url": "https://archive.org/details/b29827917_0002"
+            },
+            {
+              "name": "Instituto Socioambiental: los taurepang",
+              "url": "https://pib.socioambiental.org/pt/Povo:Taurepang"
+            },
+            {
+              "name": "Instituto Socioambiental: los ingarikó",
+              "url": "https://pib.socioambiental.org/pt/Povo:Ingarik%C3%B3"
+            },
+            {
+              "name": "Instituto Socioambiental: los macuxi",
+              "url": "https://pib.socioambiental.org/pt/Povo:Macuxi"
+            }
+          ],
+          "againstSources": [
+            {
+              "name": "Koch y otros (2004): hasta dónde puede crecer un árbol",
+              "url": "https://doi.org/10.1038/nature02417"
+            },
+            {
+              "name": "Reis y otros (2017): las rocas del Supergrupo Roraima",
+              "url": "https://doi.org/10.1590/2317-4889201720160139"
+            }
+          ],
+          "pins": [
+            [
+              -719,
+              -2135,
+              5200
+            ]
+          ],
+          "from": [
+            205,
+            4,
+            13000
+          ],
+          "main": true,
+          "backdrop": true
+        },
+        {
+          "id": "hermanos",
+          "name": "Los hermanos y el hacha",
+          "level": "relato",
+          "text": "Según los taurepang eran cinco hermanos y taló Ma'nápe, el mayor. Según los arekuna, Makunaima golpeaba por un lado y Žigé por el otro. Según los ingarikó, fue Siikë, el menor. Los dibujamos enormes, para que se vean.",
+          "sources": [
+            {
+              "name": "Koch-Grünberg (1924): Vom Roroima zum Orinoco, tomo II, páginas 33 a 39",
+              "url": "https://archive.org/details/b29827917_0002"
+            },
+            {
+              "name": "Instituto Socioambiental: los ingarikó",
+              "url": "https://pib.socioambiental.org/pt/Povo:Ingarik%C3%B3"
+            }
+          ],
+          "pins": [
+            [
+              -1087,
+              -3834,
+              3200
+            ]
+          ],
+          "from": [
+            215,
+            4,
+            3600
+          ],
+          "main": true
+        },
+        {
+          "id": "corte",
+          "name": "Palabras que ablandan la madera",
+          "level": "relato",
+          "text": "Uno golpeaba diciendo nombres de plátanos y la madera se ablandaba. Otro decía el nombre de un árbol muy duro y se endurecía. El piso del corte es la cima real. Elegimos el momento en que el árbol sigue en pie.",
+          "sources": [
+            {
+              "name": "Koch-Grünberg (1924): Vom Roroima zum Orinoco, tomo II, páginas 33 a 39",
+              "url": "https://archive.org/details/b29827917_0002"
+            }
+          ],
+          "pins": [
+            [
+              -1030,
+              -3170,
+              3480
+            ]
+          ],
+          "from": [
+            215,
+            5,
+            3800
+          ]
+        },
+        {
+          "id": "agua",
+          "name": "El agua y los peces",
+          "level": "relato",
+          "text": "Del tocón salió una gran agua llena de peces. Žigé lo tapó con una cesta, Makunaima la levantó un poco y ya no hubo quien la parara. Aquí la adelantamos: empieza a salir por el corte, con el árbol todavía en pie.",
+          "against": "El agua que baja de la cima es de lluvia: allí caen entre 2.500 y 4.000 milímetros al año.",
+          "sources": [
+            {
+              "name": "Koch-Grünberg (1924): Vom Roroima zum Orinoco, tomo II, páginas 33 a 39",
+              "url": "https://archive.org/details/b29827917_0002"
+            }
+          ],
+          "againstSources": [
+            {
+              "name": "Rull y Vegas-Vilarrúbia (2017): las cimas de los tepuyes",
+              "url": "https://doi.org/10.3389/fpls.2017.00081"
+            }
+          ],
+          "pins": [
+            [
+              -2156,
+              -3706,
+              2560
+            ]
+          ],
+          "from": [
+            225,
+            3,
+            3200
+          ],
+          "main": true
+        },
+        {
+          "id": "frutos",
+          "name": "Todos los frutos en un árbol",
+          "level": "relato",
+          "text": "El narrador taurepang nombró plátanos, papayas, merey o marañón, naranjas y maíz, todos en el mismo árbol. Los dibujamos gigantes: a su tamaño real no se verían.",
+          "against": "Los plátanos y las naranjas llegaron a América después de 1492. El relato sigue vivo, y parece que fue sumando frutos nuevos.",
+          "sources": [
+            {
+              "name": "Koch-Grünberg (1924): Vom Roroima zum Orinoco, tomo II, páginas 33 a 39",
+              "url": "https://archive.org/details/b29827917_0002"
+            }
+          ],
+          "againstSources": [
+            {
+              "name": "Nunn y Qian (2010): el intercambio colombino",
+              "url": "https://doi.org/10.1257/jep.24.2.163"
+            }
+          ],
+          "pins": [
+            [
+              -2150,
+              -5920,
+              7050
+            ]
+          ],
+          "from": [
+            205,
+            -6,
+            4200
+          ],
+          "main": true
+        },
+        {
+          "id": "loros",
+          "name": "Loros y pericos",
+          "level": "relato",
+          "text": "Mandaron a Kalí, la ardilla, a averiguar de dónde sacaba Akúli la comida. Cerca del árbol había muchos loros y pericos comiendo los frutos. También los dibujamos enormes.",
+          "sources": [
+            {
+              "name": "Koch-Grünberg (1924): Vom Roroima zum Orinoco, tomo II, páginas 33 a 39",
+              "url": "https://archive.org/details/b29827917_0002"
+            }
+          ],
+          "pins": [
+            [
+              2500,
+              -7000,
+              7560
+            ]
+          ],
+          "from": [
+            165,
+            -4,
+            3600
+          ]
+        },
+        {
+          "id": "bejucos",
+          "name": "Kalí y las avispas",
+          "level": "relato",
+          "text": "El árbol estaba enredado de bejucos, y mandaron a Kalí, la ardilla, a cortarlos. Arriba había avispas que le picaron los párpados. Por eso, contaba el narrador arekuna, los tiene hinchados todavía hoy.",
+          "sources": [
+            {
+              "name": "Koch-Grünberg (1924): Vom Roroima zum Orinoco, tomo II, páginas 33 a 39",
+              "url": "https://archive.org/details/b29827917_0002"
+            }
+          ],
+          "pins": [
+            [
+              -2160,
+              -1190,
+              4760
+            ]
+          ],
+          "from": [
+            240,
+            3,
+            2600
+          ]
+        },
+        {
+          "id": "akuli",
+          "name": "El hueco de Akúli",
+          "level": "relato",
+          "text": "Akúli, el agutí, fue quien encontró el árbol, y sabía que vendría una gran agua. Metió frutos y leña en un hueco del tronco, lo tapó con cera y se salvó dentro, junto a un fuego. De ahí su pelo rojo.",
+          "sources": [
+            {
+              "name": "Koch-Grünberg (1924): Vom Roroima zum Orinoco, tomo II, páginas 33 a 39",
+              "url": "https://archive.org/details/b29827917_0002"
+            }
+          ],
+          "pins": [
+            [
+              -3600,
+              -2060,
+              3420
+            ]
+          ],
+          "from": [
+            200,
+            4,
+            2400
+          ]
+        },
+        {
+          "id": "norte",
+          "name": "Hacia dónde cae",
+          "level": "relato",
+          "text": "Caerá hacia el norte. Por eso, contaba el narrador taurepang, allí crecen plátanos que nadie plantó, y en el sur no. Esos platanales son de los mauarí, los espíritus que viven en las montañas. Los dibujamos enormes.",
+          "against": "La sabana del sur se explica por el clima, los incendios y la erosión.",
+          "sources": [
+            {
+              "name": "Koch-Grünberg (1924): Vom Roroima zum Orinoco, tomo II, páginas 33 a 39",
+              "url": "https://archive.org/details/b29827917_0002"
+            }
+          ],
+          "againstSources": [
+            {
+              "name": "Ballesteros y otros (2014): 8.700 años de la Gran Sabana",
+              "url": "https://doi.org/10.1177/0959683614551229"
+            }
+          ],
+          "pins": [
+            [
+              1500,
+              7450,
+              1700
+            ]
+          ],
+          "from": [
+            15,
+            12,
+            3600
+          ]
+        },
+        {
+          "id": "casa",
+          "name": "Una montaña viva",
+          "level": "relato",
+          "text": "Para los ingarikó, el Roraima es la morada de Imé, la madre, y hay lugares de respeto que no se visitan. Para Jaider Esbell, artista macuxi, Makunaima era su abuelo, y talar el árbol fue dar vida al mundo de hoy.",
+          "sources": [
+            {
+              "name": "ICMBio (2026): plan de manejo del Parque Nacional do Monte Roraima",
+              "url": "https://cnuc-backend.mma.gov.br/api/v1/anexo/atolegal/72684/2"
+            },
+            {
+              "name": "Esbell (2018): Makunaima, o meu avô em mim!",
+              "url": "https://doi.org/10.22456/1984-1191.85241"
+            }
+          ],
+          "pins": [
+            [
+              2680,
+              7330,
+              2480
+            ]
+          ],
+          "from": [
+            15,
+            6,
+            5200
+          ],
+          "unseen": true
+        },
+        {
+          "id": "roraima",
+          "name": "El monte Roraima",
+          "level": "comprobado",
+          "text": "Una mesa de roca con paredes de más de 500 metros y entre 31 y 34 kilómetros cuadrados de cima. El contorno sale del relieve y de las fotos tomadas desde el espacio. Las grietas de la pared son nuestras.",
+          "sources": [
+            {
+              "name": "Reis y Dantas (2022): Monte Roraima, Servicio Geológico de Brasil",
+              "url": "https://rigeo.sgb.gov.br/handle/doc/24299.2"
+            },
+            {
+              "name": "Rull y Vegas-Vilarrúbia (2017): las cimas de los tepuyes",
+              "url": "https://doi.org/10.3389/fpls.2017.00081"
+            },
+            {
+              "name": "Copernicus: modelo de relieve GLO-30",
+              "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM"
+            },
+            {
+              "name": "ESA WorldCover: mapa de vegetación de 2021",
+              "url": "https://esa-worldcover.org/en/data-access"
+            }
+          ],
+          "pins": [
+            [
+              -3500,
+              -2620,
+              2520
+            ]
+          ],
+          "from": [
+            215,
+            6,
+            4600
+          ],
+          "main": true,
+          "backdrop": true
+        },
+        {
+          "id": "arenisca",
+          "name": "Capas, no anillos",
+          "level": "comprobado",
+          "text": "El borde del disco corta el monte Kukenán y enseña por dentro la roca de estas montañas: arena de costas, dunas y ríos, convertida en piedra y apilada en capas. Un tronco tendría anillos. El dibujo de las capas es aproximado.",
+          "sources": [
+            {
+              "name": "Reis y otros (2017): las rocas del Supergrupo Roraima",
+              "url": "https://doi.org/10.1590/2317-4889201720160139"
+            },
+            {
+              "name": "Santos y otros (2003): la edad del Supergrupo Roraima",
+              "url": "https://rigeo.sgb.gov.br/handle/doc/507"
+            }
+          ],
+          "pins": [
+            [
+              -8414,
+              -1183,
+              2400
+            ]
+          ],
+          "from": [
+            262,
+            5,
+            2900
+          ],
+          "main": true
+        },
+        {
+          "id": "ceniza",
+          "name": "Ceniza de 1.873 millones de años",
+          "level": "comprobado",
+          "text": "Debajo de las paredes hay rocas con ceniza de volcanes. Una muestra de esa capa, tomada en Brasil, tiene 1.873 millones de años. La montaña está encima, así que es más joven. Cuánto más, no se sabe. El dibujo es aproximado.",
+          "sources": [
+            {
+              "name": "Reis y otros (2017): las rocas del Supergrupo Roraima",
+              "url": "https://doi.org/10.1590/2317-4889201720160139"
+            },
+            {
+              "name": "Santos y otros (2003): la edad del Supergrupo Roraima",
+              "url": "https://rigeo.sgb.gov.br/handle/doc/507"
+            }
+          ],
+          "pins": [
+            [
+              -3591,
+              -7701,
+              950
+            ]
+          ],
+          "from": [
+            205,
+            5,
+            3000
+          ],
+          "main": true
+        },
+        {
+          "id": "cima",
+          "name": "La cima de verdad",
+          "level": "comprobado",
+          "text": "Roca desnuda, a unos 2.700 metros. Los mapas que usamos la tienen hundida más de 400; la subimos con láser y GPS, y puede haber un error de 40. Los peñascos sueltos son nuestros. El mojón marca donde se juntan Venezuela, Brasil y Guyana.",
+          "sources": [
+            {
+              "name": "Reis y Dantas (2022): Monte Roraima, Servicio Geológico de Brasil",
+              "url": "https://rigeo.sgb.gov.br/handle/doc/24299.2"
+            },
+            {
+              "name": "NASA: alturas del láser ICESat-2",
+              "url": "https://openaltimetry.earthdatacloud.nasa.gov/"
+            },
+            {
+              "name": "Kok y otros (2024): cuántos sapitos viven en el Roraima",
+              "url": "https://doi.org/10.1186/s12862-024-02314-2"
+            }
+          ],
+          "pins": [
+            [
+              -685,
+              -4115,
+              2810
+            ],
+            [
+              2151,
+              1648,
+              2760
+            ]
+          ],
+          "from": [
+            215,
+            16,
+            3000
+          ]
+        },
+        {
+          "id": "vida",
+          "name": "Lo que vive arriba",
+          "level": "comprobado",
+          "text": "Un sapito de 2 o 3 centímetros que solo se conoce en esta cima y en la de al lado. Un estudio calculó casi 13 millones en la época de lluvias. También hay plantas que comen insectos. A esta escala no se ven.",
+          "sources": [
+            {
+              "name": "Kok y otros (2024): cuántos sapitos viven en el Roraima",
+              "url": "https://doi.org/10.1186/s12862-024-02314-2"
+            },
+            {
+              "name": "Adlassnig y otros (2010): una planta carnívora del Roraima",
+              "url": "https://www.scielo.br/j/babt/a/3YStc3jH6HSq6g5mHg4zJfx/?lang=en"
+            }
+          ],
+          "pins": [
+            [
+              -460,
+              -4509,
+              2840
+            ]
+          ],
+          "from": [
+            212,
+            18,
+            2600
+          ],
+          "unseen": true
+        },
+        {
+          "id": "cascadas",
+          "name": "Agua para tres países",
+          "level": "comprobado",
+          "text": "De estas paredes caen cascadas que alimentan ríos de Brasil, Venezuela y Guyana. Unas aguas acaban en el Amazonas, otras en el Orinoco y otras en el Esequibo. Su lugar es aproximado y las dibujamos más anchas, para que se vean.",
+          "sources": [
+            {
+              "name": "ICMBio (2026): plan de manejo del Parque Nacional do Monte Roraima",
+              "url": "https://cnuc-backend.mma.gov.br/api/v1/anexo/atolegal/72684/2"
+            },
+            {
+              "name": "Reis y Dantas (2022): Monte Roraima, Servicio Geológico de Brasil",
+              "url": "https://rigeo.sgb.gov.br/handle/doc/24299.2"
+            },
+            {
+              "name": "Schomburgk (1848): Reisen in Britisch-Guiana, tomo II, páginas 256 a 261",
+              "url": "https://archive.org/details/reiseninbritisch02scho"
+            }
+          ],
+          "pins": [
+            [
+              -3320,
+              -480,
+              2620
+            ],
+            [
+              -5790,
+              1480,
+              2550
+            ],
+            [
+              3700,
+              2320,
+              2520
+            ]
+          ],
+          "from": [
+            300,
+            8,
+            2300
+          ]
+        },
+        {
+          "id": "kukenan",
+          "name": "El monte Kukenán",
+          "level": "comprobado",
+          "text": "Otra mesa de la misma roca, con la cima a unos 2.650 metros. El disco la corta por la mitad. Alrededor hay más, y en el relato dos de ellas son también tocones: Elú-tepe y Yuluwazaluima-tepe.",
+          "sources": [
+            {
+              "name": "Reis y otros (2017): las rocas del Supergrupo Roraima",
+              "url": "https://doi.org/10.1590/2317-4889201720160139"
+            },
+            {
+              "name": "Rull y Vegas-Vilarrúbia (2017): las cimas de los tepuyes",
+              "url": "https://doi.org/10.3389/fpls.2017.00081"
+            },
+            {
+              "name": "Koch-Grünberg (1924): Vom Roroima zum Orinoco, tomo II, páginas 33 a 39",
+              "url": "https://archive.org/details/b29827917_0002"
+            }
+          ],
+          "pins": [
+            [
+              -7300,
+              1500,
+              2690
+            ]
+          ],
+          "from": [
+            290,
+            8,
+            3600
+          ],
+          "backdrop": true
+        },
+        {
+          "id": "roraiminha",
+          "name": "Roraiminha o Wei-Assipu",
+          "level": "comprobado",
+          "text": "En los mapas de relieve que usamos esta montaña no sale: solo hay una ladera. Rehicimos su contorno con la foto del satélite. Su altura va de 2.260 a 2.400 metros según la fuente, y aquí tiene unos 2.250.",
+          "sources": [
+            {
+              "name": "Kok y otros (2024): cuántos sapitos viven en el Roraima",
+              "url": "https://doi.org/10.1186/s12862-024-02314-2"
+            },
+            {
+              "name": "ICMBio (2026): plan de manejo del Parque Nacional do Monte Roraima",
+              "url": "https://cnuc-backend.mma.gov.br/api/v1/anexo/atolegal/72684/2"
+            }
+          ],
+          "pins": [
+            [
+              5870,
+              3500,
+              2290
+            ]
+          ],
+          "from": [
+            75,
+            8,
+            3600
+          ],
+          "backdrop": true
+        },
+        {
+          "id": "selva",
+          "name": "La selva",
+          "level": "comprobado",
+          "text": "Cubre casi dos tercios del disco. En los valles los árboles llegan a unos 30 metros; más arriba, cerca de las paredes, se quedan en 8 o 12. Las manchas siguen un mapa hecho con satélites en 2021.",
+          "sources": [
+            {
+              "name": "ICMBio (2026): plan de manejo del Parque Nacional do Monte Roraima",
+              "url": "https://cnuc-backend.mma.gov.br/api/v1/anexo/atolegal/72684/2"
+            },
+            {
+              "name": "ESA WorldCover: mapa de vegetación de 2021",
+              "url": "https://esa-worldcover.org/en/data-access"
+            }
+          ],
+          "pins": [
+            [
+              5200,
+              -3300,
+              1500
+            ]
+          ],
+          "from": [
+            125,
+            8,
+            3600
+          ],
+          "backdrop": true
+        },
+        {
+          "id": "sabana",
+          "name": "La sabana",
+          "level": "comprobado",
+          "text": "En la región llueve bastante para que hubiera selva, y aun así al sur manda la hierba. Lo explican el clima, los incendios y la erosión. Junto a un lago estudiado, la sabana sin árboles empezó hace unos 1.700 años.",
+          "sources": [
+            {
+              "name": "Ballesteros y otros (2014): 8.700 años de la Gran Sabana",
+              "url": "https://doi.org/10.1177/0959683614551229"
+            },
+            {
+              "name": "ESA WorldCover: mapa de vegetación de 2021",
+              "url": "https://esa-worldcover.org/en/data-access"
+            }
+          ],
+          "pins": [
+            [
+              -2600,
+              -6300,
+              1880
+            ]
+          ],
+          "from": [
+            195,
+            14,
+            3600
+          ],
+          "backdrop": true
+        },
+        {
+          "id": "nubes",
+          "name": "Nubes a media altura",
+          "level": "comprobado",
+          "text": "La cima pasa casi todo el año entre nubes y niebla. En enero de 2006 unos investigadores tuvieron sol por la mañana, niebla al mediodía y otra vez sol por la tarde. Aquí elegimos una de esas tardes.",
+          "sources": [
+            {
+              "name": "Kok y otros (2024): cuántos sapitos viven en el Roraima",
+              "url": "https://doi.org/10.1186/s12862-024-02314-2"
+            },
+            {
+              "name": "Adlassnig y otros (2010): una planta carnívora del Roraima",
+              "url": "https://www.scielo.br/j/babt/a/3YStc3jH6HSq6g5mHg4zJfx/?lang=en"
+            }
+          ],
+          "pins": [
+            [
+              3300,
+              -4700,
+              2430
+            ]
+          ],
+          "from": [
+            165,
+            7,
+            4400
+          ]
+        }
+      ]
+    }
+  }
+}

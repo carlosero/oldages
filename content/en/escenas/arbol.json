@@ -1,0 +1,121 @@
+{
+  "title": "The world tree",
+  "versions": {
+    "pemon": {
+      "when": "In the time of the story",
+      "intro": "Mount Roraima, where Venezuela, Brazil and Guyana meet. The peoples who live around it tell that it is the stump of a tree that bore every fruit. Press “Separate what is supposed” and only the mountain will remain. The disc is 17 kilometers across.",
+      "missing": "Not shown: the other two trees that fell with this one, the great fire that came after the water, and the new people, made of clay.",
+      "against": "The mountain is sand turned to rock, in layers that are almost level. Beneath it lies volcanic ash 1.873 billion years old. It is not wood: it has no rings and no grain.",
+      "pieces": {
+        "arbol": {
+          "name": "The tree of every fruit",
+          "text": "It bore every good fruit there is. The Arekuna and the Macuxi call it Wazaká; the Taurepang, Wadaka; the Ingarikó, Wayaka. Nobody gave its measurements: we drew it growing from the real outline of the mountain, which is the stump that was left.",
+          "against": "The tallest tree known in 2004 stood 112.7 meters high, and one study put the limit between 122 and 130. This one would be over 9,000. And the mountain is sand turned to rock, not wood."
+        },
+        "hermanos": {
+          "name": "The brothers and the axe",
+          "text": "The Taurepang say there were five brothers, and Ma’nápe, the eldest, did the cutting. The Arekuna say Makunaima struck from one side and Žigé from the other. The Ingarikó say it was Siikë, the youngest. We drew them huge so you can see them."
+        },
+        "corte": {
+          "name": "Words that soften the wood",
+          "text": "One brother called out the names of bananas as he struck, and the wood grew soft. Another named a very hard tree, and it hardened again. The floor of the cut is the real summit. We chose the moment when the tree is still standing."
+        },
+        "agua": {
+          "name": "The water and the fish",
+          "text": "A great flood full of fish poured from the stump. Žigé covered it with a basket, Makunaima lifted it a little, and then nobody could stop the water. We show it early: it starts to pour from the cut while the tree still stands.",
+          "against": "The water that runs off the summit is rain: between 2,500 and 4,000 millimeters fall there every year."
+        },
+        "frutos": {
+          "name": "Every fruit on one tree",
+          "text": "The Taurepang storyteller named bananas, papayas, cashew fruit, oranges and corn, all on the same tree. We drew them giant: at their real size you would not see them.",
+          "against": "Bananas and oranges reached the Americas after 1492. The story is still alive, and it seems to have taken in new fruits along the way."
+        },
+        "loros": {
+          "name": "Parrots and parakeets",
+          "text": "Kalí, the squirrel, was sent to find out where Akúli was getting his food. Near the tree there were many parrots and parakeets eating the fruit. We drew them huge as well."
+        },
+        "bejucos": {
+          "name": "Kalí and the wasps",
+          "text": "The tree was tangled in vines, and Kalí, the squirrel, was sent up to cut them. At the top there were wasps, and they stung his eyelids. That is why, said the Arekuna storyteller, they are swollen to this day."
+        },
+        "akuli": {
+          "name": "Akúli’s hollow",
+          "text": "Akúli, the agouti, was the one who found the tree, and he knew a great flood was coming. He put fruit and firewood into a hollow in the trunk, sealed it with wax and was saved inside, next to a fire. That is where his red fur comes from."
+        },
+        "norte": {
+          "name": "Which way it falls",
+          "text": "It will fall to the north. That is why, said the Taurepang storyteller, bananas nobody planted grow there, and none grow in the south. Those groves belong to the mauarí, the spirits who live in the mountains. We drew them huge.",
+          "against": "The savanna to the south is explained by climate, fires and erosion."
+        },
+        "casa": {
+          "name": "A living mountain",
+          "text": "For the Ingarikó, Roraima is the home of Imé, the mother, and there are places of respect that nobody visits. For Jaider Esbell, a Macuxi artist, Makunaima was his grandfather, and cutting down the tree gave life to the world of today."
+        },
+        "roraima": {
+          "name": "Mount Roraima",
+          "text": "A table of rock with walls more than 500 meters high and a summit of between 31 and 34 square kilometers. The outline comes from terrain data and from pictures taken from space. The cracks in the wall are ours."
+        },
+        "arenisca": {
+          "name": "Layers, not rings",
+          "text": "The edge of the disc cuts through Mount Kukenán and shows the rock these mountains are made of: sand from coasts, dunes and rivers, turned to stone and stacked in layers. A trunk would have rings. The pattern of the layers is approximate."
+        },
+        "ceniza": {
+          "name": "Ash 1.873 billion years old",
+          "text": "Beneath the walls there are rocks with volcanic ash. One sample from that layer, taken in Brazil, is 1.873 billion years old. The mountain sits on top, so it is younger. How much younger is not known. The drawing is approximate."
+        },
+        "cima": {
+          "name": "The real summit",
+          "text": "Bare rock, at about 2,700 meters. The terrain maps we use have it sunk by more than 400; we raised it with laser and GPS measurements, and it could be off by 40. The loose crags are ours. The marker shows where Venezuela, Brazil and Guyana meet."
+        },
+        "vida": {
+          "name": "What lives up there",
+          "text": "A tiny toad, 2 or 3 centimeters long, known only from this summit and the one next to it. One study estimated almost 13 million of them in the rainy season. There are also plants that eat insects. You cannot see them at this scale."
+        },
+        "cascadas": {
+          "name": "Water for three countries",
+          "text": "Waterfalls drop from these walls and feed rivers in Brazil, Venezuela and Guyana. Some of the water ends up in the Amazon, some in the Orinoco and some in the Essequibo. Their positions are approximate, and we drew them wider so you can see them."
+        },
+        "kukenan": {
+          "name": "Mount Kukenán",
+          "text": "Another table of the same rock, with its summit at about 2,650 meters. The disc cuts it in half. There are more around it, and in the story two of them are stumps as well: Elú-tepe and Yuluwazaluima-tepe."
+        },
+        "roraiminha": {
+          "name": "Roraiminha, or Wei-Assipu",
+          "text": "This mountain is missing from the terrain maps we use: they only show a slope. We rebuilt its outline from the satellite picture. Its height is given as anything from 2,260 to 2,400 meters depending on the source; here it is about 2,250."
+        },
+        "selva": {
+          "name": "The rainforest",
+          "text": "It covers almost two thirds of the disc. In the valleys the trees reach about 30 meters; higher up, near the walls, they stay at 8 or 12. The patches follow a map made with satellites in 2021."
+        },
+        "sabana": {
+          "name": "The savanna",
+          "text": "Enough rain falls in this region for rainforest, and yet to the south grass rules. Climate, fires and erosion explain it. Beside one lake that was studied, the treeless savanna began about 1,700 years ago."
+        },
+        "nubes": {
+          "name": "Clouds halfway up",
+          "text": "The summit spends most of the year in cloud and fog. In January 2006 a team of researchers had sun in the morning, fog at noon and sun again in the afternoon. Here we chose one of those afternoons."
+        }
+      }
+    }
+  },
+  "sources": {
+    "Koch-Grünberg (1924): Vom Roroima zum Orinoco, tomo II, páginas 33 a 39": "Koch-Grünberg (1924): Vom Roroima zum Orinoco, volume II, pages 33 to 39",
+    "Schomburgk (1848): Reisen in Britisch-Guiana, tomo II, páginas 256 a 261": "Schomburgk (1848): Reisen in Britisch-Guiana, volume II, pages 256 to 261",
+    "Instituto Socioambiental: los taurepang": "Instituto Socioambiental: the Taurepang",
+    "Instituto Socioambiental: los ingarikó": "Instituto Socioambiental: the Ingarikó",
+    "Instituto Socioambiental: los macuxi": "Instituto Socioambiental: the Macuxi",
+    "ICMBio (2026): plan de manejo del Parque Nacional do Monte Roraima": "ICMBio (2026): management plan of the Monte Roraima National Park",
+    "Reis y otros (2017): las rocas del Supergrupo Roraima": "Reis and others (2017): the rocks of the Roraima Supergroup",
+    "Santos y otros (2003): la edad del Supergrupo Roraima": "Santos and others (2003): the age of the Roraima Supergroup",
+    "Reis y Dantas (2022): Monte Roraima, Servicio Geológico de Brasil": "Reis and Dantas (2022): Mount Roraima, Geological Survey of Brazil",
+    "Rull y Vegas-Vilarrúbia (2017): las cimas de los tepuyes": "Rull and Vegas-Vilarrúbia (2017): the summits of the tepuis",
+    "Kok y otros (2024): cuántos sapitos viven en el Roraima": "Kok and others (2024): how many tiny toads live on Roraima",
+    "Adlassnig y otros (2010): una planta carnívora del Roraima": "Adlassnig and others (2010): a carnivorous plant from Roraima",
+    "Ballesteros y otros (2014): 8.700 años de la Gran Sabana": "Ballesteros and others (2014): 8,700 years of the Gran Sabana",
+    "Copernicus: modelo de relieve GLO-30": "Copernicus: GLO-30 terrain model",
+    "NASA: alturas del láser ICESat-2": "NASA: ICESat-2 laser heights",
+    "ESA WorldCover: mapa de vegetación de 2021": "ESA WorldCover: 2021 land cover map",
+    "Koch y otros (2004): hasta dónde puede crecer un árbol": "Koch and others (2004): how tall a tree can grow",
+    "Nunn y Qian (2010): el intercambio colombino": "Nunn and Qian (2010): the Columbian exchange"
+  }
+}
