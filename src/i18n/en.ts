@@ -120,6 +120,10 @@ export const en: Texts = {
       'The shape of the land, and the sea and ice of the last 80,000 years, come from published data. The colors do not: the project works out where there would have been rainforest, desert or frozen sea from the terrain and the latitude. For the distant past it works out the ice caps the same way. They are there to give you an idea, not to be measured.',
     gapText:
       'Between 80,000 and 5 million years ago these sources have no maps of the ice or the sea, so the globe shows today’s coast and says so.',
+    models: 'How the models were made',
+    modelsText:
+      'We build them in Blender, with programs that are open too. The measurements come from the studies each piece cites. What nobody knows we fill in ourselves, and the “Fade the unproven” button turns it see-through.',
+    credits: 'See the data and materials behind each one (in Spanish)',
     text: 'Where the texts come from',
     textBody:
       'The 25 cards come from a compendium with links to its sources. What the evidence contradicts is shown as a “Story”, with what speaks against it in plain sight.',

@@ -147,6 +147,14 @@ export function About({ onClose }: { onClose: () => void }) {
       <h2>{t.about.colours}</h2>
       <p>{t.about.coloursText}</p>
 
+      <h2>{t.about.models}</h2>
+      <p>
+        {t.about.modelsText}{' '}
+        <a href={`${REPOSITORY}/blob/main/CREDITS.md`} hrefLang="es" target="_blank" rel="noopener noreferrer">
+          {t.about.credits}
+        </a>
+      </p>
+
       <h2>{t.about.text}</h2>
       <p>
         {t.about.textBody}{' '}

@@ -122,6 +122,10 @@ export const es = {
       'La forma de la tierra, el mar y el hielo de los últimos 80.000 años salen de datos publicados. Los colores no: el proyecto calcula dónde habría selva, desierto o mar congelado a partir del relieve y la latitud. En el pasado remoto también calcula así los casquetes de hielo. Sirven para hacerse una idea, no para medir.',
     gapText:
       'Entre hace 80.000 años y hace 5 millones no hay mapas del hielo ni del mar en estas fuentes, así que el globo muestra la costa de hoy y lo avisa.',
+    models: 'Cómo se hicieron las maquetas',
+    modelsText:
+      'Las levantamos en Blender, con programas que también son libres. Las medidas salen de los estudios que cita cada pieza. Lo que no se sabe lo completamos nosotros, y el botón «Separar lo supuesto» lo vuelve translúcido.',
+    credits: 'Ver los datos y materiales de cada una',
     text: 'De dónde salen los textos',
     textBody:
       'Las 25 fichas vienen de un compendio con enlaces a sus fuentes. Lo que la evidencia contradice aparece como «Relato», con lo que tiene en contra a la vista.',
