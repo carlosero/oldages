@@ -24,7 +24,7 @@ def quarry(pit):
     """Cantera en bancales. Devuelve los bloques a medio sacar, que se reparten como copias."""
     x, y, level, rim = pit["x"], pit["y"], pit["level"], pit["rim"]
     rng = np.random.default_rng(5)
-    rock, half = Part(), []
+    rock, floor, half = Part(), Part(), []
     rows, cols = level.shape
     tint = lambda: tuple(np.array([1.0, 0.97, 0.92]) * rng.uniform(0.86, 1.08))  # noqa: E731
 
@@ -39,7 +39,7 @@ def quarry(pit):
             corner = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]
             p = [np.array([x[c], y[c]]) for c in corner]
             tilt = rng.uniform(-0.25, 0.25, 4)
-            rock.add([(*q, a + 0 * t) for q, t in zip(p, tilt)], [(0, 1, 2, 3)], tint())
+            floor.add([(*q, a + 0 * t) for q, t in zip(p, tilt)], [(0, 1, 2, 3)], tint())
             for k, (di, dj) in enumerate(((-1, 0), (0, 1), (1, 0), (0, -1))):
                 q0, q1 = p[k], p[(k + 1) % 4]
                 b = z(i + di, j + dj)
@@ -61,4 +61,6 @@ def quarry(pit):
                         size = (np.linalg.norm(u) * 0.74 / 1.45, np.linalg.norm(w) * 0.72 / 1.15, rng.uniform(1.0, 1.5))
                         half.append((*o, a - 0.05, np.degrees(atan2(u[1], u[0])), size))
     to_object(rock, "cantera", "rock", "cantera")
+    # Las capas de la roca solo se ven en las paredes: tumbadas parecerían tablas. El piso es polvo y lascas.
+    to_object(floor, "cantera-piso", "earth", "cantera")
     return half
