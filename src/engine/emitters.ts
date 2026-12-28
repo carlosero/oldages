@@ -82,8 +82,8 @@ export interface Puff {
   tall: number;
   turn: number;
   alpha: number;
-  /** 0 nube, 0.25 niebla, 1 llama, 2 resplandor y chispas. */
-  look: 0 | 0.25 | 1 | 2;
+  /** 0 nube, 0.1 espuma, 0.25 niebla, 1 llama, 2 resplandor y chispas. */
+  look: 0 | 0.1 | 0.25 | 1 | 2;
 }
 
 const { sin, cos, sqrt, PI } = Math;
@@ -134,10 +134,13 @@ export function placePuff(e: Full, k: number, count: number, lane: number, own: 
     // Lo alto sube más deprisa, como en la realidad, pero tarda más en llegar.
     const age = part(lane + (time * (light ? 0.4 : 0.266)) / sqrt(height));
     const sway = height * 0.063 * age;
-    out.x = x + wind[0] * height * age * age + sway * sin(turn + time * 0.4);
+    // El vapor sale de un sitio ancho: a bocanadas de varios tamaños, para que no parezca un bloque.
+    const uneven = part(own * 5.31);
+    const aside = light ? size * 0.42 * (1 - uneven) : 0;
+    out.x = x + wind[0] * height * age * age + sway * sin(turn + time * 0.4) + aside * sin(turn * 3.3);
     out.y = y + height * (0.03 + 0.97 * age);
-    out.z = z - wind[1] * height * age * age + sway * cos(turn * 1.7 + time * 0.3);
-    out.size = size + height * (light ? 0.36 : 0.243) * age;
+    out.z = z - wind[1] * height * age * age + sway * cos(turn * 1.7 + time * 0.3) + aside * cos(turn * 3.3);
+    out.size = (size + height * (light ? 0.36 : 0.243) * age) * (light ? 0.5 + 0.55 * uneven : 1);
     out.turn = turn + age;
     out.alpha = (light ? 0.42 : 0.14) * smooth(0, 0.08, age) * (1 - age) ** (light ? 1.8 : 1.4);
   } else if (e.kind === 'mist') {
@@ -164,6 +167,7 @@ export function placePuff(e: Full, k: number, count: number, lane: number, own: 
     out.size = size * (0.45 + 0.75 * age);
     out.turn = turn + age * 0.7;
     out.alpha = 0.5 * smooth(0, 0.12, age) * (1 - age) ** 1.3;
+    out.look = 0.1;
   } else if (k < 3) {
     // Tres lenguas de fuego que no van a la par.
     const beat = 1 + 0.1 * sin(time * (6.1 + k * 1.7) + turn);
@@ -215,7 +219,8 @@ const puffVertex = /* glsl */ `
     vUv = position.xy;
     vPaint = paint;
     vPose = pose.xyz;
-    vSoft = spot.w * min(pose.w, 1.0) * 0.28;
+    // La espuma nace en el agua: se deshace mucho más cerca de ella que el humo.
+    vSoft = spot.w * min(pose.w, 1.0) * (pose.z > 0.05 && pose.z < 0.2 ? 0.09 : 0.28);
     vec3 right = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]);
     vec3 up = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
     vec2 corner = position.xy * vec2(1.0, pose.w) * spot.w;

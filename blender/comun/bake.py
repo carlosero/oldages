@@ -283,6 +283,8 @@ def about(crowd, version):
     }
     if getattr(P, "GRAIN", None):
         data["stage"]["grain"] = P.GRAIN
+    if getattr(P, "COVER", None):  # piezas que esconden el terreno, como una selva cerrada
+        data["stage"]["cover"] = P.COVER
     if getattr(P, "GREEN", None):
         data["green"] = P.GREEN
     skins = {name: list(how) for name, how in life.SKINS.items() if any(k == name or k.startswith(f"{name}-") for k in used)}

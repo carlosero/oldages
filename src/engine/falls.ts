@@ -36,7 +36,7 @@ const vertex = /* glsl */ `
     vec2 facing = reach > 0.001 ? leap.yz / reach : toEye / max(length(toEye), 0.001);
     vSide = vec3(-facing.y, 0.0, facing.x);
     // El viento la abre y la mece más cuanto más cae.
-    float wide = spot.w * (0.55 + 0.45 * smoothstep(0.0, 0.08, down)) + leap.x * 0.07 * down * down;
+    float wide = spot.w * (0.62 + 0.38 * smoothstep(0.0, 0.35, down)) + leap.x * 0.07 * down * down;
     float sway = leap.x * 0.012 * down * down * sin(time * 0.5 + leap.w * 9.0 + down * 3.0);
     vec3 at = middle + vSide * (position.x * wide + sway) + vec3(facing.x, 0.0, facing.y) * wide * 0.3 * (0.25 - position.x * position.x);
     vAt = at;
@@ -61,8 +61,9 @@ const fragment = /* glsl */ `
     float burst = texture2D(clouds, vec2(across * 0.6, run * 0.045 + 0.3)).r;
     float edge = smoothstep(1.0, 0.35, abs(u) + (0.5 - threads) * 1.1);
     // Una cascada muy alta llega abajo hecha niebla.
-    float thin = mix(1.0, 0.45, smoothstep(0.25, 1.0, down) * smoothstep(40.0, 400.0, tall));
-    float alpha = edge * mix(0.30, 1.0, smoothstep(0.30, 0.72, threads * 0.7 + burst * 0.3)) * thin * smoothstep(1.0, 0.93, down) * vPaint.a;
+    float high = smoothstep(40.0, 400.0, tall);
+    float thin = mix(1.0, 0.45, smoothstep(0.25, 1.0, down) * high);
+    float alpha = edge * mix(0.30, 1.0, smoothstep(0.30, 0.72, threads * 0.7 + burst * 0.3)) * thin * smoothstep(1.0, mix(0.93, 0.58, high), down + (0.5 - threads) * 0.3 * high) * vPaint.a;
     vec3 front = normalize(cross(vSide, vec3(0.0, 1.0, 0.0)));
     float lit = 0.55 + 0.45 * abs(dot(front, toSun));
     vec3 c = vPaint.rgb * (sun * lit * mix(0.40, 1.05, smoothstep(0.25, 0.75, threads)) + sky * 1.1) * mix(0.75, 1.0, burst);

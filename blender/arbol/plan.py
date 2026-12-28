@@ -19,6 +19,7 @@ FLOOR = 0.0
 EDGE_TOP = 2700.0
 PROBE_HALF = 2.0
 GRAIN = 7.1
+COVER = ["selva"]  # esconde el terreno: la niebla se deshace en ella
 
 # Metros por grado en ese sitio (elipsoide WGS84), para no arrastrar la escala de los mapas web.
 DEGREE = (110574.0, 110864.0)  # norte, este

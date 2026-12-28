@@ -89,7 +89,7 @@ const WATER = { shallow: [0.12, 0.112, 0.062], deep: [0.036, 0.058, 0.046], clea
 /** Lo que viaja dentro del modelo. Lo escribe `scripts/pack-scene.mjs`. */
 interface Extras {
   /** Metros: lado de las imágenes del suelo, medio lado de la cuadrícula de alturas y radio del disco. */
-  stage: { side: number; half: number; radius: number; grain?: number };
+  stage: { side: number; half: number; radius: number; grain?: number; cover?: string[] };
   mood: Mood;
   lightTop: number;
   tileRange: number;
@@ -489,7 +489,9 @@ export class Maquette {
     this.fillWater(waters, solid.find((mesh) => made(mesh) === 'edge'));
 
     const { spots, mood, stage } = this.extras;
-    const bed = drawBed(renderer, soils, stage.side, this.shared.bedBase.value as number);
+    // Una selva cerrada esconde el terreno: la niebla y la espuma se deshacen en ella.
+    const covers = solid.filter((mesh) => stage.cover?.includes((mesh.userData as { piece: string }).piece));
+    const bed = drawBed(renderer, [...soils, ...covers], stage.side, this.shared.bedBase.value as number);
     this.drawings.push(bed);
     this.shared.bed.value = bed.texture;
     if (this.zones.length) {
@@ -686,8 +688,10 @@ export class Maquette {
     const { min, max } = new Box3().setFromObject(main);
     this.resting = (min.y + max.y) / 2;
     this.shared.bedBase.value = this.resting;
-    this.shared.level.value = this.heights.level = this.resting;
     this.sheets = [main];
+    // Una poza en lo alto de una montaña no es el mar: lo que queda más abajo no está bajo el agua.
+    if (!this.sea && this.resting > this.extent.ground + this.extent.radius * 0.02) return;
+    this.shared.level.value = this.heights.level = this.resting;
     if (this.sea) {
       // Para subir y bajar tiene que cubrir el disco entero, no solo lo que hoy está mojado.
       main.geometry = sheetOf(this.extent.radius);
@@ -708,8 +712,8 @@ export class Maquette {
       beams: { value: beams.map(({ at, width }) => new Vector4(at[0], at[1], at[2], width)) },
       beamGlow: { value: beams.map(({ color = BEAM, height }) => new Vector4(...new Color(color).toArray(), height)) },
     };
-    const { clear, foam, level } = this.shared as Record<string, { value: number }>;
-    const deepest = (this.sea ? Math.max(...this.sea) : level.value) - this.heights.lowest();
+    const { clear, foam } = this.shared as Record<string, { value: number }>;
+    const deepest = (this.sea ? Math.max(...this.sea) : this.resting) - this.heights.lowest();
     const defines = {
       ...(beams.length && { BEAMS: beams.length }),
       ...(this.zones.length && { ZONES: this.zones.length }),
