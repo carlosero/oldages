@@ -1,0 +1,86 @@
+{
+  "columnas-materiales": {
+    "title": "Materiales de Poly Haven: arena mojada, barro y grava de orilla",
+    "authors": "Poly Haven (Dimitrios Savva, Rob Tuytel)",
+    "covers": "Color y relieve fino del suelo, de las orillas y del cauce",
+    "license": "CC0",
+    "page": "https://polyhaven.com/license",
+    "files": [
+      {
+        "to": "columnas/materiales/damp_beach_sand_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/damp_beach_sand/damp_beach_sand_diff_2k.jpg",
+        "bytes": 3249410,
+        "md5": "87e71069e2d6210ef300464550e81efe"
+      },
+      {
+        "to": "columnas/materiales/damp_beach_sand_height.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/damp_beach_sand/damp_beach_sand_disp_2k.jpg",
+        "bytes": 1048436,
+        "md5": "da4996c1b6a2b097e6d7d7fc31c2043f"
+      },
+      {
+        "to": "columnas/materiales/brown_mud_02_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/brown_mud_02/brown_mud_02_diff_4k.jpg",
+        "bytes": 8266671,
+        "md5": "b5a2c8a792a3e0dbc29e850bfee74eb2"
+      },
+      {
+        "to": "columnas/materiales/brown_mud_02_height.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/brown_mud_02/brown_mud_02_disp_4k.jpg",
+        "bytes": 1777513,
+        "md5": "cee6179b04fe407d3b452b879153df63"
+      },
+      {
+        "to": "columnas/materiales/low_tide_rocks_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/low_tide_rocks/low_tide_rocks_diff_2k.jpg",
+        "bytes": 4495241,
+        "md5": "ce6c0bfcd799ce6ec884d90413c990d3"
+      },
+      {
+        "to": "columnas/materiales/low_tide_rocks_height.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/low_tide_rocks/low_tide_rocks_disp_2k.jpg",
+        "bytes": 1681586,
+        "md5": "e41145fa0bf079d8fc390e2057a8a650"
+      }
+    ]
+  },
+  "columnas-ambientcg": {
+    "title": "Materiales de ambientCG: roca clara en capas, barro verdoso y arena con ondas",
+    "authors": "ambientCG (Lennart Demes)",
+    "covers": "Color y relieve fino de la sílice, de los tapetes y de la arena del río",
+    "license": "CC0",
+    "page": "https://docs.ambientcg.com/license/",
+    "files": [
+      {
+        "to": "columnas/materiales/rock021_color.jpg",
+        "url": "https://ambientcg.com/get?file=Rock021_2K-JPG.zip",
+        "member": "Rock021_2K-JPG_Color.jpg"
+      },
+      {
+        "to": "columnas/materiales/rock021_height.jpg",
+        "url": "https://ambientcg.com/get?file=Rock021_2K-JPG.zip",
+        "member": "Rock021_2K-JPG_Displacement.jpg"
+      },
+      {
+        "to": "columnas/materiales/ground083_color.jpg",
+        "url": "https://ambientcg.com/get?file=Ground083_2K-JPG.zip",
+        "member": "Ground083_2K-JPG_Color.jpg"
+      },
+      {
+        "to": "columnas/materiales/ground083_height.jpg",
+        "url": "https://ambientcg.com/get?file=Ground083_2K-JPG.zip",
+        "member": "Ground083_2K-JPG_Displacement.jpg"
+      },
+      {
+        "to": "columnas/materiales/ground061_color.jpg",
+        "url": "https://ambientcg.com/get?file=Ground061_2K-JPG.zip",
+        "member": "Ground061_2K-JPG_Color.jpg"
+      },
+      {
+        "to": "columnas/materiales/ground061_height.jpg",
+        "url": "https://ambientcg.com/get?file=Ground061_2K-JPG.zip",
+        "member": "Ground061_2K-JPG_Displacement.jpg"
+      }
+    ]
+  }
+}
