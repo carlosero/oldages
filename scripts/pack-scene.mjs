@@ -275,7 +275,10 @@ function shrinkPoints(node) {
   const high = points.getMax([])
   const middle = low.map((v, i) => (v + high[i]) / 2)
   // Cada eje con su escala: en un disco de 10 kilómetros, la altura no puede perder precisión por lo ancho que es.
-  const half = low.map((v, i) => (high[i] - v) / 2 || 1)
+  // En lo pequeño, las centésimas de milímetro son ruido que no se comprime: basta con la seiscientosava parte
+  // de lo que mide, y nunca más de 3 milímetros.
+  const step = Math.min(0.003, Math.max(...low.map((v, i) => high[i] - v)) / 600)
+  const half = low.map((v, i) => Math.max((high[i] - v) / 2, step * 32767) || 1)
   const a = points.getArray()
   p.setAttribute('POSITION', points.clone().setArray(Int16Array.from(a, (v, i) => Math.round(((v - middle[i % 3]) / half[i % 3]) * 32767))).setNormalized(true))
   node.setTranslation(middle).setScale(half)
