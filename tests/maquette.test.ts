@@ -7,7 +7,7 @@ import { complete, countOf, placePuff, type Emitter, type Puff } from '../src/en
 import { Heights, insideRing } from '../src/engine/heights';
 import { spreadLabels, type Placed } from '../src/engine/labels';
 import { clipOf, limitsOf } from '../src/engine/limits';
-import { motionOf } from '../src/engine/motions';
+import { entryFor, motionOf } from '../src/engine/motions';
 import { ruleFor } from '../src/engine/ruler';
 import { emptySpot, Track } from '../src/engine/tracks';
 import { levelAt, rimOf, shownAt, WaterRim } from '../src/engine/water';
@@ -162,6 +162,14 @@ describe('movimientos', () => {
     expect(motionOf('man-walk', true, bulk, own)).toEqual({});
     expect(motionOf('man-row-b', false, bulk, own)).toEqual({ WORK: '' });
     expect(motionOf('mango', false, bulk, own)).toEqual({});
+  });
+
+  it('la imagen de unas copias se pide por cómo empieza su nombre, y gana el más largo', () => {
+    const skins = { crown: ['follaje', 560], 'crown-low': ['musgo', 4] };
+    expect(entryFor('crown-3', skins)).toEqual(['follaje', 560]);
+    expect(entryFor('crown-low-1', skins)).toEqual(['musgo', 4]);
+    expect(entryFor('crowned', skins)).toBeUndefined();
+    expect(entryFor('crown')).toBeUndefined();
   });
 
   it('las medidas que pone la página llevan punto decimal', () => {
@@ -508,7 +516,7 @@ describe.each(names)('maqueta de %s', (name) => {
     const open = () => {
       if (!existsSync(path)) throw new Error(`Falta ${path}: se hace con blender/README.md`);
       const model = readModel(path);
-      const nodes: { mesh?: number; extras?: { piece?: string; model?: string }; extensions?: any }[] = model.nodes;
+      const nodes: { mesh?: number; extras?: { piece?: string; model?: string; copies?: string }; extensions?: any }[] = model.nodes;
       return { model, nodes, extras: model.scenes[0].extras };
     };
 
@@ -551,6 +559,16 @@ describe.each(names)('maqueta de %s', (name) => {
           expect(MOTIONS, kind).toHaveProperty(key);
           expect(value, `${kind}: ${key} lleva ${MOTIONS[key]} números, como texto y con punto decimal`).toMatch(TAKES[MOTIONS[key]]);
         }
+      }
+    });
+
+    it('las copias con imagen la tienen, y dicen cada cuántos metros se repite', () => {
+      const { nodes, extras } = open();
+      const still = nodes.flatMap((node) => node.extras?.copies ?? []) as string[];
+      for (const [kind, [stone, metres]] of Object.entries((extras.skins ?? {}) as Record<string, [string, number]>)) {
+        expect(extras.images, kind).toHaveProperty(stone);
+        expect(metres, kind).toBeGreaterThan(0);
+        expect(still.filter((name) => entryFor(name, { [kind]: true })), `copias quietas de «${kind}»`).not.toHaveLength(0);
       }
     });
 

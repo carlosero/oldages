@@ -333,6 +333,9 @@ export const copyVertex = /* glsl */ `
   attribute vec4 _LIGHT_B; // lo mismo sin lo supuesto y, en w, un número propio
   uniform float time, split, supposed, lightTop;
   varying vec3 vPaint, vLight;
+  #ifdef SKIN
+    varying vec3 vSkin; // el sitio de cada punto antes de que lo mueva el viento: así la imagen no resbala
+  #endif
   #if defined(SEA) && defined(FLOAT)
     uniform sampler2D bed;
     uniform float side, bedBase, level, rise; // cuánto ha subido el agua desde donde se colocaron los barcos
@@ -396,6 +399,9 @@ export const copyVertex = /* glsl */ `
       world.y += rise;
     #endif
     vAt = world.xyz;
+    #ifdef SKIN
+      vSkin = (modelMatrix * instanceMatrix * vec4(position, 1.0)).xyz / SKIN;
+    #endif
     vPaint = paint(color) * _LIGHT_A.w * 1.6;
     vec3 l = mix(_LIGHT_A.rgb, _LIGHT_B.rgb, split * (1.0 - supposed));
     vLight = l * l * lightTop;
@@ -410,6 +416,19 @@ export const copyFragment = /* glsl */ `
   uniform vec3 bounce; // color medio del suelo, que devuelve parte de la luz: arena, hierba, ceniza
   varying vec3 vPaint, vLight;
 
+  // SKIN: metros que cubre una imagen que se repite. Cae por los tres lados y en cada cara gana el que la ve de frente.
+  #ifdef SKIN
+    uniform sampler2D stone;
+    varying vec3 vSkin;
+    vec3 skin(vec3 n) {
+      vec3 side = pow(abs(n), vec3(4.0));
+      side /= side.x + side.y + side.z;
+      return texture2D(stone, vSkin.zy).rgb * side.x + texture2D(stone, vSkin.xz).rgb * side.y + texture2D(stone, vSkin.xy).rgb * side.z;
+    }
+  #else
+    vec3 skin(vec3 n) { return vec3(1.0); }
+  #endif
+
   void main() {
     appear();
     vec3 n = facing();
@@ -419,7 +438,7 @@ export const copyFragment = /* glsl */ `
     vec3 rest = vLight - dome - beam;
     vec3 light = dome * (0.5 + 0.5 * n.y) + beam * max(dot(n, toSun), 0.0) / toSun.y + rest * 0.85;
     light += vLight * bounce * (0.5 - 0.5 * n.y) + firelight(n);
-    gl_FragColor = finish(shine(vPaint * light, vPaint), n);
+    gl_FragColor = finish(shine(vPaint * skin(n) * light, vPaint), n);
     ${OUTPUT}
   }
 `;

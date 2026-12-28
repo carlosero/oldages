@@ -114,11 +114,21 @@ function nearZero(p) {
 }
 for (const p of works) nearZero(p)
 
+/** Copias quietas con una imagen que se repite, según cómo empieza su nombre: `{ "crown": ["follaje", 560] }`, cuál y cuántos metros cubre. */
+const still = [...new Set(raw.items.map(({ kind }) => kind))]
+const skins = Object.fromEntries(Object.entries(raw.skins ?? {}).filter(([name]) => still.some((kind) => kind === name || kind.startsWith(`${name}-`))))
+for (const [kind, [name, metres]] of Object.entries(skins)) {
+  if (!name || !(metres > 0)) stop(`«skins» de «${kind}» necesita una imagen y los metros que cubre`)
+  stones.add(name)
+}
+
 /** Las coordenadas de las piedras pasan de una vuelta: se guardan divididas entre esto, una potencia de dos. */
 const tiles = works.map((p) => p.getAttribute('TEXCOORD_0')).filter(Boolean)
 const widest = tiles.reduce((most, uv) => uv.getArray().reduce((max, v) => Math.max(max, Math.abs(v)), most), 0)
 const tileRange = 2 ** Math.max(4, Math.ceil(Math.log2(widest || 1)))
-for (const name of stones) if (['gravel', 'waves', 'edge'].includes(name)) stop(`«${name}» no puede ser una piedra: la página usa esa imagen para otra cosa`)
+/** Imágenes que la página usa para otra cosa. */
+const TAKEN = ['ground', 'groundA', 'groundB', 'lightA', 'lightB', 'layers', 'edge', 'waves', 'gravel', 'plain']
+for (const name of stones) if (TAKEN.includes(name)) stop(`«${name}» no puede ser una piedra: la página usa ese nombre para otra cosa`)
 if (tileRange > 256) stop(`una piedra se repite ${Math.round(widest)} veces: hacen falta coordenadas más cortas`)
 for (const uv of new Set(tiles)) {
   uv.setArray(Int16Array.from(uv.getArray(), (v) => Math.round((v / tileRange) * 32767))).setNormalized(true)
@@ -235,6 +245,7 @@ main.setExtras({
   ...(motions && { motions }),
   ...(green && { green }),
   ...(Object.keys(shiny).length && { metals: shiny }),
+  ...(Object.keys(skins).length && { skins }),
   paths: Object.fromEntries(Object.entries(raw.paths).map(([name, p]) => [name, { points: p.points.map(flip), a: p.a, b: p.b }])),
   movers: raw.movers,
   zones: Object.fromEntries(Object.entries(raw.zones ?? {}).map(([name, zone]) => [name, rings(zone)])),
@@ -291,5 +302,7 @@ if (weight > LIMITS.megabytes) console.warn(`AVISO: pasa de ${LIMITS.megabytes} 
 if (triangles > LIMITS.triangles) console.warn(`AVISO: pasa de ${LIMITS.triangles.toLocaleString('es')} triángulos`)
 const dull = Object.keys(metals).filter((name) => !stones.has(name))
 if (dull.length) console.warn(`AVISO: «metals» nombra piedras que ninguna obra usa: ${dull.join(', ')}`)
+const bare = Object.keys(raw.skins ?? {}).filter((name) => !skins[name])
+if (bare.length) console.warn(`AVISO: «skins» nombra copias que no hay, o que solo se mueven: ${bare.join(', ')}`)
 const spare = readdirSync(to).filter((name) => name.startsWith(`${version}-`) && !Object.values(images).includes(name.replace('.webp', '')))
 if (spare.length) console.warn(`AVISO: no se usan y se pueden borrar: ${spare.join(', ')}`)

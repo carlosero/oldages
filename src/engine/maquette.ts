@@ -48,7 +48,7 @@ import {
   worksFragment,
   worksVertex,
 } from './maquette-shaders';
-import { motionOf, type Bulk, type Motion } from './motions';
+import { decimal, entryFor, motionOf, type Bulk, type Motion } from './motions';
 import { emptySpot, Track, type Mover, type TrackData } from './tracks';
 import { levelAt, rimOf, sheetOf, shownAt, WaterRim } from './water';
 
@@ -93,6 +93,8 @@ interface Extras {
   green?: { piece: string; bare: Triple };
   /** Piedras que son de metal, con su aspereza. */
   metals?: Record<string, number>;
+  /** Copias quietas con una imagen que se repite, según cómo empieza su nombre: cuál y cuántos metros cubre. */
+  skins?: Record<string, [stone: string, metres: number]>;
   paths: Record<string, TrackData>;
   movers: Mover[];
   /** Trozos del agua que son otra pieza. */
@@ -636,9 +638,16 @@ export class Maquette {
 
   /** Material de unas copias. Las que flotan suben con el mar, y sus marcas también. */
   private copyMaterial(kind: string, piece: string, moving: boolean, geometry: BufferGeometry) {
-    const { TILT, ...motion } = motionOf(kind, moving, this.bulkOf(geometry), this.extras.motions);
-    if ('FLOAT' in motion) this.piece(piece).afloat = true;
-    return { material: this.material(piece, copyVertex, copyFragment, {}, motion), tilts: TILT !== undefined };
+    const { TILT, ...defines } = motionOf(kind, moving, this.bulkOf(geometry), this.extras.motions);
+    if ('FLOAT' in defines) this.piece(piece).afloat = true;
+    const uniforms: Uniforms = {};
+    const skin = entryFor(kind, this.extras.skins);
+    // La imagen está sujeta al sitio, no al modelo: por encima de algo que anda pasaría como una sombra.
+    if (skin && !moving) {
+      uniforms.stone = { value: this.textures[skin[0]] ?? this.textures.plain };
+      defines.SKIN = decimal(skin[1]);
+    }
+    return { material: this.material(piece, copyVertex, copyFragment, uniforms, defines), tilts: TILT !== undefined };
   }
 
   private addCopies(mesh: InstancedMesh) {

@@ -96,6 +96,7 @@ Lo escribe Blender en `data/<lugar>/<versión>-raw.json` y `scripts/pack-scene.m
   },
   "motions": { "tapir": { "TROT": "" } },     // cómo se mueve cada modelo
   "metals": { "bronze": 0.35 },               // piedras que son de metal
+  "skins": { "crown": ["follaje", 560] },     // copias quietas con una imagen que se repite
   "zones": { "canal": [[700, -600], [900, -600], [900, -300]] },
   "green": { "piece": "plantas", "bare": [0.36, 0.27, 0.15] },
   "spots": { "emitters": [{ "kind": "smoke", "piece": "hornos", "at": [120, 40, 18], "size": 2, "height": 40 }] }
@@ -106,6 +107,7 @@ Lo escribe Blender en `data/<lugar>/<versión>-raw.json` y `scripts/pack-scene.m
 - **`green`**: a qué pieza pertenece el verde pintado en el suelo. Si es supuesta, al separar se vuelve de color `bare`.
 - **`motions`**: gente, animales, barcos, aves y plantas ya se mueven según empieza su nombre (`man`, `cow`, `boat`, `bird`, `tree`…). Aquí se cambia o se añade: `WALK` y `TROT` (dos y cuatro patas), `CRAWL` (muchas), `WORK`, `FLOAT`, `ROW`, `FLAP`, `SWAY`, `HOVER` con `PACE` y `TILT`. `{}` lo deja quieto. La tabla de abajo dice qué número lleva cada uno.
 - **`metals`**: piedras que son de metal, por el nombre de su imagen, y su aspereza: de 0.2, casi un espejo, a 0.5, mate.
+- **`skins`**: las copias solo tienen el color de cada cara. Con esto, las que no andan (árboles, rocas, tejados) llevan además una imagen que se repite: cuál y cuántos metros cubre. Se elige por cómo empieza su nombre, como en `motions`, y multiplica al color del modelo: para verla tal cual, ese color va en blanco. Está sujeta al sitio, así que miles de copias juntas se funden con una obra que use la misma imagen a la misma medida.
 - **`mood.water`**: `clear` son los metros a los que deja de verse el fondo; `rough`, la fuerza de las olas; `foam`, la espuma en la orilla, de 0 a 1, y `surf`, los metros de hondo hasta donde llega (sin él, algo menos de la mitad de `clear`).
 - **`mood.air`**: el cielo que aparece al bajar a ras de suelo. `zenith` y `horizon` son sus colores (lineales, de 0 a 1), `haze` los metros a los que el terreno se pierde en el horizonte y `stars` cuántas estrellas hay, de 0 a 1. Todo es opcional: sale del sol, del cielo y del radio.
 

@@ -30,18 +30,23 @@ const measureOf: Record<string, (bulk: Bulk) => number> = {
   PACE: () => 1,
 };
 
-/** En el sombreador, un número entero sin punto sería de otro tipo. */
-const number = (value: number) => (Number.isInteger(value) ? value.toFixed(1) : String(Number(value.toPrecision(6))));
-
-/** Cómo se mueve un modelo. `own` es lo que pide la maqueta: gana el nombre más largo que coincida. */
-export function motionOf(kind: string, moving: boolean, bulk: Bulk, own: Record<string, Motion> = {}): Motion {
-  const [name] = Object.keys(own)
+/** Lo que le toca a un modelo en una lista de la maqueta: gana el nombre más largo por el que empieza. */
+export function entryFor<T>(kind: string, list: Record<string, T> = {}): T | undefined {
+  const [name] = Object.keys(list)
     .filter((start) => kind === start || kind.startsWith(`${start}-`))
     .sort((a, b) => b.length - a.length);
-  const wanted = name === undefined ? (USUAL.find(([names]) => names.test(kind))?.[1] ?? {}) : own[name];
+  return name === undefined ? undefined : list[name];
+}
+
+/** En el sombreador, un número entero sin punto sería de otro tipo. */
+export const decimal = (value: number) => (Number.isInteger(value) ? value.toFixed(1) : String(Number(value.toPrecision(6))));
+
+/** Cómo se mueve un modelo. `own` es lo que pide la maqueta, y gana a lo habitual. */
+export function motionOf(kind: string, moving: boolean, bulk: Bulk, own?: Record<string, Motion>): Motion {
+  const wanted = entryFor(kind, own) ?? USUAL.find(([names]) => names.test(kind))?.[1] ?? {};
   const { MOVING, ...motion } = wanted;
   if (MOVING !== undefined && !moving) return {};
   const entries = Object.entries(motion).filter(([key]) => moving || !STEPS.includes(key));
   if (entries.some(([key]) => key === 'HOVER' || key === 'FLAP') && !('PACE' in motion)) entries.push(['PACE', '']);
-  return Object.fromEntries(entries.map(([key, value]) => [key, value === '' && measureOf[key] ? number(measureOf[key](bulk)) : value]));
+  return Object.fromEntries(entries.map(([key, value]) => [key, value === '' && measureOf[key] ? decimal(measureOf[key](bulk)) : value]));
 }
