@@ -370,11 +370,11 @@ export class Maquette {
     });
   }
 
-  /** Acerca el brillo de cada pieza al que le toca. Devuelve si alguna sigue cambiando. */
-  highlight(id: string | null, step: number): boolean {
+  /** Acerca el brillo de cada pieza al que le toca: `glow` a la elegida y nada a las demás. Devuelve si alguna sigue cambiando. */
+  highlight(id: string | null, glow: number, step: number): boolean {
     let busy = false;
     for (const [name, { picked }] of this.pieces) {
-      const goal = name === id ? 1 : 0;
+      const goal = name === id ? glow : 0;
       if (picked.value === goal) continue;
       picked.value = Math.abs(goal - picked.value) <= step ? goal : picked.value + Math.sign(goal - picked.value) * step;
       busy ||= picked.value !== goal;

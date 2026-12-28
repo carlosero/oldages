@@ -66,6 +66,8 @@ const LOWEST = 4;
 const NEAR_ENOUGH = 1.5;
 /** Desde cuántas veces su vista propia se quita la marca de una pieza menor, como en un mapa. */
 const TOO_FAR = 5;
+/** Milisegundos que sigue encendida la pieza elegida al llegar a ella, y cuánto le queda después. */
+const SPOT = { time: 1600, rest: 0.12 };
 
 const radians = (degrees: number) => (degrees * Math.PI) / 180;
 const degrees = (value: number) => (value * 180) / Math.PI;
@@ -103,6 +105,7 @@ export class Stage {
   private ruler: HTMLElement | null = null;
   private rule = '';
   private picked: string | null = null;
+  private pickedAt = 0;
   private frame = 0;
   private last = 0;
   private drawn = 0;
@@ -235,6 +238,7 @@ export class Stage {
   }
 
   select(piece: string | null) {
+    if (piece !== this.picked) this.pickedAt = performance.now();
     this.picked = piece;
     this.invalidate();
   }
@@ -453,7 +457,7 @@ export class Stage {
     const elapsed = this.last ? Math.min((now - this.last) / 1000, 0.1) : 1 / 60;
     const flying = this.stepFlight(now);
     const sliding = this.stepShift(elapsed);
-    const changing = this.stepLooks(elapsed);
+    const changing = this.stepLooks(elapsed, now);
     const { target } = this.controls;
     this.controls.maxPolarAngle = radians(90 - this.lowest(target.y, this.camera.position.distanceTo(target)));
     const turning = !flying && this.controls.update();
@@ -499,13 +503,16 @@ export class Stage {
     return step < 1;
   }
 
-  private stepLooks(elapsed: number): boolean {
+  private stepLooks(elapsed: number, now: number): boolean {
     const { maquette } = this;
     if (!maquette) return false;
     const step = reducedMotion() ? 1 : elapsed * 2.2;
     const gap = this.splitGoal - maquette.split;
     if (gap !== 0) maquette.split = Math.abs(gap) <= step ? this.splitGoal : maquette.split + Math.sign(gap) * step;
-    const glowing = maquette.highlight(this.picked, step * 2);
+    // La elegida se enciende para encontrarla y luego casi se apaga: teñida no se verían sus colores.
+    if (this.flight) this.pickedAt = now;
+    const glow = reducedMotion() ? 0.4 : now - this.pickedAt < SPOT.time ? 1 : SPOT.rest;
+    const glowing = maquette.highlight(this.picked, glow, step * (glow === 1 ? 2 : 0.5));
     const rise = this.tideGoal - maquette.tide;
     if (rise !== 0) {
       // Una parada por segundo, más o menos, y más despacio al llegar.
