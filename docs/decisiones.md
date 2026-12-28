@@ -18,7 +18,9 @@ Una página libre donde cualquiera puede ir a distintas épocas de la Tierra, ac
 | Al cambiar de versión | La cámara se queda donde está, para comparar el mismo sitio |
 | Marcas de una maqueta | De lejos salen las piezas principales. Las menores aparecen al acercarse, como en un mapa |
 | Luz de las maquetas | Se calcula en Blender y viaja en imágenes aparte |
-| Primera versión pública | El globo completo y una escena realista: Giza en construcción |
+| Qué mundos tienen maqueta | Siete: Giza, las columnas gigantes, la costa del deshielo y la Atlántida, Göbekli Tepe, Santorini, el árbol del mundo y la torre de Babel. Entre todos hay evidencia, hipótesis y relatos |
+| Entrar a una maqueta | Desde su ficha, con «Visitar en 3D» o acercándose del todo en el globo |
+| Peso de una maqueta | Hasta 5 MB por versión, para que abra rápido en un teléfono |
 | Compendio | Se publica entero, sin enlaces directos a la fuente de Alterwelt |
 | Idiomas | Español en `/` e inglés en `/en/`. El español manda: los demás solo cambian los textos. El compendio largo queda en español |
 | A qué idioma se llega | La primera vez, quien no tiene español en su navegador pasa al inglés. Después manda lo que elija, y `/en/` se respeta siempre |
@@ -53,16 +55,12 @@ El detalle está en [blender/README.md](../blender/README.md).
 - **Los nombres no deben frenar la mano.** Se gira, se acerca y se pellizca igual si el gesto empieza sobre un nombre, en el globo y en la maqueta. Cada navegador falla a su manera: hay que probarlo en los tres.
 - **Lo que no sale también se dice.** En «Lo medido» no están la Esfinge, Kefrén ni Micerino, y la ficha lo explica.
 - **En el relato solo queda sólida la meseta.** El agua y las plantas están copiadas de la otra versión, porque el estudio del Nilo no llega a esa fecha.
+- **A ras de suelo hace falta un cielo.** Vista desde arriba, la maqueta flota en negro como en un museo. Al bajar, ese negro parecía un error: ahora aparecen poco a poco el cielo y la bruma.
 
 ## Hasta dónde llega el realismo
 
 - **Se puede hacer aquí:** edificios, terreno, agua, luz y herramientas, con programas de Blender y materiales de uso libre.
 - **Es lo difícil:** personas y animales de cerca. En las primeras escenas se verán a distancia, como en una maqueta.
-
-## Lo que falta
-
-1. **Publicarlo** en una dirección propia.
-2. **Más escenas**, con el mismo taller que Giza. Buenas candidatas: una costa que se hunde (E07) y las columnas gigantes (E01).
 
 ## Límites conocidos
 
