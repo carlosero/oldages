@@ -67,6 +67,15 @@ def waves(x, y, seed, metres, count=7):
     return out / count**0.5
 
 
+def even(a, cells):
+    """Alisa una cuadrícula: media con peso de campana, de `cells` casillas de ancho."""
+    m = int(3 * cells) + 1
+    w = np.exp(-0.5 * (np.arange(-m, m + 1) / cells) ** 2)
+    for axis in (0, 1):
+        a = np.apply_along_axis(lambda q: np.convolve(np.pad(q, m, mode="edge"), w / w.sum(), "valid"), axis, a)
+    return a
+
+
 def dump(x, y):
     """Altura de la pómez alrededor de Akrotiri: lo que había, más lo que ha caído y los montones del viento."""
     z = before(x, y)
@@ -103,21 +112,25 @@ def soil(relief):
     z = dump(x, y)
     graph, scene = bpy.context.evaluated_depsgraph_get(), bpy.context.scene
     under = np.array([scene.ray_cast(graph, Vector((a - P.CENTER[0], b - P.CENTER[1], 900.0)), Vector((0, 0, -1)))[1].z for a, b in zip(x.ravel(), y.ravel())]).reshape(x.shape)
-    rim = smoothstep(reach - 34, reach - 3, r) * smoothstep(-0.1, 0.7, before(x, y))  # en el agua no: se vería un aro
+    rises = np.where(r < reach - 34, under, -9.0)  # lo que el relieve de hoy saca del agua; en el borde no, que quedaría en el aire
+    sea = np.maximum(before(x, y), rises)
+    rim = smoothstep(reach - 34, reach - 3, r) * smoothstep(-0.1, 0.7, sea)  # en el agua no: se vería un aro
     uy, ux = np.gradient(under, y[:, 0], x[0])
     gap = 0.45 + 1.3 * np.minimum(np.hypot(ux, uy), 1.2)  # en cuesta hace falta más holgura
-    z = np.where(before(x, y) > 0.3, np.maximum(z, under + gap), z)  # que el relieve no asome por encima
+    z = np.where((before(x, y) > 0.3) | (rises > 0), np.maximum(z, under + gap), z)  # que el relieve no asome por encima
     z = z * (1 - rim) + (under + gap) * rim  # acaba a palmo y medio del relieve: si se mete debajo, el borde sale negro
-    z = z - 1.6 * smoothstep(-0.4, -1.6, before(x, y))  # en el agua se mete bajo el fondo
-    keep, sea = r < reach, before(x, y)
+    dry = smoothstep(0.8, 2.5, sea)
+    z = z + (np.maximum(even(z, 1.6), under + gap) - z) * dry  # el relieve de debajo va en casillas de 18 metros: que no se noten
+    z = z - 1.6 * smoothstep(-0.4, -1.6, sea)  # en el agua se mete bajo el fondo
+    keep = r < reach
     out = (sea < -0.6) & keep & (z > relief.height(x, y) - 0.2)
     print("pómez que asoma bajo el agua:", int((out & (sea > -1.4)).sum()), "puntos")
     a = picture("ground-erupcion")
     h, w = a.shape[:2]
     j, i = (((x - P.CENTER[0] + P.HALF) / (2 * P.HALF) * w).astype(int).clip(0, w - 1), ((y - P.CENTER[1] + P.HALF) / (2 * P.HALF) * h).astype(int).clip(0, h - 1))
-    around = a[i, j]
+    around = np.stack([even(a[i, j, k], 2.2) for k in range(3)], -1)
     gy, gx = np.gradient(z, y[:, 0], x[0])
-    steep = np.hypot(gx, gy)
+    steep = even(np.hypot(gx, gy), 2.2)
     rock = np.array(srgb(108, 96, 86))
     tone = ASH * (0.96 + 0.07 * waves(x, y, 8, 60) + 0.05 * waves(x, y, 9, 21))[..., None]
     tone = tone + (rock - tone) * smoothstep(0.55, 1.05, steep)[..., None]
@@ -136,7 +149,7 @@ def soil(relief):
                     order[c] = len(verts)
                     verts.append((x[c], y[c], z[c]))
             ids = [order[c] for c in cell]
-            ring = [ids[:3], [ids[0], ids[2], ids[3]]] if (p + q) % 2 else [[ids[0], ids[1], ids[3]], ids[1:]]
+            ring = [ids[:3], [ids[0], ids[2], ids[3]]] if abs(z[cell[0]] - z[cell[2]]) < abs(z[cell[1]] - z[cell[3]]) else [[ids[0], ids[1], ids[3]], ids[1:]]  # por la diagonal más llana
             faces += ring
             colors += [tuple(np.clip(np.mean([tone[c] for c in cell], 0), 0, 1))] * 2
     ob = to_object(part.add(verts, faces, colors), "pomez-suelo", "pomez", "pomez", smooth=True, density=17)

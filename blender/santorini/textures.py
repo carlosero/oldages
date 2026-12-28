@@ -309,6 +309,7 @@ def island():
     strata()
     fallen()
     p = T.Plane("erupcion", 3632)
+    p.slope = ndi.gaussian_filter(p.slope, 2.6)  # el relieve va en casillas de 18 metros: sin esto, la roca sale a cuadros
     c = paint_island(p)
     # Pared de la caldera de hoy, que solo se ve al separar: la ceniza clara arriba y las capas de lava debajo.
     band = np.sin(p.z / 17 + 1.1 * p.cloud(96, 900) + 0.5 * p.cloud(97, 160)) + 0.6 * np.sin(p.z / 7.3 + 2 * p.cloud(98, 700))

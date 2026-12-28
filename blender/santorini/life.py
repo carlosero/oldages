@@ -652,7 +652,7 @@ def breaker(length, high, seed):
     bow = -0.05 * length * u * u + 3.4 * ripple(46, 3) + 1.3 * ripple(16, 4)
     loose, wander = np.r_[1.0, 1.0, 0.7, 0.35, np.zeros(len(x) - 4)], 2.6 * ripple(22, 5) + 1.4 * ripple(9, 6)  # el pie de atrás no es una línea
     rows = [np.c_[x * (0.75 + 0.25 * k) + b + loose * w, np.full(len(x), -v * length / 2), np.where(swell > 0, swell * high * k, swell * 0.8) - 1.0 * (1 - min(1, 3 * k))] for v, k, b, w in zip(u, ends, bow, wander)]
-    tone = [[srgb(*(np.array((152, 171, 166)) + np.array((40, 26, 18)) * max(0, swell[q])))] * 1 for q in range(len(x) - 1)]
+    tone = [[srgb(*(np.array((100, 130, 136)) + np.array((36, 32, 28)) * max(0, swell[q])))] * 1 for q in range(len(x) - 1)]
     p.sheet(rows, [[t[0] for t in tone] for _ in range(n - 1)], flip=True)
 
     def face(e, v):

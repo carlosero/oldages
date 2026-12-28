@@ -175,6 +175,13 @@ def island():
     z = np.where(dry & ~drown & (bank < 260), np.minimum(z, 0.7 + bank * (0.24 + 0.0026 * bank) * (1 + 0.3 * R.noise(79, 150))), z)
     w = smoothstep(430, 235, np.hypot(R.E - c[0], R.Y - c[1]))
     z = z * (1 - w) + (ancient + P.DRIFT["deep"] * smoothstep(0.6, 3, ancient)) * w
+    # Esa ladera sale de distancias que saltan de casilla en casilla, y los bancales, en cuadros: se alisa todo menos la orilla.
+    land = z > 0.6
+    level = R.blur(np.where(land, z, 0.0), 34) / np.maximum(R.blur(land.astype(float), 34), 1e-3)
+    near = R.blur((land & ((dry & ~drown & (bank < 290)) | (w > 0.02))).astype(float), 30)
+    flat = np.where(land, z + (level - z) * smoothstep(1.2, 5.5, z) * smoothstep(0.1, 0.8, near), z)
+    under = smoothstep(P.DRIFT["reach"] - 10, P.DRIFT["reach"] - 50, np.hypot(R.E - P.DRIFT["at"][0], R.Y - P.DRIFT["at"][1]))
+    z = flat - np.maximum(flat - z, 0) * under  # bajo la pómez solo baja: si subiera, asomaría en la orilla
     # Ahí el suelo lo pone una lámina más fina, la de la pómez: el relieve pasa por debajo, menos en el agua.
     z = z - 3.6 * smoothstep(P.DRIFT["reach"] - 14, P.DRIFT["reach"] - 60, np.hypot(R.E - P.DRIFT["at"][0], R.Y - P.DRIFT["at"][1])) * smoothstep(-1.5, 1.5, ancient)
 
