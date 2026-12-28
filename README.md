@@ -27,7 +27,7 @@ Algunos mundos tienen una maqueta 3D hecha para este proyecto. Se gira, se acerc
 | [La torre de Babel](https://carlosero.github.io/oldages/#/M04/maqueta) | La obra que cuenta el Génesis, la torre de 2.430 metros del libro de los Jubileos y la torre real, con toda Babilonia alrededor |
 | [La Atlántida](https://carlosero.github.io/oldages/#/E07/maqueta) | Una isla real del Estrecho mientras sube el mar, la gente que pudo vivir en ella y la ciudad de anillos que describe Platón |
 | [Santorini](https://carlosero.github.io/oldages/#/E15/maqueta) | Akrotiri, la ciudad de los frescos, y la isla entera unas horas después de empezar la gran erupción |
-| [El árbol del mundo](https://carlosero.github.io/oldages/#/M01/maqueta) | El monte Roraima como lo cuentan los pueblos que viven alrededor: el tocón de un árbol que daba todos los frutos |
+| [El árbol del mundo](https://carlosero.github.io/oldages/#/M01/maqueta) | El monte Roraima como lo cuentan los pueblos que viven alrededor: el tocón de un árbol que daba todos los frutos. Y el Yggdrasil de los nórdicos, sobre la granja islandesa de Snorri |
 
 Cuando hay varias versiones de un lugar se cambia de una a otra sin moverse del sitio. Las que son un relato siempre muestran lo que tienen en contra.
 

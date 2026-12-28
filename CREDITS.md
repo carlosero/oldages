@@ -67,6 +67,12 @@ Pedersén, O. (2021). *Babylon Maps*. [Zenodo](https://doi.org/10.5281/zenodo.13
 
 **Cambios:** se subieron dos cimas y se rehízo otra que en el relieve no sale. Se combinaron las fotos de los dos años y se repintó lo que tapaban las nubes.
 
+### Valle de Reykholt
+
+- **Relieve:** Copernicus DEM GLO-30, con el mismo aviso que el de Santorini.
+
+**Cambios:** se recortó, se suavizó y se le añadió grano fino inventado. Se encajó el río y se allanaron la granja y la poza.
+
 ### Göbekli Tepe
 
 - **Planta de los recintos:** plano de Moritz Kinzel, del Instituto Arqueológico Alemán, publicado en [Marc Verhoeven (2025)](https://doi.org/10.1017/S0959774325000113). Licencia CC BY 4.0. Se volvió a dibujar y se simplificó.
