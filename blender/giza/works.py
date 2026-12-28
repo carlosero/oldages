@@ -155,11 +155,10 @@ def ramps(relief):
     low = np.array([g - 1.5 if f is None else f for g, f in zip(ground, foot)])
     low = np.minimum(low, pts[:, 2] - 0.6)
     walls, top = Part(), Part()
-    batter = np.where([f is None for f in foot], 0.27, 0.16)
-    n = len(pts)
-    # Cada tramo por separado, porque el talud cambia al apoyarse en la pirámide.
-    for i in range(n - 1):
-        walls.wall(pts[i:i + 2], P.RAMP_WIDTH, pts[i:i + 2, 2], low[i:i + 2], float(batter[i]), (0.93, 0.87, 0.78), caps=i in (0, n - 2))
+    # Dos muros, porque el talud cambia al apoyarse en la pirámide. Dentro de cada uno las esquinas casan solas.
+    lean = sum(f is None for f in foot)
+    for run, batter in ((slice(0, lean + 1), 0.27), (slice(lean, None), 0.16)):
+        walls.wall(pts[run], P.RAMP_WIDTH, pts[run, 2], low[run], batter, (0.93, 0.87, 0.78))
     top.sheet(np.stack([offset(pts, P.RAMP_WIDTH / 2 - 0.3) + [0, 0, 0.06], offset(pts, -P.RAMP_WIDTH / 2 + 0.3) + [0, 0, 0.06]]), (1.02, 1.0, 0.96), flip=True)
     for d in (P.RAMP_WIDTH / 2 - 0.4, -P.RAMP_WIDTH / 2 + 0.4):
         line = offset(pts, d)
