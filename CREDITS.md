@@ -43,7 +43,15 @@ NOAA National Centers for Environmental Information (2022). *ETOPO 2022 15 Arc-S
 
 Pedersén, O. (2021). *Babylon Maps*. [Zenodo](https://doi.org/10.5281/zenodo.13380011). Licencia CC BY 4.0.
 
-**Cambios:** se calcaron y se simplificaron. De ahí salen el sitio y la base de la torre y el cauce del Éufrates.
+**Cambios:** se calcaron y se simplificaron. De ahí salen la torre y su recinto, los templos, las casas excavadas, el Palacio Sur, las murallas y el cauce del Éufrates.
+
+### Relieve de Santorini
+
+- **Tierra:** [Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/). *Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved*.
+- **Fondo del mar:** [EMODnet Digital Bathymetry](https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1), del EMODnet Bathymetry Consortium. Licencia CC BY 4.0.
+- **La isla antes de la erupción:** Karátson, D. y otros (2018). [*Scientific Reports*](https://doi.org/10.1038/s41598-018-25301-2). Licencia CC BY 4.0.
+
+**Cambios:** se quitaron el aeropuerto y las islas que salieron después, se puso la costa antigua junto a Akrotiri, se suavizó una ladera de Therasia y se rehízo la tierra que se hundió.
 
 ### Plano de Akrotiri
 

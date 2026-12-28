@@ -121,9 +121,121 @@
           "text": "Here only the ground was measured: the plain of Babylon. The text places the tower between Asshur and Babylon, in the land of Shinar. We use the same place in all three versions so that you can compare them."
         }
       }
+    },
+    "real": {
+      "when": "Around 570 BC",
+      "intro": "Babylon in the time of Nebuchadnezzar II, on a spring afternoon, during the New Year festival. The model is 2.2 kilometers wide and built to scale.",
+      "missing": "The Hanging Gardens are not shown, because no certain remains of them exist, and neither is the Greek theater, which came later. Almost nothing of the western half has been excavated.",
+      "pieces": {
+        "base": {
+          "name": "The base of the tower",
+          "text": "This is what was found: a mud-brick core 60 meters on each side and, around it, the trench left when its casing of baked brick was carried off. With the casing, the tower measured 91.5 meters on each side."
+        },
+        "torre": {
+          "name": "Etemenanki, the tower",
+          "text": "It existed, but nobody knows how high it rose. A tablet gives about 90 meters; a calculation from 2010, 60. We follow a stele attributed to the king himself, which not everyone accepts: six terraces and a temple, 91.5 meters. The colors are unknown."
+        },
+        "templo-alto": {
+          "name": "The blue temple at the top",
+          "text": "The king wrote that he made it with glazed brick of a brilliant blue. Its plan comes from a stele attributed to him. Not one piece turned up in Babylon; at Borsippa, its twin tower, thousands did."
+        },
+        "escaleras": {
+          "name": "The foot of the stairs",
+          "text": "The foot of the central stairway was excavated, 51.6 meters from the front, and so was the foot of the west one. The east one is assumed to match. On a stele attributed to the king they climb to the first level; from there to the top, nobody knows."
+        },
+        "recinto": {
+          "name": "The sacred precinct",
+          "text": "A courtyard about 400 meters on each side, closed off by a double mud-brick wall with rooms inside it. Much of the plan was excavated. The floor had three levels: we show the lowest. The height of the walls is our own choice."
+        },
+        "esagil": {
+          "name": "Esagil, the temple of Marduk",
+          "text": "The temple of the city’s god. It was about 80 meters on each side, with walls up to 8 thick. It ended up under a hill 20 meters high, and its plan was traced through shafts and tunnels."
+        },
+        "esagil-alto": {
+          "name": "The upper part of Esagil",
+          "text": "Some of the inner walls still stand up to about 6 meters above the floor of that time. We completed the rest, and the roofs. The king says that he put gold in the god’s chamber, but the inside has hardly been excavated."
+        },
+        "via": {
+          "name": "The Processional Way",
+          "text": "The god Marduk went out along this street at the New Year festival. The king kept raising it, to about 15 meters beside the Ishtar Gate, and paved it with slabs of limestone and breccia."
+        },
+        "puerta": {
+          "name": "The Ishtar Gate",
+          "text": "Its foundations were found, along with tens of thousands of glazed fragments showing bulls and dragons on blue. In the gate on display in Berlin, 80% of the brick is modern. We repainted these animals ourselves."
+        },
+        "puerta-alta": {
+          "name": "The upper part of the gate",
+          "text": "Nothing of this part is still standing. Nobody knows how high it rose or how many rows of animals it had. We give it 14 meters at the front and 20 at the gate behind, like the most recent study."
+        },
+        "leones": {
+          "name": "The lions of the street",
+          "text": "About 120 lions of glazed brick walked toward anyone arriving from the north. None was still in place: they are known from thousands of fragments. They were about two meters long. We repainted these ourselves."
+        },
+        "murallas": {
+          "name": "Walls and moat",
+          "text": "The main wall was 6.5 meters thick, with towers. In front of it stood a lower one and an 80-meter moat with a brick quay. For the west side, the best evidence is satellite photos from the 1960s. The height is an estimate."
+        },
+        "palacio": {
+          "name": "The South Palace",
+          "text": "Nebuchadnezzar’s home: 300 meters long, with five large courtyards in a row and about 600 rooms. The throne room was 52 meters long, and its front was of colored brick, with lions. The smallest rooms, under 10 square meters, are missing here."
+        },
+        "palacio-norte": {
+          "name": "The North Palace",
+          "text": "Another palace of the same king, on a terrace and less fully excavated. The priest Berossus placed the Hanging Gardens here, but no certain remains have been found. That is why we leave them out."
+        },
+        "templos": {
+          "name": "Neighborhood temples",
+          "text": "Nabu, Ishtar, Ninmah, Ninurta and Ishara had their temples here, each with its own courtyard. Some still keep their white limewash with black decoration in bitumen. The height and the roof are our own work."
+        },
+        "casas": {
+          "name": "The houses of Merkes",
+          "text": "Thirteen complete houses of that time were excavated in this neighborhood. They all had a courtyard and, it seems, no windows onto the street. The largest of them covers about 1,500 square meters."
+        },
+        "altos": {
+          "name": "Upper walls and roofs",
+          "text": "Almost always, only the lower walls were found. We completed the rest. According to the excavator, an ordinary house had one floor and a flat roof; Herodotus speaks of houses with three and four. The blue battlements of the palaces are named in the king’s inscriptions."
+        },
+        "barrios": {
+          "name": "The rest of the city",
+          "text": "Most of Babylon has never been excavated, and nobody knows how many people lived there. We fill it with houses like those of Merkes, gardens and palms. These streets are invented."
+        },
+        "puente": {
+          "name": "The piers of the bridge",
+          "text": "Eight piers of baked brick and bitumen were found, measuring 21 by 9 meters. Six stood in the water, with their points facing the current. From one bank to the other it was 126 meters."
+        },
+        "tablas": {
+          "name": "The deck of the bridge",
+          "text": "The deck has not survived. The piers have holes for beams, and Herodotus says that the planks were laid by day and taken away at night, so that neighbors would not cross over to rob each other."
+        },
+        "rio": {
+          "name": "The Euphrates",
+          "text": "It crossed the city from north to south, beside the tower; later it moved west. Parts of the east bank were excavated: it had brick quays more than 5 meters thick. The west bank is approximate."
+        },
+        "barcas": {
+          "name": "Round boats",
+          "text": "Herodotus describes them as round as a shield, with willow ribs, a leather covering and two men standing at the oars. They came downriver loaded with wine, with a donkey on board. We drew them that way."
+        },
+        "procesion": {
+          "name": "The New Year festival",
+          "text": "The king’s inscriptions name this street, raised for the procession of Marduk, the sacred boat of the festival and a temple outside the city. What the procession looked like, we imagined ourselves."
+        },
+        "gente": {
+          "name": "The people of Babylon",
+          "text": "They are dressed as Herodotus describes them, more than a century later: a long linen tunic, another of wool, a white cloak, long hair and a staff. How many people filled the streets is not known."
+        },
+        "palmeras": {
+          "name": "Palms and gardens",
+          "text": "Herodotus says that palms grew all over the plain, and that people made food, wine and honey from their dates. We chose where each one stands."
+        },
+        "terreno": {
+          "name": "A city on top of its own rubble",
+          "text": "Each new building raised the ground over the remains of the last one. The heights come from the levels that were excavated, and we worked out the ones in between. Around the city, the plain was almost flat."
+        }
+      }
     }
   },
   "sources": {
+    "Austen Henry Layard, 1853": "Austen Henry Layard, 1853",
     "Bible Odyssey: la torre de Babel": "Bible Odyssey: the Tower of Babel",
     "Consejo de Edificios Altos: Burj Khalifa": "Council on Tall Buildings: Burj Khalifa",
     "Enciclopedia Judía: medidas": "Jewish Encyclopedia: weights and measures",
@@ -131,9 +243,12 @@
     "Génesis 11, Reina-Valera 1909": "Genesis 11, Reina-Valera Bible, 1909 (in Spanish)",
     "Heródoto, libro I": "Herodotus, Book I",
     "Inscripción de Nabopolasar": "Inscription of Nabopolassar",
+    "Inscripción de Nabucodonosor II: la calle y la puerta": "Inscription of Nebuchadnezzar II: the street and the gate",
+    "Inscripción de Nabucodonosor II: la torre": "Inscription of Nebuchadnezzar II: the tower",
     "J. E. Gordon, citado en Wikipedia": "J. E. Gordon, quoted in Wikipedia",
     "Juan Luis Montero Fenollós, 2010": "Juan Luis Montero Fenollós, 2010",
     "Jubileos 10, traducción de Charles, 1902": "Jubilees 10, translated by Charles, 1902",
+    "La tablilla de Esagil, en el Louvre": "The Esagil tablet, in the Louvre",
     "Leonard Woolley: la torre de Ur, 1924": "Leonard Woolley: the tower of Ur, 1924",
     "Met Office: nubes bajas": "Met Office: low clouds",
     "Museo Marítimo de Cornualles: una guffa": "National Maritime Museum Cornwall: a guffa",

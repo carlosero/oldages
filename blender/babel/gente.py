@@ -471,6 +471,8 @@ def jubileos(relief, spots, free, mud, tower):
     pitchmen(crowd, relief, "cuadrillas", "betun", "betun", "obra", here)
     stains(crowd, here, "obra", "obra")
     base = P.SPREAD[0][0] / 2
+    # La cuesta arranca en la esquina del sureste, pegada al muro: la carga va a su derecha y delante de la cara sur.
+    loading(crowd, lambda u, v: P.tower(base + 5 + u, v - base + 2) if u > 0 else P.tower(base + 5 + u, -base - 20 - v), P.TURN, "cuadrillas", "obra", "obra", "betun")
     litter(crowd, ((P.tower(40, -base - 18), 2, 60, 40), ((290, -70), 8, 100, 34), ((160, -104), 4, 34, 14), (P.tower(base + 16, -40), 2, 40, 14)), "obra")
     litter(crowd, (((-70, -164), 6, 26, 9), ((236, -128), 7, 24, 9), ((26, -214), 7, 22, 9)), "obra", ("cestos", "cestos", "cascotes-b"))
     for x, y in P.J_STRAW:
@@ -488,8 +490,228 @@ def jubileos(relief, spots, free, mud, tower):
     flock(crowd, ((40, -60, 205, 190, 170), (-170, 150, 60, 150, 90), (120, 120, 330, 190, 160)), each=7)
     # Las nubes: un anillo que deja pasar la aguja, y jirones sueltos algo más abajo y más arriba.
     c = P.CLOUDS
-    crowd.emit("mist", (0, 0, c["height"]), "nubes", size=c["reach"], height=c["thick"], hole=c["hole"], amount=1.0, color="#f6f3ee")
+    crowd.emit("mist", (0, 0, c["height"]), "nubes", size=c["reach"], height=c["thick"], hole=c["hole"], amount=1.6, color="#f6f3ee")
     for x, y, z, size in ((-420, -330, -120, 330), (470, 210, -70, 380), (250, -560, 90, 300), (-520, 380, 60, 320)):
-        crowd.emit("mist", (x, y, c["height"] + z), "nubes", size=size, height=c["thick"] * 0.6, amount=0.8, color="#f6f3ee")
+        crowd.emit("mist", (x, y, c["height"] + z), "nubes", size=size, height=c["thick"] * 0.6, amount=1.4, color="#f6f3ee")
     banks(crowd, relief, "jubileos")
+    return vary(crowd)
+
+
+# --- Babilonia ----------------------------------------------------------------------------------------------------
+CITIZENS = [f"man-ciudad-{k}" for k in range(4)] + [f"woman-ciudad-{k}" for k in range(3)]
+IDLE = [f"man-parado-{k}" for k in range(4)] + [f"woman-parada-{k}" for k in range(3)]
+PORTERS = ["man-cesto", "man-cesto-b", "woman-agua", "woman-agua-b", "man-ladrillo-b"]
+
+
+def quarters(crowd, relief):
+    """Las casas y los huertos de los barrios, cada uno estirado a su solar."""
+    import calles as C
+
+    rng, roofs, plots = np.random.default_rng(61), [], []
+    for x, y, wide, deep, turn, what in C.lots():
+        if hypot(x, y) > P.RADIUS - 5 - 0.55 * hypot(wide, deep):
+            continue
+        k = int(rng.integers(4))
+        side = (deep, wide) if k % 2 else (wide, deep)
+        c, s = cos(radians(turn)), sin(radians(turn))
+        around = [relief.height(x + a * wide / 2 * c - b * deep / 2 * s, y + a * wide / 2 * s + b * deep / 2 * c) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1), (0, 0))]
+        if what == "casa":
+            z = 0.4 * float(max(around)) + 0.6 * float(np.mean(around))
+            high = rng.uniform(0.86, 1.16)
+            crowd.put(f"casa-{rng.integers(9)}" if hypot(x + 40, y + 60) < 640 else f"casa-l{rng.integers(5)}", x, y, turn + 90 * k, "barrios", (side[0] / 15, side[1] / 15, high), z, rng.uniform(0.84, 1.12))
+            roofs.append((x, y, z, high, wide, deep, turn))
+        else:
+            z = float(np.mean(around))
+            crowd.put(f"huerto-{rng.integers(3)}", x, y, turn + 90 * k, "palmeras", (side[0] / 15, side[1] / 15, rng.uniform(0.8, 1.15)), z, rng.uniform(0.86, 1.1))
+            plots.append((x, y, z, wide, deep, turn))
+    return roofs, plots
+
+
+def grove(crowd, relief, plots):
+    """Palmeras: en los huertos, en algún patio, junto al río y en los campos de fuera de las murallas."""
+    import calles as C
+    from babilonia import ccw, cw, inset, inside
+
+    grown = lambda ring, by: inset(cw(ccw(ring)), by)  # noqa: E731
+    rng = crowd.rng
+    near = lambda x, y: hypot(x + 60, y + 60) < 330  # noqa: E731  (donde se mira de cerca, con todas sus hojas)
+    for x, y, z, wide, deep, turn in plots:
+        c, s = cos(radians(turn)), sin(radians(turn))
+        for _ in range(int(rng.choice([0, 1, 1, 1, 2]))):
+            u, v = rng.uniform(-0.38, 0.38) * wide, rng.uniform(-0.38, 0.38) * deep
+            kind = rng.choice(["palm-a", "palm-b"]) if near(x, y) else f"palm-l{2 * rng.integers(2)}"
+            crowd.put(kind, x + u * c - v * s, y + u * s + v * c, None, "palmeras", rng.uniform(0.75, 1.15), z - 0.05)
+    lush, grass = mask("lush-real"), mask("grass-real")
+    out = lambda x, y: -float(relief.sample(relief.river, x, y))  # noqa: E731
+    dry = lambda x, y: float(relief.height(x, y)) > P.WATER + 0.8  # noqa: E731
+    town = lambda x, y: float(relief.sample(relief.inner, x, y)) > -4  # noqa: E731
+    bare = [grown(ring, 6.0) for ring in (C.TERRACE, C.OUTWORK, [(60, 1050), (116, 838), (150, 846), (112, 1010)])]
+    for (a, b), side, _ in C.BANKS.values():  # entre las murallas y el foso tampoco
+        a, b = np.array(a, float), np.array(b, float)
+        n = np.array([a[1] - b[1], b[0] - a[0]]) / hypot(*(b - a)) * side
+        bare.append(np.array([a - n * 8, b - n * 8, b + n * 38, a + n * 38]))
+    for name in C.OUTSIDE:
+        q = np.array(C.STREETS[name][0], float)
+        for a, b in zip(q, q[1:]):
+            n = np.array([a[1] - b[1], b[0] - a[0]]) / hypot(*(b - a)) * 7.0
+            bare.append(np.array([a - n, b - n, b + n, a + n]))
+    clear_ = dry
+    dry = lambda x, y: clear_(x, y) and not any(inside(ring, (x, y)) for ring in bare)  # noqa: E731  (ni en la terraza del palacio, ni en el baluarte, ni en la calle)
+    crowd.grow(440, ["palm-l0", "palm-l2"], "palmeras", lambda x, y: not town(x, y) and out(x, y) > 6 and dry(x, y) and lush(x, y) > 0.3, 5.0, cluster=0.75, reach=18, scale=(0.8, 1.2))
+    crowd.grow(120, ["palm-a", "palm-b", "palm-c"], "palmeras", lambda x, y: x < -170 and 5 < out(x, y) < 38 and dry(x, y), 5.4, area=((-420, -420), (-150, 420)), cluster=0.7, reach=14, scale=(0.78, 1.15))
+    crowd.grow(420, ["reed-a"], "palmeras", lambda x, y: -2.6 < out(x, y) < 3.4 and x < -100 + 0.0 * y, 1.4, area=((-460, -620), (-90, 900)), cluster=0.9, reach=4, scale=(0.7, 1.2), sink=0.05, clear=False)
+    crowd.grow(260, ["shrub-a"], "palmeras", lambda x, y: out(x, y) > 4 and dry(x, y) and (0.8 if not town(x, y) else 0.06) * max(lush(x, y), 0.5 * grass(x, y)), 2.6, cluster=0.7, reach=10, scale=(0.6, 1.4))
+    crowd.grow(420, ["grass-a"], "palmeras", lambda x, y: out(x, y) > 1 and dry(x, y) and x < -160, 1.2, area=((-420, -420), (-150, 420)), cluster=0.8, reach=5, scale=(0.7, 1.6), sink=0.02)
+
+
+def feast(crowd, relief):
+    """El cortejo del Año Nuevo por la Vía de las Procesiones, del Esagil hacia la puerta de Ishtar, y quien lo mira."""
+    import calles as C
+
+    rng = crowd.rng
+    crowd.path("cortejo", [(40, -186), (100, -170), (200, -150), (300, -131), (372, -118), (388, -86), *[q for q in C.VIA[::-1][1:-4]], (126, 850), (115, 900), (106, 945), (95, 999)], 8.0)
+    head, speed = 1010.0, 0.42  # por dónde va la cabeza, en metros de calle: a la altura de la torre
+    row = lambda kinds, back, sides, piece="procesion": [crowd.move(rng.choice(kinds), "cortejo", head - back - rng.uniform(-0.2, 0.2), q + rng.normal(0, 0.08), speed, piece, rng.uniform(0, 6.28), rng.uniform(0.94, 1.06)) for q in sides]  # noqa: E731
+    row(["man-insignia-0"], 0, (-1.1,)), row(["man-insignia-1"], 0, (1.1,))
+    for k in range(3):
+        row(["man-lancero-0", "man-lancero-1"], 3.4 + 2.2 * k, (-2.6, -0.9, 0.9, 2.6))
+    for k in range(2):
+        row(["man-tambor", "man-tambor-b"], 11.5 + 2.4 * k, (-1.8, 0.0, 1.8))
+    for k in range(4):
+        row(["man-sacerdote-0", "man-sacerdote-1", "man-sacerdote-2"], 18 + 2.0 * k, (-2.0, -0.7, 0.7, 2.0))
+    row(["man-andas"], 31, (0,))
+    row(["man-insignia-0", "man-insignia-1"], 36.5, (-1.6, 1.6))
+    row(["man-ciudad-0"], 38.5, (0,))  # el rey va detrás, a pie
+    for k in range(4):
+        row(["man-lancero-0", "man-lancero-1"], 42 + 2.2 * k, (-2.4, 2.4))
+        row(["man-sacerdote-1", "woman-ciudad-1", "man-sacerdote-2"], 42.8 + 2.2 * k, (-0.8, 0.8))
+    row(["man-andas"], 56, (0,))
+    for k in range(7):
+        row(["man-cesto", "woman-agua", "woman-agua-b", "man-cesto-b"], 62 + 2.6 * k, (-1.6, 0.0, 1.6))
+    for k in range(5):
+        row(["cow"], 84 + 4.6 * k, (-1.2, 1.2))
+    for k in range(9):
+        row(CITIZENS, 110 + 2.4 * k + rng.uniform(0, 1.2), tuple(rng.uniform(-3, 3, 3)))
+    # Quien mira, a los dos lados.
+    p = crowd.paths["cortejo"]
+    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p[:, :2], axis=0), axis=1))]
+    for _ in range(170):
+        s = head + rng.normal(-30, 95)
+        i = int(np.clip(np.searchsorted(run, s), 1, len(p) - 1))
+        d = (p[i, :2] - p[i - 1, :2]) / max(np.linalg.norm(p[i, :2] - p[i - 1, :2]), 1e-6)
+        q = rng.choice([-1, 1])
+        x, y = p[i - 1, :2] + d * rng.uniform(0, 4) + np.array([-d[1], d[0]]) * q * (6.1 + abs(rng.normal(0, 1.3)))
+        if crowd.clear(x, y):
+            crowd.put(rng.choice(IDLE), x, y, float(np.degrees(np.arctan2(d[1], d[0]))) - 90 * q + rng.normal(0, 18), "gente")
+
+
+def town_life(crowd, relief, roofs, made):
+    """Vecinos, puestos, recuas, humo de los hornos de pan y barcas."""
+    import calles as C
+    from babilonia import inside
+
+    rng = crowd.rng
+    for name, count in (("urash", 26), ("nueva", 16), ("levante", 14), ("suanna", 14), ("kadingirra", 14), ("ribera", 10), ("ribera-sur", 12), ("puente", 26), ("enlil", 12), ("shamash", 12), ("marduk", 8), ("zababa", 8)):
+        crowd.path(name, C.STREETS[name][0], 15.0)
+        crowd.walkers(count, name, [*CITIZENS, *CITIZENS, *PORTERS], "gente", 0.9, (0.6, 2.4))
+    crowd.path("travesia", C.CROSS, 9.0)
+    crowd.walkers(26, "travesia", [*CITIZENS, *PORTERS], "gente", 0.9, (0.5, 2.8))
+    crowd.path("via-norte", C.VIA[3:-1], 10.0)
+    crowd.walkers(34, "via-norte", [*CITIZENS, *PORTERS], "gente", 0.92, (1.0, 4.2))
+    a, b = np.array([-92.0, -195.3]), np.array([-252.0, -209.8])
+    crowd.air("paso", [(*(a + (b - a) * t), 4.42) for t in np.linspace(0, 1, 12)], 12.0)
+    crowd.walkers(20, "paso", [*CITIZENS, *PORTERS], "gente", 0.85, (0.4, 1.9))
+    for path, n in (("puente", 5), ("urash", 5), ("nueva", 3), ("enlil", 3)):
+        for k in range(n):
+            crowd.move("donkey", path, length(crowd, path) * (k + rng.uniform(0.1, 0.9)) / n, -2.6, 0.7, "gente", rng.uniform(0, 6))
+    # Puestos en la calle ancha del sur del recinto y a la salida del puente.
+    for k in range(26):
+        t = k / 25
+        x, y = -40 + 385 * t, -207 + 74 * t + rng.normal(0, 0.8)
+        if crowd.clear(x, y, 2.0):
+            crowd.put(f"puesto-{rng.integers(3)}", x, y, 100 + rng.normal(0, 5), "gente", rng.uniform(0.85, 1.05))
+            for _ in range(3):
+                crowd.put(rng.choice(IDLE), x + rng.uniform(-2.4, 2.4), y + rng.uniform(1.6, 3.2), None, "gente", top=float(relief.height(x, y)) + 1.0)
+    # El recinto: sacerdotes que van y vienen de la puerta grande a la escalera, y guardias.
+    foot, half = P.tower(0, -(P.BASE / 2 + P.STAIR["start"]) - 4), P.BASE / 2
+    crowd.path("atrio", [(322, 88), (240, 60), (150, -10), (92, -70), foot], 9.0)
+    file(crowd, 26, "atrio", ["man-sacerdote-0", "man-sacerdote-1", "man-sacerdote-2", "woman-agua-b", "man-cesto"], "gente", 0.6, -1.0)
+    crowd.walkers(18, "atrio", ["man-sacerdote-1", "man-sacerdote-2", *CITIZENS[:3]], "gente", 0.7, (1.0, 3.2))
+    top = P.FOOT + P.STEPS[0][1]
+    crowd.air("subida", [(*P.tower(0, -(half + P.STAIR["start"])), C.COURT), (*P.tower(0, -(half + P.STAIR["wide"] - 0.6)), top + 0.1)], 2.0)
+    file(crowd, 22, "subida", ["man-sacerdote-0", "man-sacerdote-1", "man-sacerdote-2", "woman-agua-b", "man-cesto"], "gente", 0.34, -1.4, 0.4)
+    file(crowd, 9, "subida", ["man-sacerdote-1", "man-sacerdote-2"], "gente", -0.4, 1.6, 0.4)
+    for z, wide, beyond in made["levels"][:5]:
+        ring = (wide + beyond) / 4 - 0.4
+        for _ in range(5):
+            side, t = int(rng.integers(4)), rng.uniform(-0.8, 0.8) * ring
+            u, v = [(t, -ring), (ring, t), (t, ring), (-ring, t)][side]
+            crowd.put(f"man-sacerdote-{rng.integers(3)}", *P.tower(u, v), None, "gente", z=z)
+    for _ in range(46):
+        a, r = rng.uniform(0, 2 * pi), rng.uniform(66, 175)
+        x, y = 62 + r * cos(a), 26 + r * sin(a)
+        if -100 < x < 330 and crowd.clear(x, y) and hypot(x, y) > 80 and float(relief.height(x, y)) < 0.6:
+            for _ in range(int(rng.integers(1, 5))):
+                crowd.put(rng.choice([*IDLE, "man-sacerdote-1"]), x + rng.normal(0, 1.2), y + rng.normal(0, 1.2), None, "gente")
+    crowd.spread(16, ((150, 150), (250, 230)), ["sheep", "sheep", "goat"], "gente", None, 1.6)
+    # Los palacios y los templos: guardias en las azoteas, toldos y corrillos en los patios.
+    for ring, courts, z in made["yard"].roofs:
+        size = float(np.ptp(ring, 0).max())
+        if size < 60:
+            continue
+        for _ in range(int(size / 7)):
+            q = rng.uniform(ring.min(0), ring.max(0))
+            if inside(ring, q) and not any(inside(r, q) for r in courts):
+                crowd.put(rng.choice(["man-lancero-0", "man-lancero-1", "sombrajo", "jars", *IDLE[:4]]), *q, P.TURN + 90 * rng.integers(4), "gente", z=z)
+        for r in courts:
+            if np.ptp(r, 0).min() < 18:
+                continue
+            for _ in range(int(np.ptp(r, 0).max() / 5)):
+                q = np.mean(r, 0) + rng.uniform(-0.40, 0.40, 2) * np.ptp(r, 0)
+                if inside(r, q) and crowd.clear(*q):
+                    crowd.put(rng.choice([*IDLE, *IDLE, "man-lancero-1", "man-cesto"]), *q, None, "gente")
+    # Humo de cocinas y hornos de pan, y del altar que hay al pie de la torre.
+    pick = rng.permutation(len(roofs))
+    done = 0
+    for i in pick:
+        x, y, z, high, *_ = roofs[i]
+        if done < 24 and hypot(x - 20, y + 40) < 620:
+            crowd.emit("smoke", (x, y, z + 3.2 * high), "gente", size=1.3, height=26, wind=WIND, amount=0.75, color="#a09488")
+            done += 1
+    # Barcas.
+    y = np.linspace(1080, -1080, 64)
+    west, east = (np.interp(-y, [-q[1] for q in line], [q[0] for q in line]) for line in (C.WEST, C.EAST))
+    for name, share, gap in (("rio", 0.62, -155.6), ("rio-b", 0.36, -191.1)):
+        x = west + (east - west) * share
+        near = np.exp(-(((y + 203) / 95) ** 2))
+        x = x * (1 - near) + gap * near
+        keep = np.hypot(x, y) < P.RADIUS - 12
+        crowd.path(name, list(zip(x[keep], y[keep])), 26, water=True)
+        n = 9
+        for k in range(n):
+            crowd.move(rng.choice(["boat-guffa", "boat-guffa-b", "boat-guffa-c", "boat-cana"]), name, 2150 / n * k + rng.uniform(0, 150), rng.normal(0, 1.2), 0.8 * rng.uniform(0.92, 1.08), "barcas", rng.uniform(0, 6))
+    p, out, _ = made["quay"]
+    for k in range(26):  # amarradas al muelle
+        i = int(rng.integers(4, len(p) - 4))
+        q = np.array(p[i][:2]) + out[i] * rng.uniform(6.2, 9.5)
+        if hypot(*q) < P.RADIUS - 10 and abs(q[1] + 200) > 16:
+            crowd.put(rng.choice(["boat-guffa", "boat-guffa-b", "boat-guffa-c"]), *q, None, "barcas", rng.uniform(0.9, 1.1), P.WATER, 1.0)
+    for k in range(40):  # y gente en el andén
+        i = int(rng.integers(4, len(p) - 4))
+        q = np.array(p[i][:2]) + out[i] * 2.6
+        if hypot(*q) < P.RADIUS - 10:
+            crowd.put(rng.choice([*IDLE, "man-cesto", "jars", "cestos"]), *q, None, "gente", z=C.QUAY["step"])
+
+
+def real(relief, made):
+    """`made` trae lo que levantó `babilonia.build`: azoteas, patios, almenas y andenes."""
+    crowd = Crowd(relief, 47)
+    kinds = {"almena": "almena-adobe"}  # la del recinto, revocada, sale de `recinto`
+    for kind, x, y, z, turn, piece in made["yard"].merlons:
+        crowd.put(kinds.get(kind, kind), x, y, turn, piece, 1.0, z, crowd.rng.uniform(0.92, 1.06))
+    roofs, plots = quarters(crowd, relief)
+    grove(crowd, relief, plots)
+    feast(crowd, relief)
+    town_life(crowd, relief, roofs, made)
+    flock(crowd, ((40, 20, 118, 130, 90), (-190, 210, 46, 150, 80), (260, 330, 60, 160, 110)), piece="gente")
     return vary(crowd)

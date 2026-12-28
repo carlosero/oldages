@@ -7,6 +7,9 @@ from math import cos, pi, radians, sin
 
 import numpy as np
 
+from mathutils import Vector
+from mathutils.geometry import tessellate_polygon
+
 from comun import life
 from comun.life import DARK_WOOD, REED, WOOD, limb, vec
 from comun.shapes import Part, srgb
@@ -408,8 +411,319 @@ def reeds(seed=0, high=3.4, blades=20):
     return p
 
 
+# --- Babilonia -----------------------------------------------------------------------------------------------
+PLOT = 15.0  # lado del solar con que se dibujan las casas y los huertos: al colocarlos se estiran al suyo
+GAP_DARK = (0.10, 0.075, 0.06)
+
+
+def face(p, a, b, z0, z1, tone):
+    """Un paño de pared, visto por la derecha de quien va de `a` a `b`."""
+    p.add([(*a, z0), (*b, z0), (*b, z1), (*a, z1)], [(0, 1, 2, 3)], tone)
+
+
+def slab(p, rings, z, tone):
+    """Un suelo plano, con huecos."""
+    flat_ = [q for r in rings for q in r]
+    for f in tessellate_polygon([[Vector((*q, 0.0)) for q in r] for r in rings]):
+        (ax, ay), (bx, by), (cx, cy) = (flat_[i] for i in f)
+        f = f if (bx - ax) * (cy - ay) - (by - ay) * (cx - ax) > 0 else f[::-1]
+        p.add([(*flat_[i], z) for i in f], [(0, 1, 2)], tone)
+
+
+def oblong(x0, y0, x1, y1):
+    return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+
+def ringed(p, ring, z0, z1, tone, inward=False):
+    q = ring[::-1] if inward else ring
+    for a, b in zip(q, q[1:] + q[:1]):
+        face(p, a, b, z0, z1, tone)
+
+
+def far_house(seed):
+    """La misma casa, con menos caras, para los barrios que se ven de lejos."""
+    rng, p, half = np.random.default_rng(930 + seed), Part(), PLOT / 2
+    hue = [(1.0, 0.97, 0.92), (0.95, 0.90, 0.83), (1.05, 1.03, 0.99), (0.98, 0.92, 0.84)][seed % 4]
+    tone = lambda k=1.0: tuple(np.array(hue) * k * rng.uniform(0.95, 1.05))  # noqa: E731
+    roof, out = 4.0 + 0.4 * rng.random(), oblong(-half, -half, half, half)
+    ringed(p, out, -1.6, roof + 0.6, tone(0.96))
+    inner = oblong(-half + 0.6, -half + 0.6, half - 0.6, half - 0.6)
+    slab(p, [out, inner[::-1]], roof + 0.6, tone(1.05))
+    ringed(p, inner, roof, roof + 0.6, tone(0.9), True)
+    cx, cy, w, d = rng.uniform(-1.6, 1.6), rng.uniform(0.4, 1.8), rng.uniform(4.8, 6.4), rng.uniform(4.6, 6.0)
+    court = oblong(cx - w / 2, cy - d / 2, cx + w / 2, cy + d / 2)
+    slab(p, [inner, court[::-1]], roof, tone(1.02))
+    ringed(p, court, 0.1, roof, tone(0.88), True)
+    slab(p, [court], 0.1, tone(0.84))
+    side = 1 if seed % 2 else -1
+    x0, x1 = sorted((side * (half - 1.0), side * (half - 4.2)))
+    for r, high in ((oblong(x0, half - 4.6, x1, half - 0.9), 2.1), (oblong(-half + 0.9, -half + 0.9, half - (0.9 if seed % 4 == 1 else 6.4), court[0][1] - 0.4), 2.8))[:1 + seed % 3 % 2]:
+        ringed(p, r, roof, roof + high, tone())
+        slab(p, [r], roof + high, tone(1.05))
+    return p
+
+
+def house(seed):
+    """Casa con patio, como las de Merkes: fachada en dientes, sin ventanas, azotea con pretil y un cuarto arriba."""
+    rng, p, half = np.random.default_rng(900 + seed), Part(), PLOT / 2
+    hue = [(1.0, 0.97, 0.92), (0.95, 0.90, 0.83), (1.06, 1.04, 1.0), (0.98, 0.92, 0.84), (1.02, 0.96, 0.88), (0.92, 0.88, 0.82)][seed % 6]
+    tone = lambda k=1.0: tuple(np.array(hue) * k * rng.uniform(0.95, 1.05))  # noqa: E731
+    roof, lip = 3.9 + 0.5 * rng.random(), 0.65
+    # Contorno: la fachada del sur y la del este van en dientes de sierra.
+    n, cut = int(rng.integers(3, 6)), 0.42
+    out = []
+    for k in range(n):
+        a, b = -half + PLOT * k / n, -half + PLOT * (k + 1) / n
+        out += [(a, -half + cut), (b, -half)]
+    m = 3
+    for k in range(m):
+        a, b = -half + PLOT * k / m, -half + PLOT * (k + 1) / m
+        out += [(half, a), (half - cut, b)] if k else [(half - cut, b)]
+    out += [(-half, half)]
+    ringed(p, out, -1.6, roof + lip, tone(0.96))
+    inner = oblong(-half + 0.5, -half + 0.9, half - 0.9, half - 0.5)
+    slab(p, [out, inner[::-1]], roof + lip, tone(1.05))
+    ringed(p, inner, roof, roof + lip, tone(0.9), True)
+    # El patio, con la sala grande al sur, a la sombra.
+    w, d = rng.uniform(4.6, 6.2), rng.uniform(4.4, 5.8)
+    cx, cy = rng.uniform(-1.6, 1.6), rng.uniform(0.6, 1.9)
+    court = oblong(cx - w / 2, cy - d / 2, cx + w / 2, cy + d / 2)
+    edge = oblong(cx - w / 2 - 0.35, cy - d / 2 - 0.35, cx + w / 2 + 0.35, cy + d / 2 + 0.35)
+    slab(p, [inner, edge[::-1]], roof, tone(1.02))
+    ringed(p, edge, roof, roof + 0.4, tone(0.95))
+    slab(p, [edge, court[::-1]], roof + 0.4, tone(1.04))
+    ringed(p, court, 0.12, roof + 0.4, tone(0.9), True)
+    slab(p, [court], 0.12, tone(0.86))
+    for (a, b), wide, high in (((court[1], court[0]), 1.7, 2.6), ((court[0], court[3]), 1.0, 2.0), ((court[3], court[2]), 1.0, 2.0)):  # puertas
+        a, b = np.array(a), np.array(b)
+        u = (b - a) / np.linalg.norm(b - a)
+        c, o = a + (b - a) * rng.uniform(0.35, 0.65), np.array([u[1], -u[0]]) * 0.03
+        face(p, tuple(c - u * wide / 2 + o), tuple(c + u * wide / 2 + o), 0.14, high, GAP_DARK)
+    a, b = np.array(out[2 * (n // 2)]), np.array(out[2 * (n // 2) + 1])  # la de la calle
+    u, c = (b - a) / np.linalg.norm(b - a), (a + b) / 2
+    o = np.array([u[1], -u[0]])
+    face(p, tuple(c - u * 0.95 + o * 0.03), tuple(c + u * 0.95 + o * 0.03), -0.4, 2.5, tone(1.12))
+    face(p, tuple(c - u * 0.6 + o * 0.06), tuple(c + u * 0.6 + o * 0.06), -0.4, 2.1, GAP_DARK)
+
+    def room(x0, y0, x1, y1, high, rim):
+        r = oblong(x0, y0, x1, y1)
+        if not rim:
+            ringed(p, r, roof - 0.05, roof + high, tone())
+            slab(p, [r], roof + high, tone(1.05))
+            return
+        ringed(p, r, roof - 0.05, roof + high + rim, tone())
+        i = oblong(x0 + 0.4, y0 + 0.4, x1 - 0.4, y1 - 0.4)
+        slab(p, [r, i[::-1]], roof + high + rim, tone(1.05))
+        ringed(p, i, roof + high, roof + high + rim, tone(0.9), True)
+        slab(p, [i], roof + high, tone(1.02))
+
+    # Arriba: el hueco de la escalera, un cuarto o medio piso, según la casa.
+    side = 1 if rng.random() < 0.5 else -1
+    x0, x1 = sorted((side * (half - 1.4), side * (half - 1.4 - rng.uniform(2.6, 3.4))))
+    room(x0, edge[2][1] - 1.0, x1, half - 0.9, 2.1, 0)
+    o = -side
+    q = x0 if o < 0 else x1
+    a, b = (q + o * 0.03, half - 2.4), (q + o * 0.03, half - 3.4)
+    face(p, *((a, b) if o < 0 else (b, a)), roof, roof + 1.8, GAP_DARK)
+    if seed % 3 == 1:
+        room(-half + 0.9, -half + 1.2, half - (1.4 if seed % 2 else 6.2), edge[0][1] - 0.5, 2.9, 0.5)
+    elif seed % 3 == 2:
+        room(side * -1 * (half - 3.0) - 1.9, -half + 1.3, side * -1 * (half - 3.0) + 1.9, edge[0][1] - 0.4, 2.4, 0)
+    # Lo que hay en la azotea: esteras con dátiles o ropa al sol, un toldo de caña y un horno.
+    for k in range(2):
+        x, y = side * rng.uniform(1.5, 4.5) * (1 if k else -1), rng.uniform(-half + 1.9, edge[0][1] - 1.9) if seed % 3 == 0 else half - 1.9
+        a, b = rng.uniform(0.7, 1.2), rng.uniform(0.6, 1.0)
+        if abs(x) < half - 2.6:
+            slab(p, [oblong(x - a, y - b, x + a, y + b)], roof + 0.05, [(1.0, 0.72, 0.46), (0.72, 0.5, 0.34), (1.18, 1.16, 1.1), (0.78, 0.62, 0.6)][int(rng.integers(4))])
+    if seed % 2 == 0:  # toldo sobre un lado del patio
+        x0, x1, y0 = court[0][0], court[1][0], court[2][1]
+        p.add([(x0, y0 - 2.2, roof - 0.3), (x1, y0 - 2.2, roof - 0.5), (x1, y0, roof + 0.3), (x0, y0, roof + 0.3)], [(0, 1, 2, 3)], (0.92, 0.76, 0.5))
+    return p
+
+
+def plot(seed):
+    """Huerto con tapias de barro, bancales y acequia."""
+    rng, p, half = np.random.default_rng(950 + seed), Part(), PLOT / 2
+    mud = tuple(np.array(srgb(176, 150, 116)) * rng.uniform(0.92, 1.05))
+    out, i = oblong(-half, -half, half, half), oblong(-half + 0.4, -half + 0.4, half - 0.4, half - 0.4)
+    high = rng.uniform(1.3, 1.8)
+    ringed(p, out, -1.2, high, mud)
+    slab(p, [out, i[::-1]], high, tuple(np.array(mud) * 1.06))
+    ringed(p, i, -0.2, high, tuple(np.array(mud) * 0.9), True)
+    soil = srgb(112, 88, 62)
+    slab(p, [i], 0.06, soil)
+    greens = [srgb(96, 118, 56), srgb(116, 130, 66), srgb(78, 104, 52), srgb(138, 140, 78), srgb(120, 108, 62)]
+    n = 4 + seed % 3
+    for k in range(n):
+        a, b = -half + 0.9 + (PLOT - 1.8) * k / n, -half + 0.9 + (PLOT - 1.8) * (k + 1) / n - 0.55
+        cut = rng.uniform(-3, 3)
+        for y0, y1 in ((-half + 0.9, cut - 0.3), (cut + 0.3, half - 0.9)):
+            c = np.array(greens[int(rng.integers(len(greens)))]) * rng.uniform(0.85, 1.12)
+            slab(p, [oblong(a, y0, b, y1)], rng.uniform(0.15, 0.4), tuple(c))
+    return p
+
+
+def far_palm(seed, height=9.0):
+    """Palmera con pocas hojas, para poner muchas."""
+    rng, p = np.random.default_rng(970 + seed), Part()
+    bend = rng.uniform(0.2, 1.1)
+    top = vec(bend, 0.1, height)
+    p.tube([(0, 0, -0.3), (bend * 0.3, 0.05, height * 0.55), top], [0.32, 0.22, 0.24], 3, srgb(120, 95, 68), caps=False)
+    n = 9
+    for k in range(n):
+        a = 2 * pi * k / n * 2 + rng.normal(0, 0.15)
+        lift = rng.uniform(0.25, 0.95) if k < 7 else rng.uniform(-0.3, 0.0)
+        size = rng.uniform(3.4, 4.4) * (1 if k < 7 else 0.8)
+        d, side = vec(cos(a), sin(a), 0), vec(-sin(a), cos(a), 0)
+        rib = [top + d * size * s * (1 - 0.1 * s) + vec(0, 0, size * (lift * s - (0.62 + 0.3 * lift) * s * s)) for s in (0.0, 0.5, 1.0)]
+        tone = np.array(srgb(94, 114, 58) if k < 7 else srgb(134, 122, 74)) * rng.uniform(0.78, 1.18)
+        wide = np.array([0.3, 1.0, 0.12]) * size * 0.19
+        for s in range(2):
+            for z in (-1, 1):
+                o0, o1 = (rib[s + j] + side * z * wide[s + j] + vec(0, 0, -wide[s + j] * 0.55) for j in (0, 1))
+                p.add([rib[s], rib[s + 1], o1, o0], [(0, 1, 2, 3) if z < 0 else (3, 2, 1, 0)], tuple(tone * (1.06 if z > 0 else 0.92) * (0.9 + 0.12 * s)))
+    return p
+
+
+def merlon(tone, stepped=True):
+    """Almena, casi siempre escalonada."""
+    p = Part()
+    if not stepped:
+        p.box((0, 0, 0), (1.5, 0.6, 1.2), 0, (0.62, 1.0), tone)
+        return p
+    p.box((0, 0, 0), (1.45, 0.58, 0.66), 0, 1, tone)
+    p.box((0, 0, 0.66), (0.68, 0.58, 0.62), 0, 1, tuple(np.array(tone) * 1.06))
+    return p
+
+
+def dressed(pose, seed, cloth, over=None, load=None, beard=True, bald=False):
+    """Como los describe Heródoto: túnica larga, manto corto encima, pelo largo y, a menudo, bastón."""
+    skin = SKINS[seed % 3]
+    p = life.person(pose, "robe" if pose != "work" else "tunic", seed, skin, cloth, skin if bald else HAIR, load)
+    if pose in ("work", "sit"):
+        return p
+    lean = 0.03 if pose == "carry" else 0.02
+    if over is not None:  # manto sobre un hombro
+        q = lambda x, y, z: vec(x + lean * z, y, z)  # noqa: E731
+        p.sheet([[q(0.17, -0.20, 0.78), q(0.20, 0.02, 0.86), q(0.12, 0.22, 1.0)], [q(0.10, -0.12, 1.42), q(0.12, 0.06, 1.46), q(0.06, 0.20, 1.44)]], over)
+        p.sheet([[q(-0.12, 0.23, 0.86), q(-0.20, 0.02, 0.80), q(-0.16, -0.21, 0.74)], [q(-0.08, 0.20, 1.44), q(-0.11, 0.04, 1.47), q(-0.08, -0.13, 1.43)]], over)
+    if not bald:
+        p.box((-0.07, 0, 1.40), (0.08, 0.17, 0.20), 0, 0.9, HAIR)
+        if beard and pose != "carry":
+            p.box((0.13, 0, 1.44), (0.05, 0.09, 0.13), 0, 1, HAIR, bottom=True)
+    return p
+
+
+def litter():
+    """La estatua del dios en andas, bajo un dosel, con ocho cargadores. Es nuestra: no se sabe cómo la llevaban."""
+    p = Part()
+    gold, red, white = srgb(206, 158, 72), srgb(150, 62, 48), srgb(226, 218, 200)
+    for y in (-0.62, 0.62):
+        p.tube([(-3.0, y, 1.42), (3.0, y, 1.42)], 0.05, 4, DARK_WOOD)
+    p.box((0, 0, 1.44), (2.3, 1.5, 0.14), 0, 1, srgb(128, 88, 54), bottom=True)
+    p.box((0, 0, 1.58), (2.1, 1.3, 0.22), 0, 1, red)
+    p.box((-0.35, 0, 1.80), (0.8, 0.8, 0.55), 0, 1, gold)  # trono
+    p.box((-0.68, 0, 2.35), (0.14, 0.8, 0.8), 0, 1, gold)
+    p.sheet([[(0.35 * cos(a) - 0.1, 0.3 * sin(a), 1.82) for a in np.linspace(0, 2 * pi, 7)[:-1]], [(0.24 * cos(a) - 0.28, 0.24 * sin(a), 2.62) for a in np.linspace(0, 2 * pi, 7)[:-1]], [(0.26 * cos(a) - 0.3, 0.3 * sin(a), 2.95) for a in np.linspace(0, 2 * pi, 7)[:-1]]], srgb(66, 88, 130), closed=True)
+    p.blob((-0.28, 0, 3.12), (0.15, 0.14, 0.19), 0, 1, srgb(150, 104, 70), 3, 6)
+    p.lathe([(0.17, 0), (0.15, 0.30), (0.10, 0.36)], (-0.3, 0, 3.18), 6, gold)
+    for x in (-0.95, 0.95):
+        for y in (-0.6, 0.6):
+            p.tube([(x, y, 1.6), (x, y, 3.85)], 0.035, 4, gold, caps=False)
+    p.box((0, 0, 3.85), (2.3, 1.55, 0.10), 0, 1, white, bottom=True)
+    p.box((0, 0, 3.70), (2.34, 1.59, 0.16), 0, 1, red)
+    for x in (-2.6, -1.75, 1.75, 2.6):
+        for y in (-0.62, 0.62):
+            q = life.person("walk", "robe", int(x * 10) % 3, SKINS[int(abs(x * 7)) % 3], white, SKINS[0])
+            p.join(q, vec(x, y * 1.0, 0))
+    return p
+
+
+def standard(seed):
+    """Quien lleva una insignia: el dragón o la azada de Marduk en lo alto de una vara."""
+    p = dressed("walk", seed, srgb(222, 214, 196), srgb(150, 62, 48))
+    p.tube([(0.30, 0.16, 0.7), (0.30, 0.16, 3.1)], 0.025, 3, DARK_WOOD, caps=False)
+    gold = srgb(206, 158, 72)
+    if seed % 2:
+        p.add([(0.30, 0.16, 3.65), (0.30, -0.05, 3.1), (0.30, 0.37, 3.1)], [(0, 1, 2), (2, 1, 0)], gold)
+    else:
+        p.lathe([(0.02, 0), (0.17, 0.10), (0.17, 0.16), (0.02, 0.26)], (0.30, 0.16, 3.08), 6, gold)
+    return p
+
+
+def drummer(seed):
+    p = dressed("walk", seed, srgb(196, 160, 110), None, bald=True)
+    p.lathe([(0.02, 0), (0.20, 0.02), (0.20, 0.30), (0.02, 0.32)], (0.34, 0, 0.86), 7, srgb(142, 74, 50))
+    return p
+
+
+def spearman(seed):
+    p = life.person("walk", "tunic", seed, SKINS[seed % 3], srgb(168, 128, 86), HAIR)
+    p.tube([(0.16, -0.32, 0.25), (0.16, -0.32, 2.35)], 0.018, 3, DARK_WOOD, caps=False)
+    p.lathe([(0.10, 0), (0.13, 0.05), (0.02, 0.26)], (0.03, 0, 1.70), 6, srgb(150, 118, 70))
+    p.add([(0.16, -0.32, 2.62), (0.16, -0.38, 2.34), (0.16, -0.26, 2.34)], [(0, 1, 2), (2, 1, 0)], srgb(150, 146, 140))
+    disc = [(0.26 * cos(a), 0.40, 1.12 + 0.34 * sin(a)) for a in np.linspace(0, 2 * pi, 9)[:-1]]
+    p.add(disc, [tuple(range(8)), tuple(range(7, -1, -1))], srgb(158, 88, 60))
+    return p
+
+
+def stall(seed):
+    """Puesto de calle: un toldo sobre cuatro palos, con tinajas y cestos."""
+    p, rng = Part(), np.random.default_rng(980 + seed)
+    tone = [srgb(176, 92, 62), srgb(196, 160, 104), srgb(112, 116, 128), srgb(208, 194, 164)][seed % 4]
+    for x in (-1.5, 1.5):
+        for y in (-1.1, 1.1):
+            p.tube([(x, y, -0.2), (x, y, 2.2 if y < 0 else 1.9)], 0.04, 3, DARK_WOOD, caps=False)
+    g = [[(-1.7 + 3.4 * i / 4, -1.4 + 2.8 * j / 2, 2.3 - 0.17 * j - 0.10 * (i % 2)) for i in range(5)] for j in range(3)]
+    p.sheet(g, [[tuple(np.array(tone) * rng.uniform(0.9, 1.08)) for _ in range(4)] for _ in range(2)])
+    p.sheet([[(x, y, z - 0.03) for x, y, z in r] for r in g], tuple(np.array(tone) * 0.55), flip=True)
+    p.box((0, -0.3, 0), (2.4, 0.9, 0.42), 0, 0.95, srgb(150, 122, 88))
+    for k in range(5):
+        x = -0.95 + 0.47 * k
+        p.lathe([(0.14, 0), (0.19, 0.12), (0.12, 0.20)], (x, -0.3 + rng.normal(0, 0.08), 0.42), 5, [srgb(168, 104, 70), REED, srgb(150, 60, 40), srgb(196, 150, 66), srgb(104, 120, 60)][k])
+    for x in (-1.2, 1.25):
+        p.lathe([(0.10, 0), (0.24, 0.30), (0.20, 0.58), (0.09, 0.70), (0.12, 0.78)], (x, 0.7, 0), 6, srgb(172, 112, 78))
+    return p
+
+
+def city():
+    """Alta de lo que solo sale en `real`."""
+    for k in range(12):
+        life.add(f"casa-{k}", lambda k=k: house(k), 6.8, reach=5.0)
+    for k in range(8):
+        life.add(f"casa-l{k}", lambda k=k: far_house(k), 6.8, reach=5.0)
+    life.SKINS["casa"] = ("revoque", 9.0)
+    for k in range(6):
+        life.add(f"huerto-{k}", lambda k=k: plot(k), 2.4)
+    for k in range(4):
+        life.add(f"palm-l{k}", lambda k=k: far_palm(k, 7.6 + 1.1 * k), 13.0)
+    # Las almenas llevan la misma imagen que su muro, así que su color solo la matiza.
+    for name, stone, metres, tone, stepped in (("adobe", "adobe", 8.0, (0.98, 0.93, 0.85), False), ("revoque", "revoque", 10.0, (1.0, 0.96, 0.9), False), ("cal", "cal", 10.0, (1.0, 0.99, 0.96), True),
+                                               ("ladrillo", "ladrillo", 8.0, (1.02, 0.96, 0.9), False), ("azul", "azul", 4.0, (1.0, 1.0, 1.0), True)):
+        life.add(f"almena-{name}", lambda tone=tone, stepped=stepped: merlon(tone, stepped), 2.0)
+        life.SKINS[f"almena-{name}"] = (stone, metres)
+    linen, white, wool = srgb(214, 202, 176), srgb(230, 224, 208), srgb(190, 158, 118)
+    for k, (cloth, over) in enumerate(((linen, white), (DYES["rojo"], white), (wool, None), (DYES["azul"], linen), (DYES["ocre"], white), (DYES["pardo"], linen))):
+        life.add(f"man-ciudad-{k}", lambda k=k, cloth=cloth, over=over: dressed("staff" if k % 2 == 0 else "walk", k, cloth, over), 2.1)
+        life.add(f"man-parado-{k}", lambda k=k, cloth=cloth, over=over: dressed("staff" if k % 3 == 0 else "stand", k + 1, cloth, over), 2.1)
+    for k, dye in enumerate(("azul", "crudo", "ocre", "rojo")):
+        life.add(f"woman-ciudad-{k}", lambda k=k, dye=dye: life.person("walk", "gown", k, SKINS[k % 3], DYES[dye], HAIR), 2.2)
+        life.add(f"woman-parada-{k}", lambda k=k, dye=dye: life.person("stand", "gown", k + 1, SKINS[(k + 1) % 3], DYES[dye], HAIR), 2.2)
+    for k in range(3):
+        life.add(f"man-sacerdote-{k}", lambda k=k: dressed("walk", k, white, None if k else srgb(150, 62, 48), bald=True), 2.1)
+        life.add(f"man-lancero-{k}", lambda k=k: spearman(k), 2.7)
+    life.add("man-insignia-0", lambda: standard(0), 3.8)
+    life.add("man-insignia-1", lambda: standard(1), 3.8)
+    life.add("man-tambor", lambda: drummer(1), 2.1)
+    life.add("man-tambor-b", lambda: drummer(2), 2.1)
+    life.add("man-andas", litter, 4.2)
+    for k in range(4):
+        life.add(f"puesto-{k}", lambda k=k: stall(k), 2.8)
+
+
 def register():
     crew()
+    city()
     life.add("boat-guffa", lambda: guffa(2.2, "betun"), 2.6)
     life.add("boat-guffa-b", lambda: guffa(1.9, "cana", cloth=("ocre", "pardo")), 2.6)
     life.add("boat-guffa-c", lambda: guffa(2.0, "tinajas", cloth=("azul", "crudo")), 2.6)

@@ -120,19 +120,28 @@ def real():
     edge = np.where(R.Y > 800, 19.0, 46.0)
     k = smoothstep(edge, 11.0, dist)
     z = z * (1 - k) + level * k
+    dist, along = R.near_line(C.APPROACH)
+    pts = np.array(C.APPROACH)
+    run = np.r_[0, np.cumsum(np.hypot(*np.diff(pts[:, :2], axis=0).T))]
+    k = smoothstep(34.0, 11.0, dist) * (R.Y > 997)
+    z = z * (1 - k) + np.interp(along, run / run[-1], pts[:, 2]) * k
     k = smoothstep(26, 9, R.near_line(cross)[0])
     level = np.interp(R.E, [q[0] for q in reversed(cross)], [q[2] for q in reversed(cross)])
     z = z * (1 - k) + level * k
     # Explanadas: cada edificio excavado, a su nivel.
-    z = R.flatten(z, C.TERRACE, 15.0, 1.6, 1.0)
-    z = R.flatten(z, C.OUTWORK, 8.0, 1.6, 1.0)
+    z = R.flatten(z, C.TERRACE, 15.0, 1.6, 4.0)  # el escalón queda bajo el paso de ladrillo que corre junto al muro
+    z = R.flatten(z, C.OUTWORK, 8.0, 1.6, 4.0)
     z = R.flatten(z, [(-168, 562), (-172, 748), (112, 834), (150, 800), (182, 584)], 11.6, 3.0)  # entre el palacio y las murallas
     for b in C.PLAN["buildings"]:
         if b["zone"] == "recinto":
             continue
         floor = C.FLOORS.get(b["zone"])
-        z = R.flatten(z, b["ring"], floor if floor is not None else float(np.median(z[R.fill(b["ring"])])) + 0.10, 0.8, 0.7)
-    z = R.flatten(z, [(-124, 216), (266, 294), (381, -98), (-73, -186), (-130, 102)], C.COURT, 1.4, 1.6)
+        if b["zone"] == "merkes":
+            z = R.flatten(z, b["ring"], float(np.median(z[R.fill(b["ring"])])) + 0.10, 0.8, 0.7)
+            continue
+        for ring in C.ESAGIL_RINGS if b["zone"] == "esagil" else [b["ring"]]:
+            z = R.flatten(z, ring, floor, 1.4, 2.2)  # el escalón queda metros adentro, tapado por los muros
+    z = R.flatten(z, [(-124, 216), (266, 294), (381, -98), (-73, -186), (-130, 102)], C.COURT, 6.0, 0.6)
     z = np.where(R.fill([(-124, 216), (266, 294), (381, -98), (-73, -186), (-130, 102)]), np.minimum(z, C.COURT + 0.05 * small), z)
     # Río y foso. El este y la cara de dentro del foso son muros; lo demás, orilla de barro.
     water = R.fill(C.river())
@@ -143,14 +152,17 @@ def real():
     z = np.where(~water & (west < east), np.minimum(z, P.WATER + beach * west + 0.08 * small * smoothstep(0, 8, west)), z)
     deep = P.WATER - (P.WATER - P.BED) * (1 - np.exp(-np.minimum(west / 24, 0.35 + east / 9)))
     z = np.where(water, deep + 0.2 * mid * smoothstep(4, 20, d), z)
+    quay = np.minimum.reduce([R.near_line(C.shift(points, side * C.WALL["kar"]))[0] for points, side, _ in C.BANKS.values()])
     for ring in C.MOATS.values():
         m = R.fill(ring)
-        far = R.signed(m)
-        z = np.where(m, np.maximum(-4.2, P.WATER + 0.2 - 0.5 * far), z)
+        far = np.where(m, 1.0, -1.0) * R.near_line(ring, closed=True)[0] + 0.5 * small  # a la línea y no a la máscara: sin dientes
+        far = np.where(~m & (quay < 7), np.minimum(far, 0) * 9, far)  # detrás del muro del foso el suelo no baja
+        ditch = np.maximum(-4.2, P.WATER + 0.2 - 0.5 * far)
+        z = np.where(m, np.where(water, np.minimum(z, ditch), ditch), z)  # en la boca manda el fondo del río
         z = np.where(~m & (far > -6) & ~water, np.minimum(z, P.WATER + 0.3 - 0.55 * far), z)
         d = np.maximum(d, far)
     z, shore = R.pour(z, P.WATER)
-    R.save("real", z, error=0.19, shore=shore, river=d, inner=R.signed(inner), dug=np.full(z.shape, 1e3))
+    R.save("real", z, error=0.28, shore=shore, river=d, inner=R.signed(inner), dug=np.full(z.shape, 1e3))
 
 
 if __name__ == "__main__":

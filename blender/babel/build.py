@@ -22,6 +22,7 @@ VIEWS = {
     "llegada": (140, 7, 260, (24, -34, 21)),
     "torre": (160, 10, 300, (0, -20, 26)),
     "esquina": (128, 16, 170, (18, -14, 40)),
+    "ciudad": (207, 13, 780, (20, 20, 34)),
 }
 
 
@@ -68,5 +69,15 @@ def jubileos():
     return gente.jubileos(relief, spots, free, paste, tower)
 
 
+def real():
+    import babilonia
+    import gente
+
+    relief = Relief("real")
+    terrain("real", "terreno")
+    water(relief, "rio")
+    return gente.real(relief, babilonia.build(relief))
+
+
 if __name__ == "__main__":
-    run.run({"genesis": genesis, "jubileos": jubileos}, VIEWS)
+    run.run({"genesis": genesis, "jubileos": jubileos, "real": real}, VIEWS)

@@ -186,6 +186,18 @@ def brighten(light, points):
     return light
 
 
+def even(light, items, models):
+    """Lo que mide más de ocho metros no se queda a oscuras entero porque una sombra pequeña caiga justo en su sonda."""
+    kinds = {}
+    for i, item in enumerate(items):
+        kinds.setdefault(str(item["kind"]), []).append(i)
+    for kind, mine in kinds.items():
+        if len(mine) > 4 and size_of(models[kind])[2] > 8:
+            usual = np.median(light[mine], axis=0)
+            light[[i for i in mine if light[i].mean() < 0.7 * usual.mean()]] = 0.85 * usual
+    return light
+
+
 def height_of(item, models):
     """A qué altura sobre su pie se mide la luz de una copia: justo por encima de ella."""
     size = item["scale"] if np.isscalar(item["scale"]) else item["scale"][2]
@@ -236,7 +248,7 @@ def lights(crowd, still, moving, models, supposed, out, version, sizes, samples)
             probe.hide_render = False
             q = bake([probe], (n, n), f"copias-{tag}", "Tile", 0)
             # La primera fila de la imagen es la de arriba, y las sondas se contaron desde abajo.
-            result[tag] = brighten(pixels(q)[::-1].reshape(-1, 3)[:len(points)], np.array(points))
+            result[tag] = even(brighten(pixels(q)[::-1].reshape(-1, 3)[:len(points)], np.array(points)), crowd.items, models)
         else:
             result[tag] = np.zeros((0, 3))
     for o in scene.objects:

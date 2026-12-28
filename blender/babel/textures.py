@@ -389,8 +389,9 @@ def real():
     c = mix(c, town, 0.96 * inside)
     yards = patches(g, [corners(*q[:5]) for q in C.lots() if q[5] == "casa"])
     c = mix(c, rgb(150, 124, 92), 0.45 * ndi.gaussian_filter(yards, 1.2) * inside)  # sombra y suciedad al pie de los muros
-    for points, wide in C.STREETS.values():
-        c = mix(c, mix(paint(rgb(212, 190, 152), g.shape), rgb(186, 160, 122), smoothstep(-0.2, 0.9, small)), 0.62 * wear(g, [points], wide * 0.62, 61) * inside)
+    for name, (points, wide) in C.STREETS.items():
+        where = 1.45 if name in C.OUTSIDE else inside
+        c = mix(c, mix(paint(rgb(212, 190, 152), g.shape), rgb(186, 160, 122), smoothstep(-0.2, 0.9, small)), 0.62 * wear(g, [points], wide * 0.62, 61) * where)
     for line in (C.VIA, C.CROSS):
         c = mix(c, rgb(206, 186, 150), 0.7 * smoothstep(12, 7, polyline(g.E, g.Y, line)[0] + 1.2 * fine))
     # Huertos: tierra regada, matas en hilera y palmeras.
@@ -407,11 +408,13 @@ def real():
     a = np.radians(P.TURN)
     u, v = g.E * np.cos(a) + g.Y * np.sin(a), -g.E * np.sin(a) + g.Y * np.cos(a)
     slab = np.floor(u / 13.0) * 31 + np.floor(v / 13.0) * 17
-    floor = floor * (1 + 0.035 * np.sin(slab * 2.17) + 0.03 * fine)[..., None]
+    floor = floor * (1 + 0.075 * np.sin(slab * 2.17) + 0.03 * fine)[..., None]
+    joint = np.minimum(np.abs((u / 13.0 + 0.5) % 1 - 0.5), np.abs((v / 13.0 + 0.5) % 1 - 0.5)) * 13.0
+    floor = mix(floor, rgb(158, 130, 96), 0.42 * smoothstep(1.3, 0.2, joint) * smoothstep(-0.7, 0.3, small + 0.4 * mid))
     c = mix(c, floor, 0.94 * court)
     foot = P.BASE / 2 + P.STAIR["start"]
     ways = [[(330, 89), (210, 20), P.tower(8, -foot - 6)], [P.tower(0, -foot - 3), (62, -130), (68, -170)], [(140, -148), P.tower(14, -foot - 10)], [(330, 89), (150, 120), (-20, 130), (-96, 60), (-84, -90), P.tower(-20, -foot)]]
-    c = mix(c, rgb(226, 208, 174), 0.55 * wear(g, ways, 11, 64) * court)
+    c = mix(c, rgb(230, 212, 178), 0.72 * wear(g, ways, 11, 64) * court)
     near, _, _ = box(g, (0, 0), P.BASE, P.BASE)
     c = mix(c, rgb(196, 152, 112), 0.40 * smoothstep(17, 1, near + 6 * small) * court)
     # Explanadas de adobe y ladrillo.
