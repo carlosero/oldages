@@ -72,7 +72,7 @@ export const en: Texts = {
     after: 'More recent',
     previous: 'Previous',
     next: 'Next',
-    go: (place) => `See ${place} on the globe`,
+    go: 'See it on the globe',
   },
 
   maquette: {

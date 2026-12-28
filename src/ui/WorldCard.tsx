@@ -123,10 +123,11 @@ export function WorldCard({ world, version, onPlace }: Props) {
         {world.caveat && <p className="caveat">{world.caveat}</p>}
 
         {place && (
-          <button className="place" type="button" onClick={() => onPlace(place, world.zoom)} aria-label={t.card.go(place.name)}>
+          <button className="place" type="button" onClick={() => onPlace(place, world.zoom)}>
             <LevelIcon level={version.level} size={12} />
             <span>{place.name}</span>
             {moment && <span className="place-date">{usesCalendar(moment) ? formatCalendar(moment) : formatAgo(moment)}</span>}
+            <span className="unseen">{t.card.go}</span>
           </button>
         )}
 

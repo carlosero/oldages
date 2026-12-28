@@ -52,7 +52,7 @@ export function App() {
   const closeDialog = () => setDialog(null);
 
   return (
-    <div className={`app mode-${mode}${open ? ' has-card' : ''}${compact ? ' is-compact' : ''}${inside ? ' is-inside' : ''}`}>
+    <main className={`app mode-${mode}${open ? ' has-card' : ''}${compact ? ' is-compact' : ''}${inside ? ' is-inside' : ''}`}>
       {!(inside && arrived) && <GlobeView insets={insets} globe={globe} here={visited.current} />}
       {inside && world && version && (
         <Suspense fallback={<p className="globe-status is-loading">{t.maquette.loading}</p>}>
@@ -114,7 +114,7 @@ export function App() {
       {dialog === 'visits' && <Visits onClose={closeDialog} />}
       {dialog === 'worlds' && <WorldList onClose={closeDialog} />}
       {dialog === 'about' && <About onClose={closeDialog} />}
-    </div>
+    </main>
   );
 }
 

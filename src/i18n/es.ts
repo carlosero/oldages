@@ -74,7 +74,7 @@ export const es = {
     after: 'Más reciente',
     previous: 'Anterior',
     next: 'Siguiente',
-    go: (place: string) => `Ver ${place} en el globo`,
+    go: 'Ver en el globo',
   },
 
   maquette: {
