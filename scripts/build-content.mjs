@@ -193,7 +193,9 @@ export function buildScenes(scenes, worlds) {
       for (const piece of version.pieces) {
         const which = `${at}/${piece.id}`;
         piece.sources ??= [];
-        need(LEVELS.includes(piece.level), `${which}: nivel desconocido «${piece.level}»`);
+        // Lo que solo está para comparar tamaños no afirma nada de aquel lugar: se queda sin nivel.
+        if (piece.compare) delete piece.level;
+        else need(LEVELS.includes(piece.level), `${which}: nivel desconocido «${piece.level}»`);
         need(piece.name && piece.text, `${which}: falta el nombre o el texto`);
         // Solo Alterwelt se cita sin enlace, y entonces lleva al lado lo que tiene en contra.
         if (piece.level === 'relato' && id === 'alterwelt') need(piece.against, `${which}: falta su fuente o lo que tiene en contra`);
@@ -203,6 +205,7 @@ export function buildScenes(scenes, worlds) {
         }
         need(!piece.againstSources || piece.against, `${which}: hay fuentes en contra, pero no dice qué tiene en contra`);
         need(piece.pins?.length && piece.from?.length === 3, `${which}: falta su marca o su encuadre`);
+        need(!piece.buoy || sea, `${which}: tiene «buoy», pero esa versión no tiene mar`);
         for (const [e, n] of piece.pins ?? []) need(Math.hypot(e - east, n - north) < radius, `${which}: la marca cae fuera de la maqueta`);
         if (piece.span) {
           const [from, to] = piece.span;

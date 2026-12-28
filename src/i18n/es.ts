@@ -95,6 +95,8 @@ export const es = {
     noSource: 'Relato Alterwelt, resumido en el compendio',
     whole: 'Ver la maqueta entera',
     sea: 'Nivel del mar',
+    compare: 'Para comparar',
+    notHere: 'no estaba aquí',
   },
 
   about: {

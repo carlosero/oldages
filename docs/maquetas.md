@@ -52,6 +52,8 @@ Lo que puede llevar una pieza, además:
 | `against`, `againstSources` | Lo que tiene en contra y de dónde sale. Obligatorio en las de Alterwelt, que son las únicas que pueden ir sin `sources` |
 | `span` | En qué parte del recorrido del mar existe |
 | `unseen` | No tiene modelo, solo su marca, porque está enterrada o dentro de otra |
+| `compare` | No estaba allí: se pone solo para comparar tamaños, como una persona de hoy o un edificio conocido. No lleva `level`. La página lo dice, no lo cuenta en la leyenda y lo deja sólido al separar |
+| `buoy` | Cuando el mar la cubre, su marca se queda flotando encima en vez de esconderse |
 
 ## Varias versiones de un lugar
 
@@ -75,7 +77,7 @@ Con `"fly": true` una versión siempre se mira desde su propia vista, aunque el 
 ]
 ```
 
-La página pone un control para recorrer las paradas. La orilla, la profundidad y el corte del disco salen del terreno, a cualquier altura del agua. Por eso el terreno necesita su fondo hasta el borde del disco, y el modelo, una lámina de agua.
+La página pone un control para recorrer las paradas y enseña al lado los metros de `level`, así que el cero tiene que significar algo: el mar de hoy, por ejemplo. La orilla, la profundidad y el corte del disco salen del terreno, a cualquier altura del agua. Por eso el terreno necesita su fondo hasta el borde del disco, y el modelo, una lámina de agua.
 
 ## Lo que viaja con el modelo
 
@@ -87,9 +89,11 @@ Lo escribe Blender en `data/<lugar>/<versión>-raw.json` y `scripts/pack-scene.m
   "mood": {
     "azimuth": 226, "height": 47,             // de dónde viene el sol, para lo que se mueve
     "sun": [0.99, 0.89, 0.73], "sky": [0.15, 0.2, 0.3], "spark": [9, 7.6, 5.6],
-    "water": { "shallow": [0.1, 0.09, 0.05], "deep": [0.01, 0.03, 0.03], "clear": 0.7, "rough": 0.3, "foam": 0 }
+    "water": { "shallow": [0.1, 0.09, 0.05], "deep": [0.01, 0.03, 0.03], "clear": 0.7, "rough": 0.3, "foam": 0 },
+    "air": { "haze": 3000 }                   // cielo y bruma. Sin esto, la página los saca del sol
   },
   "motions": { "tapir": { "TROT": "" } },     // cómo se mueve cada modelo
+  "metals": { "bronze": 0.35 },               // piedras que son de metal
   "zones": { "canal": [[700, -600], [900, -600], [900, -300]] },
   "green": { "piece": "plantas", "bare": [0.36, 0.27, 0.15] },
   "spots": { "emitters": [{ "kind": "smoke", "piece": "hornos", "at": [120, 40, 18], "size": 2, "height": 40 }] }
@@ -98,8 +102,23 @@ Lo escribe Blender en `data/<lugar>/<versión>-raw.json` y `scripts/pack-scene.m
 
 - **`zones`**: trozos del agua que al tocarse son otra pieza. Hasta tres.
 - **`green`**: a qué pieza pertenece el verde pintado en el suelo. Si es supuesta, al separar se vuelve de color `bare`.
-- **`motions`**: gente, animales, barcos, aves y plantas ya se mueven según empieza su nombre (`man`, `cow`, `boat`, `bird`, `tree`…). Aquí se cambia o se añade: `WALK` y `TROT` (dos y cuatro patas), `CRAWL` (muchas), `WORK`, `FLOAT`, `FLAP`, `SWAY`, `HOVER` con `PACE` y `TILT`. `{}` lo deja quieto.
-- **`mood.water`**: `clear` son los metros a los que deja de verse el fondo; `rough`, la fuerza de las olas; `foam`, la espuma en la orilla.
+- **`motions`**: gente, animales, barcos, aves y plantas ya se mueven según empieza su nombre (`man`, `cow`, `boat`, `bird`, `tree`…). Aquí se cambia o se añade: `WALK` y `TROT` (dos y cuatro patas), `CRAWL` (muchas), `WORK`, `FLOAT`, `ROW`, `FLAP`, `SWAY`, `HOVER` con `PACE` y `TILT`. `{}` lo deja quieto. La tabla de abajo dice qué número lleva cada uno.
+- **`metals`**: piedras que son de metal, por el nombre de su imagen, y su aspereza: de 0.2, casi un espejo, a 0.5, mate.
+- **`mood.water`**: `clear` son los metros a los que deja de verse el fondo; `rough`, la fuerza de las olas; `foam`, la espuma en la orilla, de 0 a 1, y `surf`, los metros de hondo hasta donde llega (sin él, algo menos de la mitad de `clear`).
+- **`mood.air`**: el cielo que aparece al bajar a ras de suelo. `zenith` y `horizon` son sus colores (lineales, de 0 a 1), `haze` los metros a los que el terreno se pierde en el horizonte y `stars` cuántas estrellas hay, de 0 a 1. Todo es opcional: sale del sol, del cielo y del radio.
+
+| Movimiento | Qué hace | Número |
+| --- | --- | --- |
+| `CRAWL` | Una onda recorre las patas | ondas por metro. `BODY`, aparte: medio ancho del cuerpo, que no se mueve |
+| `WORK` | Golpes de cintura para arriba | ninguno. `WAIST`, aparte: desde qué altura se mueve (0.9). Para quien trabaja de rodillas, 0.45 |
+| `SWAY` | Plantas con viento | cuánto se doblan: 0.004 un árbol |
+| `FLAP` | Aleteo | medio ancho del cuerpo |
+| `HOVER` | Sube y baja | metros. `PACE`, aparte: el ritmo |
+| `ROW` | Remos, mientras el barco avanza | a cuántos metros del eje empieza el remo |
+| `SHORE` | Solo existe con cierta agua encima del pie | `"desde, hasta"`, en metros: `"-1.5, 0.3"` está siempre en la orilla y `"-1000.0, 0.4"` se va al mojarse |
+| `METAL` | No es un movimiento: brilla como el metal | su aspereza, como en `metals` |
+
+Los números van como texto y con punto decimal. Donde cabe uno se puede dejar vacío (`"SWAY": ""`) y sale del tamaño del modelo.
 
 ### Humo, fuego, nubes y cascadas
 
@@ -109,7 +128,9 @@ Todos llevan `kind`, `at` y `size`. Lo demás es opcional: `height`, `amount` (1
 | --- | --- | --- | --- | --- |
 | `smoke` | Humo de hornos y hogueras | ancho al salir | hasta dónde sube | |
 | `steam` | Vapor: más claro, se abre más | ancho al salir | hasta dónde sube | |
-| `ash` | Columna de un volcán, de cientos de metros a decenas de kilómetros | ancho de la boca | altura | `spread`: cuánto se abre arriba (0.5). `bolts`: rayos por minuto (0) |
+| `ash` | Columna de un volcán, de cientos de metros a decenas de kilómetros | ancho de la boca | altura | `spread`: cuánto se abre arriba (0.5). `bolts`: rayos por minuto (0). `boltsPiece`: de qué pieza son los rayos, si no son de la columna |
+| `surge` | Nube ardiente que corre pegada al suelo desde `at` | hasta dónde llega | alto del frente | `every`: segundos entre una y otra (25). `arc`: entre qué rumbos corre (`[0, 360]`) |
+| `rain` | Lluvia, nieve o piedra que cae dentro de un cilindro. `at` es el centro, a ras de suelo | radio | desde dónde cae | |
 | `fire` | Fuego | ancho | alto de la llama | `light`: metros que alumbra. Con 0 no alumbra, para cuando su luz ya va calculada |
 | `mist` | Niebla baja, o un anillo de nubes | radio | grosor | `hole`: radio sin niebla, para no cortar una torre |
 | `fall` | Cascada. `at` es donde empieza a caer | ancho | cuánto cae | |

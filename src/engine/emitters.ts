@@ -22,7 +22,7 @@ import { FIRES } from './maquette-shaders';
 
 /** Algo que sale de un sitio y se mueve. Los sitios vienen con el modelo; las medidas, en metros. */
 export interface Emitter {
-  kind: 'smoke' | 'steam' | 'ash' | 'fire' | 'mist' | 'fall' | 'spray';
+  kind: 'smoke' | 'steam' | 'ash' | 'fire' | 'mist' | 'fall' | 'spray' | 'surge' | 'rain';
   piece?: string | null;
   at: [number, number, number];
   size?: number;
@@ -35,9 +35,13 @@ export interface Emitter {
   hole?: number;
   /** Solo el fuego: metros que alumbra. */
   light?: number;
-  /** Solo la ceniza: radio de la nube de arriba entre la altura, y rayos por minuto. */
+  /** Solo la ceniza: radio de la nube de arriba entre la altura, rayos por minuto y de qué pieza son. */
   spread?: number;
   bolts?: number;
+  boltsPiece?: string | null;
+  /** Solo la nube ardiente: segundos entre una y otra, y entre qué rumbos corre. */
+  every?: number;
+  arc?: [number, number];
 }
 
 export type Uniforms = Record<string, IUniform>;
@@ -60,6 +64,8 @@ const USUAL: Record<Emitter['kind'], { size: number; height: (size: number) => n
   mist: { size: 60, height: (size) => size * 0.15, color: '#f4f6f8', wind: [0, 0] },
   fall: { size: 6, height: () => 40, color: '#ffffff', wind: [0, 0] },
   spray: { size: 6, height: (size) => size * 0.8, color: '#ffffff', wind: [0, 0] },
+  surge: { size: 4000, height: (size) => size * 0.065, color: '#8d847b', wind: [0, 0] },
+  rain: { size: 40, height: (size) => size * 0.8, color: '#c9d2dc', wind: [0.1, 0] },
 };
 
 /** Una bocanada: dónde está, cuánto mide y cómo se ve. Se reescribe en cada imagen. */
@@ -90,7 +96,7 @@ export function complete(emitter: Emitter, state: PieceState): Full {
   const size = emitter.size ?? usual.size;
   const height = emitter.height ?? usual.height(size);
   return {
-    amount: 1, hole: 0, spread: 0.5, bolts: 0, piece: null, color: usual.color, wind: usual.wind,
+    amount: 1, hole: 0, spread: 0.5, bolts: 0, boltsPiece: null, every: 25, arc: [0, 360], piece: null, color: usual.color, wind: usual.wind,
     ...emitter,
     size, height, light: emitter.light ?? size * 14, state,
   };
@@ -432,7 +438,7 @@ export class Emitters {
       body.scale.set(size, Math.max(height * 0.6, size * 0.03), size);
       body.position.set(x, y, z);
     } else {
-      const wide = { smoke: 0.12, steam: 0.18, ash: 0.12, fire: 0, spray: 0, fall: 0 }[kind] * height;
+      const wide = { smoke: 0.12, steam: 0.18, ash: 0.12, fire: 0, spray: 0, fall: 0, surge: 0, rain: 0 }[kind] * height;
       const down = kind === 'fall';
       const top = kind === 'ash' ? spread * height * 0.7 : size * 0.6 + wide;
       body = new Mesh(new CylinderGeometry(top, size * 0.6, height, 10, 1), unseen);

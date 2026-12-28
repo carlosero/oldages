@@ -23,6 +23,11 @@ interface Props {
 type Status = 'loading' | 'ready' | 'failed' | 'offline';
 
 const COLORS: Record<Level, string> = { comprobado: '#8fd0b5', posible: '#e3b45c', especulativo: '#b7c0cc', relato: '#ee7d62' };
+/** Lo que solo está para comparar no lleva ninguno de los cuatro. */
+const NEUTRAL = '#ece7db';
+
+/** Clase con el color de su nivel. Lo que solo está para comparar lleva uno neutro. */
+const lookOf = ({ level }: ScenePiece) => `is-${level ?? 'compare'}`;
 
 const shotOf = (act: SceneVersion): Shot => ({ at: toStage(act, act.view.at), from: act.view.from });
 const shotOfPiece = (act: SceneVersion, { pins, from }: ScenePiece): Shot => ({ at: toStage(act, pins[0]), from });
@@ -110,7 +115,14 @@ export default function SceneView({ world, version, piece, insets, onArrive }: P
       file: act.file,
       version: scene.version,
       images: act.images,
-      looks: act.pieces.map(({ id, level, backdrop, span }) => ({ id, supposed: level !== 'comprobado', color: COLORS[level], backdrop, span })),
+      looks: act.pieces.map(({ id, level, backdrop, span, buoy }) => ({
+        id,
+        supposed: level !== undefined && level !== 'comprobado',
+        color: level ? COLORS[level] : NEUTRAL,
+        backdrop,
+        span,
+        buoy,
+      })),
       sea: act.sea?.stops.map(({ level }) => level),
       tide: act.sea?.start ?? 0,
       view: shotOf(act),
@@ -163,9 +175,9 @@ export default function SceneView({ world, version, piece, insets, onArrive }: P
       <div className={`maquette is-${status}`} ref={holder}>
         <div className="pins" ref={pinBox}>
           {pins.map(({ item, index }) => (
-            <div key={`${item.id}-${index}`} className={`pin is-${item.level}${item.main ? ' is-main' : ''}${item === chosen ? ' is-chosen' : ''}`}>
+            <div key={`${item.id}-${index}`} className={`pin ${lookOf(item)}${item.main ? ' is-main' : ''}${item === chosen ? ' is-chosen' : ''}`}>
               <PieceLink world={world} version={version} piece={item}>
-                <LevelIcon level={item.level} size={item.main ? 13 : 10} />
+                <PieceIcon piece={item} size={item.main ? 13 : 10} />
                 <span className="pin-label">{item.name}</span>
               </PieceLink>
             </div>
@@ -243,6 +255,16 @@ function PieceLink({ world, version, piece, children }: { world: World; version:
   );
 }
 
+/** El icono del nivel de una pieza. Lo que solo está para comparar lleva una medida acotada, sin ningún nivel. */
+function PieceIcon({ piece: { level }, size }: { piece: ScenePiece; size: number }) {
+  if (level) return <LevelIcon level={level} size={size} />;
+  return (
+    <svg className="level-icon" viewBox="0 0 12 12" width={size} height={size} aria-hidden="true">
+      <path d="M6 1.25v9.5M2.75 1.25h6.5M2.75 10.75h6.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+    </svg>
+  );
+}
+
 function SplitSwitch({ levels, on, onChange, children }: { levels: ScenePiece[]; on: boolean; onChange: (on: boolean) => void; children: React.ReactNode }) {
   const present = LEVELS.filter((level) => levels.some((piece) => piece.level === level));
   return (
@@ -296,7 +318,7 @@ function Overview({ world, version, act, stop, onWhole }: { world: World; versio
           {act.pieces.map((piece) => (
             <li key={piece.id}>
               <PieceLink world={world} version={version} piece={piece}>
-                <LevelIcon level={piece.level} size={11} />
+                <PieceIcon piece={piece} size={11} />
                 <span>{piece.name}</span>
               </PieceLink>
             </li>
@@ -315,7 +337,7 @@ function PieceText({ piece, back }: { piece: ScenePiece; back: () => void }) {
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
   return (
-    <div className={`card-body piece is-${piece.level}`} tabIndex={-1}>
+    <div className={`card-body piece ${lookOf(piece)}`} tabIndex={-1}>
       <button type="button" className="piece-back" onClick={back}>
         <Arrow />
         {t.maquette.all}
@@ -325,8 +347,20 @@ function PieceText({ piece, back }: { piece: ScenePiece; back: () => void }) {
           {piece.name}
         </h2>
         <p className="level-line">
-          <LevelName level={piece.level} />
-          <span>: {levelMeaning[piece.level]}</span>
+          {piece.level ? (
+            <>
+              <LevelName level={piece.level} />
+              <span>: {levelMeaning[piece.level]}</span>
+            </>
+          ) : (
+            <>
+              <span className="level-name">
+                <PieceIcon piece={piece} size={12} />
+                {t.maquette.compare}
+              </span>
+              <span>: {t.maquette.notHere}</span>
+            </>
+          )}
         </p>
       </div>
       <p className={`scene${piece.level === 'relato' ? ' is-tale' : ''}`}>{piece.text}</p>

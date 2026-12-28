@@ -29,6 +29,7 @@
 .is-posible { --level: var(--posible); }
 .is-especulativo { --level: var(--especulativo); }
 .is-relato { --level: var(--relato); }
+.is-compare { --level: var(--paper); }
 
 * { box-sizing: border-box; margin: 0; }
 

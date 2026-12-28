@@ -60,6 +60,8 @@ export interface PieceLook {
   backdrop?: boolean;
   /** En qué parte del recorrido del mar existe, en paradas. */
   span?: readonly [number, number];
+  /** Su marca no se hunde con el mar: se queda flotando encima. */
+  buoy?: boolean;
 }
 
 type Triple = [number, number, number];
@@ -71,7 +73,9 @@ interface Mood {
   sun: Triple;
   sky: Triple;
   spark: Triple;
-  water?: { shallow?: Triple; deep?: Triple; clear?: number; rough?: number; waves?: number; foam?: number };
+  water?: { shallow?: Triple; deep?: Triple; clear?: number; rough?: number; waves?: number; foam?: number; surf?: number };
+  /** Cielo y bruma. Lo que falte sale del sol y del cielo de arriba. */
+  air?: { zenith?: Triple; horizon?: Triple; haze?: number; stars?: number };
 }
 
 /** Agua turbia de crecida: lo que se pone si la maqueta no dice otra cosa. */
@@ -87,6 +91,8 @@ interface Extras {
   motions?: Record<string, Motion>;
   /** De qué pieza es el verde pintado en el suelo, y de qué color queda sin él. */
   green?: { piece: string; bare: Triple };
+  /** Piedras que son de metal, con su aspereza. */
+  metals?: Record<string, number>;
   paths: Record<string, TrackData>;
   movers: Mover[];
   /** Trozos del agua que son otra pieza. */
@@ -407,13 +413,15 @@ export class Maquette {
         this.shared[`zoneState${i}`] = { value: new Vector2() };
       });
     }
-    if (spots.emitters?.length) {
+    // La nube ardiente y la lluvia ya se aceptan en los datos; todavía no se dibujan.
+    const emitters = spots.emitters?.filter(({ kind }) => kind !== 'surge' && kind !== 'rain') ?? [];
+    if (emitters.length) {
       const clouds = drawClouds(renderer);
       this.drawings.push(clouds);
       this.shared.clouds.value = clouds.texture;
       Object.assign(this.shared, emptyFires());
       const ambient = { supposed: { value: 0 }, tint: { value: new Color(...mood.sun) }, picked: { value: 0 }, shown: { value: 1 } };
-      this.emitters = new Emitters(spots.emitters.map((emitter) => complete(emitter, emitter.piece ? this.piece(emitter.piece) : ambient)), this.shared);
+      this.emitters = new Emitters(emitters.map((emitter) => complete(emitter, emitter.piece ? this.piece(emitter.piece) : ambient)), this.shared);
     }
 
     for (const mesh of meshes) {

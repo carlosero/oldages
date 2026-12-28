@@ -93,6 +93,8 @@ export const en: Texts = {
     noSource: 'Alterwelt story, summarized in the compendium',
     whole: 'See the whole model',
     sea: 'Sea level',
+    compare: 'For comparison',
+    notHere: 'it was not here',
   },
 
   about: {

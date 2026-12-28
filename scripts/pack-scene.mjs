@@ -208,9 +208,12 @@ for (const [kind, node] of models) if (!moving.has(kind)) node.dispose()
 const flip = (p) => [p[0], p[2], -p[1]]
 const PLACES = ['at', 'from', 'to']
 const turnSpot = (spot) => Object.fromEntries(Object.entries(spot).map(([k, v]) => [k, PLACES.includes(k) ? flip(v) : v]))
-const KINDS = ['smoke', 'steam', 'ash', 'fire', 'mist', 'fall', 'spray']
+const KINDS = ['smoke', 'steam', 'ash', 'fire', 'mist', 'fall', 'spray', 'surge', 'rain']
 const { smoke = [], emitters = [], beams = [], rays = [], halos = [] } = raw.spots
-for (const { kind } of emitters) if (!KINDS.includes(kind)) stop(`no conozco el emisor «${kind}»: hay ${KINDS.join(', ')}`)
+for (const { kind, boltsPiece } of emitters) {
+  if (!KINDS.includes(kind)) stop(`no conozco el emisor «${kind}»: hay ${KINDS.join(', ')}`)
+  if (boltsPiece && kind !== 'ash') stop(`«boltsPiece» es de la ceniza, y lo lleva un emisor «${kind}»`)
+}
 for (const spot of [...beams, ...rays, ...halos]) if (!spot.piece) stop('hay columnas, rayos o halos sin «piece»')
 const spots = {
   emitters: [...smoke.map((at) => ({ kind: 'smoke', at })), ...emitters].map(turnSpot),
@@ -220,7 +223,9 @@ const spots = {
 }
 /** Una zona es un contorno o varios. */
 const rings = (zone) => (Array.isArray(zone[0][0]) ? zone : [zone]).map((ring) => ring.map(([x, y]) => [x, -y]))
-const { stage, mood, motions, green } = raw
+const { stage, mood, motions, green, metals = {} } = raw
+/** Piedras de metal de esta versión, con su aspereza. */
+const shiny = Object.fromEntries(Object.entries(metals).filter(([name]) => stones.has(name)))
 main.setExtras({
   stage,
   mood,
@@ -229,6 +234,7 @@ main.setExtras({
   images,
   ...(motions && { motions }),
   ...(green && { green }),
+  ...(Object.keys(shiny).length && { metals: shiny }),
   paths: Object.fromEntries(Object.entries(raw.paths).map(([name, p]) => [name, { points: p.points.map(flip), a: p.a, b: p.b }])),
   movers: raw.movers,
   zones: Object.fromEntries(Object.entries(raw.zones ?? {}).map(([name, zone]) => [name, rings(zone)])),
@@ -283,5 +289,7 @@ console.log(target, `${Math.round(statSync(target).size / 1000)} KB; con sus ${n
 console.log(`${Math.round(triangles).toLocaleString('es')} triángulos, ${groups.size} grupos de copias quietas y ${moving.size} modelos que se mueven`)
 if (weight > LIMITS.megabytes) console.warn(`AVISO: pasa de ${LIMITS.megabytes} MB`)
 if (triangles > LIMITS.triangles) console.warn(`AVISO: pasa de ${LIMITS.triangles.toLocaleString('es')} triángulos`)
+const dull = Object.keys(metals).filter((name) => !stones.has(name))
+if (dull.length) console.warn(`AVISO: «metals» nombra piedras que ninguna obra usa: ${dull.join(', ')}`)
 const spare = readdirSync(to).filter((name) => name.startsWith(`${version}-`) && !Object.values(images).includes(name.replace('.webp', '')))
 if (spare.length) console.warn(`AVISO: no se usan y se pueden borrar: ${spare.join(', ')}`)

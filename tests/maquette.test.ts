@@ -44,10 +44,21 @@ describe('textos de la maqueta', () => {
     ['una pieza que depende de un mar que no hay', /piramide: tiene «span», pero esa versión no tiene mar/, (s: ReturnType<typeof source>) => (s.giza.versions.evidencia.pieces[0].span = [0, 1])],
     ['una pieza que dura más que el mar', /«span» se sale de las paradas/, (s: ReturnType<typeof source>) => Object.assign(s.giza.versions.evidencia, { sea }) && (s.giza.versions.evidencia.pieces[0].span = [0, 4])],
     ['una pieza que solo existe entre dos paradas', /«span» no incluye ninguna parada/, (s: ReturnType<typeof source>) => Object.assign(s.giza.versions.evidencia, { sea }) && (s.giza.versions.evidencia.pieces[0].span = [0.2, 0.8])],
+    ['una marca que flota donde no hay mar', /piramide: tiene «buoy», pero esa versión no tiene mar/, (s: ReturnType<typeof source>) => (s.giza.versions.evidencia.pieces[0].buoy = true)],
   ])('no deja pasar %s', (_, message, spoil) => {
     const broken = source();
     spoil(broken);
     expect(() => buildScenes(broken, [giza()])).toThrow(message);
+  });
+
+  it('lo que solo está para comparar se queda sin nivel', () => {
+    const scenes = source();
+    const [first, second] = scenes.giza.versions.evidencia.pieces;
+    first.compare = true;
+    delete second.level;
+    second.compare = true;
+    buildScenes(scenes, [giza()]);
+    expect([first.level, second.level]).toEqual([undefined, undefined]);
   });
 
   it('cada versión puede tener su propio centro y su radio', () => {
@@ -327,6 +338,8 @@ describe('emisores', () => {
     mist: [[30, 2], [3000, 400]],
     fall: [[8, 900]],
     spray: [[3, 2], [80, 60]],
+    surge: [],
+    rain: [],
   };
 
   it.each(Object.entries(sizes).flatMap(([kind, list]) => list.map(([size, height]) => [kind as Emitter['kind'], size, height] as const)))(
@@ -399,7 +412,14 @@ describe('nombres sobre el dibujo', () => {
 /** Lo que admite un teléfono, por versión. */
 const HEAVIEST = 5e6;
 const TRIANGLES = 1.2e6;
-const MOTIONS = ['WALK', 'TROT', 'CRAWL', 'WORK', 'FLOAT', 'HOVER', 'PACE', 'SWAY', 'FLAP', 'TILT', 'MOVING'];
+/** Cuántos números admite cada movimiento. Donde cabe uno, también puede ir vacío y sale del tamaño del modelo. */
+const MOTIONS: Record<string, number> = {
+  WALK: 0, TROT: 0, WORK: 0, FLOAT: 0, TILT: 0, MOVING: 0,
+  CRAWL: 1, BODY: 1, HOVER: 1, PACE: 1, SWAY: 1, FLAP: 1, WAIST: 1, ROW: 1, METAL: 1,
+  SHORE: 2,
+};
+const NUMBER = String.raw`-?(?:\d*\.\d+|\d+\.)`;
+const TAKES = [/^$/, new RegExp(`^(${NUMBER})?$`), new RegExp(`^${NUMBER}, ?${NUMBER}$`)];
 
 describe.each(names)('maqueta de %s', (name) => {
   const folder = `public/scenes/${name}`;
@@ -431,7 +451,7 @@ describe.each(names)('maqueta de %s', (name) => {
     it('cada pieza del modelo tiene su texto, y cada texto su pieza', () => {
       const { nodes, extras } = open();
       const { movers, spots, zones } = extras;
-      const glows = ['emitters', 'beams', 'rays', 'halos'].flatMap((kind) => spots[kind] ?? []);
+      const glows = ['emitters', 'beams', 'rays', 'halos'].flatMap((kind) => spots[kind] ?? []).flatMap(({ piece, boltsPiece }) => [{ piece }, { piece: boltsPiece }]);
       const drawn = new Set([...nodes.map((node) => node.extras ?? {}), ...movers, ...glows].flatMap(({ piece }: { piece?: string | null }) => piece ?? []));
       const written = pieces.map(({ id }) => id);
       expect([...drawn].filter((id) => !written.includes(id as string)), 'sin texto').toEqual([]);
@@ -464,8 +484,8 @@ describe.each(names)('maqueta de %s', (name) => {
       }
       for (const [kind, motion] of Object.entries(extras.motions ?? {})) {
         for (const [key, value] of Object.entries(motion as Record<string, string>)) {
-          expect(MOTIONS, kind).toContain(key);
-          expect(value, `${kind}: el número de ${key} va como texto y con punto decimal`).toMatch(/^(\d*\.\d+|\d+\.)?$/);
+          expect(MOTIONS, kind).toHaveProperty(key);
+          expect(value, `${kind}: ${key} lleva ${MOTIONS[key]} números, como texto y con punto decimal`).toMatch(TAKES[MOTIONS[key]]);
         }
       }
     });

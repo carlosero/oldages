@@ -6,11 +6,9 @@ export interface Source {
   url: string;
 }
 
-/** Algo de la maqueta que se puede tocar. */
-export interface ScenePiece {
+interface PieceBase {
   id: string;
   name: string;
-  level: Level;
   text: string;
   against?: string;
   /** De dónde sale lo que se cuenta. Un relato de Alterwelt no lleva: se cita como «Relato Alterwelt». */
@@ -28,9 +26,14 @@ export interface ScenePiece {
   span?: [number, number];
   /** No tiene modelo, solo su marca: está enterrada o dentro de otra. */
   unseen?: boolean;
+  /** Cuando el mar la cubre, su marca se queda flotando encima en vez de esconderse. */
+  buoy?: boolean;
 }
 
-/** Una parada del mar: hasta dónde llega el agua, en metros, y qué se cuenta de ese momento. */
+/** Algo de la maqueta que se puede tocar. Lo que solo está para comparar tamaños no estaba allí: no lleva nivel. */
+export type ScenePiece = PieceBase & ({ level: Level; compare?: undefined } | { compare: true; level?: undefined });
+
+/** Una parada del mar: hasta dónde llega el agua, en metros sobre el cero de la maqueta, y qué se cuenta de ese momento. */
 export interface SeaStop {
   label: string;
   level: number;
