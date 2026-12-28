@@ -1,10 +1,7 @@
 {
   "world": "E08",
   "title": "Göbekli Tepe al atardecer",
-  "center": [
-    -55,
-    15
-  ],
+  "center": [-55, 15],
   "radius": 160,
   "versions": {
     "evidencia": {
@@ -13,23 +10,15 @@
       "intro": "Göbekli Tepe al atardecer, a comienzos del otoño, hacia 9000 a.C. La maqueta mide 320 metros de ancho y está a escala real. La loma de escombros que hoy lo cubre casi todo apenas empezaba a formarse: los recintos se apoyan en la roca.",
       "missing": "No salen el recinto A ni las casas rectangulares, que parecen posteriores, ni los techos y caminos de hoy. Tampoco el jabalí de piedra pintado y las tumbas, que son de siglos después. Quienes excavan prefieren hoy «edificios especiales» a «templos».",
       "view": {
-        "at": [
-          9,
-          -6,
-          1.5
-        ],
-        "from": [
-          182,
-          24,
-          76
-        ]
+        "at": [9, -6, 1.5],
+        "from": [182, 24, 76]
       },
       "pieces": [
         {
           "id": "recinto-d",
           "name": "Recinto D",
           "level": "comprobado",
-          "text": "El mejor conservado. Su muro seguía en pie hasta más de 3 metros, con once pilares, y hay otros dos en el centro. Su barro es de entre 9745 y 9314 a.C. Cuánto se veía por fuera no se sabe: la tierra arrimada es nuestra.",
+          "text": "El mejor conservado. Su muro seguía en pie hasta más de 3 metros, con trece pilares, y hay otros dos en el centro. Su barro es de entre 9745 y 9314 a.C. Cuánto se veía por fuera no se sabe: la tierra arrimada es nuestra.",
           "sources": [
             {
               "name": "Gil Haklay y Avi Gopher, 2020",
@@ -63,23 +52,8 @@
               "url": "https://doi.org/10.1017/S0959774319000660"
             }
           ],
-          "pins": [
-            [
-              6.4,
-              10.9,
-              5.6
-            ],
-            [
-              1.4,
-              10.1,
-              5.6
-            ]
-          ],
-          "from": [
-            205,
-            12,
-            13
-          ],
+          "pins": [[6.4, 10.9, 5.6], [1.4, 10.1, 5.6]],
+          "from": [205, 12, 13],
           "main": true
         },
         {
@@ -101,18 +75,8 @@
               "url": "https://doi.org/10.34780/n42qpb15"
             }
           ],
-          "pins": [
-            [
-              -1.4,
-              13.9,
-              4.0
-            ]
-          ],
-          "from": [
-            225,
-            30,
-            5.6
-          ],
+          "pins": [[-1.4, 13.9, 4.0]],
+          "from": [225, 30, 5.6],
           "main": true
         },
         {
@@ -120,7 +84,7 @@
           "name": "¿La fecha de un cometa?",
           "level": "especulativo",
           "text": "Dos investigadores de ingeniería leyeron los animales como constelaciones y el círculo como el Sol. Según ellos, la piedra guarda la fecha de un choque con un cometa, hacia 10950 a.C. Reconocen que una parte es especulativa.",
-          "against": "Esa fecha es de 700 a 1000 años antes que la más antigua del recinto. Las constelaciones cambian de una cultura a otra, el estudio deja fuera otros relieves de la misma piedra y ningún pilar muestra un cometa.",
+          "against": "El propio choque está en duda. Esa fecha es de 700 a 1000 años antes que la más antigua del recinto. Las constelaciones cambian de una cultura a otra, y el estudio deja fuera otros relieves de la misma piedra.",
           "sources": [
             {
               "name": "Martin Sweatman y Dimitrios Tsikritsis, 2017",
@@ -135,20 +99,14 @@
             {
               "name": "Edward Banning, 2023",
               "url": "https://doi.org/10.1515/opar-2022-0317"
+            },
+            {
+              "name": "Vance Holliday y otros, 2023",
+              "url": "https://doi.org/10.1016/j.earscirev.2023.104502"
             }
           ],
-          "pins": [
-            [
-              -1.2,
-              14.2,
-              5.6
-            ]
-          ],
-          "from": [
-            238,
-            22,
-            6.4
-          ],
+          "pins": [[-1.2, 14.2, 5.6]],
+          "from": [238, 22, 6.4],
           "unseen": true
         },
         {
@@ -166,18 +124,8 @@
               "url": "https://doi.org/10.1017/S0959774325000113"
             }
           ],
-          "pins": [
-            [
-              0.5,
-              4.9,
-              3.6
-            ]
-          ],
-          "from": [
-            55,
-            22,
-            5
-          ]
+          "pins": [[0.5, 4.9, 3.6]],
+          "from": [55, 22, 5]
         },
         {
           "id": "uro",
@@ -194,18 +142,8 @@
               "url": "https://doi.org/10.1017/S0959774325000113"
             }
           ],
-          "pins": [
-            [
-              9.75,
-              7.85,
-              3.4
-            ]
-          ],
-          "from": [
-            330,
-            20,
-            4.6
-          ]
+          "pins": [[9.75, 7.85, 3.4]],
+          "from": [330, 20, 4.6]
         },
         {
           "id": "recinto-c",
@@ -222,18 +160,8 @@
               "url": "https://doi.org/10.1017/S0959774325000113"
             }
           ],
-          "pins": [
-            [
-              17,
-              -2.6,
-              -0.2
-            ]
-          ],
-          "from": [
-            210,
-            46,
-            36
-          ],
+          "pins": [[17, -2.6, -0.2]],
+          "from": [210, 46, 36],
           "main": true
         },
         {
@@ -273,18 +201,8 @@
               "url": "https://doi.org/10.1017/S0959774325000113"
             }
           ],
-          "pins": [
-            [
-              11.8,
-              -8.8,
-              2.9
-            ]
-          ],
-          "from": [
-            100,
-            22,
-            5.5
-          ]
+          "pins": [[11.8, -8.8, 2.9]],
+          "from": [100, 22, 5.5]
         },
         {
           "id": "entrada-c",
@@ -297,18 +215,8 @@
               "url": "https://www.exoriente.org/repository/NEO-LITHICS/NEO-LITHICS_2014_1.pdf"
             }
           ],
-          "pins": [
-            [
-              18.5,
-              -19.0,
-              3.9
-            ]
-          ],
-          "from": [
-            185,
-            22,
-            17
-          ]
+          "pins": [[18.5, -19.0, 3.9]],
+          "from": [185, 22, 17]
         },
         {
           "id": "recinto-b",
@@ -325,18 +233,8 @@
               "url": "https://doi.org/10.34780/n42qpb15"
             }
           ],
-          "pins": [
-            [
-              -0.7,
-              -13.4,
-              4.6
-            ]
-          ],
-          "from": [
-            195,
-            24,
-            26
-          ],
+          "pins": [[-0.7, -13.4, 4.6]],
+          "from": [195, 24, 26],
           "main": true
         },
         {
@@ -358,28 +256,8 @@
               "url": "https://doi.org/10.1515/opar-2022-0317"
             }
           ],
-          "pins": [
-            [
-              -0.7,
-              -8.2,
-              6.8
-            ],
-            [
-              17,
-              -1.5,
-              5.4
-            ],
-            [
-              3.7,
-              11.7,
-              7.8
-            ]
-          ],
-          "from": [
-            190,
-            30,
-            38
-          ],
+          "pins": [[-0.7, -8.2, 6.8], [17, -1.5, 5.4], [3.7, 11.7, 7.8]],
+          "from": [190, 30, 38],
           "main": true
         },
         {
@@ -397,28 +275,8 @@
               "url": "https://doi.org/10.34780/n42qpb15"
             }
           ],
-          "pins": [
-            [
-              27.5,
-              2.8,
-              4.2
-            ],
-            [
-              -132.5,
-              78,
-              5.4
-            ],
-            [
-              -144.3,
-              61.2,
-              5.2
-            ]
-          ],
-          "from": [
-            130,
-            32,
-            30
-          ]
+          "pins": [[27.5, 2.8, 4.2], [-132.5, 78, 5.4], [-144.3, 61.2, 5.2]],
+          "from": [130, 32, 30]
         },
         {
           "id": "casas",
@@ -435,23 +293,8 @@
               "url": "https://doi.org/10.34780/n42qpb15"
             }
           ],
-          "pins": [
-            [
-              -142.6,
-              57.6,
-              5.0
-            ],
-            [
-              -182,
-              74,
-              1.4
-            ]
-          ],
-          "from": [
-            200,
-            30,
-            26
-          ],
+          "pins": [[-142.6, 57.6, 5.0], [-182, 74, 1.4]],
+          "from": [200, 30, 26],
           "main": true
         },
         {
@@ -469,34 +312,14 @@
               "url": "https://doi.org/10.3390/heritage9050179"
             }
           ],
-          "pins": [
-            [
-              21.8,
-              22,
-              5.6
-            ],
-            [
-              -20.5,
-              -1,
-              6.1
-            ],
-            [
-              4,
-              43.5,
-              7.3
-            ]
-          ],
-          "from": [
-            160,
-            26,
-            40
-          ]
+          "pins": [[21.8, 22, 5.6], [-20.5, -1, 6.1], [4, 43.5, 7.3]],
+          "from": [160, 26, 40]
         },
         {
           "id": "pozo",
           "name": "Pozo tallado en la roca",
           "level": "comprobado",
-          "text": "Mide 8 metros de ancho y 2,8 de hondo, con losas en el borde. A unos 12 metros hay un canal tallado y tapado con losas. Quizá recogía lluvia, porque no se conoce ningún manantial. Es de la época del sitio, sin fecha exacta.",
+          "text": "Mide 8 metros de ancho y 2,8 de hondo, con losas en el borde. Solo se excavó una parte: el resto es nuestro. A unos 12 metros hay un canal tapado con losas. Quizá recogía lluvia, porque no se conoce ningún manantial. Sin fecha exacta.",
           "sources": [
             {
               "name": "Lee Clare, 2020",
@@ -507,18 +330,8 @@
               "url": "https://doi.org/10.3390/heritage9050179"
             }
           ],
-          "pins": [
-            [
-              -105.6,
-              78.5,
-              5.4
-            ]
-          ],
-          "from": [
-            200,
-            38,
-            22
-          ],
+          "pins": [[-105.6, 78.5, 5.4]],
+          "from": [200, 38, 22],
           "main": true
         },
         {
@@ -550,13 +363,7 @@
               "url": "https://doi.org/10.34780/n42qpb15"
             }
           ],
-          "pins": [
-            [
-              -140.4,
-              -61.4,
-              2.6
-            ]
-          ],
+          "pins": [[-140.4, -61.4, 2.6]],
           "from": [250, 38, 21]
         },
         {
@@ -574,18 +381,8 @@
               "url": "https://doi.org/10.34780/n42qpb15"
             }
           ],
-          "pins": [
-            [
-              -138.5,
-              77.7,
-              6.8
-            ]
-          ],
-          "from": [
-            190,
-            36,
-            32
-          ]
+          "pins": [[-138.5, 77.7, 6.8]],
+          "from": [190, 36, 32]
         },
         {
           "id": "cantera",
@@ -602,25 +399,15 @@
               "url": "https://doi.org/10.34780/n42qpb15"
             }
           ],
-          "pins": [
-            [
-              -165,
-              -78,
-              2.6
-            ]
-          ],
-          "from": [
-            150,
-            32,
-            34
-          ],
+          "pins": [[-165, -78, 2.6]],
+          "from": [150, 32, 34],
           "main": true
         },
         {
           "id": "arrastre",
           "name": "Un pilar en camino",
           "level": "posible",
-          "text": "Cómo los llevaban no se sabe; quizá en trineo, con troncos, cuerdas y palancas. Un cálculo pide nueve personas por tonelada cuesta arriba. Otro dice que menos de 20 adultos movían casi cualquiera. Este pesaría unas tres toneladas.",
+          "text": "Cómo los llevaban no se sabe, y quizá no iban lejos: quienes excavan creen que se sacaban allí mismo. Un cálculo pide nueve personas por tonelada cuesta arriba; otro, menos de 20 adultos para casi cualquiera. Este pesaría unas tres toneladas.",
           "sources": [
             {
               "name": "Dietmar Kurapkat, 2014",
@@ -629,20 +416,14 @@
             {
               "name": "Edward Banning, 2023",
               "url": "https://doi.org/10.1515/opar-2022-0317"
+            },
+            {
+              "name": "Moritz Kinzel, Lee Clare y Devrim Sönmez, 2020",
+              "url": "https://doi.org/10.34780/n42qpb15"
             }
           ],
-          "pins": [
-            [
-              -60,
-              -31,
-              4.4
-            ]
-          ],
-          "from": [
-            190,
-            18,
-            24
-          ]
+          "pins": [[-60, -31, 4.4]],
+          "from": [190, 18, 24]
         },
         {
           "id": "reunion",
@@ -666,18 +447,8 @@
               "url": "https://doi.org/10.1515/opar-2022-0317"
             }
           ],
-          "pins": [
-            [
-              8,
-              -31,
-              1.2
-            ]
-          ],
-          "from": [
-            190,
-            18,
-            40
-          ],
+          "pins": [[8, -31, 1.2]],
+          "from": [190, 18, 40],
           "main": true
         },
         {
@@ -691,24 +462,14 @@
               "url": "https://sciencepress.mnhn.fr/sites/default/files/articles/pdf/az2004n1a13.pdf"
             }
           ],
-          "pins": [
-            [
-              22,
-              -40,
-              0.6
-            ]
-          ],
-          "from": [
-            195,
-            16,
-            15
-          ]
+          "pins": [[22, -40, 0.6]],
+          "from": [195, 16, 15]
         },
         {
           "id": "molienda",
           "name": "Moler cereal silvestre",
           "level": "comprobado",
-          "text": "Se han estudiado más de 7000 herramientas de moler, muchas de un basalto que está a unos 2 kilómetros. En ocho horas, una sola piedra de mano puede dar casi 5 kilos de harina. Quizá molían también en las azoteas.",
+          "text": "Se han estudiado más de 7000 herramientas de moler, de todas las épocas, muchas de un basalto que está a unos 2 kilómetros. En ocho horas, una piedra de mano puede dar casi 5 kilos de harina. En casas posteriores, quizá molían en las azoteas.",
           "sources": [
             {
               "name": "Laura Dietrich y otros, PLOS ONE, 2019",
@@ -719,18 +480,8 @@
               "url": "https://www.exoriente.org/repository/NEO-LITHICS/NEO-LITHICS_2003_2.pdf"
             }
           ],
-          "pins": [
-            [
-              -6,
-              -28,
-              1.0
-            ]
-          ],
-          "from": [
-            195,
-            18,
-            11
-          ]
+          "pins": [[-6, -28, 1.0]],
+          "from": [195, 18, 11]
         },
         {
           "id": "cocina",
@@ -751,18 +502,8 @@
               "url": "https://doi.org/10.1371/journal.pone.0215214"
             }
           ],
-          "pins": [
-            [
-              -3,
-              -33.5,
-              0.4
-            ]
-          ],
-          "from": [
-            190,
-            18,
-            11
-          ]
+          "pins": [[-3, -33.5, 0.4]],
+          "from": [190, 18, 11]
         },
         {
           "id": "danza",
@@ -775,18 +516,8 @@
               "url": "https://doi.org/10.1017/S0003598X00047840"
             }
           ],
-          "pins": [
-            [
-              36,
-              -29,
-              0.2
-            ]
-          ],
-          "from": [
-            200,
-            22,
-            17
-          ]
+          "pins": [[36, -29, 0.2]],
+          "from": [200, 22, 17]
         },
         {
           "id": "craneos",
@@ -799,18 +530,8 @@
               "url": "https://doi.org/10.1126/sciadv.1700564"
             }
           ],
-          "pins": [
-            [
-              0.5,
-              18.6,
-              5.6
-            ]
-          ],
-          "from": [
-            190,
-            12,
-            7
-          ]
+          "pins": [[0.5, 18.6, 5.6]],
+          "from": [190, 12, 7]
         },
         {
           "id": "aves",
@@ -821,20 +542,14 @@
             {
               "name": "Joris Peters y Klaus Schmidt, 2004",
               "url": "https://sciencepress.mnhn.fr/sites/default/files/articles/pdf/az2004n1a13.pdf"
+            },
+            {
+              "name": "Klaus Schmidt, Neo-Lithics, 2006",
+              "url": "https://www.exoriente.org/repository/NEO-LITHICS/NEO-LITHICS_2006_2.pdf"
             }
           ],
-          "pins": [
-            [
-              -25,
-              45,
-              38
-            ]
-          ],
-          "from": [
-            205,
-            8,
-            75
-          ]
+          "pins": [[-25, 45, 38]],
+          "from": [205, 8, 75]
         },
         {
           "id": "paisaje",
@@ -851,18 +566,8 @@
               "url": "https://doi.org/10.3390/land8040072"
             }
           ],
-          "pins": [
-            [
-              54,
-              4,
-              5.4
-            ]
-          ],
-          "from": [
-            150,
-            18,
-            36
-          ]
+          "pins": [[54, 4, 5.4]],
+          "from": [150, 18, 36]
         },
         {
           "id": "meseta",
@@ -879,18 +584,8 @@
               "url": "https://registry.opendata.aws/terrain-tiles/"
             }
           ],
-          "pins": [
-            [
-              55,
-              -60,
-              -2.1
-            ]
-          ],
-          "from": [
-            190,
-            26,
-            120
-          ],
+          "pins": [[55, -60, -2.1]],
+          "from": [190, 26, 120],
           "backdrop": true
         },
         {
@@ -908,18 +603,8 @@
               "url": "https://doi.org/10.34780/efb.v0i2.1012"
             }
           ],
-          "pins": [
-            [
-              -60,
-              40,
-              7.6
-            ]
-          ],
-          "from": [
-            215,
-            24,
-            130
-          ],
+          "pins": [[-60, 40, 7.6]],
+          "from": [215, 24, 130],
           "backdrop": true
         }
       ]

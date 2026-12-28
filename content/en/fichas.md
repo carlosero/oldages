@@ -45,11 +45,11 @@
 
 **407 to 383 million years ago. Proven.**
 
-- **Scene:** wet plains where hardly any plant grows taller than 20 centimeters. Above them, leafless columns [up to 8 meters tall](https://doi.org/10.1126/sciadv.aec6277). They are usually drawn standing, although [none has been found in the position it grew in](https://doi.org/10.1016/j.cub.2025.12.027). The best measured trunk, 8.83 meters long, [had six branches near its tip](https://doi.org/10.3852/13-390). Much later come the [first forests, about 390 million years ago](https://doi.org/10.1144/jgs2023-204).
+- **Scene:** wet plains where hardly any plant grows taller than 20 centimeters. Above them, leafless columns [about 8 meters tall](https://doi.org/10.1126/sciadv.aec6277). They are usually drawn standing, although [none has been found in the position it grew in](https://doi.org/10.1016/j.cub.2025.12.027) and [one study proposes that they grew lying down](https://doi.org/10.1139/cjm-2021-0358). The best measured trunk, 8.83 meters long, [had six branches near its tip](https://doi.org/10.3852/13-390). It is 386 million years old, from a time when there were already trees: the [first forests](https://doi.org/10.1144/jgs2023-204) date to about 390 million years ago.
 - **Who lived then:** [small arthropods](https://doi.org/10.1007/s12052-011-0357-y). There were no large animals on land yet.
 - **Stories that match:** the ancient worlds of colossal trees. This is the real landscape that comes closest to them.
 - **In favor:** the organism is called *Prototaxites*, and it was the first known giant on land. Some animal dug tunnels in it while it was still alive: they have been found in [Canada](https://doi.org/10.1017/S2475262200001830) and in [Germany](https://doi.org/10.1127/palb/0091).
-- **Unsolved:** what it was. A 2026 study concludes that it does not fit with any fungus and proposes [a lineage that is entirely extinct](https://doi.org/10.1126/sciadv.aec6277). Another researcher [questioned part of the analysis](https://doi.org/10.5281/zenodo.21726814), and [the authors replied](https://doi.org/10.5281/zenodo.23946573).
+- **Unsolved:** what it was. A 2026 study concludes that it does not fit with any fungus and proposes [a lineage that is entirely extinct](https://doi.org/10.1126/sciadv.aec6277). Another from the same year, on remains from Russia, [sees it as closer to fungi](https://doi.org/10.83906/s3034587126060177). Another researcher [questioned part of the analysis](https://doi.org/10.5281/zenodo.21726814), and [the authors replied](https://doi.org/10.5281/zenodo.23946573).
 
 ### E02 · A civilization before humans
 
@@ -135,7 +135,7 @@
 - **Why it changes history:** Göbekli Tepe put monuments [before farming](https://doi.org/10.1017/s0003598x00047840). The order used to be taught the other way around.
 - **Stories that match:** Plato’s date, and the survivors who rebuild after the disaster.
 - **What has changed:** the excavators no longer speak of “temples” but of [“special buildings.”](https://doi.org/10.34780/efb.v0i2.1012) Nor do they think that they were buried on purpose: they find it more likely that [the hillside slid and covered them](https://doi.org/10.34780/n42qpb15). Another researcher thinks that they could have been [very large houses](https://doi.org/10.1515/opar-2022-0317).
-- **Disputed:** one study reads the Vulture Stone as [the date of a comet impact, around 10,950 BC](https://doi.org/10.5281/zenodo.400780). The excavators [reject it](https://doi.org/10.5281/zenodo.581724): that is at least 700 years earlier than the enclosures.
+- **Disputed:** one study reads the Vulture Stone as [the date of a comet impact, around 10,950 BC](https://doi.org/10.5281/zenodo.400780). The excavators [reject it](https://doi.org/10.5281/zenodo.581724): that is at least 700 years earlier than the enclosures. And the impact itself [is still in doubt](https://doi.org/10.1016/j.earscirev.2023.104502).
 
 * **Sister site:** [Karahan Tepe](https://dergipark.org.tr/en/download/article-file/1683122), [37 km](https://doi.org/10.34780/n42qpb15) away, from the same period. It has rooms carved into the rock, and a human head juts out from the wall of one of them.
 
@@ -228,7 +228,7 @@
 
 **Mythic time. A story of the Pemon and Kapon peoples. The mountain is sandstone, not wood.**
 
-- **Scene:** a tree that bears every fruit towers over the jungle. Makunaima and his brothers cut it down, [water full of fish](https://archive.org/details/b29827917_0002) pours from the stump, and a flood begins. Who strikes the blow depends on who tells it: Makunaima for the Arekuna, Ma’nápe for the Taurepang, [Siikë for the Ingarikó](https://pib.socioambiental.org/pt/Povo:Ingarik%C3%B3).
+- **Scene:** a tree that bears every fruit towers over the jungle. Makunaima and his brothers cut it down, [water full of fish](https://archive.org/details/b29827917_0002) pours from the stump, and a flood begins. Who strikes the blow depends on who tells it: Makunaima for the Arekuna, Ma’nápe for the Taurepang storyteller of 1911, [Siikë for the Ingarikó](https://pib.socioambiental.org/pt/Povo:Ingarik%C3%B3).
 - **The coincidence:** for the [Arekuna and Taurepang](https://archive.org/details/b29827917_0002), the [Macuxi](https://pib.socioambiental.org/pt/Povo:Macuxi) and the [Ingarikó](https://cnuc-backend.mma.gov.br/api/v1/anexo/atolegal/72684/2), the stump left standing is Roraima. It was written down in 1911, a century before the 2016 video that made the [giant tree theory](https://www.iflscience.com/flatearthers-have-a-wild-theory-about-trees--52772) popular. As early as 1842 [Schomburgk heard](https://archive.org/details/reiseninbritisch02scho) the story of a tree cut down by Makunaima, but it was about a different crag nearby.
 - **What still stands:** the story is local, still alive and very vivid. As a mythic world it is one of the strongest in the compendium.
 - **Another world tree:** the [Norse Yggdrasil](https://www.gutenberg.org/ebooks/18947), an ash with branches above the sky and three roots. It is home to an eagle, a messenger squirrel, four stags and a serpent that gnaws at it. [The poems disagree](https://www.gutenberg.org/ebooks/73533) on where the roots go and on how many stags there are.

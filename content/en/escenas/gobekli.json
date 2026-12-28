@@ -8,7 +8,7 @@
       "pieces": {
         "recinto-d": {
           "name": "Enclosure D",
-          "text": "The best preserved. Its wall was still standing to a height of more than 3 meters, with eleven pillars, and there are two more in the center. Its clay mortar dates to between 9745 and 9314 BC. How much of it showed from the outside is not known: the earth banked against it is our addition."
+          "text": "The best preserved. Its wall was still standing to a height of more than 3 meters, with thirteen pillars, and there are two more in the center. Its clay mortar dates to between 9745 and 9314 BC. How much of it showed from the outside is not known: the earth banked against it is our addition."
         },
         "pilares-gemelos": {
           "name": "The two central pillars",
@@ -21,7 +21,7 @@
         "cometa": {
           "name": "The date of a comet?",
           "text": "Two engineering researchers read the animals as constellations and the circle as the Sun. According to them, the stone records the date of a collision with a comet, around 10,950 BC. They admit that part of this is speculative.",
-          "against": "That date is 700 to 1,000 years earlier than the oldest one from the enclosure. Constellations change from one culture to another, the study leaves out other carvings on the same stone, and no pillar shows a comet."
+          "against": "The collision itself is in doubt. That date is 700 to 1,000 years earlier than the oldest one from the enclosure. Constellations change from one culture to another, and the study leaves out other carvings on the same stone."
         },
         "grullas": {
           "name": "Cranes and snakes",
@@ -69,7 +69,7 @@
         },
         "pozo": {
           "name": "Pit cut into the rock",
-          "text": "It is 8 meters wide and 2.8 deep, with slabs around the rim. About 12 meters away there is a carved channel covered with slabs. Perhaps it collected rain, because no spring is known. It is from the time of the site, with no exact date."
+          "text": "It is 8 meters wide and 2.8 deep, with slabs around the rim. Only part of it was dug: the rest is ours. About 12 meters away there is a carved channel covered with slabs. Perhaps it collected rain, because no spring is known. It has no exact date."
         },
         "agua": {
           "name": "Rainwater",
@@ -89,7 +89,7 @@
         },
         "arrastre": {
           "name": "A pillar on the way",
-          "text": "How they were moved is not known; perhaps on a sled, with logs, ropes and levers. One estimate calls for nine people per metric ton uphill. Another says that fewer than 20 adults could move almost any of them. This one would weigh about three metric tons."
+          "text": "How they were moved is not known, and perhaps they did not go far: the excavators think that they were quarried on the spot. One estimate calls for nine people per metric ton uphill; another, fewer than 20 adults for almost any of them. This one would weigh about three metric tons."
         },
         "reunion": {
           "name": "Hundreds of people",
@@ -102,7 +102,7 @@
         },
         "molienda": {
           "name": "Grinding wild cereals",
-          "text": "More than 7,000 grinding tools have been studied, many made of a basalt found about 2 kilometers away. In eight hours, a single handstone can produce almost 5 kilos of flour. Perhaps they also ground grain on the rooftops."
+          "text": "More than 7,000 grinding tools from every period of the site have been studied, many made of a basalt found about 2 kilometers away. In eight hours, a single handstone can produce almost 5 kilos of flour. In later houses, perhaps they ground grain on the rooftops."
         },
         "cocina": {
           "name": "Fires and porridge",
@@ -149,6 +149,7 @@
     "Oliver Dietrich y otros, Neo-Lithics, 2014": "Oliver Dietrich and others, Neo-Lithics, 2014",
     "Plano y animales: Marc Verhoeven, 2025": "Plan and animals: Marc Verhoeven, 2025",
     "Relieve de hoy: EU-DEM en Terrain Tiles": "Today’s relief: EU-DEM in Terrain Tiles",
-    "Respuesta de los excavadores, 2017": "Reply from the excavators, 2017"
+    "Respuesta de los excavadores, 2017": "Reply from the excavators, 2017",
+    "Vance Holliday y otros, 2023": "Vance Holliday and others, 2023"
   }
 }

@@ -94,11 +94,11 @@ En la franja caen Göbekli Tepe, la Atlántida de Platón y la fecha de Alterwel
 
 **Hace 407 a 383 millones de años. Comprobado.**
 
-- **Escena:** llanuras húmedas donde casi ninguna planta pasa de 20 centímetros. Sobre ellas, columnas sin hojas de [hasta 8 metros](https://doi.org/10.1126/sciadv.aec6277). Se suelen dibujar de pie, aunque [ninguna se ha hallado en la postura en que creció](https://doi.org/10.1016/j.cub.2025.12.027). El tronco mejor medido, de 8,83 metros, [tenía seis ramas cerca de la punta](https://doi.org/10.3852/13-390). Mucho después aparecen los [primeros bosques, hace unos 390 millones de años](https://doi.org/10.1144/jgs2023-204).
+- **Escena:** llanuras húmedas donde casi ninguna planta pasa de 20 centímetros. Sobre ellas, columnas sin hojas de [unos 8 metros](https://doi.org/10.1126/sciadv.aec6277). Se suelen dibujar de pie, aunque [ninguna se ha hallado en la postura en que creció](https://doi.org/10.1016/j.cub.2025.12.027) y [un estudio propone que crecían tumbadas](https://doi.org/10.1139/cjm-2021-0358). El tronco mejor medido, de 8,83 metros, [tenía seis ramas cerca de la punta](https://doi.org/10.3852/13-390). Es de hace 386 millones de años, cuando ya había árboles: los [primeros bosques](https://doi.org/10.1144/jgs2023-204) son de hace unos 390 millones.
 - **Quiénes vivían:** [artrópodos pequeños](https://doi.org/10.1007/s12052-011-0357-y). En tierra todavía no había animales grandes.
 - **Relatos que coinciden:** los mundos antiguos de árboles descomunales. Este es el paisaje real que más se les parece.
 - **A favor:** el organismo se llama *Prototaxites* y fue el primer gigante terrestre conocido. Algún animal excavaba galerías en él cuando aún vivía: las hay en [Canadá](https://doi.org/10.1017/S2475262200001830) y en [Alemania](https://doi.org/10.1127/palb/0091).
-- **Sin resolver:** qué era. Un estudio de 2026 concluye que no encaja con ningún hongo y propone [un linaje extinto por completo](https://doi.org/10.1126/sciadv.aec6277). Otro investigador [discutió parte del análisis](https://doi.org/10.5281/zenodo.21726814) y [los autores respondieron](https://doi.org/10.5281/zenodo.23946573).
+- **Sin resolver:** qué era. Un estudio de 2026 concluye que no encaja con ningún hongo y propone [un linaje extinto por completo](https://doi.org/10.1126/sciadv.aec6277). Otro del mismo año, con restos de Rusia, [lo ve más cerca de los hongos](https://doi.org/10.83906/s3034587126060177). Otro investigador [discutió parte del análisis](https://doi.org/10.5281/zenodo.21726814) y [los autores respondieron](https://doi.org/10.5281/zenodo.23946573).
 
 ### E02 · Una civilización antes de los humanos
 
@@ -184,7 +184,7 @@ En la franja caen Göbekli Tepe, la Atlántida de Platón y la fecha de Alterwel
 - **Por qué cambia la historia:** Göbekli Tepe puso los monumentos [antes de la agricultura](https://doi.org/10.1017/s0003598x00047840). Antes se enseñaba el orden contrario.
 - **Relatos que coinciden:** la fecha de Platón y los sobrevivientes que reconstruyen tras el desastre.
 - **Lo que ha cambiado:** quienes excavan ya no hablan de «templos», sino de [«edificios especiales»](https://doi.org/10.34780/efb.v0i2.1012). Tampoco creen que los enterraran a propósito: ven más probable que [los cubriera la ladera al deslizarse](https://doi.org/10.34780/n42qpb15). Otro investigador piensa que podían ser [casas muy grandes](https://doi.org/10.1515/opar-2022-0317).
-- **En disputa:** un estudio lee la Piedra del Buitre como [la fecha del choque de un cometa, hacia 10950 a.C.](https://doi.org/10.5281/zenodo.400780) Los excavadores [lo rechazan](https://doi.org/10.5281/zenodo.581724): es al menos 700 años anterior a los recintos.
+- **En disputa:** un estudio lee la Piedra del Buitre como [la fecha del choque de un cometa, hacia 10950 a.C.](https://doi.org/10.5281/zenodo.400780) Los excavadores [lo rechazan](https://doi.org/10.5281/zenodo.581724): es al menos 700 años anterior a los recintos. Y el propio choque [sigue en duda](https://doi.org/10.1016/j.earscirev.2023.104502).
 
 * **Sitio hermano:** [Karahan Tepe](https://dergipark.org.tr/en/download/article-file/1683122), a [37 km](https://doi.org/10.34780/n42qpb15), de la misma época. Tiene salas talladas en la roca, y de la pared de una sale una cabeza humana.
 
@@ -281,7 +281,7 @@ Otras bibliotecas perdidas están en la pestaña Textos antiguos.
 
 **Tiempo mítico. Relato de los pueblos pemón y kapón. La montaña es de arenisca, no de madera.**
 
-- **Escena:** un árbol que da todos los frutos se alza sobre la selva. Makunaima y sus hermanos lo talan, del tocón [brota agua con peces](https://archive.org/details/b29827917_0002) y empieza una inundación. Quién da el golpe cambia con quien lo cuenta: Makunaima para los arekuna, Ma’nápe para los taurepang, [Siikë para los ingarikó](https://pib.socioambiental.org/pt/Povo:Ingarik%C3%B3).
+- **Escena:** un árbol que da todos los frutos se alza sobre la selva. Makunaima y sus hermanos lo talan, del tocón [brota agua con peces](https://archive.org/details/b29827917_0002) y empieza una inundación. Quién da el golpe cambia con quien lo cuenta: Makunaima para los arekuna, Ma’nápe para el narrador taurepang de 1911, [Siikë para los ingarikó](https://pib.socioambiental.org/pt/Povo:Ingarik%C3%B3).
 - **La coincidencia:** para [arekuna y taurepang](https://archive.org/details/b29827917_0002), [macuxi](https://pib.socioambiental.org/pt/Povo:Macuxi) e [ingarikó](https://cnuc-backend.mma.gov.br/api/v1/anexo/atolegal/72684/2), el tocón que quedó en pie es el Roraima. Se anotó en 1911, un siglo antes del video de 2016 que popularizó la [teoría de los árboles gigantes](https://www.iflscience.com/flatearthers-have-a-wild-theory-about-trees--52772). Ya en 1842 [Schomburgk oyó](https://archive.org/details/reiseninbritisch02scho) la historia de un árbol cortado por Makunaima, pero de otra peña cercana.
 - **Qué queda en pie:** el relato, que es local, sigue vivo y es muy visual. Como mundo mítico es de los más fuertes del compendio.
 - **Otro árbol del mundo:** el [Yggdrasil nórdico](https://www.gutenberg.org/ebooks/18947), un fresno con ramas sobre el cielo y tres raíces. Viven en él un águila, una ardilla mensajera, cuatro ciervos y una serpiente que lo roe. [Los poemas no coinciden](https://www.gutenberg.org/ebooks/73533) en adónde van las raíces ni en cuántos ciervos hay.
@@ -556,7 +556,7 @@ Dieciséis motivos se repiten en culturas muy lejanas entre sí. Unos pueden ser
 | Mundos destruidos antes del nuestro | Cinco Soles, Popol Vuh, Hesíodo, incas, Ragnarök, yugas de la India, Alterwelt | Memoria de catástrofes sucesivas, o una forma de pensar el tiempo |
 | Fuego que cae del cielo | Sol de lluvia de fuego, Sodoma, Viracocha en Cacha, Surt en el Ragnarök, cometa de Alterwelt | Volcanes y meteoritos vistos de cerca |
 | Refugio que salva las semillas | Vara de Yima, arca de Noé, el bosque que protege a una pareja en el Ragnarök | Inviernos extremos e inundaciones |
-| Árbol del mundo | Wazacá, Yggdrasil nórdico, [ceiba maya](https://doi.org/10.1215/00141801-2010-042) | Los árboles reales más grandes de cada región |
+| Árbol del mundo | Wazaká, Yggdrasil nórdico, [ceiba maya](https://doi.org/10.1215/00141801-2010-042) | Los árboles reales más grandes de cada región |
 | Montaña que sale del agua | Edfu, Popol Vuh, Polinesia, Mesopotamia, India | Tierra que reaparece cuando baja la crecida; posible raíz de las pirámides |
 | Saber escondido antes del diluvio | Jubileos, Josefo, Beroso, tablas de oro del Ragnarök, Alterwelt en Giza | Hallazgo de tablillas e inscripciones que ya nadie sabía leer |
 | Ciudades y carros que vuelan | Mahabharata, Ramayana, Horus en Edfu, Alterwelt | Imágenes poéticas del poder de dioses y reyes |
@@ -604,7 +604,7 @@ El libro de Enoc quedó fuera de casi todas las Biblias, aunque [la Iglesia etí
 | [Vendidad, capítulo 2](https://www.avesta.org/vendidad/vd2sbe.htm), Persia | Un invierno mortal y un recinto con semillas de cada especie y [luz propia](https://jainqq.org/explore/007671/113) | E06 |
 | [Leyenda de los Soles](https://nahuatl.historicas.unam.mx/index.php/ecn/article/download/78558/69503/231625), 1558 | Cuatro mundos anteriores y sus finales | M02 |
 | [Popol Vuh](https://github.com/Multepal/SPAN7559/blob/master/textos/recinos.txt), siglo XVI | Gente de barro y de madera, Xibalbá, las lenguas que se separan y el primer amanecer | M02, M07, M08 |
-| [Relatos arekuna y taurepang](https://archive.org/details/b29827917_0002), recogidos por Koch-Grünberg de 1911 a 1913 | El árbol Wazacá y la inundación | M01 |
+| [Relatos arekuna y taurepang](https://archive.org/details/b29827917_0002), recogidos por Koch-Grünberg de 1911 a 1913 | El árbol Wazaká y la inundación | M01 |
 | [Relatos aborígenes](https://doi.org/10.1080/00049182.2015.1077539) de 21 lugares de Australia | El mar que cubrió la costa hace más de 7.000 años | E09 |
 
 ### Más textos, de Babilonia a la Polinesia

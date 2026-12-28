@@ -7,8 +7,8 @@
     "evidencia": {
       "file": "evidencia",
       "when": "Hace 407 millones de años",
-      "intro": "Rhynie, Escocia, junto a unas fuentes termales. Lo más alto no eran árboles, sino columnas sin hojas de un ser extinguido. Juntamos en 80 metros, a escala real, lo hallado en varios sitios.",
-      "missing": "No hay árboles, hierba, flores, insectos con alas ni animales de cuatro patas: sus restos más antiguos son posteriores. Las montañas quedaban fuera de este disco. No se conocen los colores de entonces: los elegimos nosotros.",
+      "intro": "Rhynie, Escocia, junto a unas fuentes termales. Lo más alto no eran árboles, sino columnas sin hojas de un ser extinguido. Juntamos en 80 metros, a escala real, lo hallado en varios sitios y de épocas distintas.",
+      "missing": "No hay árboles, hierba, flores, insectos con alas ni animales de cuatro patas: sus restos más antiguos son posteriores. Las montañas quedaban fuera de este disco. No se conocen los colores de entonces: los elegimos nosotros. Tres trozos se ven como hoy, ya hechos piedra.",
       "view": {
         "at": [0.4, -5.6, 3.3],
         "from": [173, 4.5, 26]
@@ -18,10 +18,20 @@
           "id": "columnas",
           "name": "Columnas de Prototaxites",
           "level": "posible",
-          "text": "Se han hallado troncos de más de 8 metros, pero ninguno en la postura en que creció. De pie es como se suelen dibujar. El color, los pliegues, la punta y cuántos había los elegimos nosotros. Los gigantes no aparecieron en Rhynie.",
+          "text": "Se han hallado troncos de más de 8 metros, pero ninguno en la postura en que creció. Se suelen dibujar de pie; un estudio propone que crecían tumbados. El color, los pliegues, la punta y cuántos había son nuestros. Los gigantes no aparecieron en Rhynie.",
           "sources": [
-            { "name": "Cooper, Loron y Hetherington, 2026", "url": "https://doi.org/10.1016/j.cub.2025.12.027" },
-            { "name": "Retallack y Landing, 2014", "url": "https://doi.org/10.3852/13-390" }
+            {
+              "name": "Cooper, Loron y Hetherington, 2026",
+              "url": "https://doi.org/10.1016/j.cub.2025.12.027"
+            },
+            {
+              "name": "Retallack y Landing, 2014",
+              "url": "https://doi.org/10.3852/13-390"
+            },
+            {
+              "name": "Vajda y otros, 2023",
+              "url": "https://doi.org/10.1139/cjm-2021-0358"
+            }
           ],
           "pins": [[0.95, -5.75, 9.246]],
           "from": [160, 3, 17],
@@ -29,11 +39,14 @@
         },
         {
           "id": "tronco",
-          "name": "Tronco caído de 8,83 metros",
+          "name": "Tronco de Nueva York, 8,83 metros",
           "level": "comprobado",
-          "text": "Apareció tumbado en la arena de un río antiguo, en Nueva York, y quienes lo desenterraron lo dieron por completo. Tenía seis ramas de un metro o más cerca de la punta. Es unos 20 millones de años posterior a Rhynie.",
+          "text": "Apareció tumbado en la arena de un río antiguo, en Nueva York, y quienes lo desenterraron lo dieron por completo. Tenía seis ramas de un metro o más cerca de la punta. Es unos 20 millones de años posterior a Rhynie, cuando ya había árboles.",
           "sources": [
-            { "name": "Retallack y Landing, 2014", "url": "https://doi.org/10.3852/13-390" }
+            {
+              "name": "Retallack y Landing, 2014",
+              "url": "https://doi.org/10.3852/13-390"
+            }
           ],
           "pins": [[3.0, -19.0, 0.826]],
           "from": [168, 14, 11],
@@ -41,13 +54,26 @@
         },
         {
           "id": "mordidas",
-          "name": "Anillos y mordiscos",
+          "name": "Anillos y mordiscos, de otros sitios",
           "level": "comprobado",
-          "text": "Por dentro tenían anillos, como un árbol, aunque no lo eran. En Canadá, algo excavó galerías de unos 7 milímetros en ejemplares vivos y dejó dentro sus excrementos. No se sabe qué animal fue; un estudio de 2026 sobre otros de Alemania propone insectos.",
+          "text": "Algunas especies tenían anillos, como un árbol; la de Rhynie, manchas. En Canadá, decenas de millones de años después, algo excavó galerías de unos 7 milímetros en ejemplares vivos. No se sabe qué animal fue; un estudio de 2026 sobre otros de Alemania propone insectos.",
           "sources": [
-            { "name": "Hueber, 1996", "url": "https://doi.org/10.1017/S2475262200001854" },
-            { "name": "Hotton, Hueber y Labandeira, 1996", "url": "https://doi.org/10.1017/S2475262200001830" },
-            { "name": "Laaß y otros, 2026", "url": "https://doi.org/10.1127/palb/0091" }
+            {
+              "name": "Hueber, 1996",
+              "url": "https://doi.org/10.1017/S2475262200001854"
+            },
+            {
+              "name": "Hotton, Hueber y Labandeira, 1996",
+              "url": "https://doi.org/10.1017/S2475262200001830"
+            },
+            {
+              "name": "Laaß y otros, 2026",
+              "url": "https://doi.org/10.1127/palb/0091"
+            },
+            {
+              "name": "Cooper, Loron y Hetherington, 2026",
+              "url": "https://doi.org/10.1016/j.cub.2025.12.027"
+            }
           ],
           "pins": [[0.9, -18.4, 0.304]],
           "from": [110, 18, 1.0]
@@ -56,11 +82,24 @@
           "id": "fragmento",
           "name": "El trozo de Rhynie",
           "level": "comprobado",
-          "text": "Mide 7 centímetros y es el mayor hallado en la roca de sílice de Rhynie. Según un estudio de 2026 no encaja con ningún hongo y sería de un linaje extinguido. Otro investigador lo discutió y los autores respondieron: son cartas sin revisión por expertos.",
+          "text": "Mide 7 centímetros y es el mayor hallado en la roca de sílice de Rhynie. Un estudio de 2026 ve un linaje extinguido, que no encaja con ningún hongo. Otro de 2026, con restos de Rusia, ve a Prototaxites más cerca de los hongos.",
           "sources": [
-            { "name": "Loron y otros, 2026", "url": "https://doi.org/10.1126/sciadv.aec6277" },
-            { "name": "Comentario de Dufey, 2026", "url": "https://doi.org/10.5281/zenodo.21726814" },
-            { "name": "Respuesta de los autores, 2026", "url": "https://doi.org/10.5281/zenodo.23946573" }
+            {
+              "name": "Loron y otros, 2026",
+              "url": "https://doi.org/10.1126/sciadv.aec6277"
+            },
+            {
+              "name": "Comentario de Dufey, 2026",
+              "url": "https://doi.org/10.5281/zenodo.21726814"
+            },
+            {
+              "name": "Respuesta de los autores, 2026",
+              "url": "https://doi.org/10.5281/zenodo.23946573"
+            },
+            {
+              "name": "Alekseeva, 2026",
+              "url": "https://doi.org/10.83906/s3034587126060177"
+            }
           ],
           "pins": [[7.2, 0.8, 0.679]],
           "from": [140, 40, 0.26]
@@ -69,9 +108,12 @@
           "id": "tronco-rhynie",
           "name": "Molde de tronco de Rhynie",
           "level": "comprobado",
-          "text": "Es el molde en arenisca de un tronco de casi 1,3 metros, hallado en una cantera junto a Rhynie. Quizá sea Prototaxites, pero quienes lo describen no lo dan por seguro.",
+          "text": "Es el molde en arenisca de un tronco de casi 1,3 metros, hallado en una cantera junto a Rhynie. Quizá sea Prototaxites, pero quienes lo describen no lo dan por seguro. Su grosor lo elegimos nosotros.",
           "sources": [
-            { "name": "Universidad de Aberdeen: geología de Rhynie", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/geology-and-setting/" }
+            {
+              "name": "Universidad de Aberdeen: geología de Rhynie",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/geology-and-setting/"
+            }
           ],
           "pins": [[14.5, -7.35, 0.252]],
           "from": [150, 22, 3.0]
@@ -82,7 +124,10 @@
           "level": "comprobado",
           "text": "Un rastro de unos 5 centímetros de ancho, marcado en la arena de un río de Rhynie. Lo dejó seguramente un pariente grande de los milpiés. No se sabe cuál fue, así que no lo dibujamos.",
           "sources": [
-            { "name": "Universidad de Aberdeen: geología de Rhynie", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/geology-and-setting/" }
+            {
+              "name": "Universidad de Aberdeen: geología de Rhynie",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/geology-and-setting/"
+            }
           ],
           "pins": [[3.7, -20.0, 0.137]],
           "from": [140, 40, 0.62]
@@ -93,8 +138,14 @@
           "level": "comprobado",
           "text": "La planta más común de Rhynie: tallos sin hojas ni flores, de unos 20 centímetros de alto y 3 milímetros de grueso. De sus esporas nacía otra forma, mucho más baja, hallada en grupos apretados: los tapices entre las matas. El verde es nuestro.",
           "sources": [
-            { "name": "Universidad de Aberdeen: plantas de Rhynie", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-flora/" },
-            { "name": "Kerp y otros, 2003", "url": "https://doi.org/10.1017/s026359330000078x" }
+            {
+              "name": "Universidad de Aberdeen: plantas de Rhynie",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-flora/"
+            },
+            {
+              "name": "Kerp y otros, 2003",
+              "url": "https://doi.org/10.1017/s026359330000078x"
+            }
           ],
           "pins": [[-9.5, 9.0, 0.845]],
           "from": [140, 12, 0.7],
@@ -106,7 +157,10 @@
           "level": "comprobado",
           "text": "Algo más baja, de unos 15 centímetros, con tallos el doble de gruesos que Rhynia. Crecía sobre restos de otras plantas y avanzaba con tallos tumbados. Llevaba las esporas en las puntas, en dos cápsulas juntas.",
           "sources": [
-            { "name": "Universidad de Aberdeen: plantas de Rhynie", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-flora/" }
+            {
+              "name": "Universidad de Aberdeen: plantas de Rhynie",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-flora/"
+            }
           ],
           "pins": [[-3.3, -2.9, 0.746]],
           "from": [140, 12, 0.55]
@@ -117,8 +171,14 @@
           "level": "comprobado",
           "text": "Entre 30 y 40 centímetros: la planta más alta de Rhynie. Cubrían sus tallos unas hojitas como escamas, y bajo tierra tenía un órgano a medio camino entre tallo y raíz. Aguantaba suelos bastante secos.",
           "sources": [
-            { "name": "Hetherington y otros, 2021", "url": "https://doi.org/10.7554/eLife.69447" },
-            { "name": "Universidad de Aberdeen: plantas de Rhynie", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-flora/" }
+            {
+              "name": "Hetherington y otros, 2021",
+              "url": "https://doi.org/10.7554/eLife.69447"
+            },
+            {
+              "name": "Universidad de Aberdeen: plantas de Rhynie",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-flora/"
+            }
           ],
           "pins": [[6.9, 3.4, 0.794]],
           "from": [150, 10, 0.95]
@@ -129,7 +189,10 @@
           "level": "comprobado",
           "text": "Crecía en suelo mojado, muchas veces sola y formando manchas. Llegaba a 20 centímetros con tallos de 2 milímetros. La base era un bulto redondo enterrado, y sus cápsulas de esporas se ramificaban.",
           "sources": [
-            { "name": "Universidad de Aberdeen: plantas de Rhynie", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-flora/" }
+            {
+              "name": "Universidad de Aberdeen: plantas de Rhynie",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-flora/"
+            }
           ],
           "pins": [[-13.4, -7.4, 0.669]],
           "from": [140, 12, 0.6]
@@ -140,8 +203,14 @@
           "level": "comprobado",
           "text": "Capas de cianobacterias, bacterias que viven de la luz, cubrían el suelo mojado y el borde del agua caliente: están en la roca. Son las manchas granates, naranjas y oscuras del llano. Su sitio y su color, copiado de los de hoy, son nuestros.",
           "sources": [
-            { "name": "Strullu-Derrien y otros, 2023", "url": "https://doi.org/10.1016/j.isci.2023.107338" },
-            { "name": "Universidad de Aberdeen: Rhynie y las fuentes termales de hoy", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/the-ancient-environment-and-modern-analogues/" }
+            {
+              "name": "Strullu-Derrien y otros, 2023",
+              "url": "https://doi.org/10.1016/j.isci.2023.107338"
+            },
+            {
+              "name": "Universidad de Aberdeen: Rhynie y las fuentes termales de hoy",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/the-ancient-environment-and-modern-analogues/"
+            }
           ],
           "pins": [[-17.5, 16.0, 1.484], [-7.1, -6.1, 0.595]],
           "from": [150, 32, 2.4]
@@ -152,8 +221,14 @@
           "level": "comprobado",
           "text": "El agua caliente llevaba sílice disuelta, el material de la arena y el vidrio. Al enfriarse dejaba costras blancas y bañaba las plantas hasta volverlas piedra: por eso se conservan. Los escalones siguen a fuentes termales de hoy.",
           "sources": [
-            { "name": "Wellman, 2018", "url": "https://doi.org/10.1098/rstb.2016.0491" },
-            { "name": "Universidad de Aberdeen: Rhynie y las fuentes termales de hoy", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/the-ancient-environment-and-modern-analogues/" }
+            {
+              "name": "Wellman, 2018",
+              "url": "https://doi.org/10.1098/rstb.2016.0491"
+            },
+            {
+              "name": "Universidad de Aberdeen: Rhynie y las fuentes termales de hoy",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/the-ancient-environment-and-modern-analogues/"
+            }
           ],
           "pins": [[-13.4, 20.5, 1.332]],
           "from": [130, 18, 6]
@@ -164,8 +239,14 @@
           "level": "posible",
           "text": "La roca de Rhynie se formó con agua de fuentes termales, así que tuvo que haberlas. El lugar, el tamaño y los colores de esta son nuestros: imita una de Yellowstone, azul y a unos 75 grados en el centro, naranja hacia el borde.",
           "sources": [
-            { "name": "Wellman, 2018", "url": "https://doi.org/10.1098/rstb.2016.0491" },
-            { "name": "Universidad de Aberdeen: Rhynie y las fuentes termales de hoy", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/the-ancient-environment-and-modern-analogues/" }
+            {
+              "name": "Wellman, 2018",
+              "url": "https://doi.org/10.1098/rstb.2016.0491"
+            },
+            {
+              "name": "Universidad de Aberdeen: Rhynie y las fuentes termales de hoy",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/the-ancient-environment-and-modern-analogues/"
+            }
           ],
           "pins": [[-19.5, 19.5, 1.5]],
           "from": [150, 24, 13],
@@ -177,9 +258,18 @@
           "level": "posible",
           "text": "El vapor se ve más cuando el aire está fresco, y por eso elegimos el amanecer. Según un modelo de la órbita de la Luna, el día duraba entonces algo menos de 22 horas.",
           "sources": [
-            { "name": "Observatorio de Volcanes de Yellowstone (USGS), 2018", "url": "https://www.usgs.gov/observatories/yvo/news/yellowstone-gas-emissions-extreme-chemistry-playset" },
-            { "name": "Farhat y otros, 2022", "url": "https://doi.org/10.1051/0004-6361/202243445" },
-            { "name": "Universidad de Aberdeen: Rhynie y las fuentes termales de hoy", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/the-ancient-environment-and-modern-analogues/" }
+            {
+              "name": "Observatorio de Volcanes de Yellowstone (USGS), 2018",
+              "url": "https://www.usgs.gov/observatories/yvo/news/yellowstone-gas-emissions-extreme-chemistry-playset"
+            },
+            {
+              "name": "Farhat y otros, 2022",
+              "url": "https://doi.org/10.1051/0004-6361/202243445"
+            },
+            {
+              "name": "Universidad de Aberdeen: Rhynie y las fuentes termales de hoy",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/the-ancient-environment-and-modern-analogues/"
+            }
           ],
           "pins": [[-18.4, 19.9, 7.0]],
           "from": [165, 6, 27]
@@ -190,8 +280,14 @@
           "level": "comprobado",
           "text": "En charcas poco hondas crecían algas con ramitas en anillos, parecidas a las de algunas lagunas de hoy, junto a crustáceos diminutos. La roca guarda a los dos juntos. La forma de esta charca es nuestra.",
           "sources": [
-            { "name": "Universidad de Aberdeen: plantas de Rhynie", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-flora/" },
-            { "name": "Universidad de Aberdeen: Lepidocaris", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-fauna/crustaceans/lepidocaris-rhyniensis/" }
+            {
+              "name": "Universidad de Aberdeen: plantas de Rhynie",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-flora/"
+            },
+            {
+              "name": "Universidad de Aberdeen: Lepidocaris",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-fauna/crustaceans/lepidocaris-rhyniensis/"
+            }
           ],
           "pins": [[-18.5, -5.0, 0.45]],
           "from": [145, 22, 11],
@@ -204,7 +300,10 @@
           "level": "comprobado",
           "text": "Lepidocaris medía hasta 3 milímetros, no tenía ojos y llevaba dos antenas largas y ramificadas. Es uno de los crustáceos de agua dulce más antiguos que se conocen.",
           "sources": [
-            { "name": "Universidad de Aberdeen: Lepidocaris", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-fauna/crustaceans/lepidocaris-rhyniensis/" }
+            {
+              "name": "Universidad de Aberdeen: Lepidocaris",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-fauna/crustaceans/lepidocaris-rhyniensis/"
+            }
           ],
           "pins": [[-14.2, -5.7, 0.421]],
           "from": [110, 40, 0.045]
@@ -215,8 +314,14 @@
           "level": "comprobado",
           "text": "Un río poco hondo recorría el valle hacia el noreste. Dejó capas de arena con las ondas de la corriente todavía marcadas, y sus crecidas tapaban la llanura. El trazado y el ancho son nuestros.",
           "sources": [
-            { "name": "Universidad de Aberdeen: geología de Rhynie", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/geology-and-setting/" },
-            { "name": "Wellman, 2018", "url": "https://doi.org/10.1098/rstb.2016.0491" }
+            {
+              "name": "Universidad de Aberdeen: geología de Rhynie",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/geology-and-setting/"
+            },
+            {
+              "name": "Wellman, 2018",
+              "url": "https://doi.org/10.1098/rstb.2016.0491"
+            }
           ],
           "pins": [[17.0, -10.5, 0.03]],
           "from": [215, 14, 18],
@@ -228,8 +333,14 @@
           "level": "comprobado",
           "text": "Palaeocharinus parecía una araña con el cuerpo en placas, pero no hacía hilo ni telas. Medía unos 4 milímetros; otros de su grupo llegaban a 2 centímetros. Algunos aparecieron dentro de tallos huecos.",
           "sources": [
-            { "name": "Universidad de Aberdeen: arácnidos de Rhynie", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-fauna/trigonotarbid-arachnids/" },
-            { "name": "Garwood y Dunlop, 2014", "url": "https://doi.org/10.1666/13-088" }
+            {
+              "name": "Universidad de Aberdeen: arácnidos de Rhynie",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-fauna/trigonotarbid-arachnids/"
+            },
+            {
+              "name": "Garwood y Dunlop, 2014",
+              "url": "https://doi.org/10.1666/13-088"
+            }
           ],
           "pins": [[-2.606, -2.191, 0.604]],
           "from": [140, 34, 0.068],
@@ -241,8 +352,14 @@
           "level": "comprobado",
           "text": "Pariente de las arañas, de patas muy largas. El cuerpo de la hembra hallada mide unos 6 milímetros. Es el opilión más antiguo que se conoce y se parece mucho a los de hoy.",
           "sources": [
-            { "name": "Universidad de Aberdeen: opiliones de Rhynie", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-fauna/harvestmen/" },
-            { "name": "Garwood y otros, 2014", "url": "https://doi.org/10.1016/j.cub.2014.03.039" }
+            {
+              "name": "Universidad de Aberdeen: opiliones de Rhynie",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-fauna/harvestmen/"
+            },
+            {
+              "name": "Garwood y otros, 2014",
+              "url": "https://doi.org/10.1016/j.cub.2014.03.039"
+            }
           ],
           "pins": [[6.6, 2.2, 0.65]],
           "from": [140, 22, 0.085]
@@ -253,8 +370,14 @@
           "level": "comprobado",
           "text": "Los más pequeños que verás. Rhyniella, pariente sin alas de los insectos, medía entre 1 y 2 milímetros y saltaba con una horquilla. Los ácaros no llegaban a medio milímetro.",
           "sources": [
-            { "name": "Universidad de Aberdeen: colémbolos de Rhynie", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-fauna/collembolans/" },
-            { "name": "Universidad de Aberdeen: ácaros de Rhynie", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-fauna/mites/" }
+            {
+              "name": "Universidad de Aberdeen: colémbolos de Rhynie",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-fauna/collembolans/"
+            },
+            {
+              "name": "Universidad de Aberdeen: ácaros de Rhynie",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-fauna/mites/"
+            }
           ],
           "pins": [[-13.5, -6.1, 0.451]],
           "from": [140, 32, 0.02]
@@ -265,7 +388,10 @@
           "level": "posible",
           "text": "De Crussolum solo se hallaron trozos: patas con crestas, partes de la boca y una punta de antena. Se calcula que medía 3,5 centímetros. El resto del cuerpo lo completamos con ciempiés de patas largas de hoy.",
           "sources": [
-            { "name": "Universidad de Aberdeen: ciempiés de Rhynie", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-fauna/myriapods/centipedes/" }
+            {
+              "name": "Universidad de Aberdeen: ciempiés de Rhynie",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/fossil-fauna/myriapods/centipedes/"
+            }
           ],
           "pins": [[3.6, 1.7, 0.668]],
           "from": [140, 34, 0.085]
@@ -276,8 +402,14 @@
           "level": "comprobado",
           "text": "Las rocas de Rhynie son arena y barro de un río, de charcas y de crecidas, entre montañas que se iban gastando. No hay un mapa de entonces: este terreno lo dibujamos nosotros y junta en 80 metros cosas que estaban más separadas.",
           "sources": [
-            { "name": "Universidad de Aberdeen: geología de Rhynie", "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/geology-and-setting/" },
-            { "name": "Wellman, 2018", "url": "https://doi.org/10.1098/rstb.2016.0491" }
+            {
+              "name": "Universidad de Aberdeen: geología de Rhynie",
+              "url": "https://www.abdn.ac.uk/geosciences/departments/geology/research/the-rhynie-chert/the-learning-resource-site/geology-and-setting/"
+            },
+            {
+              "name": "Wellman, 2018",
+              "url": "https://doi.org/10.1098/rstb.2016.0491"
+            }
           ],
           "pins": [[20.0, 2.0, 0.744]],
           "from": [140, 26, 48],
@@ -289,7 +421,10 @@
           "level": "comprobado",
           "text": "Mide 1,70 metros y no vivió aquí: faltaban unos 400 millones de años para que hubiera gente. Está solo para que veas el tamaño de lo demás.",
           "sources": [
-            { "name": "NCD-RisC, 2016", "url": "https://doi.org/10.7554/eLife.13410" }
+            {
+              "name": "NCD-RisC, 2016",
+              "url": "https://doi.org/10.7554/eLife.13410"
+            }
           ],
           "pins": [[3.1, -8.5, 2.453]],
           "from": [150, 5, 9],

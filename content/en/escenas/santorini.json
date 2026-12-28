@@ -16,7 +16,7 @@
         },
         "flota": {
           "name": "The fleet",
-          "text": "A band about 40 centimeters high ran above the windows. On the south side, decorated ships sail from one port to another. The archaeologist who directed the excavation believes the port of arrival is Akrotiri."
+          "text": "A band between 20 and 40 centimeters high ran above the windows. On the south side, decorated ships sail from one port to another. The archaeologist who directed the excavation believes the port of arrival is Akrotiri."
         },
         "retrete": {
           "name": "Toilet with a drain",
@@ -88,7 +88,7 @@
         },
         "puerto": {
           "name": "The harbor",
-          "text": "It has not been found. In those days the coast had a cove on each side of the city, sheltered from the north wind. Here the ships are pulled up on the sand, with no docks, as in the fresco."
+          "text": "It has not been found. The archaeologist who directed the excavation sees a cove on each side of the city, sheltered from the north wind; a 2017 study found no sign of the eastern one. Here the ships are pulled up on the sand, with no docks, as in the fresco."
         },
         "barcos": {
           "name": "Ships",
@@ -112,11 +112,11 @@
         },
         "cabo": {
           "name": "The headland",
-          "text": "The city stood at the tip of a small headland between two coves. The shoreline follows the map drawn by the excavation team, and we chose the height of the hills. Today the beach is about 120 meters farther out."
+          "text": "The city stood at the tip of a small headland. The shoreline, with a cove on each side, follows the approximate map drawn by the excavation team, and we chose the height of the hills. Today the beach is about 120 meters farther out."
         },
         "mar": {
           "name": "The sea",
-          "text": "Metal, pottery and other goods arrived this way. About a quarter of the copper in Crete’s bronzes came from Cyprus, and the archaeologist who directed the excavation believes Akrotiri helped to ship it."
+          "text": "Metal, pottery and other goods arrived this way. A few centuries earlier, about a quarter of the copper in Crete’s bronzes already came from Cyprus, and the archaeologist who directed the excavation believes Akrotiri helped to ship it."
         }
       }
     },
@@ -131,7 +131,7 @@
         },
         "oleadas": {
           "name": "Scorching clouds",
-          "text": "When seawater reached the vent, clouds of ash and gas rushed out along the ground, at between 100 and 250 °C. Their layers spread in every direction and are up to twelve meters thick."
+          "text": "When seawater reached the vent, clouds of ash and gas rushed out along the ground, at between 100 and 250 °C. Their layers spread in every direction and are up to twelve meters thick; here we only draw them heading east and south."
         },
         "bloques": {
           "name": "Falling blocks",
@@ -143,7 +143,7 @@
         },
         "akrotiri": {
           "name": "Akrotiri, empty",
-          "text": "No bodies have been found in the excavated part. An earlier earthquake had driven people out; some came back to clear and repair, and then they left too. What became of them all is unknown."
+          "text": "No bodies have been found in the excavated part. An earlier earthquake had driven people out; some came back to clear and repair, and then they left too. What became of them all is unknown. Weevils in its storage jars point to summer; the time of day is our choice."
         },
         "ciudad": {
           "name": "Houses not yet excavated",
@@ -210,6 +210,7 @@
     "Nomikou y otros (2016): la bahía y las olas": "Nomikou and others (2016): the bay and the waves",
     "Pearson y otros (2023): el olivo de Therasia": "Pearson and others (2023): the olive tree of Therasia",
     "Copernicus: relieve de la Tierra": "Copernicus: elevation of the Earth",
-    "Unión Geofísica Estadounidense: rayos en Tonga": "American Geophysical Union: lightning in Tonga"
+    "Unión Geofísica Estadounidense: rayos en Tonga": "American Geophysical Union: lightning in Tonga",
+    "Panagiotakopulu y otros (2013): los gorgojos y el verano": "Panagiotakopulu and others (2013): the weevils and the summer"
   }
 }

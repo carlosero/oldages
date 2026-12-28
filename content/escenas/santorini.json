@@ -31,9 +31,7 @@
               "url": "https://books.openedition.org/pucl/2835?lang=en"
             }
           ],
-          "pins": [
-            [-21.8, 47.9, 27.4]
-          ],
+          "pins": [[-21.8, 47.9, 27.4]],
           "from": [150, 42, 40],
           "main": true
         },
@@ -48,17 +46,14 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [-27.5, 44.8, 26.9],
-            [-26.7, 49.0, 26.9]
-          ],
+          "pins": [[-27.5, 44.8, 26.9], [-26.7, 49.0, 26.9]],
           "from": [62, 42, 10.5]
         },
         {
           "id": "flota",
           "name": "La flota",
           "level": "comprobado",
-          "text": "Una banda de unos 40 centímetros de alto corría por encima de las ventanas. En el lado sur, barcos adornados viajan de un puerto a otro. Quien dirigió la excavación cree que el de llegada es Akrotiri.",
+          "text": "Una banda de entre 20 y 40 centímetros de alto corría por encima de las ventanas. En el lado sur, barcos adornados viajan de un puerto a otro. Quien dirigió la excavación cree que el de llegada es Akrotiri.",
           "sources": [
             {
               "name": "Doumas (2016): Prehistoric Thera",
@@ -69,9 +64,7 @@
               "url": "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-17-narrative/"
             }
           ],
-          "pins": [
-            [-25.9, 45.5, 27.3]
-          ],
+          "pins": [[-25.9, 45.5, 27.3]],
           "from": [325, 38, 9.5]
         },
         {
@@ -85,9 +78,7 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [-24.7, 41.5, 25.8]
-          ],
+          "pins": [[-24.7, 41.5, 25.8]],
           "from": [342, 70, 6.5]
         },
         {
@@ -105,9 +96,7 @@
               "url": "https://www.namuseum.gr/en/monthly_artefact/flirtatious-pairs-in-nature/"
             }
           ],
-          "pins": [
-            [-3.0, 36.0, 25.2]
-          ],
+          "pins": [[-3.0, 36.0, 25.2]],
           "from": [114, 56, 8]
         },
         {
@@ -121,9 +110,7 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [-8.6, 10.4, 24.5]
-          ],
+          "pins": [[-8.6, 10.4, 24.5]],
           "from": [137, 42, 13.5]
         },
         {
@@ -141,9 +128,7 @@
               "url": "https://books.openedition.org/pucl/2835?lang=en"
             }
           ],
-          "pins": [
-            [-38, -20, 28.2]
-          ],
+          "pins": [[-38, -20, 28.2]],
           "from": [78, 34, 52],
           "main": true
         },
@@ -158,9 +143,7 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [-38.6, -15.6, 25.8]
-          ],
+          "pins": [[-38.6, -15.6, 25.8]],
           "from": [226, 44, 15]
         },
         {
@@ -174,9 +157,7 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [6.5, -22, 21.6]
-          ],
+          "pins": [[6.5, -22, 21.6]],
           "from": [205, 34, 42]
         },
         {
@@ -190,9 +171,7 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [-9, 38, 27.4]
-          ],
+          "pins": [[-9, 38, 27.4]],
           "from": [110, 44, 66],
           "main": true
         },
@@ -207,10 +186,7 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [-17.9, 25.6, 23],
-            [-18.8, 18.2, 22.6]
-          ],
+          "pins": [[-17.9, 25.6, 23], [-18.8, 18.2, 22.6]],
           "from": [225, 34, 24]
         },
         {
@@ -224,9 +200,7 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [-14, 4, 25.2]
-          ],
+          "pins": [[-14, 4, 25.2]],
           "from": [130, 46, 42]
         },
         {
@@ -240,9 +214,7 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [-7.2, 81.4, 30.9]
-          ],
+          "pins": [[-7.2, 81.4, 30.9]],
           "from": [165, 44, 36]
         },
         {
@@ -256,9 +228,7 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [14.5, 103.5, 27]
-          ],
+          "pins": [[14.5, 103.5, 27]],
           "from": [96, 38, 34]
         },
         {
@@ -272,11 +242,7 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [-27.5, -1, 26],
-            [-26.4, 35, 26.7],
-            [20, 24, 24.3]
-          ],
+          "pins": [[-27.5, -1, 26], [-26.4, 35, 26.7], [20, 24, 24.3]],
           "from": [200, 36, 70]
         },
         {
@@ -290,9 +256,7 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [-18.5, 39.5, 22.6]
-          ],
+          "pins": [[-18.5, 39.5, 22.6]],
           "from": [196, 42, 44]
         },
         {
@@ -306,10 +270,7 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [1.6, 64, 23.4],
-            [-22.3, 17, 22.2]
-          ],
+          "pins": [[1.6, 64, 23.4], [-22.3, 17, 22.2]],
           "from": [152, 40, 34],
           "main": true
         },
@@ -324,9 +285,7 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [7.3, 31.2, 26.3]
-          ],
+          "pins": [[7.3, 31.2, 26.3]],
           "from": [84, 15, 9.5]
         },
         {
@@ -344,11 +303,7 @@
               "url": "https://books.openedition.org/pucl/2835?lang=en"
             }
           ],
-          "pins": [
-            [-27, -8, 29.3],
-            [-42, -24, 29.8],
-            [2, 75, 34.1]
-          ],
+          "pins": [[-27, -8, 29.3], [-42, -24, 29.8], [2, 75, 34.1]],
           "from": [150, 34, 150],
           "main": true
         },
@@ -367,11 +322,7 @@
               "url": "https://doi.org/10.5194/isprs-archives-XLII-2-W3-631-2017"
             }
           ],
-          "pins": [
-            [7, 159, 39.8],
-            [30, 93, 33.0],
-            [-55, 45, 33.2]
-          ],
+          "pins": [[7, 159, 39.8], [30, 93, 33.0], [-55, 45, 33.2]],
           "from": [165, 30, 330],
           "main": true
         },
@@ -379,7 +330,7 @@
           "id": "puerto",
           "name": "El puerto",
           "level": "posible",
-          "text": "No se ha encontrado. La costa tenía entonces una cala a cada lado de la ciudad, a resguardo del viento del norte. Aquí los barcos varan en la arena, sin muelles, como en el fresco.",
+          "text": "No se ha encontrado. Quien dirigió la excavación ve una cala a cada lado de la ciudad, a resguardo del viento del norte; un estudio de 2017 no halló señales de la del este. Aquí los barcos varan en la arena, sin muelles, como en el fresco.",
           "sources": [
             {
               "name": "Theodorakopoulou y otros (2017): en busca del puerto",
@@ -394,9 +345,7 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [-125, 133, 7.0]
-          ],
+          "pins": [[-125, 133, 7.0]],
           "from": [215, 22, 60],
           "main": true
         },
@@ -415,10 +364,7 @@
               "url": "https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Crete-Cyprus/Kommos-Shaw1999.pdf"
             }
           ],
-          "pins": [
-            [-25, -156, 5],
-            [-143, 137, 4.5]
-          ],
+          "pins": [[-25, -156, 5], [-143, 137, 4.5]],
           "from": [170, 14, 78],
           "main": true
         },
@@ -433,9 +379,7 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [46, -3, 12.6]
-          ],
+          "pins": [[46, -3, 12.6]],
           "from": [110, 34, 34]
         },
         {
@@ -449,9 +393,7 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [-19.5, 37, 23]
-          ],
+          "pins": [[-19.5, 37, 23]],
           "from": [200, 50, 18]
         },
         {
@@ -465,11 +407,7 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [-195, 166, 9],
-            [-31, -104, 6.5],
-            [183, 96, 13]
-          ],
+          "pins": [[-195, 166, 9], [-31, -104, 6.5], [183, 96, 13]],
           "from": [165, 26, 30]
         },
         {
@@ -487,17 +425,14 @@
               "url": "https://doi.org/10.1017/S0003598X0009253X"
             }
           ],
-          "pins": [
-            [170, 140, 17],
-            [-150, 185, 15.7]
-          ],
+          "pins": [[170, 140, 17], [-150, 185, 15.7]],
           "from": [150, 28, 120]
         },
         {
           "id": "cabo",
           "name": "El cabo",
           "level": "comprobado",
-          "text": "La ciudad ocupaba la punta de un cabo pequeño entre dos calas. La orilla sigue el mapa del equipo que excava, y la altura de las lomas la elegimos nosotros. Hoy la playa queda unos 120 metros más afuera.",
+          "text": "La ciudad ocupaba la punta de un cabo pequeño. La orilla, con una cala a cada lado, sigue el mapa orientativo del equipo que excava, y la altura de las lomas la elegimos nosotros. Hoy la playa queda unos 120 metros más afuera.",
           "sources": [
             {
               "name": "Doumas (2016): Prehistoric Thera",
@@ -508,9 +443,7 @@
               "url": "https://doi.org/10.1007/978-3-319-25316-9_15"
             }
           ],
-          "pins": [
-            [-1, -112, 5.8]
-          ],
+          "pins": [[-1, -112, 5.8]],
           "from": [172, 18, 250],
           "backdrop": true
         },
@@ -518,16 +451,14 @@
           "id": "mar",
           "name": "El mar",
           "level": "comprobado",
-          "text": "Por aquí llegaban metal, vasijas y otras mercancías. Cerca de una cuarta parte del cobre de los bronces de Creta venía de Chipre, y quien dirigió la excavación cree que Akrotiri ayudaba a transportarlo.",
+          "text": "Por aquí llegaban metal, vasijas y otras mercancías. Unos siglos antes, cerca de una cuarta parte del cobre de los bronces de Creta ya venía de Chipre, y quien dirigió la excavación cree que Akrotiri ayudaba a transportarlo.",
           "sources": [
             {
               "name": "Doumas (2016): Prehistoric Thera",
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [
-            [90, -160, 1]
-          ],
+          "pins": [[90, -160, 1]],
           "from": [158, 14, 150],
           "backdrop": true
         }
@@ -564,9 +495,7 @@
               "url": "https://doi.org/10.1038/s41598-023-33696-w"
             }
           ],
-          "pins": [
-            [1615, 7102, 14000]
-          ],
+          "pins": [[1615, 7102, 14000]],
           "from": [200, 4, 50000],
           "main": true
         },
@@ -574,7 +503,7 @@
           "id": "oleadas",
           "name": "Nubes ardientes",
           "level": "comprobado",
-          "text": "Cuando el agua del mar llegó a la boca, salieron nubes de ceniza y gas pegadas al suelo, a entre 100 y 250 grados. Sus capas se extienden en todas direcciones, hasta doce metros de espesor.",
+          "text": "Cuando el agua del mar llegó a la boca, salieron nubes de ceniza y gas pegadas al suelo, a entre 100 y 250 grados. Sus capas se extienden en todas direcciones, hasta doce metros de espesor; aquí solo las dibujamos hacia el este y el sur.",
           "sources": [
             {
               "name": "Guía geológica de Santorini (2019)",
@@ -585,9 +514,7 @@
               "url": "https://doi.org/10.1038/ncomms13332"
             }
           ],
-          "pins": [
-            [400, 3600, 300]
-          ],
+          "pins": [[400, 3600, 300]],
           "from": [190, 16, 9000],
           "main": true
         },
@@ -602,9 +529,7 @@
               "url": "https://www.geomorph.org/wp-content/uploads/2020/03/Santorini-Field-Trip-September-2019_RCG.pdf"
             }
           ],
-          "pins": [
-            [1900, 5900, 700]
-          ],
+          "pins": [[1900, 5900, 700]],
           "from": [178, 8, 6200]
         },
         {
@@ -626,16 +551,14 @@
               "url": "https://doi.org/10.1126/science.1125087"
             }
           ],
-          "pins": [
-            [165, 105, 19]
-          ],
+          "pins": [[165, 105, 19]],
           "from": [150, 24, 420]
         },
         {
           "id": "akrotiri",
           "name": "Akrotiri, vacía",
           "level": "comprobado",
-          "text": "No hay cuerpos en la parte excavada. Antes, un terremoto había echado a la gente; algunos volvieron para despejar y reparar, y también se fueron. Qué fue de todos ellos no se sabe.",
+          "text": "No hay cuerpos en la parte excavada. Antes, un terremoto había echado a la gente; algunos volvieron para despejar y reparar, y también se fueron. Qué fue de todos ellos no se sabe. Los gorgojos de sus tinajas apuntan al verano; la hora la elegimos nosotros.",
           "sources": [
             {
               "name": "Manning (2022): fecha y abandono",
@@ -648,11 +571,13 @@
             {
               "name": "Doumas (2016): Prehistoric Thera",
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            },
+            {
+              "name": "Panagiotakopulu y otros (2013): los gorgojos y el verano",
+              "url": "https://doi.org/10.1007/s00114-013-1068-8"
             }
           ],
-          "pins": [
-            [-8, 30, 38]
-          ],
+          "pins": [[-8, 30, 38]],
           "from": [193, 7, 560],
           "main": true
         },
@@ -671,9 +596,7 @@
               "url": "https://doi.org/10.5194/isprs-archives-XLII-2-W3-631-2017"
             }
           ],
-          "pins": [
-            [20, 190, 38]
-          ],
+          "pins": [[20, 190, 38]],
           "from": [165, 22, 520]
         },
         {
@@ -687,9 +610,7 @@
               "url": "https://doi.org/10.1038/s41598-023-33696-w"
             }
           ],
-          "pins": [
-            [-4754, 6813, 157]
-          ],
+          "pins": [[-4754, 6813, 157]],
           "from": [262, 8, 270]
         },
         {
@@ -707,9 +628,7 @@
               "url": "https://www.geomorph.org/wp-content/uploads/2020/03/Santorini-Field-Trip-September-2019_RCG.pdf"
             }
           ],
-          "pins": [
-            [5400, 1842, 567]
-          ],
+          "pins": [[5400, 1842, 567]],
           "from": [150, 20, 7600],
           "backdrop": true
         },
@@ -728,9 +647,7 @@
               "url": "https://doi.org/10.1038/ncomms13332"
             }
           ],
-          "pins": [
-            [-3364, 3717, 250]
-          ],
+          "pins": [[-3364, 3717, 250]],
           "from": [225, 16, 11000],
           "main": true
         },
@@ -753,9 +670,7 @@
               "url": "https://doi.org/10.1038/s41598-018-25301-2"
             }
           ],
-          "pins": [
-            [-2600, 10300, 0]
-          ],
+          "pins": [[-2600, 10300, 0]],
           "from": [300, 24, 9000]
         },
         {
@@ -769,9 +684,7 @@
               "url": "https://doi.org/10.1038/s41598-018-25301-2"
             }
           ],
-          "pins": [
-            [-1139, 7368, 330]
-          ],
+          "pins": [[-1139, 7368, 330]],
           "from": [265, 14, 8000]
         },
         {
@@ -785,9 +698,7 @@
               "url": "https://news.agu.org/press-release/tongas-hunga-eruption-produced-the-most-intense-lightning-ever-recorded"
             }
           ],
-          "pins": [
-            [1615, 7102, 9000]
-          ],
+          "pins": [[1615, 7102, 9000]],
           "from": [215, 6, 22000]
         },
         {
@@ -801,9 +712,7 @@
               "url": "https://doi.org/10.1038/ncomms13332"
             }
           ],
-          "pins": [
-            [30, -125, 4]
-          ],
+          "pins": [[30, -125, 4]],
           "from": [150, 9, 420]
         },
         {
@@ -821,9 +730,7 @@
               "url": "https://doi.org/10.2138/gselements.15.3.185"
             }
           ],
-          "pins": [
-            [-770, -1425, 9]
-          ],
+          "pins": [[-770, -1425, 9]],
           "from": [196, 9, 320]
         },
         {
@@ -841,9 +748,7 @@
               "url": "https://www.geomorph.org/wp-content/uploads/2020/03/Santorini-Field-Trip-September-2019_RCG.pdf"
             }
           ],
-          "pins": [
-            [-700, -2300, 0]
-          ],
+          "pins": [[-700, -2300, 0]],
           "from": [200, 14, 1500],
           "backdrop": true
         }

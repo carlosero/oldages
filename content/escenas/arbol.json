@@ -6,7 +6,7 @@
       "file": "pemon",
       "when": "En el tiempo del relato",
       "intro": "El monte Roraima, donde se juntan Venezuela, Brasil y Guyana. Los pueblos que viven alrededor cuentan que es el tocón de un árbol que daba todos los frutos. Pulsa «Separar lo supuesto» y quedará la montaña sola. El disco mide 17 kilómetros de ancho.",
-      "missing": "No salen los otros dos árboles que cayeron con este, el gran incendio que vino después del agua ni la gente nueva, hecha de barro.",
+      "missing": "La escena junta dos versiones, la arekuna y la taurepang. No salen los otros dos árboles que cayeron con este, el gran incendio que vino después del agua ni la gente nueva, hecha de barro.",
       "against": {
         "text": "La montaña es arena convertida en roca, en capas casi horizontales. Debajo hay ceniza de volcanes de 1.873 millones de años. No es madera: no tiene anillos ni fibras.",
         "sources": [
@@ -20,29 +20,18 @@
           }
         ]
       },
-      "center": [
-        0,
-        0
-      ],
+      "center": [0, 0],
       "radius": 8500,
       "view": {
-        "at": [
-          0,
-          0,
-          5000
-        ],
-        "from": [
-          200,
-          8,
-          26000
-        ]
+        "at": [0, 0, 5000],
+        "from": [200, 8, 26000]
       },
       "pieces": [
         {
           "id": "arbol",
           "name": "El árbol de todos los frutos",
           "level": "relato",
-          "text": "Daba todos los frutos buenos que hay. Los arekuna y los macuxi lo llaman Wazaká; los taurepang, Wadaka; los ingarikó, Wayaka. Nadie dio sus medidas: lo dibujamos naciendo del contorno real de la montaña, que es el tocón que quedó.",
+          "text": "Daba todos los frutos buenos que hay. Los arekuna, los macuxi y el narrador taurepang de 1911 lo llaman Wazaká; otros taurepang, Wadaka; los ingarikó, Wayaka. Nadie dio sus medidas: lo dibujamos naciendo del contorno real de la montaña, que es el tocón que quedó.",
           "against": "El árbol más alto que se conocía en 2004 medía 112,7 metros, y un estudio puso el límite entre 122 y 130. Este tendría más de 9.000. Y la montaña es arena hecha roca, no madera.",
           "sources": [
             {
@@ -72,18 +61,8 @@
               "url": "https://doi.org/10.1590/2317-4889201720160139"
             }
           ],
-          "pins": [
-            [
-              -719,
-              -2135,
-              5200
-            ]
-          ],
-          "from": [
-            205,
-            4,
-            13000
-          ],
+          "pins": [[-719, -2135, 5200]],
+          "from": [205, 4, 13000],
           "main": true,
           "backdrop": true
         },
@@ -91,7 +70,7 @@
           "id": "hermanos",
           "name": "Los hermanos y el hacha",
           "level": "relato",
-          "text": "Según los taurepang eran cinco hermanos y taló Ma’nápe, el mayor. Según los arekuna, Makunaima golpeaba por un lado y Žigé por el otro. Según los ingarikó, fue Siikë, el menor. Los dibujamos enormes, para que se vean.",
+          "text": "Contaba el narrador taurepang que eran cinco hermanos y que taló Ma’nápe, el mayor; otros taurepang dicen que fue Makunaima. Según los arekuna, Makunaima golpeaba por un lado y Žigé por el otro. Según los ingarikó, fue Siikë, el menor. Los dibujamos enormes, para que se vean.",
           "sources": [
             {
               "name": "Koch-Grünberg (1924): Vom Roroima zum Orinoco, tomo II, páginas 33 a 39",
@@ -100,20 +79,14 @@
             {
               "name": "Instituto Socioambiental: los ingarikó",
               "url": "https://pib.socioambiental.org/pt/Povo:Ingarik%C3%B3"
+            },
+            {
+              "name": "Instituto Socioambiental: los taurepang",
+              "url": "https://pib.socioambiental.org/pt/Povo:Taurepang"
             }
           ],
-          "pins": [
-            [
-              -1087,
-              -3834,
-              3200
-            ]
-          ],
-          "from": [
-            215,
-            4,
-            3600
-          ],
+          "pins": [[-1087, -3834, 3200]],
+          "from": [215, 4, 3600],
           "main": true
         },
         {
@@ -127,24 +100,14 @@
               "url": "https://archive.org/details/b29827917_0002"
             }
           ],
-          "pins": [
-            [
-              -1030,
-              -3170,
-              3480
-            ]
-          ],
-          "from": [
-            215,
-            5,
-            3800
-          ]
+          "pins": [[-1030, -3170, 3480]],
+          "from": [215, 5, 3800]
         },
         {
           "id": "agua",
           "name": "El agua y los peces",
           "level": "relato",
-          "text": "Del tocón salió una gran agua llena de peces. Žigé lo tapó con una cesta, Makunaima la levantó un poco y ya no hubo quien la parara. Aquí la adelantamos: empieza a salir por el corte, con el árbol todavía en pie.",
+          "text": "Contaba el narrador arekuna que del tocón salió una gran agua llena de peces. Žigé lo tapó con una cesta, Makunaima la levantó un poco y ya no hubo quien la parara. Aquí la adelantamos: empieza a salir por el corte, con el árbol todavía en pie.",
           "against": "El agua que baja de la cima es de lluvia: allí caen entre 2.500 y 4.000 milímetros al año.",
           "sources": [
             {
@@ -158,18 +121,8 @@
               "url": "https://doi.org/10.3389/fpls.2017.00081"
             }
           ],
-          "pins": [
-            [
-              -2156,
-              -3706,
-              2560
-            ]
-          ],
-          "from": [
-            225,
-            3,
-            3200
-          ],
+          "pins": [[-2156, -3706, 2560]],
+          "from": [225, 3, 3200],
           "main": true
         },
         {
@@ -190,43 +143,23 @@
               "url": "https://doi.org/10.1257/jep.24.2.163"
             }
           ],
-          "pins": [
-            [
-              -2150,
-              -5920,
-              7050
-            ]
-          ],
-          "from": [
-            205,
-            -6,
-            4200
-          ],
+          "pins": [[-2150, -5920, 7050]],
+          "from": [205, -6, 4200],
           "main": true
         },
         {
           "id": "loros",
           "name": "Loros y pericos",
           "level": "relato",
-          "text": "Mandaron a Kalí, la ardilla, a averiguar de dónde sacaba Akúli la comida. Cerca del árbol había muchos loros y pericos comiendo los frutos. También los dibujamos enormes.",
+          "text": "Mandaron a Kalí, la ardilla, a averiguar de dónde sacaba Akúli la comida. Cerca del árbol, contaba el narrador taurepang, había muchos loros y pericos comiendo los frutos. También los dibujamos enormes.",
           "sources": [
             {
               "name": "Koch-Grünberg (1924): Vom Roroima zum Orinoco, tomo II, páginas 33 a 39",
               "url": "https://archive.org/details/b29827917_0002"
             }
           ],
-          "pins": [
-            [
-              2500,
-              -7000,
-              7560
-            ]
-          ],
-          "from": [
-            165,
-            -4,
-            3600
-          ]
+          "pins": [[2500, -7000, 7560]],
+          "from": [165, -4, 3600]
         },
         {
           "id": "bejucos",
@@ -239,42 +172,22 @@
               "url": "https://archive.org/details/b29827917_0002"
             }
           ],
-          "pins": [
-            [
-              -2160,
-              -1190,
-              4760
-            ]
-          ],
-          "from": [
-            240,
-            3,
-            2600
-          ]
+          "pins": [[-2160, -1190, 4760]],
+          "from": [240, 3, 2600]
         },
         {
           "id": "akuli",
           "name": "El hueco de Akúli",
           "level": "relato",
-          "text": "Akúli, el agutí, fue quien encontró el árbol, y sabía que vendría una gran agua. Metió frutos y leña en un hueco del tronco, lo tapó con cera y se salvó dentro, junto a un fuego. De ahí su pelo rojo.",
+          "text": "Akúli, el agutí, fue quien encontró el árbol, y sabía que vendría una gran agua. Contaba el narrador arekuna que metió frutos y leña en un hueco del tronco, lo tapó con cera y se salvó dentro, junto a un fuego. De ahí su pelo rojo.",
           "sources": [
             {
               "name": "Koch-Grünberg (1924): Vom Roroima zum Orinoco, tomo II, páginas 33 a 39",
               "url": "https://archive.org/details/b29827917_0002"
             }
           ],
-          "pins": [
-            [
-              -3600,
-              -2060,
-              3420
-            ]
-          ],
-          "from": [
-            200,
-            4,
-            2400
-          ]
+          "pins": [[-3600, -2060, 3420]],
+          "from": [200, 4, 2400]
         },
         {
           "id": "norte",
@@ -294,18 +207,8 @@
               "url": "https://doi.org/10.1177/0959683614551229"
             }
           ],
-          "pins": [
-            [
-              1500,
-              7450,
-              1700
-            ]
-          ],
-          "from": [
-            15,
-            12,
-            3600
-          ]
+          "pins": [[1500, 7450, 1700]],
+          "from": [15, 12, 3600]
         },
         {
           "id": "casa",
@@ -322,18 +225,8 @@
               "url": "https://doi.org/10.22456/1984-1191.85241"
             }
           ],
-          "pins": [
-            [
-              2680,
-              7330,
-              2480
-            ]
-          ],
-          "from": [
-            15,
-            6,
-            5200
-          ],
+          "pins": [[2680, 7330, 2480]],
+          "from": [15, 6, 5200],
           "unseen": true
         },
         {
@@ -359,18 +252,8 @@
               "url": "https://esa-worldcover.org/en/data-access"
             }
           ],
-          "pins": [
-            [
-              -3500,
-              -2620,
-              2520
-            ]
-          ],
-          "from": [
-            215,
-            6,
-            4600
-          ],
+          "pins": [[-3500, -2620, 2520]],
+          "from": [215, 6, 4600],
           "main": true,
           "backdrop": true
         },
@@ -389,18 +272,8 @@
               "url": "https://rigeo.sgb.gov.br/handle/doc/507"
             }
           ],
-          "pins": [
-            [
-              -8414,
-              -1183,
-              2400
-            ]
-          ],
-          "from": [
-            262,
-            5,
-            2900
-          ],
+          "pins": [[-8414, -1183, 2400]],
+          "from": [262, 5, 2900],
           "main": true
         },
         {
@@ -418,25 +291,15 @@
               "url": "https://rigeo.sgb.gov.br/handle/doc/507"
             }
           ],
-          "pins": [
-            [
-              -3591,
-              -7701,
-              950
-            ]
-          ],
-          "from": [
-            205,
-            5,
-            3000
-          ],
+          "pins": [[-3591, -7701, 950]],
+          "from": [205, 5, 3000],
           "main": true
         },
         {
           "id": "cima",
           "name": "La cima de verdad",
           "level": "comprobado",
-          "text": "Roca desnuda, a unos 2.700 metros. Los mapas que usamos la tienen hundida más de 400; la subimos con láser y GPS, y puede haber un error de 40. Los peñascos sueltos son nuestros. El mojón marca donde se juntan Venezuela, Brasil y Guyana.",
+          "text": "Roca desnuda, a unos 2.700 metros. Los mapas que usamos la tienen hundida más de 400; la subimos con láser y GPS, con un error de hasta 40. Los peñascos sueltos son nuestros. Un mojón, que a esta escala no se ve, marca donde se juntan Venezuela, Brasil y Guyana.",
           "sources": [
             {
               "name": "Reis y Dantas (2022): Monte Roraima, Servicio Geológico de Brasil",
@@ -451,23 +314,8 @@
               "url": "https://doi.org/10.1186/s12862-024-02314-2"
             }
           ],
-          "pins": [
-            [
-              -685,
-              -4115,
-              2810
-            ],
-            [
-              2151,
-              1648,
-              2760
-            ]
-          ],
-          "from": [
-            215,
-            16,
-            3000
-          ]
+          "pins": [[-685, -4115, 2810], [2151, 1648, 2760]],
+          "from": [215, 16, 3000]
         },
         {
           "id": "vida",
@@ -484,18 +332,8 @@
               "url": "https://www.scielo.br/j/babt/a/3YStc3jH6HSq6g5mHg4zJfx/?lang=en"
             }
           ],
-          "pins": [
-            [
-              -460,
-              -4509,
-              2840
-            ]
-          ],
-          "from": [
-            212,
-            18,
-            2600
-          ],
+          "pins": [[-460, -4509, 2840]],
+          "from": [212, 18, 2600],
           "unseen": true
         },
         {
@@ -517,34 +355,14 @@
               "url": "https://archive.org/details/reiseninbritisch02scho"
             }
           ],
-          "pins": [
-            [
-              -3320,
-              -480,
-              2620
-            ],
-            [
-              -5790,
-              1480,
-              2550
-            ],
-            [
-              3700,
-              2320,
-              2520
-            ]
-          ],
-          "from": [
-            300,
-            8,
-            2300
-          ]
+          "pins": [[-3320, -480, 2620], [-5790, 1480, 2550], [3700, 2320, 2520]],
+          "from": [300, 8, 2300]
         },
         {
           "id": "kukenan",
           "name": "El monte Kukenán",
           "level": "comprobado",
-          "text": "Otra mesa de la misma roca, con la cima a unos 2.650 metros. El disco la corta por la mitad. Alrededor hay más, y en el relato dos de ellas son también tocones: Elú-tepe y Yuluwazaluima-tepe.",
+          "text": "Otra mesa de la misma roca, con la cima a unos 2.650 metros. El disco la corta por la mitad. Alrededor hay más, y en el relato dos de ellas son también tocones: Elú-tepe y Yuluwazaluimá-tepe.",
           "sources": [
             {
               "name": "Reis y otros (2017): las rocas del Supergrupo Roraima",
@@ -559,18 +377,8 @@
               "url": "https://archive.org/details/b29827917_0002"
             }
           ],
-          "pins": [
-            [
-              -7300,
-              1500,
-              2690
-            ]
-          ],
-          "from": [
-            290,
-            8,
-            3600
-          ],
+          "pins": [[-7300, 1500, 2690]],
+          "from": [290, 8, 3600],
           "backdrop": true
         },
         {
@@ -588,18 +396,8 @@
               "url": "https://cnuc-backend.mma.gov.br/api/v1/anexo/atolegal/72684/2"
             }
           ],
-          "pins": [
-            [
-              5870,
-              3500,
-              2290
-            ]
-          ],
-          "from": [
-            75,
-            8,
-            3600
-          ],
+          "pins": [[5870, 3500, 2290]],
+          "from": [75, 8, 3600],
           "backdrop": true
         },
         {
@@ -617,18 +415,8 @@
               "url": "https://esa-worldcover.org/en/data-access"
             }
           ],
-          "pins": [
-            [
-              5200,
-              -3300,
-              1500
-            ]
-          ],
-          "from": [
-            125,
-            8,
-            3600
-          ],
+          "pins": [[5200, -3300, 1500]],
+          "from": [125, 8, 3600],
           "backdrop": true
         },
         {
@@ -646,18 +434,8 @@
               "url": "https://esa-worldcover.org/en/data-access"
             }
           ],
-          "pins": [
-            [
-              -2600,
-              -6300,
-              1880
-            ]
-          ],
-          "from": [
-            195,
-            14,
-            3600
-          ],
+          "pins": [[-2600, -6300, 1880]],
+          "from": [195, 14, 3600],
           "backdrop": true
         },
         {
@@ -675,18 +453,8 @@
               "url": "https://www.scielo.br/j/babt/a/3YStc3jH6HSq6g5mHg4zJfx/?lang=en"
             }
           ],
-          "pins": [
-            [
-              3300,
-              -4700,
-              2430
-            ]
-          ],
-          "from": [
-            165,
-            7,
-            4400
-          ]
+          "pins": [[3300, -4700, 2430]],
+          "from": [165, 7, 4400]
         }
       ]
     }
