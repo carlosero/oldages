@@ -12,7 +12,14 @@ Primero se preparan los datos, con el Python del proyecto:
     .venv/bin/python -I blender/arbol/figuras.py                      # la gente y los animales
     .venv/bin/python -I blender/arbol/textures.py                     # las imágenes
 
-    /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P blender/arbol/build.py -- pemon [opciones]
+El fresno de Reykholt usa las mismas imágenes de corteza, hojas y roca, y además:
+
+    .venv/bin/python -I blender/arbol/relief.py nordico               # el valle
+    .venv/bin/python -I blender/arbol/fresno.py madera copa vestir    # el árbol y sus tres raíces
+    .venv/bin/python -I blender/arbol/seres.py                        # la isla, el hielo y los animales
+    .venv/bin/python -I blender/arbol/textures.py turba fuente escamas grano nordico   # el suelo, el corte, los tejados y el agua
+
+    /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P blender/arbol/build.py -- pemon [opciones]        (o nordico)
 
 Las opciones (fotos, luz, tamaños) están en `blender/comun/run.py`.
 """
@@ -27,6 +34,7 @@ import plan as P  # noqa: E402
 from comun import run  # noqa: E402
 
 import mallas  # noqa: E402
+import nordico  # noqa: E402
 import pemon  # noqa: E402
 
 VIEWS = {
@@ -36,7 +44,8 @@ VIEWS = {
     "corteza": (200, 4, 500, (-400, -4300, 4300)),
     "copa": (205, 14, 4000, (-1500, -4500, 9000)),
     "pared": (240, 6, 3000, (-2600, 200, 2500)),
+    "fresno": (203, 6, 6300, (0, 0, 1000)),
 }
 
 if __name__ == "__main__":
-    run.run({"pemon": pemon.build}, VIEWS)
+    run.run({"pemon": pemon.build, "nordico": nordico.build}, VIEWS)

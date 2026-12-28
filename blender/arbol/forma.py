@@ -74,6 +74,11 @@ class Trunk:
         self.soft = [0, 3, 7, 14, 26, 45, 70]
         self.rims = np.stack([self.rim] + [np.stack([ndi.gaussian_filter1d(self.rim[:, k], s, mode="wrap") for k in (0, 1)], 1) for s in self.soft[1:]])
 
+    def axis(self, z):
+        """Por dónde pasa el corazón del tronco a esa altura."""
+        t = float(self.round(z))
+        return self.middle * (1 - t) + np.array(P.AXIS) * t
+
     def ring(self, z):
         z = np.clip(z, self.low, self.high)
         t, r = float(self.round(z)), float(self.radius(z))
@@ -152,14 +157,17 @@ def masses(seed=5):
 class Limbs:
     """Ramas que buscan cada masa de follaje por el camino que menos madera gasta, y engordan con lo que llevan encima."""
 
+    FROM = np.arange(5250, 8900, 130.0)  # alturas del tronco de las que pueden salir
+    CLIMB = 0.5  # cuánto suben, como poco, al salir de él
+    END = (0.75, 0.35)  # cómo llegan a su punta: hacia fuera y hacia arriba
+    THICK = 118
+
     def __init__(self, trunk, tips, wide, seed=3):
         rng = np.random.default_rng(seed)
         self.at, self.parent, self.run, self.way = [], [], [], []
-        heights = np.arange(5250, 8900, 130.0)
-        for k, z in enumerate(heights):
-            axis = trunk.middle * (1 - float(trunk.round(z))) + np.array(P.AXIS) * float(trunk.round(z))
-            self._add((*axis, z), k - 1, 130.0 * k * 0.4, (0, 0, 1))
-        self.stem = len(heights)
+        for k, z in enumerate(self.FROM):
+            self._add((*trunk.axis(z), z), k - 1, (self.FROM[1] - self.FROM[0]) * k * 0.4, (0, 0, 1))
+        self.stem = len(self.FROM)
         left = list(range(len(tips)))
         self.ends = {}
         while left:
@@ -168,7 +176,7 @@ class Limbs:
             far = np.linalg.norm(gap, axis=2)
             flat = np.hypot(gap[..., 0], gap[..., 1])
             cost = far + 0.62 * run[None]
-            cost += 1500 * np.clip(0.5 - (gap[..., 2] / np.maximum(flat, 1)), 0, 2) * (np.arange(len(at)) < self.stem)  # del tronco salen hacia arriba
+            cost += 1500 * np.clip(self.CLIMB - (gap[..., 2] / np.maximum(flat, 1)), 0, 2) * (np.arange(len(at)) < self.stem)  # del tronco salen hacia arriba
             cost += 1400 * np.clip(0.55 - (gap * way[None]).sum(2) / np.maximum(far, 1), 0, 2) * (np.arange(len(at)) >= self.stem)  # y no dan la vuelta
             cost += 5e4 * (far < 500)
             i, j = np.unravel_index(cost.argmin(), cost.shape)
@@ -194,7 +202,7 @@ class Limbs:
         flat /= max(np.linalg.norm(flat), 1)
         first = way * (0.35 if j < self.stem else 0.8) + (b - a) / size
         first /= np.linalg.norm(first)
-        c1, c2 = a + first * size * 0.36, b - (flat * 0.75 + np.array([0, 0, 0.35])) * size * 0.30
+        c1, c2 = a + first * size * 0.36, b - (flat * self.END[0] + np.array([0, 0, self.END[1]])) * size * 0.30
         n = max(3, int(size / 210))
         wave = rng.normal(0, 1, 3)
         t = np.linspace(0, 1, n + 1)[1:, None]
@@ -234,7 +242,7 @@ class Limbs:
         for i in range(n - 1, 0, -1):
             j = self.parent[i]
             load[j] += load[i] + 0.10 * np.linalg.norm(self.at[i] - self.at[j]) / 1000
-        self.radius = 118 * np.maximum(load, 0.16) ** 0.53
+        self.radius = self.THICK * np.maximum(load, 0.16) ** 0.53
 
     def chains(self):
         """Las ramas como listas de puntos, de una bifurcación a la siguiente. La más gorda sigue a su madre."""
@@ -307,7 +315,7 @@ class Bark:
     """Dónde está cada punto de la madera: en qué columna y a qué altura del tronco, o en qué rama, a cuánto de su base y hacia qué lado."""
 
     def __init__(self, trunk, limbs, lines):
-        self.heights = np.arange(P.TRUNK[0][0], P.TRUNK[-1][0] + 1, 50.0)
+        self.heights = np.arange(trunk.low, trunk.high + 1, 50.0)
         self.rings = np.stack([np.c_[trunk.ring(z), np.full(COLUMNS, z)] for z in self.heights])
         self.round = np.linalg.norm(np.diff(self.rings, axis=1, append=self.rings[:, :1]), axis=2).sum(1)
         climb = np.linalg.norm(np.diff(self.rings, axis=0), axis=2)
