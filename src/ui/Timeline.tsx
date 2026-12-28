@@ -6,7 +6,7 @@ import { canVisit, eras, findWorld } from '../lib/content';
 import { useDerived, useStore } from '../lib/store';
 import { formatAgo, formatCalendar, NEWEST, OLDEST, PERIODS, TICKS, toPosition, toYears, usesCalendar } from '../lib/time';
 import { useFontsReady, useSize } from './hooks';
-import { layOut, type Bar } from './layout';
+import { layOut, textScale, type Bar } from './layout';
 import { LevelIcon } from './LevelIcon';
 import { VisitMark } from './Visits';
 
@@ -61,12 +61,13 @@ const SeaCurve = memo(function SeaCurve({ manifest }: { manifest: Manifest | nul
 
 const Scale = memo(function Scale({ width }: { width: number }) {
   const ticks: { label: string; x: number }[] = [];
+  const letter = 3.6 * textScale();
   for (const [years, label] of TICKS) {
     const x = toPosition(years) * width;
-    const half = label.length * 3.6 + 9;
+    const half = label.length * letter + 9;
     const previous = ticks[ticks.length - 1];
     if (x - half < 0 || x + half > width) continue;
-    if (previous && x - half < previous.x + previous.label.length * 3.6 + 9) continue;
+    if (previous && x - half < previous.x + previous.label.length * letter + 9) continue;
     ticks.push({ label, x });
   }
   return (

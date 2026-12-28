@@ -12,7 +12,10 @@ export interface Bar {
   lane: number;
 }
 
-const FONT = '500 14px "Alegreya Sans"';
+/** Cuánto ha agrandado quien visita la letra de su navegador: 1 es lo normal. */
+export const textScale = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
+
+const fontOf = (scale: number) => `500 ${14 * scale}px "Alegreya Sans"`;
 const NAME_EXTRA = 22;
 /** Lo que ocupa el cubo de los mundos que se visitan. */
 const CUBE_EXTRA = 20;
@@ -22,7 +25,7 @@ let ruler: CanvasRenderingContext2D | null = null;
 function textWidth(text: string): number {
   ruler ??= document.createElement('canvas').getContext('2d');
   if (!ruler) return text.length * 7;
-  ruler.font = FONT;
+  ruler.font = fontOf(textScale());
   return ruler.measureText(text).width;
 }
 
