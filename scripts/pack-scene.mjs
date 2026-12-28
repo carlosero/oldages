@@ -224,6 +224,7 @@ for (const { kind, boltsPiece } of emitters) {
   if (!KINDS.includes(kind)) stop(`no conozco el emisor «${kind}»: hay ${KINDS.join(', ')}`)
   if (boltsPiece && kind !== 'ash') stop(`«boltsPiece» es de la ceniza, y lo lleva un emisor «${kind}»`)
 }
+if (emitters.filter(({ kind }) => kind === 'rain').length > 1) stop('hay más de un emisor «rain»: solo puede llover en un sitio')
 for (const spot of [...beams, ...rays, ...halos]) if (!spot.piece) stop('hay columnas, rayos o halos sin «piece»')
 const spots = {
   emitters: [...smoke.map((at) => ({ kind: 'smoke', at })), ...emitters].map(turnSpot),

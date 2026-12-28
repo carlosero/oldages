@@ -20,8 +20,9 @@ import {
 import { Ash } from './ash';
 import { Falls } from './falls';
 import { FIRES } from './maquette-shaders';
+import { Rain } from './rain';
 import { AIR } from './sky';
-import { Surge } from './surge';
+import { Surge, type Ground } from './surge';
 
 /** Algo que sale de un sitio y se mueve. Los sitios vienen con el modelo; las medidas, en metros. */
 export interface Emitter {
@@ -274,7 +275,7 @@ const puffFragment = /* glsl */ `
 
 const SQUARE = [-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0];
 
-/** Todo lo que sale de un sitio y se mueve: humo, vapor, ceniza, fuego, niebla, cascadas y espuma. */
+/** Todo lo que sale de un sitio y se mueve: humo, vapor, ceniza, fuego, niebla, cascadas, espuma, nubes ardientes y lluvia. */
 export class Emitters {
   readonly shown: Mesh[] = [];
   /** Bultos invisibles que reciben el toque. */
@@ -291,6 +292,7 @@ export class Emitters {
   private readonly made: Puff[];
   private readonly ashes: Ash[] = [];
   private readonly surges: Surge[] = [];
+  private readonly rains: Rain[] = [];
   private readonly falls: Falls | null = null;
   private readonly fires: { emitter: Full; at: Vector3; own: number; away: number }[];
   private readonly color = new Color();
@@ -307,9 +309,11 @@ export class Emitters {
         this.puffs.push({ source, at: k, count, lane: (k + n * 0.37) / count, own: part(n * 0.618 + k * 0.381) });
       }
       this.reachOut(emitter);
-      if (emitter.piece && emitter.kind !== 'surge') this.addBody(emitter);
+      // Estos dos llegan a medio disco: con un bulto taparían al dedo todo lo que hay debajo.
+      if (emitter.piece && emitter.kind !== 'surge' && emitter.kind !== 'rain') this.addBody(emitter);
       if (emitter.kind === 'ash') this.ashes.push(new Ash(emitter, shared));
       if (emitter.kind === 'surge') this.surges.push(new Surge(emitter, shared));
+      if (emitter.kind === 'rain') this.rains.push(new Rain(emitter, shared));
     });
     const falls = emitters.filter(({ kind }) => kind === 'fall');
     if (falls.length) {
@@ -320,7 +324,7 @@ export class Emitters {
       this.shown.push(...shown);
       if (body) this.touchable.push(body);
     }
-    this.shown.push(...this.surges.map(({ mesh }) => mesh));
+    this.shown.push(...[...this.surges, ...this.rains].map(({ mesh }) => mesh));
 
     this.fires = emitters
       .filter(({ kind, light }) => kind === 'fire' && light > 0)
@@ -360,9 +364,10 @@ export class Emitters {
   }
 
   /** Coloca las bocanadas y las ordena de atrás adelante, para que se tapen como es debido. */
-  update(time: number, eye: Vector3) {
+  update(time: number, eye: Vector3, ground: Ground) {
     for (const ash of this.ashes) ash.update(time, eye);
-    for (const surge of this.surges) surge.update(time);
+    for (const surge of this.surges) surge.update(time, eye, ground);
+    for (const rain of this.rains) rain.update(this.look(rain.emitter), eye);
     this.falls?.update((emitter) => this.look(emitter));
     this.kindle(time, eye);
     if (!this.puffs.length) return;
@@ -404,7 +409,7 @@ export class Emitters {
   }
 
   /** La pieza de la nube que tapa lo que hay a esos metros en ese rayo, si alguna lo tapa ahora. */
-  hiding(ray: Ray, reach: number, ground: (x: number, z: number) => number): string | null {
+  hiding(ray: Ray, reach: number, ground: Ground): string | null {
     return this.surges.find((surge) => surge.hides(ray, reach, ground))?.emitter.piece ?? null;
   }
 
@@ -440,9 +445,11 @@ export class Emitters {
 
   private reachOut({ kind, at: [x, y, z], size, height, wind, spread }: Full) {
     const { bounds } = this;
-    const drift = kind === 'mist' || kind === 'fire' ? 0 : Math.hypot(...wind) * height;
+    const drift = kind === 'mist' || kind === 'fire' || kind === 'rain' ? 0 : Math.hypot(...wind) * height;
     const wide = kind === 'mist' ? size * 1.2 : kind === 'ash' ? Math.max(size, spread * height * 1.15) : size;
     bounds.reach = Math.max(bounds.reach, Math.hypot(x, z) + drift + wide);
+    // La lluvia acaba en su sitio: donde empieza está contra el viento.
+    if (kind === 'rain') bounds.reach = Math.max(bounds.reach, Math.hypot(x - wind[0] * height, z + wind[1] * height) + wide);
     bounds.low = Math.min(bounds.low, kind === 'fall' ? y - height : kind === 'mist' ? y - height / 2 : y);
     bounds.high = Math.max(bounds.high, kind === 'fall' ? y : kind === 'mist' ? y + height / 2 : y + height * (kind === 'ash' ? 1.1 : 1));
   }

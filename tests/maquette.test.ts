@@ -1,10 +1,10 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { BufferAttribute, BufferGeometry, Color, Mesh, Ray, Vector3, type ShaderMaterial } from 'three';
+import { BufferAttribute, BufferGeometry, Color, Mesh, Ray, Vector3, Vector4, type ShaderMaterial } from 'three';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { addFiles, buildScenes, readModel } from '../scripts/build-content.mjs';
 import { Ash } from '../src/engine/ash';
 import { leastFlat } from '../src/engine/bed';
-import { complete, countOf, placePuff, type Emitter, type Puff } from '../src/engine/emitters';
+import { complete, countOf, Emitters, placePuff, type Emitter, type Puff } from '../src/engine/emitters';
 import { cellsFor, Heights, insideRing } from '../src/engine/heights';
 import { spreadLabels, type Placed } from '../src/engine/labels';
 import { clipOf, limitsOf } from '../src/engine/limits';
@@ -570,13 +570,39 @@ describe('emisores', () => {
   it('se toca lo que tapa la nube ardiente, y nada más', () => {
     const emitter = complete({ kind: 'surge', piece: 'oleada', at: [0, 100, 0], size: 7000, height: 450, arc: [90, 270] }, state);
     const surge = new Surge(emitter, { side: { value: 20000 } });
-    surge.update(0);
     const flat = () => 0;
+    surge.update(0, new Vector3(0, 9000, 3000), flat);
     const from = (x: number, z: number) => new Ray(new Vector3(x, 9000, z), new Vector3(0, -1, 0));
     expect(surge.hides(from(0, 3000), 9000, flat)).toBe(true); // al sur, dentro
     expect(surge.hides(from(0, 6900), 9000, flat)).toBe(false); // todavía no ha llegado
     expect(surge.hides(from(0, -3000), 9000, flat)).toBe(false); // al norte no corre
     expect(surge.hides(from(0, 3000), 8000, flat)).toBe(false); // algo más alto que la nube
+  });
+
+  it('desde dentro de la nube ardiente no se ve, y se puede tocar lo que hay detrás', () => {
+    const surge = new Surge(complete({ kind: 'surge', at: [0, 0, 0], size: 7000, height: 450 }, state), { side: { value: 20000 } });
+    const flat = () => 0;
+    const seen = (x: number, y: number) => {
+      surge.update(0, new Vector3(x, y, 0), flat);
+      return [surge.mesh.visible, surge.hides(new Ray(new Vector3(3000, 9000, 0), new Vector3(0, -1, 0)), 9000, flat)];
+    };
+    expect(seen(3000, 100)).toEqual([false, false]); // dentro
+    expect(seen(3000, 1500)).toEqual([true, true]); // por encima
+    expect(seen(6000, 100)).toEqual([true, true]); // delante, antes de que llegue
+  });
+
+  it('la lluvia cae en su sitio y viene de donde sopla el viento', () => {
+    const shared = Object.entries({ split: 0, sun: new Color(1, 1, 1), sky: new Color(1, 1, 1), shaft: new Vector4(), shaftWay: new Vector4(), shaftHue: new Color() });
+    const uniforms = Object.fromEntries(shared.map(([name, value]) => [name, { value }]));
+    const emitters = new Emitters([complete({ kind: 'rain', piece: 'pomez', at: [1000, 0, 0], size: 500, height: 2000, wind: [0.5, 0] }, state)], uniforms);
+    // Lo que hay debajo se tiene que poder tocar.
+    expect(emitters.touchable).toEqual([]);
+    expect(emitters.bounds).toEqual({ reach: 1500, low: 0, high: 2000 });
+    const around = (x: number, y: number) => {
+      emitters.update(0, new Vector3(x, y, 0), () => 0);
+      return emitters.shown[0].visible;
+    };
+    expect([around(1000, 5), around(1000, 1800), around(100, 1800), around(100, 5), around(0, 2500)]).toEqual([true, false, true, false, false]);
   });
 
   it('por encima de la nube de ceniza se dibuja la que deja ver el disco', () => {

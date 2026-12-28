@@ -242,6 +242,9 @@ export class Maquette {
       haze: air.haze,
       lens: 1,
       soil: 0,
+      shaft: new Vector4(0, 0, 0, 1),
+      shaftWay: new Vector4(0, 0, 1, 0),
+      shaftHue: new Color(),
       lightTop: extras.lightTop,
       tileRange: extras.tileRange,
       side: stage.side,
@@ -350,11 +353,14 @@ export class Maquette {
   update(time: number, eye: Vector3, pixel = 1, lens = 1) {
     this.shared.time.value = time;
     this.shared.lens.value = lens;
-    this.sky.update(eye.y - this.extent.ground, pixel);
     for (const troop of this.troops) if (troop.mesh.visible) this.march(troop, time);
-    this.emitters?.update(time, eye);
+    this.emitters?.update(time, eye, this.ground);
+    this.sky.update(eye.y - this.extent.ground, pixel);
     this.markZones();
   }
+
+  /** Alto del suelo o del agua en ese sitio. */
+  private readonly ground = (x: number, z: number) => Math.max(this.heights.at(x, z), this.shared.level.value as number);
 
   /** Dice al agua cómo están sus zonas. */
   private markZones() {
@@ -406,8 +412,7 @@ export class Maquette {
     if (hit.object.userData.water) {
       piece = this.zones.find(([, rings]) => rings.some((ring) => insideRing(ring, hit.point.x, hit.point.z)))?.[0] ?? piece;
     }
-    const level = this.shared.level.value as number;
-    const cloud = this.emitters?.hiding(ray.ray, hit.distance, (x, z) => Math.max(this.heights.at(x, z), level));
+    const cloud = this.emitters?.hiding(ray.ray, hit.distance, this.ground);
     return { piece: cloud ?? piece, point: hit.point };
   }
 
@@ -475,8 +480,7 @@ export class Maquette {
         this.shared[`zoneState${i}`] = { value: new Vector2() };
       });
     }
-    // La lluvia ya se acepta en los datos; todavía no se dibuja.
-    const emitters = spots.emitters?.filter(({ kind }) => kind !== 'rain') ?? [];
+    const emitters = spots.emitters ?? [];
     if (emitters.length) {
       const clouds = drawClouds(renderer);
       this.drawings.push(clouds);
@@ -500,6 +504,13 @@ export class Maquette {
       this.root.add(...shown);
       this.touchable.push(...touchable);
       this.stretch(bounds.reach, bounds.low, bounds.high);
+    }
+    // La lluvia está delante de todo lo demás: cada sombreador cuenta la que le toca.
+    if (emitters.some(({ kind }) => kind === 'rain')) {
+      this.root.traverse((object) => {
+        const { material } = object as Mesh;
+        if (material instanceof ShaderMaterial) material.defines = { ...material.defines, RAIN: '' };
+      });
     }
     this.tide = 0;
     this.update(0, new Vector3(0, this.extent.high + stage.radius, 0));

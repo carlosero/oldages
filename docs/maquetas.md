@@ -133,8 +133,8 @@ Todos llevan `kind`, `at` y `size`. Lo demás es opcional: `height`, `amount` (1
 | `smoke` | Humo de hornos y hogueras | ancho al salir | hasta dónde sube | |
 | `steam` | Vapor: más claro, se abre más | ancho al salir | hasta dónde sube | |
 | `ash` | Columna de un volcán, de cientos de metros a decenas de kilómetros | ancho de la boca | altura | `spread`: cuánto se abre arriba (0.5). `bolts`: rayos por minuto (0). `boltsPiece`: de qué pieza son los rayos, si no son de la columna. Vista desde arriba, deja ver el disco |
-| `surge` | Nube ardiente que corre pegada al suelo desde `at` | hasta dónde llega | alto del frente | `every`: segundos entre una y otra (25). `arc`: entre qué rumbos corre, en el sentido del reloj (`[0, 360]`). Sigue el terreno y el mar, y lo que tapa no se puede tocar |
-| `rain` | Lluvia, nieve o piedra que cae dentro de un cilindro. `at` es el centro, a ras de suelo | radio | desde dónde cae | |
+| `surge` | Nube ardiente que corre pegada al suelo desde `at` | hasta dónde llega | alto del frente | `every`: segundos entre una y otra (25). `arc`: entre qué rumbos corre, en el sentido del reloj (`[0, 360]`). Sigue el terreno y el mar, y lo que tapa no se puede tocar. Si la cámara se mete en ella, deja de verse |
+| `rain` | Lluvia o piedra pómez que cae dentro de un cilindro, inclinado por `wind`. `at` es el centro de donde cae, a ras de suelo | radio | desde dónde cae | De lejos se ve como una cortina; de cerca, los granos, a 9 metros por segundo (para nieve es demasiado deprisa). Pon el radio con margen: hacia el borde llueve menos. No se puede tocar: su pieza se abre por la marca |
 | `fire` | Fuego | ancho | alto de la llama | `light`: metros que alumbra. Con 0 no alumbra, para cuando su luz ya va calculada |
 | `mist` | Niebla baja, o un anillo de nubes | radio | grosor | `hole`: radio sin niebla, para no cortar una torre |
 | `fall` | Cascada. `at` es donde empieza a caer | ancho | cuánto cae | |
@@ -146,6 +146,7 @@ La sombra de una columna de ceniza no la hace la página: se pone en Blender un 
 
 - De 40 metros a 15 kilómetros de radio. La cámara y la barra de escala salen de ahí y de lo más alto que haya.
 - Cada versión: 5 MB de descarga y 1,2 millones de triángulos dibujados.
+- Un solo sitio con lluvia por versión. Dibujar cada imagen cuesta allí una quinta parte más.
 - Tres zonas de agua por versión. Alumbran a la vez los ocho fuegos más cercanos a quien mira.
 - Como mucho un rayo cada tres segundos, para no dañar a personas con epilepsia. Con «menos movimiento» no parpadean.
 

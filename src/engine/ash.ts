@@ -296,7 +296,8 @@ export class Ash {
   update(time: number, eye: Vector3) {
     const { bolt, body, emitter } = this;
     const here = emitter.state.shown.value > 0;
-    const above = eye.y > emitter.at[1] + emitter.height * MIDDLE;
+    // Desde dentro de la nube de arriba tampoco se ve: solo tiene cara por fuera.
+    const above = eye.y > emitter.at[1] + emitter.height * (MIDDLE - 0.07);
     for (const cloud of this.clouds) cloud.visible = here && !above;
     for (const glass of this.glasses) glass.visible = here && above;
     if (!bolt) return;

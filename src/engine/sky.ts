@@ -1,4 +1,4 @@
-import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, Mesh, Points, ShaderMaterial, type IUniform } from 'three';
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Color, Mesh, Points, ShaderMaterial, type IUniform, type Vector4 } from 'three';
 
 type Triple = readonly [number, number, number];
 type Uniforms = Record<string, IUniform>;
@@ -84,7 +84,7 @@ function beforeTone(shown: Color): Color {
 
 /**
  * Cielo y bruma para cualquier sombreador de la maqueta. Declara también el sol y el radio del disco.
- * Con `air` a cero no cuesta nada: ni se calcula.
+ * Con `air` a cero no cuesta nada: ni se calcula. La lluvia solo se compila donde llueve.
  */
 export const AIR = /* glsl */ `
   uniform vec3 toSun, sun, sky;
@@ -114,14 +114,54 @@ export const AIR = /* glsl */ `
     return 1.0 - exp(-3.0 * d * sqrt(d) * (1.0 + 9.0 * rim));
   }
 
-  /** Lo que se ve de algo a través del aire: uno, todo. */
-  float clearness(vec3 at) {
-    return air > 0.0 ? 1.0 - air * murk(distance(at, cameraPosition), length(at.xz), at.y - soil) : 1.0;
+  /** La bruma que hay hasta ese punto, en la medida en que haya cielo. */
+  float mist(vec3 at) {
+    return air * murk(distance(at, cameraPosition), length(at.xz), at.y - soil);
   }
 
-  /** Lo lejano se funde con el cielo que tiene detrás, en la medida en que haya cielo. */
+  #ifdef RAIN
+  uniform vec4 shaft;            // dónde llueve, a ras de suelo, y el radio
+  uniform vec4 shaftWay;         // metros que el viento lleva a cada grano por metro que cae, de qué altura sale y lo que tapa cada metro
+  uniform vec3 shaftHue;
+
+  /** Lo que tapa la lluvia que hay entre la cámara y ese punto. Es más espesa en el centro y cerca del suelo. */
+  float downpour(vec3 at) {
+    // Al mover cada altura lo que la inclina el viento, lo que llueve es un cilindro de pie.
+    vec3 from = cameraPosition - shaft.xyz, way = at - cameraPosition;
+    vec2 o = (from.xz + shaftWay.xy * from.y) / shaft.w, d = (way.xz + shaftWay.xy * way.y) / shaft.w;
+    float a = max(dot(d, d), 1e-9), b = dot(o, d), root = b * b - a * (dot(o, o) - 1.0);
+    if (root <= 0.0) return 0.0;
+    root = sqrt(root);
+    float rise = abs(way.y) < 1e-4 ? 1e-4 : way.y;
+    float low = -from.y / rise, high = (shaftWay.z - from.y) / rise;
+    float start = max(max(0.0, (-b - root) / a), min(low, high)), end = min(min(1.0, (root - b) / a), max(low, high));
+    if (end <= start) return 0.0;
+    // La media de tres puntos es exacta para una espesura así.
+    float half_ = 0.5 * (start + end);
+    vec2 p = o + d * start, q = o + d * half_, r = o + d * end;
+    vec3 thick = (1.0 - vec3(dot(p, p), dot(q, q), dot(r, r))) * (1.0 - (from.y + rise * vec3(start, half_, end)) / shaftWay.z);
+    // Cae a cortinas, unas más anchas que otras.
+    float folds = 1.0 + 0.30 * sin(q.x * 7.0 + 1.9 * sin(q.y * 5.0)) * sin(q.y * 9.0 + 1.3) + 0.22 * sin(q.x * 23.0 + 2.6 * sin(q.y * 8.0)) * sin(q.y * 19.0 + 1.7 * sin(q.x * 6.0));
+    return 1.0 - exp(-shaftWay.w * (end - start) * length(way) * (thick.x + 4.0 * thick.y + thick.z) / 6.0 * folds);
+  }
+  #endif
+
+  /** Lo que se ve de algo a través del aire: uno, todo. */
+  float clearness(vec3 at) {
+    float seen = air > 0.0 ? 1.0 - mist(at) : 1.0;
+    #ifdef RAIN
+      seen *= 1.0 - downpour(at);
+    #endif
+    return seen;
+  }
+
+  /** Lo lejano se funde con el cielo que tiene detrás, y lo que está tras la lluvia, con ella. */
   vec3 through(vec3 c, vec3 at) {
-    return air > 0.0 ? mix(heaven(normalize(at - cameraPosition)), c, clearness(at)) : c;
+    if (air > 0.0) c = mix(heaven(normalize(at - cameraPosition)), c, 1.0 - mist(at));
+    #ifdef RAIN
+      c = mix(c, shaftHue, downpour(at));
+    #endif
+    return c;
   }
 `;
 
@@ -148,7 +188,11 @@ const skyFragment = /* glsl */ `
     c += glare * (0.30 * pow(near, 32.0) + 0.9 * pow(near, 900.0) + 7.0 * smoothstep(0.999962, 0.999978, near));
     // Por debajo del horizonte no hay nada: queda la bruma, que se apaga hacia abajo.
     float low = way.y < 0.0 ? murk(up / max(-way.y, 1e-5), radius * 2.0, 0.0) : 1.0;
-    gl_FragColor = vec4(mix(dark, c, air * low), 1.0);
+    c = mix(dark, c, air * low);
+    #ifdef RAIN
+      c = mix(c, shaftHue, downpour(cameraPosition + way * radius * 60.0));
+    #endif
+    gl_FragColor = vec4(c, 1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     // Un grano que no se nota evita que el degradado se vea a franjas.
@@ -234,7 +278,10 @@ export class Sky {
   /** `up` son los metros de la cámara sobre el suelo y `pixel`, los puntos de la pantalla por cada punto de la página. */
   update(up: number, pixel: number) {
     const air = this.shared.air.value as number;
-    for (const object of this.shown) object.visible = air > 0;
+    const [back, stars] = this.shown;
+    // La lluvia se ve también contra el negro.
+    back.visible = air > 0 || (this.shared.shaftWay.value as Vector4).w > 0;
+    if (stars) stars.visible = air > 0;
     // Entre el negro de lejos y el cielo claro se pasa por el azul de arriba, y no por un gris.
     (this.shared.horizon.value as Color).lerpColors(this.ends.zenith, this.ends.horizon, air * air);
     // Muy cerca del suelo la bruma de fuera del disco se cerraría de golpe bajo el horizonte.
