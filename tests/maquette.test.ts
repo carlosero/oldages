@@ -10,6 +10,7 @@ import { spreadLabels, type Placed } from '../src/engine/labels';
 import { clipOf, limitsOf } from '../src/engine/limits';
 import { entryFor, motionOf } from '../src/engine/motions';
 import { ruleFor } from '../src/engine/ruler';
+import { airOf, presenceOf } from '../src/engine/sky';
 import { emptySpot, Track } from '../src/engine/tracks';
 import { levelAt, rimOf, shownAt, WaterRim } from '../src/engine/water';
 import { findWorld, worlds } from '../src/lib/content';
@@ -348,6 +349,45 @@ describe('límites de la cámara', () => {
       expect(wide).toBeGreaterThan(radius * 1.5);
     },
   );
+});
+
+describe('cielo', () => {
+  const day = { height: 47, sun: [0.987, 0.888, 0.73], sky: [0.15, 0.198, 0.3] } as const;
+  const moon = { height: 41, sun: [0.19, 0.273, 0.414], sky: [0.072, 0.104, 0.2] } as const;
+  const grey = ([r, g, b]: readonly [number, number, number]) => 0.3 * r + 0.59 * g + 0.11 * b;
+
+  it('al llegar a Giza no hay ninguno, y a ras de suelo está entero', () => {
+    for (const { view: { from }, radius } of Object.values(scene.versions)) expect(presenceOf(from[1], from[2] / radius)).toBe(0);
+    expect(presenceOf(88, 0.1)).toBe(0);
+    expect(presenceOf(5, 0.1)).toBe(1);
+    expect(presenceOf(-30, 0.1)).toBe(1);
+  });
+
+  it('aparece poco a poco, tanto al bajar como al acercarse', () => {
+    for (let tilt = 90; tilt > -90; tilt -= 0.5) expect(presenceOf(tilt - 0.5, 0.2) - presenceOf(tilt, 0.2)).toSatisfy((step: number) => step >= 0 && step < 0.05);
+    for (let away = 3; away > 0.01; away *= 0.98) expect(presenceOf(5, away * 0.98) - presenceOf(5, away)).toSatisfy((step: number) => step >= 0 && step < 0.05);
+  });
+
+  it('sale de la luz de la maqueta: de día azul arriba y claro en el horizonte, y con luna, estrellas', () => {
+    const { zenith, horizon, stars } = airOf(day, 1200);
+    expect(zenith[2]).toBeGreaterThan(zenith[0] * 3);
+    expect(grey(horizon)).toBeGreaterThan(grey(zenith) * 2);
+    expect(stars).toBe(0);
+    const night = airOf(moon, 1200);
+    expect(night.stars).toBe(1);
+    expect(grey(night.horizon)).toBeLessThan(0.08);
+  });
+
+  it('un sol bajo y fuerte no quema el horizonte', () => {
+    const low = airOf({ height: 12, sun: [2.419, 1.839, 1.21], sky: [0.374, 0.476, 0.663] }, 40);
+    expect(Math.max(...low.horizon)).toBeLessThan(0.8);
+    expect(low.stars).toBe(0);
+  });
+
+  it('manda lo que pida la maqueta, y lo demás se queda como estaba', () => {
+    const usual = airOf(day, 1200);
+    expect(airOf({ ...day, air: { haze: 900, stars: 0.5 } }, 1200)).toEqual({ ...usual, haze: 900, stars: 0.5 });
+  });
 });
 
 describe('escala', () => {

@@ -1,6 +1,7 @@
 import { BufferAttribute, BufferGeometry, Color, DoubleSide, Mesh, ShaderMaterial, Vector2, Vector3, Vector4 } from 'three';
 import type { Full, Uniforms } from './emitters';
 import { rayMesh } from './glow';
+import { AIR } from './sky';
 
 /** Dónde queda la nube de arriba y a qué altura entra la columna en ella, entre la altura total. */
 const MIDDLE = 0.8;
@@ -58,8 +59,9 @@ const vertex = /* glsl */ `
 `;
 
 const fragment = /* glsl */ `
+  ${AIR}
   uniform sampler2D clouds;
-  uniform vec3 toSun, sun, sky, tint, hue;
+  uniform vec3 tint, hue;
   uniform float time, tall, cell, split, supposed, picked, shown, wide;
   uniform vec3 foot;
   uniform vec2 wind;
@@ -131,7 +133,7 @@ const fragment = /* glsl */ `
     c = mix(c, tint * (0.12 + 1.1 * grey_), 0.45 * picked);
     // El borde se deshilacha en vez de cortarse.
     float rim = abs(dot(normalize(vOut), v));
-    gl_FragColor = vec4(c, smoothstep(0.03, 0.30, rim + (hollow - 0.5) * 0.5) * shown);
+    gl_FragColor = vec4(through(c, vAt), smoothstep(0.03, 0.30, rim + (hollow - 0.5) * 0.5) * shown);
     if (gl_FragColor.a < 0.02) discard;
     #include <tonemapping_fragment>
     #include <colorspace_fragment>

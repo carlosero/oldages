@@ -4,9 +4,13 @@
  *
  * `split` va de 0 (todo junto) a 1 (lo supuesto, aparte y translúcido).
  *
+ * Lo que tiene que ver con el cielo y la bruma está en sky.ts.
+ *
  * Partes que solo se compilan si la maqueta las usa: SPAN, una pieza que no está en todo el recorrido
  * del mar; SEA, el mar sube y baja; ZONES, trozos del agua que son otra pieza; FIRES, hay fuegos que alumbran.
  */
+
+import { AIR } from './sky';
 
 /** Cuántos fuegos alumbran a la vez: los más cercanos a la cámara. */
 export const FIRES = 8;
@@ -17,12 +21,11 @@ const VERTEX = /* glsl */ `
 `;
 
 const FRAGMENT = /* glsl */ `
+  ${AIR}
   uniform float split;     // 0 todo junto, 1 separado
   uniform float supposed;  // 1 si la pieza no está comprobada
   uniform float picked;    // 1 si es la pieza elegida
   uniform vec3 tint;       // color de su nivel
-  uniform vec3 toSun, sun, sky;
-  uniform float radius;    // del disco, en metros
   varying vec3 vAt;
 
   /** Dirección a la que mira la cara, siempre hacia la cámara. */
@@ -40,7 +43,7 @@ const FRAGMENT = /* glsl */ `
     vec3 glass = tint * (0.10 + 0.95 * sqrt(grey(c)) + 0.35 * rim);
     c = mix(c, glass, 0.88 * ghost);
     c = mix(c, tint * (0.12 + 1.15 * grey(c)), 0.45 * picked) + tint * (0.05 + 0.25 * rim) * picked;
-    return vec4(c, mix(1.0, 0.30 + 0.45 * rim, ghost));
+    return vec4(through(c, vAt), mix(1.0, 0.30 + 0.45 * rim, ghost));
   }
 
   #ifdef FIRES
@@ -295,6 +298,7 @@ export const waterFragment = /* glsl */ `
     float fresnel = 0.02 + 0.98 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
     vec3 r = reflect(-v, n);
     vec3 above = mix(sky * 2.3 + sun * 0.12, sky * 1.2, smoothstep(0.0, 0.6, max(r.y, 0.0)));
+    if (air > 0.0) above = mix(above, heaven(r), air);
     float spark = pow(max(dot(r, toSun), 0.0), mix(700.0, 60.0, smoothstep(radius / 6.0, radius * 2.0, far)));
     vec3 c = mix(body, above * mix(0.45, 1.0, lit), fresnel * 0.8);
     c += glint * spark * lit * smoothstep(0.15 * clear, 1.2 * clear, depth);
@@ -334,7 +338,7 @@ export const waterFragment = /* glsl */ `
     float hatch = smoothstep(0.38, 0.5, abs(fract((vAt.x + vAt.z) / (radius * 26.0 / 1200.0)) - 0.5));
     c = mix(c, mark * (0.10 + 0.55 * grey(light)) * mix(0.75, 1.15, hatch), 0.58 * split * drawn);
     c = mix(c, mark * (0.09 + 0.62 * grey(light)), 0.43 * chosen);
-    gl_FragColor = vec4(c, 1.0 - 0.58 * split * supposed);
+    gl_FragColor = vec4(through(c, vAt), 1.0 - 0.58 * split * supposed);
     ${OUTPUT}
   }
 `;

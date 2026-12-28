@@ -5,6 +5,7 @@ import { spreadLabels, type Box, type Insets, type Placed as Label } from './lab
 import { clipOf, limitsOf, type Limits } from './limits';
 import { Maquette, type Source, type Touch } from './maquette';
 import { ruleFor } from './ruler';
+import { BACKDROP, EXPOSURE, presenceOf } from './sky';
 
 export type { Touch };
 
@@ -116,9 +117,9 @@ export class Stage {
   ) {
     this.renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    this.renderer.setClearColor('#070a0c');
+    this.renderer.setClearColor(BACKDROP);
     this.renderer.toneMapping = NeutralToneMapping;
-    this.renderer.toneMappingExposure = 1.08;
+    this.renderer.toneMappingExposure = EXPOSURE;
 
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = true;
@@ -451,7 +452,8 @@ export class Stage {
     const { target } = this.controls;
     this.controls.maxPolarAngle = radians(90 - this.lowest(target.y, this.camera.position.distanceTo(target)));
     const turning = !flying && this.controls.update();
-    const busy = flying || sliding || changing || turning;
+    const clearing = this.stepAir(elapsed);
+    const busy = flying || sliding || changing || turning || clearing;
     const alive = this.maquette !== null && !reducedMotion();
     // Con la cámara quieta solo camina la gente: con la mitad de cuadros basta y gasta menos batería.
     if (busy || this.stale || now - this.drawn > 30) {
@@ -508,6 +510,20 @@ export class Stage {
     return gap !== 0 || glowing || rise !== 0;
   }
 
+  /** El cielo aparece al bajar y acercarse, y va siempre un poco por detrás de la cámara: así nunca da saltos. */
+  private stepAir(elapsed: number): boolean {
+    const { maquette } = this;
+    if (!maquette) return false;
+    const { from: [, height, distance] } = this.whereAmI();
+    // Al separar se oscurece un poco: lo translúcido no se vería contra un cielo claro.
+    const goal = presenceOf(height, distance / maquette.extent.radius) * (1 - 0.6 * maquette.split);
+    const gap = goal - maquette.air;
+    if (gap === 0) return false;
+    const last = Math.abs(gap) < 0.002 || reducedMotion();
+    maquette.air = last ? goal : maquette.air + gap * (1 - Math.exp(-elapsed * 5));
+    return !last;
+  }
+
   private draw() {
     const { maquette, camera } = this;
     this.keepOut();
@@ -518,7 +534,7 @@ export class Stage {
     }
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
-    maquette?.update(this.time, position);
+    maquette?.update(this.time, position, this.renderer.getPixelRatio(), 1 / this.stretch());
     this.renderer.render(this.scene, camera);
     this.placeMarkers();
     this.measure(distance);

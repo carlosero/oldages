@@ -19,6 +19,7 @@ import {
 import { Ash } from './ash';
 import { Falls } from './falls';
 import { FIRES } from './maquette-shaders';
+import { AIR } from './sky';
 
 /** Algo que sale de un sitio y se mueve. Los sitios vienen con el modelo; las medidas, en metros. */
 export interface Emitter {
@@ -104,7 +105,8 @@ export function complete(emitter: Emitter, state: PieceState): Full {
 
 /** Cuántas bocanadas lleva cada emisor. Las pone la forma, no el tamaño: así cuesta igual de cerca y de lejos. */
 export function countOf({ kind, size, height, hole, amount }: Full): number {
-  if (kind === 'smoke' || kind === 'steam') return clamp(Math.round(8 * sqrt(height / 35)), 8, 20);
+  if (kind === 'smoke') return clamp(Math.round(18 * sqrt(height / 35)), 16, 30);
+  if (kind === 'steam') return clamp(Math.round(8 * sqrt(height / 35)), 8, 20);
   if (kind === 'spray') return 16;
   if (kind === 'fire') return 9;
   if (kind !== 'mist') return 0;
@@ -134,7 +136,7 @@ export function placePuff(e: Full, k: number, count: number, lane: number, own: 
     out.z = z - wind[1] * height * age * age + sway * cos(turn * 1.7 + time * 0.3);
     out.size = size + height * (light ? 0.36 : 0.243) * age;
     out.turn = turn + age;
-    out.alpha = (light ? 0.42 : 0.22) * smooth(0, 0.08, age) * (1 - age) ** (light ? 1.8 : 1.4);
+    out.alpha = (light ? 0.42 : 0.14) * smooth(0, 0.08, age) * (1 - age) ** (light ? 1.8 : 1.4);
   } else if (e.kind === 'mist') {
     // Repartidas en espiral, giran despacio alrededor del centro: así ninguna aparece ni se va de golpe.
     const inner = e.hole ? e.hole + mistWidth(size, height) * 0.35 : 0;
@@ -220,8 +222,8 @@ const puffVertex = /* glsl */ `
 `;
 
 const puffFragment = /* glsl */ `
+  ${AIR}
   uniform sampler2D clouds, bed;
-  uniform vec3 toSun, sun, sky;
   uniform float time, side, bedBase, level;
   varying vec2 vUv;
   varying vec3 vAt, vPose;
@@ -233,7 +235,7 @@ const puffFragment = /* glsl */ `
     float above = (vAt.y - max(texture2D(bed, vAt.xz / side + 0.5).r + bedBase, level)) / vSoft;
     if (vPose.z > 1.5) {
       float d = min(length(vUv) * 2.0, 1.0);
-      gl_FragColor = vec4(vPaint.rgb * (pow(1.0 - d, 2.4) * 0.55 + pow(1.0 - d, 9.0) * 0.9) * smoothstep(-0.05, 0.4, above) * vPaint.a, 0.0);
+      gl_FragColor = vec4(vPaint.rgb * (pow(1.0 - d, 2.4) * 0.55 + pow(1.0 - d, 9.0) * 0.9) * smoothstep(-0.05, 0.4, above) * vPaint.a * clearness(vAt), 0.0);
     } else if (vPose.z > 0.5) {
       // Llama: ancha abajo, en punta arriba y rota por jirones que suben.
       float v = vUv.y + 0.5, u = vUv.x * 2.0;
@@ -241,25 +243,26 @@ const puffFragment = /* glsl */ `
                  + texture2D(clouds, vec2(u * 0.33 - vPose.y * 3.3, v * 0.62 - time * 0.83)).a * 0.4 - 0.5;
       float wide = 0.06 + 0.78 * smoothstep(0.0, 0.16, v) * pow(1.0 - v, 0.75);
       float heat = clamp(1.0 - abs(u + wisp * 1.5 * v) / wide, 0.0, 1.0) * smoothstep(1.0, 0.45, v + wisp * 1.3);
-      gl_FragColor = vec4((vPaint.rgb * vec3(1.0, 0.62, 0.35) * pow(heat, 0.8) * 1.7 + vec3(1.0, 0.72, 0.30) * pow(heat, 2.2) * 2.6) * vPaint.a, 0.0);
+      gl_FragColor = vec4((vPaint.rgb * vec3(1.0, 0.62, 0.35) * pow(heat, 0.8) * 1.7 + vec3(1.0, 0.72, 0.30) * pow(heat, 2.2) * 2.6) * vPaint.a * clearness(vAt), 0.0);
     } else {
       vec2 p = vUv * 2.0;
       float d = length(p);
       if (d > 1.0) discard;
       // Cada bocanada mira a su trozo de la imagen de nubes, que se deshace poco a poco.
-      float c = cos(vPose.x), s = sin(vPose.x);
-      vec2 q = mat2(c, s, -s, c) * vUv;
+      float co = cos(vPose.x), si = sin(vPose.x);
+      vec2 q = mat2(co, si, -si, co) * vUv;
       vec4 big = texture2D(clouds, q * 0.42 + vPose.y * vec2(7.3, 3.7) + time * 0.004);
       vec4 fine = texture2D(clouds, q * 1.10 + vPose.y * vec2(2.9, 9.1) - time * 0.007);
       float body = big.r * 0.5 + fine.r * 0.2 + fine.a * 0.3;
       // Las de la niebla se funden unas con otras: borde más suave y nada de bola.
       float flat_ = vPose.z * 4.0;
       float alpha = smoothstep(1.05, 0.25, d + (0.5 - body) * mix(1.5, 2.1, flat_)) * smoothstep(1.0, mix(0.75, 0.35, flat_), d) * smoothstep(0.0, 1.0, above) * vPaint.a;
-      vec2 lean = mat2(c, -s, s, c) * ((big.gb - 0.5) * 2.2 + (fine.gb - 0.5) * 1.2);
+      vec2 lean = mat2(co, -si, si, co) * ((big.gb - 0.5) * 2.2 + (fine.gb - 0.5) * 1.2);
       vec3 n = normalize(vec3(p * mix(0.85, 0.2, flat_) - lean, 0.8));
       vec3 world = normalize((vec4(n, 0.0) * viewMatrix).xyz);
       float lit = 0.5 + 0.5 * dot(world, toSun);
-      gl_FragColor = vec4(vPaint.rgb * (sun * mix(0.16, 1.0, lit * lit) * mix(0.72, 1.05, body) + sky * (1.0 + 0.25 * world.y)), alpha);
+      vec3 c = vPaint.rgb * (sun * mix(0.16, 1.0, lit * lit) * mix(0.72, 1.05, body) + sky * (1.0 + 0.25 * world.y));
+      gl_FragColor = vec4(through(c, vAt), alpha);
     }
     ${OUTPUT}
     // El humo tapa lo que hay detrás; el fuego solo suma.

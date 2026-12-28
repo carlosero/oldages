@@ -50,6 +50,7 @@ import {
   worksVertex,
 } from './maquette-shaders';
 import { decimal, entryFor, motionOf, type Bulk, type Motion } from './motions';
+import { airOf, glareOf, Sky, type Air } from './sky';
 import { emptySpot, Track, type Mover, type TrackData } from './tracks';
 import { levelAt, rimOf, sheetOf, shownAt, WaterRim } from './water';
 
@@ -76,7 +77,7 @@ interface Mood {
   spark: Triple;
   water?: { shallow?: Triple; deep?: Triple; clear?: number; rough?: number; waves?: number; foam?: number; surf?: number };
   /** Cielo y bruma. Lo que falte sale del sol y del cielo de arriba. */
-  air?: { zenith?: Triple; horizon?: Triple; haze?: number; stars?: number };
+  air?: Partial<Air>;
 }
 
 /** Agua turbia de crecida: lo que se pone si la maqueta no dice otra cosa. */
@@ -200,6 +201,7 @@ export class Maquette {
   /** La lámina que sube y baja, con su gemelo si es supuesta. */
   private sheets: Mesh[] = [];
   private rim: WaterRim | null = null;
+  private readonly sky: Sky;
   private emitters: Emitters | null = null;
   /** Altura a la que venía el agua en el modelo. */
   private resting = -Infinity;
@@ -221,6 +223,7 @@ export class Maquette {
       -Math.cos(radians(mood.azimuth)) * flat,
     );
     const water = { ...WATER, ...mood.water };
+    const air = airOf(mood, stage.radius);
     // Lo que se repite crece con la maqueta: visto entero, un disco de 60 metros y otro de 10 kilómetros llenan lo mismo.
     const scale = stage.radius / 1200;
     const uniforms = {
@@ -230,6 +233,13 @@ export class Maquette {
       sun: new Color(...mood.sun),
       sky: new Color(...mood.sky),
       glint: new Color(...mood.spark),
+      air: 0,
+      zenith: new Color(...air.zenith),
+      horizon: new Color(...air.horizon),
+      glare: new Color(...glareOf(mood)),
+      haze: air.haze,
+      lens: 1,
+      soil: 0,
       lightTop: extras.lightTop,
       tileRange: extras.tileRange,
       side: stage.side,
@@ -252,6 +262,8 @@ export class Maquette {
       ...textures,
     };
     this.shared = Object.fromEntries(Object.entries(uniforms).map(([name, value]) => [name, { value }]));
+    this.sky = new Sky(air, this.shared);
+    this.root.add(...this.sky.shown);
     for (const { id, supposed, color, span, backdrop = false } of looks) {
       const piece = { supposed: { value: supposed ? 1 : 0 }, tint: { value: new Color(color) }, picked: { value: 0 }, shown: { value: 1 } };
       this.pieces.set(id, { ...piece, span, backdrop, afloat: false });
@@ -319,9 +331,23 @@ export class Maquette {
     return this.position;
   }
 
-  /** Mueve a la gente, el agua y el humo. `time` son segundos desde que se entró. */
-  update(time: number, eye: Vector3) {
+  /** De 0 a 1: cuánto cielo hay, y con él cuánta bruma a lo lejos. */
+  set air(value: number) {
+    this.shared.air.value = value;
+  }
+
+  get air(): number {
+    return this.shared.air.value as number;
+  }
+
+  /**
+   * Mueve a la gente, el agua y el humo. `time` son segundos desde que se entró; `pixel`, los puntos de la
+   * pantalla por cada punto de la página, y `lens`, cuántas veces más cerca estaría la cámara en una pantalla ancha.
+   */
+  update(time: number, eye: Vector3, pixel = 1, lens = 1) {
     this.shared.time.value = time;
+    this.shared.lens.value = lens;
+    this.sky.update(eye.y - this.extent.ground, pixel);
     for (const troop of this.troops) if (troop.mesh.visible) this.march(troop, time);
     this.emitters?.update(time, eye);
     this.markZones();
@@ -385,6 +411,7 @@ export class Maquette {
       if (object instanceof InstancedMesh) object.dispose();
     });
     this.emitters?.dispose();
+    this.sky.dispose();
     for (const drawing of this.drawings) drawing.dispose();
     for (const texture of Object.values(this.textures)) texture.dispose();
   }
@@ -568,7 +595,7 @@ export class Maquette {
       }
     }
     heights.fill();
-    this.extent.ground = heights.mean();
+    this.extent.ground = this.shared.soil.value = heights.mean();
   }
 
   // --- Agua -------------------------------------------------------------------------------------

@@ -11,6 +11,7 @@ import {
   type Color,
 } from 'three';
 import type { Full, Uniforms } from './emitters';
+import { AIR } from './sky';
 
 const STEPS = 28;
 
@@ -21,7 +22,7 @@ const vertex = /* glsl */ `
   uniform float time;
   varying vec2 vUv;
   varying vec4 vPaint;
-  varying vec3 vSide, vDrop;
+  varying vec3 vSide, vDrop, vAt;
 
   void main() {
     float down = position.y;
@@ -38,17 +39,18 @@ const vertex = /* glsl */ `
     float wide = spot.w * (0.55 + 0.45 * smoothstep(0.0, 0.08, down)) + leap.x * 0.07 * down * down;
     float sway = leap.x * 0.012 * down * down * sin(time * 0.5 + leap.w * 9.0 + down * 3.0);
     vec3 at = middle + vSide * (position.x * wide + sway) + vec3(facing.x, 0.0, facing.y) * wide * 0.3 * (0.25 - position.x * position.x);
+    vAt = at;
     gl_Position = projectionMatrix * viewMatrix * vec4(at, 1.0);
   }
 `;
 
 const fragment = /* glsl */ `
+  ${AIR}
   uniform sampler2D clouds;
-  uniform vec3 toSun, sun, sky;
   uniform float time;
   varying vec2 vUv;
   varying vec4 vPaint;
-  varying vec3 vSide, vDrop;
+  varying vec3 vSide, vDrop, vAt;
 
   void main() {
     float tall = vDrop.x, wide = vDrop.y, u = vUv.x * 2.0, down = vUv.y;
@@ -64,7 +66,7 @@ const fragment = /* glsl */ `
     vec3 front = normalize(cross(vSide, vec3(0.0, 1.0, 0.0)));
     float lit = 0.55 + 0.45 * abs(dot(front, toSun));
     vec3 c = vPaint.rgb * (sun * lit * mix(0.40, 1.05, smoothstep(0.25, 0.75, threads)) + sky * 1.1) * mix(0.75, 1.0, burst);
-    gl_FragColor = vec4(c, alpha);
+    gl_FragColor = vec4(through(c, vAt), alpha);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     gl_FragColor.rgb *= gl_FragColor.a;

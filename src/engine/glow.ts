@@ -16,6 +16,8 @@ import {
   type IUniform,
 } from 'three';
 
+import { AIR } from './sky';
+
 /** Columnas de luz, rayos y halos. Los sitios vienen con el modelo, y cada uno dice de qué pieza es. */
 export interface Beam {
   piece: string;
@@ -66,6 +68,7 @@ const beamVertex = /* glsl */ `
 `;
 
 const beamFragment = /* glsl */ `
+  ${AIR}
   uniform vec3 foot, tint, hue;
   uniform vec2 size;
   uniform float time, split, supposed, picked, shown;
@@ -80,12 +83,13 @@ const beamFragment = /* glsl */ `
     vec3 c = hue * halo + mix(hue, vec3(1.0), 0.8) * core;
     c = mix(c, tint * (halo * 1.4 + core * 0.35), 0.8 * split * supposed);
     c = c * (1.0 + 0.9 * picked) + tint * 0.35 * halo * picked;
-    gl_FragColor = vec4(c * pow(1.0 - vUp, 1.5) * shown, 1.0);
+    gl_FragColor = vec4(c * pow(1.0 - vUp, 1.5) * shown * clearness(vAt), 1.0);
     ${OUTPUT}
   }
 `;
 
 const rayVertex = /* glsl */ `
+  ${AIR}
   attribute float seed; // cada rayo son tres hilos: uno fuerte y dos finos
   uniform vec3 start, end;
   uniform float width, bow, time, scale;
@@ -124,7 +128,7 @@ const rayVertex = /* glsl */ `
     // De lejos no baja de un par de píxeles: si no, se cortaría.
     float half_ = max(width * 1.7, length(toEye) * 0.0042) * (seed > 0.5 ? 0.62 : 1.0);
     vSide = position.y;
-    vPower = (seed > 0.5 ? 0.34 : 1.0) * (0.86 + 0.14 * sin(time * 2.3 + seed * 5.0 + t * 9.0));
+    vPower = (seed > 0.5 ? 0.34 : 1.0) * (0.86 + 0.14 * sin(time * 2.3 + seed * 5.0 + t * 9.0)) * clearness(at);
     gl_Position = projectionMatrix * viewMatrix * vec4(at + side / max(length(side), 0.15) * position.y * half_, 1.0);
   }
 `;
@@ -145,13 +149,14 @@ const rayFragment = /* glsl */ `
 `;
 
 const haloVertex = /* glsl */ `
+  ${AIR}
   attribute vec4 spot; // sitio y tamaño
   attribute vec3 hue;
   varying vec2 vUv;
   varying vec3 vHue;
   void main() {
     vUv = position.xy;
-    vHue = hue;
+    vHue = hue * clearness(spot.xyz);
     vec4 view = viewMatrix * vec4(spot.xyz, 1.0);
     // Un poco hacia la cámara, para que el poste no lo corte.
     view.xyz *= 1.0 - min(0.4, spot.w * 0.12 / length(view.xyz));
