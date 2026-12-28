@@ -612,7 +612,7 @@ export class Stage {
       const hidden = far || behind || covered || point.z > 1 || Math.abs(point.x) > 1.05 || Math.abs(point.y) > 1.05;
       marker.element.toggleAttribute('data-hidden', hidden);
       if (hidden) return false;
-      Object.assign(marker, { x, y });
+      Object.assign(marker, { x, y, chosen: marker.piece === this.picked });
       marker.element.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
       return true;
     });

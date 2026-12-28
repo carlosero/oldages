@@ -656,6 +656,15 @@ describe('nombres sobre el dibujo', () => {
     expect([one, two, other].map(({ flags }) => flags['data-tight'])).toEqual([false, true, false]);
   });
 
+  it('la pieza elegida se nombra siempre, aunque tape el punto de otra', () => {
+    const [chosen, beside, before] = [mark(200), mark(260, true), mark(140, true)];
+    spreadLabels([beside.placed, before.placed, { ...chosen.placed, chosen: true }], 600, insets);
+    expect(chosen.flags).toEqual({ 'data-flip': false, 'data-tight': false });
+    const [plain, near, far] = [mark(200), mark(260, true), mark(140, true)];
+    spreadLabels([near.placed, far.placed, plain.placed], 600, insets);
+    expect(plain.flags['data-tight']).toBe(true);
+  });
+
   it('el que no cabe en ningún lado se guarda', () => {
     const only = mark(50);
     spreadLabels([only.placed], 100, insets);
