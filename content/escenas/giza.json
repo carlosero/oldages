@@ -6,9 +6,9 @@
   "versions": {
     "evidencia": {
       "file": "measured",
-      "when": "Hacia 2550 a.C.",
+      "when": "Hacia 2570 a.C.",
       "intro": "Giza en plena obra, durante la crecida del Nilo. La maqueta mide 2,4 kilómetros de ancho y está a escala real.",
-      "missing": "La Esfinge y las pirámides de Kefrén y Micerino no salen porque todavía no existían.",
+      "missing": "No salen las pirámides de Kefrén y Micerino, que son de reinados posteriores. Tampoco la Esfinge: la mayoría de los especialistas la pone después de esta obra, aunque algunos la dan a Keops.",
       "view": {
         "at": [330, -300, 30],
         "from": [128, 24, 1500]
@@ -20,7 +20,14 @@
           "level": "comprobado",
           "text": "Su base mide 230 metros de lado y al terminarla llegó a unos 146,5 de alto. Aquí va por los 60 y ya tiene casi cuatro quintas partes de su piedra. Qué altura llevaba cada año no se sabe: esta la elegimos nosotros.",
           "sources": [
-            { "name": "Ministerio de Antigüedades de Egipto", "url": "https://egymonuments.gov.eg/en/monuments/the-great-pyramid/" }
+            {
+              "name": "Ministerio de Antigüedades de Egipto",
+              "url": "https://egymonuments.gov.eg/en/monuments/the-great-pyramid/"
+            },
+            {
+              "name": "Wikipedia: Gran Pirámide de Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+            }
           ],
           "pins": [[-22, -72, 116]],
           "from": [146, 24, 520],
@@ -28,11 +35,18 @@
         },
         {
           "id": "camara",
-          "name": "Cámara de granito",
+          "name": "Granito sobre la cámara",
           "level": "comprobado",
-          "text": "El granito vino en barco desde Asuán, a cientos de kilómetros río arriba. Las piezas más grandes pesan hasta 80 toneladas. Hoy queda encerrada dentro; con la obra abierta se vería desde arriba.",
+          "text": "Vino en barco desde Asuán, a cientos de kilómetros río arriba, en piezas de hasta 80 toneladas. La cámara está más abajo, a 43 metros, y a esta altura de la obra ya tendría techo. Esto son las vigas que la protegen del peso.",
           "sources": [
-            { "name": "Wikipedia: Gran Pirámide de Giza", "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza" }
+            {
+              "name": "Flinders Petrie, 1883",
+              "url": "https://www.ronaldbirdsall.com/gizeh/petrie/c7.html"
+            },
+            {
+              "name": "Wikipedia: Gran Pirámide de Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+            }
           ],
           "pins": [[3, -11, 124]],
           "from": [160, 38, 170]
@@ -41,9 +55,20 @@
           "id": "caliza",
           "name": "Caliza blanca de Tura",
           "level": "comprobado",
-          "text": "Es la piedra del forro exterior. Venía en barco desde Tura, al otro lado del río, y un escriba de la época lo dejó escrito.",
+          "text": "Es la piedra del forro exterior. Venía en barco desde Tura, al otro lado del río, y un escriba de la época lo dejó escrito. La cara se alisaba con el bloque ya puesto: que a media obra estuviera así de lisa es una elección nuestra.",
           "sources": [
-            { "name": "Estudio del diario de Merer", "url": "https://doi.org/10.4000/148rq" }
+            {
+              "name": "Pierre Tallet y Gregory Marouard, 2014",
+              "url": "https://doi.org/10.5615/neareastarch.77.1.0004"
+            },
+            {
+              "name": "La tumba de Dedi, quizá el jefe de Merer, 2025",
+              "url": "https://doi.org/10.4000/148rq"
+            },
+            {
+              "name": "Wikipedia: Gran Pirámide de Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+            }
           ],
           "pins": [[92, -156, 63]],
           "from": [168, 24, 210]
@@ -54,8 +79,14 @@
           "level": "posible",
           "text": "Al suroeste se hallaron restos de una rampa de escombro y arcilla. Por dónde subía no está probado, y no hay consenso. Esta empieza junto a la cantera, llega a la esquina suroeste y sigue apoyada en las caras.",
           "sources": [
-            { "name": "Zahi Hawass, 1998", "url": "https://gizapyramids.org/static/pdf%20library/hawass_fs_stadelmann.pdf" },
-            { "name": "Sin consenso: Nature, 2017", "url": "https://doi.org/10.1038/nature24647" }
+            {
+              "name": "Zahi Hawass, 1998",
+              "url": "https://gizapyramids.org/static/pdf%20library/hawass_fs_stadelmann.pdf"
+            },
+            {
+              "name": "Sin consenso: Nature, 2017",
+              "url": "https://doi.org/10.1038/nature24647"
+            }
           ],
           "pins": [[-110, -262, 74]],
           "from": [232, 20, 420],
@@ -67,7 +98,10 @@
           "level": "posible",
           "text": "Con un poco de agua en la arena, el trineo resbala mucho mejor: se midió en laboratorio. La pintura que muestra a alguien mojando el suelo delante de un trineo es de siglos después.",
           "sources": [
-            { "name": "Physical Review Letters, 2014", "url": "https://doi.org/10.1103/PhysRevLett.112.175502" }
+            {
+              "name": "Physical Review Letters, 2014",
+              "url": "https://doi.org/10.1103/PhysRevLett.112.175502"
+            }
           ],
           "pins": [[262, -598, 30]],
           "from": [196, 26, 190]
@@ -78,7 +112,10 @@
           "level": "comprobado",
           "text": "Casi toda la piedra salió de aquí mismo, al sur de la pirámide. El hueco llega a 30 metros de hondo y le faltan unos 2,76 millones de metros cúbicos. El dibujo de los escalones es aproximado.",
           "sources": [
-            { "name": "AERA: la cantera de la Gran Pirámide", "url": "https://aeraweb.org/great-pyramid-quarry/" }
+            {
+              "name": "AERA: la cantera de la Gran Pirámide",
+              "url": "https://aeraweb.org/great-pyramid-quarry/"
+            }
           ],
           "pins": [[60, -418, 33]],
           "from": [170, 30, 430],
@@ -91,7 +128,10 @@
           "level": "comprobado",
           "text": "Los papiros hallados junto al mar Rojo nombran a los equipos que trabajaban para Keops y cuentan sus viajes con piedra. Las figuras son un símbolo, no un recuento.",
           "sources": [
-            { "name": "Pierre Tallet y Gregory Marouard, 2014", "url": "https://doi.org/10.5615/neareastarch.77.1.0004" }
+            {
+              "name": "Pierre Tallet y Gregory Marouard, 2014",
+              "url": "https://doi.org/10.5615/neareastarch.77.1.0004"
+            }
           ],
           "pins": [[-30, -196, 61]],
           "from": [186, 26, 150]
@@ -102,7 +142,10 @@
           "level": "comprobado",
           "text": "Al este y al oeste se enterró a la familia y la corte de Keops. La mayoría de estas tumbas se hizo en su reinado. Cuáles estaban ya en pie ese año es aproximado.",
           "sources": [
-            { "name": "Ministerio de Antigüedades de Egipto", "url": "https://egymonuments.gov.eg/en/monuments/eastern-and-western-cemeteries/" }
+            {
+              "name": "Ministerio de Antigüedades de Egipto",
+              "url": "https://egymonuments.gov.eg/en/monuments/eastern-and-western-cemeteries/"
+            }
           ],
           "pins": [[300, -104, 58]],
           "from": [128, 28, 380],
@@ -114,7 +157,10 @@
           "level": "comprobado",
           "text": "Se halló el suelo de basalto del templo, a 14,5 metros sobre el mar, y la línea de la calzada que subía a la pirámide. Los muros son una reconstrucción.",
           "sources": [
-            { "name": "Mark Lehner, AERAGRAM 2014", "url": "https://aeraweb.org/wp-content/uploads/2022/08/aeragram15_1-2.pdf" }
+            {
+              "name": "Mark Lehner, AERAGRAM 2014",
+              "url": "https://aeraweb.org/wp-content/uploads/2022/08/aeragram15_1-2.pdf"
+            }
           ],
           "pins": [[848, 256, 27]],
           "from": [118, 24, 330],
@@ -126,7 +172,10 @@
           "level": "comprobado",
           "text": "Son tres tramos de muro de caliza y basalto que aparecieron al excavar bajo la ciudad de hoy. Están donde se encontraron.",
           "sources": [
-            { "name": "Mark Lehner, AERAGRAM 2014", "url": "https://aeraweb.org/wp-content/uploads/2022/08/aeragram15_1-2.pdf" }
+            {
+              "name": "Mark Lehner, AERAGRAM 2014",
+              "url": "https://aeraweb.org/wp-content/uploads/2022/08/aeragram15_1-2.pdf"
+            }
           ],
           "pins": [[1098, 474, 21], [1327, 430, 21], [1297, 116, 21]],
           "from": [168, 24, 230]
@@ -137,7 +186,10 @@
           "level": "posible",
           "text": "Une los tres tramos hallados según el modelo del arqueólogo Mark Lehner. El muro entero no se ha encontrado.",
           "sources": [
-            { "name": "Mark Lehner, AERAGRAM 2014", "url": "https://aeraweb.org/wp-content/uploads/2022/08/aeragram15_1-2.pdf" }
+            {
+              "name": "Mark Lehner, AERAGRAM 2014",
+              "url": "https://aeraweb.org/wp-content/uploads/2022/08/aeragram15_1-2.pdf"
+            }
           ],
           "pins": [[1214, 537, 21]],
           "from": [176, 26, 520],
@@ -149,7 +201,10 @@
           "level": "posible",
           "text": "Las perforaciones encontraron barro de río muy hondo frente a la meseta, justo donde pasaría un canal. El dibujo sigue el modelo de Lehner, que advierte que casi seguro no es exacto.",
           "sources": [
-            { "name": "Mark Lehner, AERAGRAM 2014", "url": "https://aeraweb.org/wp-content/uploads/2022/08/aeragram15_1-2.pdf" }
+            {
+              "name": "Mark Lehner, AERAGRAM 2014",
+              "url": "https://aeraweb.org/wp-content/uploads/2022/08/aeragram15_1-2.pdf"
+            }
           ],
           "pins": [[840, -522, 15]],
           "from": [104, 30, 620],
@@ -162,7 +217,10 @@
           "level": "comprobado",
           "text": "Un brazo del Nilo, hoy seco, llegaba hasta aquí en tiempos de Keops. Lo cuentan los granos de polen guardados en el barro. La orilla exacta es aproximada, y la altura del agua sale de los restos del puerto.",
           "sources": [
-            { "name": "Hader Sheisha y otros, PNAS, 2022", "url": "https://doi.org/10.1073/pnas.2202530119" }
+            {
+              "name": "Hader Sheisha y otros, PNAS, 2022",
+              "url": "https://doi.org/10.1073/pnas.2202530119"
+            }
           ],
           "pins": [[470, 560, 15]],
           "from": [96, 26, 760],
@@ -174,7 +232,10 @@
           "level": "comprobado",
           "text": "El inspector Merer anotó en papiro los viajes de su equipo, que llevaba caliza de Tura a Giza por el río. La forma del casco es aproximada.",
           "sources": [
-            { "name": "Pierre Tallet y Gregory Marouard, 2014", "url": "https://doi.org/10.5615/neareastarch.77.1.0004" }
+            {
+              "name": "Pierre Tallet y Gregory Marouard, 2014",
+              "url": "https://doi.org/10.5615/neareastarch.77.1.0004"
+            }
           ],
           "pins": [[497, -527, 20]],
           "from": [112, 22, 170],
@@ -186,7 +247,10 @@
           "level": "comprobado",
           "text": "El fondo del puerto guarda restos de cobre de aquella época. Es la huella de mucho metal trabajado cerca.",
           "sources": [
-            { "name": "Geology, 2024", "url": "https://doi.org/10.1130/G51965.1" }
+            {
+              "name": "Geology, 2024",
+              "url": "https://doi.org/10.1130/G51965.1"
+            }
           ],
           "pins": [[700, -492, 14]],
           "from": [150, 26, 260],
@@ -198,7 +262,10 @@
           "level": "posible",
           "text": "Para tanto metal tuvo que haber talleres, pero su lugar y su forma no se conocen. Los hornillos y los cobertizos son una suposición.",
           "sources": [
-            { "name": "Geology, 2024", "url": "https://doi.org/10.1130/G51965.1" }
+            {
+              "name": "Geology, 2024",
+              "url": "https://doi.org/10.1130/G51965.1"
+            }
           ],
           "pins": [[742, -388, 21]],
           "from": [152, 28, 130]
@@ -209,8 +276,18 @@
           "level": "posible",
           "text": "La ciudad excavada al sur, con sus hornos de pan, es de los dos reinados siguientes. Unos sellos de Keops en una escombrera cercana apuntan a que hubo otra antes. Al norte aparecieron restos de un poblado y de un edificio grande de esa dinastía.",
           "sources": [
-            { "name": "AERA: la ciudad perdida", "url": "https://aeraweb.org/projects/lost-city/" },
-            { "name": "AERA: la escombrera de Kromer", "url": "https://aeraweb.org/projects/kromer/" }
+            {
+              "name": "AERA: la ciudad perdida",
+              "url": "https://aeraweb.org/projects/lost-city/"
+            },
+            {
+              "name": "AERA: la escombrera de Kromer",
+              "url": "https://aeraweb.org/projects/kromer/"
+            },
+            {
+              "name": "AERAGRAM, 2014",
+              "url": "https://aeraweb.org/wp-content/uploads/2022/08/aeragram15_1-2.pdf"
+            }
           ],
           "pins": [[652, -900, 23]],
           "from": [126, 30, 330],
@@ -220,9 +297,12 @@
           "id": "animales",
           "name": "Burros, vacas, ovejas y cabras",
           "level": "posible",
-          "text": "Los huesos y los relieves muestran estos animales en esa época. No hay un hallazgo de esa fecha exacta en este lugar.",
+          "text": "Los huesos hallados en la ciudad de los obreros son de vaca, oveja y cabra. Los burros los ponemos nosotros. No hay un hallazgo de esa fecha exacta en este lugar.",
           "sources": [
-            { "name": "Wikipedia: Heit el-Ghurab", "url": "https://en.wikipedia.org/wiki/Heit_el-Ghurab" }
+            {
+              "name": "Wikipedia: Heit el-Ghurab",
+              "url": "https://en.wikipedia.org/wiki/Heit_el-Ghurab"
+            }
           ],
           "pins": [[868, -688, 18]],
           "from": [140, 26, 170]
@@ -233,7 +313,10 @@
           "level": "comprobado",
           "text": "Su polen sigue en el barro del brazo seco. Dónde estaba cada planta es una elección nuestra.",
           "sources": [
-            { "name": "Hader Sheisha y otros, PNAS, 2022", "url": "https://doi.org/10.1073/pnas.2202530119" }
+            {
+              "name": "Hader Sheisha y otros, PNAS, 2022",
+              "url": "https://doi.org/10.1073/pnas.2202530119"
+            }
           ],
           "pins": [[1100, -90, 20]],
           "from": [110, 24, 260]
@@ -244,8 +327,14 @@
           "level": "comprobado",
           "text": "El relieve lo midió un radar desde el espacio en el año 2000. Quitamos a mano la ciudad y las pirámides de hoy, y pusimos la llanura a la altura que tenía entonces.",
           "sources": [
-            { "name": "Relieve SRTM en Terrain Tiles", "url": "https://registry.opendata.aws/terrain-tiles/" },
-            { "name": "Alturas antiguas: AERAGRAM 2014", "url": "https://aeraweb.org/wp-content/uploads/2022/08/aeragram15_1-2.pdf" }
+            {
+              "name": "Relieve SRTM en Terrain Tiles",
+              "url": "https://registry.opendata.aws/terrain-tiles/"
+            },
+            {
+              "name": "Alturas antiguas: AERAGRAM 2014",
+              "url": "https://aeraweb.org/wp-content/uploads/2022/08/aeragram15_1-2.pdf"
+            }
           ],
           "pins": [[-330, 470, 62]],
           "from": [40, 28, 760],
@@ -258,9 +347,16 @@
       "when": "Hace 12.600 años, según el relato",
       "intro": "El mismo lugar, de noche, como lo cuenta el relato. La obra y las columnas de luz estarían separadas por un siglo; aquí van juntas.",
       "against": {
-        "text": "211 mediciones de carbono sitúan a estos faraones en su época conocida, miles de años después. La mayoría de los especialistas pone la Esfinge hacia 2500 a.C.",
+        "text": "La época de estos faraones se conoce por los textos y por mediciones de carbono: 211 en todo Egipto, 17 de ellas de la era de las pirámides. Son miles de años posteriores al relato. La mayoría de los especialistas pone la Esfinge hacia 2500 a.C.",
         "sources": [
-          { "name": "Science, 2010", "url": "https://doi.org/10.1126/science.1189395" }
+          {
+            "name": "Science, 2010",
+            "url": "https://doi.org/10.1126/science.1189395"
+          },
+          {
+            "name": "PLOS ONE, 2025",
+            "url": "https://doi.org/10.1371/journal.pone.0314612"
+          }
         ]
       },
       "view": {
@@ -275,8 +371,14 @@
           "text": "Salen de la cantera sin tocar el suelo, guiados con horquillas de cobre y bronce que vibran.",
           "against": "Hay cantera, restos de una rampa y el diario de un equipo que llevó la piedra en barco.",
           "againstSources": [
-            { "name": "AERA: la cantera", "url": "https://aeraweb.org/great-pyramid-quarry/" },
-            { "name": "El diario de Merer", "url": "https://doi.org/10.5615/neareastarch.77.1.0004" }
+            {
+              "name": "AERA: la cantera",
+              "url": "https://aeraweb.org/great-pyramid-quarry/"
+            },
+            {
+              "name": "El diario de Merer",
+              "url": "https://doi.org/10.5615/neareastarch.77.1.0004"
+            }
           ],
           "pins": [[40, -330, 118]],
           "from": [150, 16, 380],
@@ -299,7 +401,10 @@
           "text": "El relato las cuenta como una sola obra, con la punta de metal para llevar energía.",
           "against": "La segunda y la tercera son de reinados posteriores al de Keops.",
           "againstSources": [
-            { "name": "Ministerio de Antigüedades de Egipto", "url": "https://egymonuments.gov.eg/en/monuments/the-great-pyramid/" }
+            {
+              "name": "Wikipedia: las pirámides de Giza",
+              "url": "https://en.wikipedia.org/wiki/Giza_pyramid_complex"
+            }
           ],
           "pins": [[-334, -354, 216]],
           "from": [142, 16, 900],
@@ -322,7 +427,10 @@
           "text": "Reciben los rayos y reparten la energía por la ciudad.",
           "against": "El obelisco más antiguo que sigue en su sitio es de la dinastía XII, siglos después de Keops.",
           "againstSources": [
-            { "name": "Wikipedia: obelisco", "url": "https://en.wikipedia.org/wiki/Obelisk" }
+            {
+              "name": "Wikipedia: obelisco",
+              "url": "https://en.wikipedia.org/wiki/Obelisk"
+            }
           ],
           "pins": [[560, -300, 58]],
           "from": [150, 14, 360],
@@ -335,7 +443,10 @@
           "text": "Las casas son de piedra oscura y tienen luz por la noche.",
           "against": "Las casas excavadas en Giza son de adobe.",
           "againstSources": [
-            { "name": "AERA: la ciudad perdida", "url": "https://aeraweb.org/projects/lost-city/" }
+            {
+              "name": "AERA: la ciudad perdida",
+              "url": "https://aeraweb.org/projects/lost-city/"
+            }
           ],
           "pins": [[655, -900, 27]],
           "from": [126, 26, 330],
@@ -348,7 +459,10 @@
           "text": "Navegan con grandes velas triangulares.",
           "against": "No hay ningún barco de madera confirmado de ese largo. El de Keops mide 43 metros.",
           "againstSources": [
-            { "name": "Wikipedia: barcos de madera más largos", "url": "https://en.wikipedia.org/wiki/List_of_longest_wooden_ships" }
+            {
+              "name": "Wikipedia: barcos de madera más largos",
+              "url": "https://en.wikipedia.org/wiki/List_of_longest_wooden_ships"
+            }
           ],
           "pins": [[1130, -330, 62]],
           "from": [112, 14, 520],
@@ -361,7 +475,10 @@
           "text": "Ya estaría tallada, con la cara de quien gobernaba entonces.",
           "against": "La mayoría de los especialistas la sitúa hacia 2500 a.C., porque su templo y su calzada son de esa época.",
           "againstSources": [
-            { "name": "Wikipedia: Esfinge de Giza", "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza" }
+            {
+              "name": "Wikipedia: Esfinge de Giza",
+              "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza"
+            }
           ],
           "pins": [[346, -432, 48]],
           "from": [104, 14, 190],
@@ -383,7 +500,10 @@
           "text": "Están puestas como en la otra versión, para comparar el mismo lugar.",
           "against": "El estudio del brazo seco del Nilo cubre 8.000 años y no llega a esa fecha.",
           "againstSources": [
-            { "name": "PNAS, 2022", "url": "https://doi.org/10.1073/pnas.2202530119" }
+            {
+              "name": "PNAS, 2022",
+              "url": "https://doi.org/10.1073/pnas.2202530119"
+            }
           ],
           "pins": [[470, 560, 15]],
           "from": [96, 26, 760],
@@ -395,7 +515,10 @@
           "level": "comprobado",
           "text": "Es lo único medido de esta versión: el mismo relieve de radar, sin las obras.",
           "sources": [
-            { "name": "Relieve SRTM en Terrain Tiles", "url": "https://registry.opendata.aws/terrain-tiles/" }
+            {
+              "name": "Relieve SRTM en Terrain Tiles",
+              "url": "https://registry.opendata.aws/terrain-tiles/"
+            }
           ],
           "pins": [[-330, 470, 62]],
           "from": [40, 28, 760],

@@ -125,7 +125,7 @@ En la franja caen Göbekli Tepe, la Atlántida de Platón y la fecha de Alterwel
 
 - **Escena:** una Antártida templada y sin hielo es el centro del mundo. La gente pasa de los 2 metros, vive siglos y no usa dinero. Una red de aparatos dobla el espacio para viajar en un solo paso.
 - **El final según el relato:** un cometa pequeño estalla sobre la India y desata una tormenta de fuego global. Otra versión culpa a una tecnología que intentaba sintetizar a Dios.
-- **Qué pasaba según la evidencia:** había gente en Australia desde hace [unos 65.000 años](https://doi.org/10.1038/nature22968). Hace [42.000 años](https://doi.org/10.1126/science.abb8677) el campo magnético se debilitó y, según un estudio, eso alteró el clima y coincidió con extinciones.
+- **Qué pasaba según la evidencia:** había gente en Australia desde hace [unos 65.000 años](https://doi.org/10.1038/nature22968), aunque la fecha se discute. Hace [42.000 años](https://doi.org/10.1126/science.abb8677) el campo magnético se debilitó y, según un estudio, eso alteró el clima y coincidió con extinciones.
 - **En contra:** la Antártida tiene [hielo continuo de al menos 800.000 años](https://doi.org/10.1126/science.1141038). Tampoco aparecen ciudades ni una capa global de incendio de esa fecha.
 - **Coincidencias con la evidencia:** el volcán Toba estalló [hace 74.000 años](https://doi.org/10.1038/nature25967), dentro del margen que da el relato. Aun así, en Sudáfrica la gente prosperó. La Antártida sí tuvo [bosques](https://doi.org/10.1038/s41586-020-2148-5), pero hace 92 a 83 millones de años.
 
@@ -137,7 +137,7 @@ En la franja caen Göbekli Tepe, la Atlántida de Platón y la fecha de Alterwel
 - **Quiénes vivían:** varias especies humanas mezcladas, con unos 200 millones de personas en total. Las élites vivían miles de años.
 - **El final según el relato:** el imperio atlántico de Anamash pelea contra las ciudades federadas de Asia. Proyectiles lanzados desde la órbita rompen el continente, y muere el 90 % de la humanidad.
 - **Qué pasaba según la evidencia:** grupos cazadores en plena Edad de Hielo. En Australia hacía erupción el volcán [Budj Bim, hace 36.900 años](https://doi.org/10.1130/g47166.1), quizá recordado hasta hoy en la tradición gunditjmara.
-- **En contra:** una sociedad así [dejaría minas, aleaciones y residuos](https://doi.org/10.1017/s1473550418000095). No se ha encontrado nada de eso, y es la era con menos respaldo de todas.
+- **En contra:** una sociedad así [dejaría plásticos, metales y residuos](https://doi.org/10.1017/s1473550418000095) en el suelo. No se ha encontrado nada de eso, y es la era con menos respaldo de todas.
 - **Un animal de mito que sí existió:** el [unicornio siberiano](https://doi.org/10.1038/s41559-018-0722-0), un rinoceronte enorme, vivió hasta hace al menos 39.000 años. En Alterwelt, el unicornio es una cabra lanuda del tamaño de un caballo.
 
 ### E06 · Tierras perdidas de la Edad de Hielo
@@ -210,7 +210,7 @@ En la franja caen Göbekli Tepe, la Atlántida de Platón y la fecha de Alterwel
 - **Ideas en estudio:** un posible [elevador hidráulico](https://doi.org/10.1371/journal.pone.0306690) en la pirámide de Zoser, en Saqqara.
 - **En contra de fechas más antiguas:** [211 mediciones de radiocarbono](https://doi.org/10.1126/science.1189395) sostienen la cronología de los faraones.
 
-* **El debate de la Esfinge:** el geólogo Robert Schoch atribuye su desgaste a la lluvia y [la fecha antes de 9700 a.C.](https://en.wikipedia.org/wiki/Sphinx_water_erosion_hypothesis) Otro estudio apunta a [agua que escurría](https://doi.org/10.1111/1475-4754.00009), algo que ocurrió en Giza hasta la dinastía V. La mayoría de los arqueólogos la sitúa hacia 2500 a.C., porque su templo y su calzada son de esa época.
+* **El debate de la Esfinge:** el geólogo Robert Schoch atribuye su desgaste a la lluvia y [la fecha antes de 9700 a.C.](https://en.wikipedia.org/wiki/Sphinx_water_erosion_hypothesis) Otro estudio apunta a [agua que escurría](https://doi.org/10.1111/1475-4754.00009), algo que ocurrió en Giza hasta la dinastía V, y cree que puede ser algo anterior a Keops. La mayoría de los arqueólogos la sitúa hacia 2500 a.C., porque su templo y su calzada son de esa época.
 
 La comparación entre pirámides del mundo está en la pestaña Pirámides y objetos.
 
@@ -460,7 +460,7 @@ Los objetos reales bastan para mostrar que la historia fue más rara de lo que s
 | Lugar | Fecha | Función |
 | --- | --- | --- |
 | Caral, Perú | [2627 a 1977 a.C.](https://doi.org/10.1126/science.1059519) | Centro ceremonial con plataformas |
-| Saqqara (Zoser), Egipto | [Hace unos 4.500 años](https://doi.org/10.1371/journal.pone.0306690) | Tumba real |
+| Saqqara (Zoser), Egipto | [Hacia 2650 a.C.](https://doi.org/10.1126/science.1189395) | Tumba real |
 | Giza, Egipto | [Siglo XXVI a XXV a.C.](https://doi.org/10.1038/nature24647) | Tumbas reales |
 | Zigurats de Mesopotamia | [Desde 2100 a.C.](https://en.wikipedia.org/wiki/Eridu) | Terraza para un templo |
 | Aguada Fénix, México | [1000 a 800 a.C.](https://doi.org/10.1038/s41586-020-2343-4) | Plataforma ceremonial de 1.400 m de largo |

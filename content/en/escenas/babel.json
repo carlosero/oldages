@@ -13,7 +13,7 @@
         },
         "ladrillos": {
           "name": "Brick instead of stone",
-          "text": "“Let us make brick and bake it with fire,” they say to one another. There is no stone on this plain. Mud mixed with straw goes into wooden molds and dries in the sun; only the bricks for the outside go through the kiln."
+          "text": "“Let us make brick and bake it with fire,” they say to one another. There is no stone on this plain. The rest we take from Babylon: mud and straw in wooden molds, dried in the sun, and a kiln only for the bricks on the outside."
         },
         "hornos": {
           "name": "Brick kilns",
@@ -68,17 +68,17 @@
     "jubileos": {
       "when": "Year 43 of the work, according to the story",
       "intro": "The same plain, with the tower told of in the Book of Jubilees: 5,433 cubits and two palms, about 2,430 meters. Nearby, drawn in lines of light, the real tower and the Burj Khalifa.",
-      "missing": "The wind that knocks it down is not shown, and neither is the ruin, which they call Overthrow. The walls of 13 and 30 stadia that a Greek quotation adds are not here either: they do not fit in the model.",
+      "missing": "The wind that knocks it down is not shown, and neither is the ruin, which they call Overthrow. The wall of 13 stadia is not here either, nor the one of 30 that a Greek quotation adds: they do not fit in the model.",
       "against": "The real tower was about 91 meters high at most. According to the engineer J. E. Gordon, a straight brick tower could reach 2.1 kilometers before crushing itself; a tapered one, more. But another calculation says that the ground of Babylon could not bear even a 90-meter one.",
       "pieces": {
         "torre": {
           "name": "5,433 cubits and two palms",
-          "text": "That is the height the text gives. With cubits of 45 centimeters it comes to about 2,430 meters; with the longest ones, 2,850. Of the translations we compared, only Charles’s gives the width: 203 bricks, or 67 meters.",
+          "text": "That is the height the text gives. With cubits of 44.8 centimeters it comes to about 2,430 meters; with cubits of 52.5, about 2,850. Of the translations we compared, only Charles’s gives the width, 203 bricks: about 67 meters with Babylonian ones.",
           "against": "The real tower of Babylon was about 91 meters high at most."
         },
         "base": {
           "name": "The widened base",
-          "text": "It is not in the text. A needle 67 meters wide would not stand up even in a tale, so we rest it on six terraces with buttresses, like the towers of Mesopotamia."
+          "text": "It is not in the text. A needle 67 meters wide and more than two kilometers high would not stand, so we rest it on six terraces with buttresses, like the towers of Mesopotamia."
         },
         "subida": {
           "name": "The way up",
@@ -145,7 +145,7 @@
         },
         "recinto": {
           "name": "The sacred precinct",
-          "text": "A courtyard about 400 meters on each side, closed off by a double mud-brick wall with rooms inside it. Much of the plan was excavated. The floor had three levels: we show the lowest. The height of the walls is our own choice."
+          "text": "A courtyard about 400 meters on each side, closed off by a double mud-brick wall with rooms inside it. Much of the plan was excavated. We show the oldest floor; by about 570 BC it was probably 2 or 3 meters higher. The height of the walls is our own choice."
         },
         "esagil": {
           "name": "Esagil, the temple of Marduk",

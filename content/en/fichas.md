@@ -76,7 +76,7 @@
 
 - **Scene:** a mild, ice-free Antarctica is the center of the world. People stand more than 2 meters tall, live for centuries and use no money. A network of devices folds space, so that any journey takes a single step.
 - **The end, as the story tells it:** a small comet explodes over India and sets off a global firestorm. Another version blames a technology that was trying to synthesize God.
-- **What the evidence says was happening:** there were people in Australia from [about 65,000 years ago](https://doi.org/10.1038/nature22968). The magnetic field weakened [42,000 years ago](https://doi.org/10.1126/science.abb8677) and, according to one study, that altered the climate and coincided with extinctions.
+- **What the evidence says was happening:** there were people in Australia from [about 65,000 years ago](https://doi.org/10.1038/nature22968), though the date is disputed. The magnetic field weakened [42,000 years ago](https://doi.org/10.1126/science.abb8677) and, according to one study, that altered the climate and coincided with extinctions.
 - **Against:** Antarctica has [at least 800,000 years of continuous ice](https://doi.org/10.1126/science.1141038). No cities have turned up either, nor a global layer of burning from that date.
 - **Where it matches the evidence:** the Toba volcano erupted [74,000 years ago](https://doi.org/10.1038/nature25967), within the range the story gives. Even so, people in South Africa thrived. Antarctica did have [forests](https://doi.org/10.1038/s41586-020-2148-5), but 92 to 83 million years ago.
 
@@ -88,7 +88,7 @@
 - **Who lived then:** a mix of several human species, some 200 million people in all. The elites lived for thousands of years.
 - **The end, as the story tells it:** the Atlantic empire of Anamash fights the federated cities of Asia. Projectiles launched from orbit break the continent apart, and 90% of humanity dies.
 - **What the evidence says was happening:** bands of hunters, at the height of the Ice Age. In Australia a volcano was erupting: [Budj Bim, 36,900 years ago](https://doi.org/10.1130/g47166.1), perhaps still remembered in Gunditjmara tradition.
-- **Against:** a society like that [would leave mines, alloys and waste](https://doi.org/10.1017/s1473550418000095). Nothing of the kind has been found, and this is the age with the least support of all.
+- **Against:** a society like that [would leave plastics, metals and waste](https://doi.org/10.1017/s1473550418000095) in the ground. Nothing of the kind has been found, and this is the age with the least support of all.
 - **A mythical animal that did exist:** the [Siberian unicorn](https://doi.org/10.1038/s41559-018-0722-0), an enormous rhinoceros, survived until at least 39,000 years ago. In Alterwelt, the unicorn is a woolly goat the size of a horse.
 
 ### E06 · Lost lands of the Ice Age
@@ -161,7 +161,7 @@
 - **Ideas under study:** a possible [hydraulic lift](https://doi.org/10.1371/journal.pone.0306690) in the pyramid of Djoser, at Saqqara.
 - **Against older dates:** [211 radiocarbon measurements](https://doi.org/10.1126/science.1189395) support the chronology of the pharaohs.
 
-* **The debate over the Sphinx:** the geologist Robert Schoch blames its wear on rain and [dates it before 9700 BC](https://en.wikipedia.org/wiki/Sphinx_water_erosion_hypothesis). Another study points to [runoff](https://doi.org/10.1111/1475-4754.00009), which kept happening at Giza until the 5th Dynasty. Most archaeologists place the Sphinx around 2500 BC, because its temple and its causeway are from that time.
+* **The debate over the Sphinx:** the geologist Robert Schoch blames its wear on rain and [dates it before 9700 BC](https://en.wikipedia.org/wiki/Sphinx_water_erosion_hypothesis). Another study points to [runoff](https://doi.org/10.1111/1475-4754.00009), which kept happening at Giza until the 5th Dynasty, and thinks it may be somewhat older than Khufu. Most archaeologists place the Sphinx around 2500 BC, because its temple and its causeway are from that time.
 
 ### E15 · Santorini, the island that exploded
 

@@ -1,10 +1,7 @@
 {
   "world": "M04",
   "title": "La torre de Babel",
-  "center": [
-    0,
-    0
-  ],
+  "center": [0, 0],
   "radius": 1100,
   "versions": {
     "genesis": {
@@ -26,16 +23,8 @@
         ]
       },
       "view": {
-        "at": [
-          28,
-          -30,
-          27
-        ],
-        "from": [
-          117,
-          -4,
-          188
-        ]
+        "at": [28, -30, 27],
+        "from": [117, -4, 188]
       },
       "pieces": [
         {
@@ -53,25 +42,15 @@
               "url": "https://doi.org/10.1017/irq.2024.4"
             }
           ],
-          "pins": [
-            [
-              41,
-              -25,
-              47
-            ]
-          ],
-          "from": [
-            160,
-            10,
-            300
-          ],
+          "pins": [[41, -25, 47]],
+          "from": [160, 10, 300],
           "main": true
         },
         {
           "id": "ladrillos",
           "name": "Ladrillo en lugar de piedra",
           "level": "relato",
-          "text": "«Hagamos ladrillo y cozámoslo con fuego», se dicen. En esta llanura no hay piedra. El barro con paja va en moldes de madera y se seca al sol; solo el ladrillo de fuera pasa por el horno.",
+          "text": "«Hagamos ladrillo y cozámoslo con fuego», se dicen. En esta llanura no hay piedra. Lo demás lo tomamos de Babilonia: barro con paja en moldes de madera, secado al sol, y horno solo para el ladrillo de fuera.",
           "sources": [
             {
               "name": "Génesis 11, Reina-Valera 1909",
@@ -86,18 +65,8 @@
               "url": "https://archive.org/details/bub_gb_NTmFAAAAIAAJ"
             }
           ],
-          "pins": [
-            [
-              120,
-              -150,
-              1
-            ]
-          ],
-          "from": [
-            150,
-            18,
-            120
-          ],
+          "pins": [[120, -150, 1]],
+          "from": [150, 18, 120],
           "main": true
         },
         {
@@ -119,18 +88,8 @@
               "url": "https://archive.org/details/bub_gb_NTmFAAAAIAAJ"
             }
           ],
-          "pins": [
-            [
-              158,
-              -66,
-              5
-            ]
-          ],
-          "from": [
-            140,
-            12,
-            110
-          ],
+          "pins": [[158, -66, 5]],
+          "from": [140, 12, 110],
           "main": true
         },
         {
@@ -152,18 +111,8 @@
               "url": "https://www.gutenberg.org/ebooks/2707"
             }
           ],
-          "pins": [
-            [
-              -72,
-              -98,
-              1
-            ]
-          ],
-          "from": [
-            200,
-            16,
-            80
-          ],
+          "pins": [[-72, -98, 1]],
+          "from": [200, 16, 80],
           "main": true
         },
         {
@@ -181,18 +130,8 @@
               "url": "https://www.penn.museum/sites/journal/1235/"
             }
           ],
-          "pins": [
-            [
-              -22,
-              -14,
-              54
-            ]
-          ],
-          "from": [
-            225,
-            24,
-            45
-          ]
+          "pins": [[-22, -14, 54]],
+          "from": [225, 24, 45]
         },
         {
           "id": "subida",
@@ -209,18 +148,8 @@
               "url": "https://doi.org/10.1017/irq.2024.4"
             }
           ],
-          "pins": [
-            [
-              22,
-              -72,
-              14
-            ]
-          ],
-          "from": [
-            185,
-            16,
-            150
-          ]
+          "pins": [[22, -72, 14]],
+          "from": [185, 16, 150]
         },
         {
           "id": "cuadrillas",
@@ -233,18 +162,8 @@
               "url": "https://ebible.org/spaRV1909/GEN11.htm"
             }
           ],
-          "pins": [
-            [
-              50,
-              -105,
-              2
-            ]
-          ],
-          "from": [
-            170,
-            10,
-            70
-          ],
+          "pins": [[50, -105, 2]],
+          "from": [170, 10, 70],
           "main": true
         },
         {
@@ -262,18 +181,8 @@
               "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
             }
           ],
-          "pins": [
-            [
-              190,
-              130,
-              3
-            ]
-          ],
-          "from": [
-            120,
-            24,
-            280
-          ],
+          "pins": [[190, 130, 3]],
+          "from": [120, 24, 280],
           "main": true
         },
         {
@@ -287,18 +196,8 @@
               "url": "https://www.gutenberg.org/ebooks/2707"
             }
           ],
-          "pins": [
-            [
-              70,
-              -330,
-              -1
-            ]
-          ],
-          "from": [
-            160,
-            24,
-            230
-          ]
+          "pins": [[70, -330, -1]],
+          "from": [160, 24, 230]
         },
         {
           "id": "barcas",
@@ -315,18 +214,8 @@
               "url": "https://nmmc.co.uk/object/boats/iraqi-guffa-bc53/"
             }
           ],
-          "pins": [
-            [
-              -165,
-              -120,
-              0
-            ]
-          ],
-          "from": [
-            230,
-            12,
-            90
-          ]
+          "pins": [[-165, -120, 0]],
+          "from": [230, 12, 90]
         },
         {
           "id": "campamento",
@@ -339,18 +228,8 @@
               "url": "https://ebible.org/spaRV1909/GEN11.htm"
             }
           ],
-          "pins": [
-            [
-              372,
-              44,
-              2
-            ]
-          ],
-          "from": [
-            110,
-            16,
-            120
-          ]
+          "pins": [[372, 44, 2]],
+          "from": [110, 16, 120]
         },
         {
           "id": "palmeras",
@@ -367,18 +246,8 @@
               "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
             }
           ],
-          "pins": [
-            [
-              -262,
-              -215,
-              11
-            ]
-          ],
-          "from": [
-            248,
-            9,
-            150
-          ]
+          "pins": [[-262, -215, 11]],
+          "from": [248, 9, 150]
         },
         {
           "id": "rio",
@@ -395,18 +264,8 @@
               "url": "https://doi.org/10.5281/zenodo.13380011"
             }
           ],
-          "pins": [
-            [
-              -210,
-              60,
-              -1.6
-            ]
-          ],
-          "from": [
-            215,
-            20,
-            600
-          ],
+          "pins": [[-210, 60, -1.6]],
+          "from": [215, 20, 600],
           "backdrop": true
         },
         {
@@ -424,18 +283,8 @@
               "url": "https://www.bibleodyssey.org/articles/the-tower-of-babel/"
             }
           ],
-          "pins": [
-            [
-              600,
-              -600,
-              1
-            ]
-          ],
-          "from": [
-            140,
-            24,
-            900
-          ],
+          "pins": [[600, -600, 1]],
+          "from": [140, 24, 900],
           "backdrop": true
         }
       ]
@@ -444,7 +293,7 @@
       "file": "jubileos",
       "when": "Año 43 de la obra, según el relato",
       "intro": "La misma llanura, con la torre que cuenta el libro de los Jubileos: 5.433 codos y dos palmos, unos 2.430 metros. Cerca, dibujadas con líneas de luz, la torre real y el Burj Khalifa.",
-      "missing": "No sale el viento que la derriba, ni la ruina, a la que llaman Derribo. Tampoco los muros de 13 y 30 estadios que añade una cita griega: no caben en la maqueta.",
+      "missing": "No sale el viento que la derriba, ni la ruina, a la que llaman Derribo. Tampoco el muro de 13 estadios, ni el de 30 que añade una cita griega: no caben en la maqueta.",
       "against": {
         "text": "La torre real medía como mucho unos 91 metros. Según el ingeniero J. E. Gordon, una torre recta de ladrillo llegaría a 2,1 kilómetros antes de aplastarse; estrechándola, a más. Pero otro cálculo dice que el suelo de Babilonia no aguantaba ni una de 90.",
         "sources": [
@@ -463,16 +312,8 @@
         ]
       },
       "view": {
-        "at": [
-          0,
-          0,
-          1010
-        ],
-        "from": [
-          214,
-          7,
-          4350
-        ]
+        "at": [0, 0, 1010],
+        "from": [214, 7, 4350]
       },
       "fly": true,
       "pieces": [
@@ -480,7 +321,7 @@
           "id": "torre",
           "name": "5.433 codos y dos palmos",
           "level": "relato",
-          "text": "Es la altura que da el texto. Con codos de 45 centímetros son unos 2.430 metros; con los más largos, 2.850. El ancho, 203 ladrillos o 67 metros, solo lo da, de las que comparamos, la traducción de Charles.",
+          "text": "Es la altura que da el texto. Con codos de 44,8 centímetros son unos 2.430 metros; con los de 52,5, unos 2.850. De las traducciones que comparamos, solo la de Charles da el ancho, 203 ladrillos: unos 67 metros con los de Babilonia.",
           "against": "La torre real de Babilonia medía como mucho unos 91 metros.",
           "againstSources": [
             {
@@ -498,25 +339,15 @@
               "url": "https://www.jewishencyclopedia.com/articles/14821-weights-and-measures"
             }
           ],
-          "pins": [
-            [
-              -29,
-              -50,
-              1900
-            ]
-          ],
-          "from": [
-            214,
-            4,
-            2600
-          ],
+          "pins": [[-29, -50, 1900]],
+          "from": [214, 4, 2600],
           "main": true
         },
         {
           "id": "base",
           "name": "La base ensanchada",
           "level": "relato",
-          "text": "No está en el texto. Una aguja de 67 metros de ancho no se sostendría ni en un cuento, así que la apoyamos en seis terrazas con contrafuertes, como las torres de Mesopotamia.",
+          "text": "No está en el texto. Una aguja de 67 metros de ancho y más de dos kilómetros de alto no se sostendría, así que la apoyamos en seis terrazas con contrafuertes, como las torres de Mesopotamia.",
           "sources": [
             {
               "name": "Jubileos 10, traducción de Charles, 1902",
@@ -527,18 +358,8 @@
               "url": "https://doi.org/10.1017/irq.2024.4"
             }
           ],
-          "pins": [
-            [
-              -57,
-              -97,
-              562
-            ]
-          ],
-          "from": [
-            214,
-            10,
-            1500
-          ],
+          "pins": [[-57, -97, 562]],
+          "from": [214, 10, 1500],
           "main": true
         },
         {
@@ -556,18 +377,8 @@
               "url": "https://www.gutenberg.org/ebooks/2707"
             }
           ],
-          "pins": [
-            [
-              -83,
-              -141,
-              74
-            ]
-          ],
-          "from": [
-            205,
-            12,
-            420
-          ]
+          "pins": [[-83, -141, 74]],
+          "from": [205, 12, 420]
         },
         {
           "id": "nubes",
@@ -584,18 +395,8 @@
               "url": "https://archive.org/details/bookofjubileesor00char"
             }
           ],
-          "pins": [
-            [
-              660,
-              -445,
-              1345
-            ]
-          ],
-          "from": [
-            214,
-            6,
-            2700
-          ]
+          "pins": [[660, -445, 1345]],
+          "from": [214, 6, 2700]
         },
         {
           "id": "obra",
@@ -612,18 +413,8 @@
               "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
             }
           ],
-          "pins": [
-            [
-              170,
-              -230,
-              3
-            ]
-          ],
-          "from": [
-            170,
-            14,
-            320
-          ],
+          "pins": [[170, -230, 3]],
+          "from": [170, 14, 320],
           "main": true
         },
         {
@@ -637,18 +428,8 @@
               "url": "https://archive.org/details/bookofjubileesor00char"
             }
           ],
-          "pins": [
-            [
-              -92,
-              -164,
-              1
-            ]
-          ],
-          "from": [
-            215,
-            16,
-            110
-          ],
+          "pins": [[-92, -164, 1]],
+          "from": [215, 16, 110],
           "main": true
         },
         {
@@ -662,18 +443,8 @@
               "url": "https://archive.org/details/bookofjubileesor00char"
             }
           ],
-          "pins": [
-            [
-              128,
-              -92,
-              2
-            ]
-          ],
-          "from": [
-            126,
-            13,
-            88
-          ]
+          "pins": [[128, -92, 2]],
+          "from": [126, 13, 88]
         },
         {
           "id": "comparar-real",
@@ -686,18 +457,8 @@
               "url": "https://doi.org/10.1017/irq.2024.4"
             }
           ],
-          "pins": [
-            [
-              -620,
-              -400,
-              93
-            ]
-          ],
-          "from": [
-            214,
-            10,
-            520
-          ],
+          "pins": [[-620, -400, 93]],
+          "from": [214, 10, 520],
           "main": true,
           "compare": true
         },
@@ -712,18 +473,8 @@
               "url": "https://newsletter.ctbuh.org/eblast/BurjKhalifa/BurjKhalifaHeight.html"
             }
           ],
-          "pins": [
-            [
-              -560,
-              120,
-              700
-            ]
-          ],
-          "from": [
-            205,
-            6,
-            2000
-          ],
+          "pins": [[-560, 120, 700]],
+          "from": [205, 6, 2000],
           "main": true,
           "compare": true
         },
@@ -742,18 +493,8 @@
               "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
             }
           ],
-          "pins": [
-            [
-              -272,
-              -160,
-              11
-            ]
-          ],
-          "from": [
-            246,
-            9,
-            150
-          ]
+          "pins": [[-272, -160, 11]],
+          "from": [246, 9, 150]
         },
         {
           "id": "rio",
@@ -770,18 +511,8 @@
               "url": "https://doi.org/10.5281/zenodo.13380011"
             }
           ],
-          "pins": [
-            [
-              -215,
-              60,
-              -1.6
-            ]
-          ],
-          "from": [
-            215,
-            20,
-            700
-          ],
+          "pins": [[-215, 60, -1.6]],
+          "from": [215, 20, 700],
           "backdrop": true
         },
         {
@@ -799,18 +530,8 @@
               "url": "https://archive.org/details/bookofjubileesor00char"
             }
           ],
-          "pins": [
-            [
-              600,
-              -600,
-              1
-            ]
-          ],
-          "from": [
-            140,
-            24,
-            1200
-          ],
+          "pins": [[600, -600, 1]],
+          "from": [140, 24, 1200],
           "backdrop": true
         }
       ]
@@ -821,16 +542,8 @@
       "intro": "Babilonia en tiempos de Nabucodonosor II, una tarde de primavera, durante la fiesta del Año Nuevo. La maqueta mide 2,2 kilómetros de ancho y está a escala real.",
       "missing": "No salen los Jardines Colgantes, de los que no hay restos seguros, ni el teatro griego, que es posterior. De la mitad oeste casi nada se ha excavado.",
       "view": {
-        "at": [
-          20,
-          20,
-          34
-        ],
-        "from": [
-          207,
-          14,
-          560
-        ]
+        "at": [20, 20, 34],
+        "from": [207, 14, 560]
       },
       "pieces": [
         {
@@ -848,18 +561,8 @@
               "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
             }
           ],
-          "pins": [
-            [
-              -44,
-              -11,
-              2
-            ]
-          ],
-          "from": [
-            250,
-            12,
-            170
-          ],
+          "pins": [[-44, -11, 2]],
+          "from": [250, 12, 170],
           "main": true
         },
         {
@@ -881,18 +584,8 @@
               "url": "https://cadmo.letras.ulisboa.pt/wp-content/uploads/2022/06/20_16.pdf"
             }
           ],
-          "pins": [
-            [
-              -22,
-              -24,
-              58
-            ]
-          ],
-          "from": [
-            207,
-            12,
-            340
-          ],
+          "pins": [[-22, -24, 58]],
+          "from": [207, 12, 340],
           "main": true
         },
         {
@@ -914,18 +607,8 @@
               "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
             }
           ],
-          "pins": [
-            [
-              -5.9,
-              -13.2,
-              85.3
-            ]
-          ],
-          "from": [
-            200,
-            18,
-            140
-          ]
+          "pins": [[-5.9, -13.2, 85.3]],
+          "from": [200, 18, 140]
         },
         {
           "id": "escaleras",
@@ -942,34 +625,14 @@
               "url": "https://doi.org/10.1017/irq.2024.4"
             }
           ],
-          "pins": [
-            [
-              24,
-              -94,
-              1
-            ],
-            [
-              -34,
-              -60,
-              1
-            ],
-            [
-              57.4,
-              -39.5,
-              2.3
-            ]
-          ],
-          "from": [
-            190,
-            20,
-            170
-          ]
+          "pins": [[24, -94, 1], [-34, -60, 1], [57.4, -39.5, 2.3]],
+          "from": [190, 20, 170]
         },
         {
           "id": "recinto",
           "name": "El recinto sagrado",
           "level": "comprobado",
-          "text": "Un patio de unos 400 metros de lado, cerrado por un muro doble de adobe con cuartos dentro. La planta se excavó en buena parte. El suelo tuvo tres niveles: ponemos el más bajo. La altura de los muros es nuestra.",
+          "text": "Un patio de unos 400 metros de lado, cerrado por un muro doble de adobe con cuartos dentro. La planta se excavó en buena parte. Ponemos el suelo más antiguo; hacia 570 a.C. ya iría 2 o 3 metros más alto. La altura de los muros es nuestra.",
           "sources": [
             {
               "name": "Olof Pedersén: Babilonia, 2021",
@@ -980,18 +643,8 @@
               "url": "https://archive.org/details/bub_gb_NTmFAAAAIAAJ"
             }
           ],
-          "pins": [
-            [
-              120.6,
-              -145.6,
-              0.8
-            ]
-          ],
-          "from": [
-            195,
-            22,
-            420
-          ]
+          "pins": [[120.6, -145.6, 0.8]],
+          "from": [195, 22, 420]
         },
         {
           "id": "esagil",
@@ -1004,18 +657,8 @@
               "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
             }
           ],
-          "pins": [
-            [
-              19.7,
-              -358.6,
-              6.5
-            ]
-          ],
-          "from": [
-            185,
-            28,
-            260
-          ],
+          "pins": [[19.7, -358.6, 6.5]],
+          "from": [185, 28, 260],
           "main": true
         },
         {
@@ -1033,18 +676,8 @@
               "url": "https://oracc.museum.upenn.edu/ribo/babylon7/Q005473/html"
             }
           ],
-          "pins": [
-            [
-              11.8,
-              -286.5,
-              19.7
-            ]
-          ],
-          "from": [
-            215,
-            20,
-            240
-          ]
+          "pins": [[11.8, -286.5, 19.7]],
+          "from": [215, 20, 240]
         },
         {
           "id": "via",
@@ -1061,28 +694,8 @@
               "url": "https://oracc.museum.upenn.edu/ribo/babylon7/Q005473/html"
             }
           ],
-          "pins": [
-            [
-              192.8,
-              620,
-              12.8
-            ],
-            [
-              354,
-              40,
-              4.1
-            ],
-            [
-              150,
-              -160,
-              2.8
-            ]
-          ],
-          "from": [
-            170,
-            20,
-            300
-          ],
+          "pins": [[192.8, 620, 12.8], [354, 40, 4.1], [150, -160, 2.8]],
+          "from": [170, 20, 300],
           "main": true
         },
         {
@@ -1104,18 +717,8 @@
               "url": "https://oracc.museum.upenn.edu/ribo/babylon7/Q005473/html"
             }
           ],
-          "pins": [
-            [
-              129.7,
-              810.3,
-              17.4
-            ]
-          ],
-          "from": [
-            350,
-            12,
-            150
-          ],
+          "pins": [[129.7, 810.3, 17.4]],
+          "from": [350, 12, 150],
           "main": true
         },
         {
@@ -1133,18 +736,8 @@
               "url": "https://archive.org/details/bub_gb_NTmFAAAAIAAJ"
             }
           ],
-          "pins": [
-            [
-              141,
-              775.9,
-              31.7
-            ]
-          ],
-          "from": [
-            345,
-            14,
-            190
-          ]
+          "pins": [[141, 775.9, 31.7]],
+          "from": [345, 14, 190]
         },
         {
           "id": "leones",
@@ -1161,18 +754,8 @@
               "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
             }
           ],
-          "pins": [
-            [
-              106.2,
-              905.6,
-              16
-            ]
-          ],
-          "from": [
-            55,
-            40,
-            55
-          ]
+          "pins": [[106.2, 905.6, 16]],
+          "from": [55, 40, 55]
         },
         {
           "id": "murallas",
@@ -1185,28 +768,8 @@
               "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
             }
           ],
-          "pins": [
-            [
-              -469.4,
-              417.3,
-              0.5
-            ],
-            [
-              372.6,
-              930.3,
-              2.2
-            ],
-            [
-              442.1,
-              -868.8,
-              0.5
-            ]
-          ],
-          "from": [
-            340,
-            16,
-            300
-          ]
+          "pins": [[-469.4, 417.3, 0.5], [372.6, 930.3, 2.2], [442.1, -868.8, 0.5]],
+          "from": [340, 16, 300]
         },
         {
           "id": "palacio",
@@ -1223,18 +786,8 @@
               "url": "https://archive.org/details/bub_gb_NTmFAAAAIAAJ"
             }
           ],
-          "pins": [
-            [
-              -27.7,
-              568.5,
-              14.5
-            ]
-          ],
-          "from": [
-            190,
-            28,
-            420
-          ],
+          "pins": [[-27.7, 568.5, 14.5]],
+          "from": [190, 28, 420],
           "main": true
         },
         {
@@ -1252,18 +805,8 @@
               "url": "https://oracc.museum.upenn.edu/ribo/babylon7/Q005494/html"
             }
           ],
-          "pins": [
-            [
-              -82.4,
-              924.2,
-              14.5
-            ]
-          ],
-          "from": [
-            330,
-            24,
-            360
-          ]
+          "pins": [[-82.4, 924.2, 14.5]],
+          "from": [330, 24, 360]
         },
         {
           "id": "templos",
@@ -1280,38 +823,8 @@
               "url": "https://archive.org/details/bub_gb_NTmFAAAAIAAJ"
             }
           ],
-          "pins": [
-            [
-              215.4,
-              357.9,
-              9.3
-            ],
-            [
-              337.7,
-              430.7,
-              7.7
-            ],
-            [
-              187.6,
-              766.8,
-              13.6
-            ],
-            [
-              297.1,
-              -624,
-              6.1
-            ],
-            [
-              493.3,
-              -619.7,
-              5.4
-            ]
-          ],
-          "from": [
-            170,
-            30,
-            160
-          ]
+          "pins": [[215.4, 357.9, 9.3], [337.7, 430.7, 7.7], [187.6, 766.8, 13.6], [297.1, -624, 6.1], [493.3, -619.7, 5.4]],
+          "from": [170, 30, 160]
         },
         {
           "id": "casas",
@@ -1328,18 +841,8 @@
               "url": "https://archive.org/details/bub_gb_NTmFAAAAIAAJ"
             }
           ],
-          "pins": [
-            [
-              433.9,
-              367.6,
-              6.1
-            ]
-          ],
-          "from": [
-            165,
-            38,
-            200
-          ],
+          "pins": [[433.9, 367.6, 6.1]],
+          "from": [165, 38, 200],
           "main": true
         },
         {
@@ -1361,18 +864,8 @@
               "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
             }
           ],
-          "pins": [
-            [
-              300,
-              414,
-              11
-            ]
-          ],
-          "from": [
-            150,
-            30,
-            150
-          ]
+          "pins": [[300, 414, 11]],
+          "from": [150, 30, 150]
         },
         {
           "id": "barrios",
@@ -1385,23 +878,8 @@
               "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
             }
           ],
-          "pins": [
-            [
-              -604.8,
-              62.7,
-              7.1
-            ],
-            [
-              650,
-              -306.1,
-              7.5
-            ]
-          ],
-          "from": [
-            235,
-            24,
-            420
-          ],
+          "pins": [[-604.8, 62.7, 7.1], [650, -306.1, 7.5]],
+          "from": [235, 24, 420],
           "main": true
         },
         {
@@ -1419,18 +897,8 @@
               "url": "https://archive.org/details/bub_gb_NTmFAAAAIAAJ"
             }
           ],
-          "pins": [
-            [
-              -170,
-              -206,
-              2
-            ]
-          ],
-          "from": [
-            215,
-            16,
-            250
-          ],
+          "pins": [[-170, -206, 2]],
+          "from": [215, 16, 250],
           "main": true
         },
         {
@@ -1448,18 +916,8 @@
               "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
             }
           ],
-          "pins": [
-            [
-              -138.7,
-              -199.1,
-              4.4
-            ]
-          ],
-          "from": [
-            235,
-            22,
-            130
-          ]
+          "pins": [[-138.7, -199.1, 4.4]],
+          "from": [235, 22, 130]
         },
         {
           "id": "rio",
@@ -1476,18 +934,8 @@
               "url": "https://doi.org/10.5281/zenodo.13380011"
             }
           ],
-          "pins": [
-            [
-              -210,
-              60,
-              -1.6
-            ]
-          ],
-          "from": [
-            215,
-            20,
-            600
-          ],
+          "pins": [[-210, 60, -1.6]],
+          "from": [215, 20, 600],
           "backdrop": true
         },
         {
@@ -1505,18 +953,8 @@
               "url": "https://www.gutenberg.org/ebooks/39897"
             }
           ],
-          "pins": [
-            [
-              -150,
-              -60,
-              1.5
-            ]
-          ],
-          "from": [
-            250,
-            10,
-            60
-          ]
+          "pins": [[-150, -60, 1.5]],
+          "from": [250, 10, 60]
         },
         {
           "id": "procesion",
@@ -1529,18 +967,8 @@
               "url": "https://oracc.museum.upenn.edu/ribo/babylon7/Q005473/html"
             }
           ],
-          "pins": [
-            [
-              226,
-              490,
-              12
-            ]
-          ],
-          "from": [
-            170,
-            16,
-            95
-          ]
+          "pins": [[226, 490, 12]],
+          "from": [170, 16, 95]
         },
         {
           "id": "gente",
@@ -1553,18 +981,8 @@
               "url": "https://www.gutenberg.org/ebooks/2707"
             }
           ],
-          "pins": [
-            [
-              114.6,
-              -166.2,
-              3.9
-            ]
-          ],
-          "from": [
-            170,
-            20,
-            60
-          ]
+          "pins": [[114.6, -166.2, 3.9]],
+          "from": [170, 20, 60]
         },
         {
           "id": "palmeras",
@@ -1577,18 +995,8 @@
               "url": "https://www.gutenberg.org/ebooks/2707"
             }
           ],
-          "pins": [
-            [
-              -422,
-              640,
-              6
-            ]
-          ],
-          "from": [
-            320,
-            12,
-            130
-          ]
+          "pins": [[-422, 640, 6]],
+          "from": [320, 12, 130]
         },
         {
           "id": "terreno",
@@ -1605,18 +1013,8 @@
               "url": "https://archive.org/details/bub_gb_NTmFAAAAIAAJ"
             }
           ],
-          "pins": [
-            [
-              -800,
-              -500,
-              2
-            ]
-          ],
-          "from": [
-            225,
-            24,
-            900
-          ],
+          "pins": [[-800, -500, 2]],
+          "from": [225, 24, 900],
           "backdrop": true
         }
       ]

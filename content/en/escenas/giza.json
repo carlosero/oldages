@@ -2,21 +2,21 @@
   "title": "Giza under construction",
   "versions": {
     "evidencia": {
-      "when": "Around 2550 BC",
+      "when": "Around 2570 BC",
       "intro": "Giza at the height of the work, during the Nile flood. The model is 2.4 kilometers across and true to scale.",
-      "missing": "The Sphinx and the pyramids of Khafre and Menkaure are not here because they did not exist yet.",
+      "missing": "The pyramids of Khafre and Menkaure are not here: they belong to later reigns. Neither is the Sphinx: most specialists date it after this work, though some give it to Khufu.",
       "pieces": {
         "piramide": {
           "name": "Great Pyramid",
           "text": "Its base measures 230 meters on each side, and when it was finished it stood about 146.5 meters high. Here it has reached about 60 meters and already has almost four fifths of its stone. How high it was in any given year is not known: we chose this one."
         },
         "camara": {
-          "name": "Granite chamber",
-          "text": "The granite came by boat from Aswan, hundreds of kilometers upriver. The largest pieces weigh up to 80 metric tons. Today the chamber is sealed inside; with the work still open it could be seen from above."
+          "name": "Granite above the chamber",
+          "text": "It came by boat from Aswan, hundreds of kilometers upriver, in pieces of up to 80 metric tons. The chamber is lower down, at 43 meters, and by this stage it would already have a roof. These are the beams that keep the weight off it."
         },
         "caliza": {
           "name": "White limestone from Tura",
-          "text": "This is the stone of the outer casing. It came by boat from Tura, on the other side of the river, and a scribe of the time left it in writing."
+          "text": "This is the stone of the outer casing. It came by boat from Tura, on the other side of the river, and a scribe of the time left it in writing. The face was smoothed once the block was in place: showing it this smooth halfway through the work is our own choice."
         },
         "rampas": {
           "name": "Ramps",
@@ -76,7 +76,7 @@
         },
         "animales": {
           "name": "Donkeys, cattle, sheep and goats",
-          "text": "Bones and reliefs show these animals in that period. There is no find from that exact date in this place."
+          "text": "The bones found in the workers’ town are from cattle, sheep and goats. The donkeys are our addition. There is no find from that exact date in this place."
         },
         "plantas": {
           "name": "Papyrus, palms, willows and grain",
@@ -91,7 +91,7 @@
     "alterwelt": {
       "when": "12,600 years ago, according to the story",
       "intro": "The same place, at night, as the story tells it. The building work and the columns of light would be a century apart; here they appear together.",
-      "against": "211 radiocarbon measurements place these pharaohs in their known period, thousands of years later. Most specialists put the Sphinx around 2500 BC.",
+      "against": "We know when these pharaohs lived from texts and radiocarbon measurements: 211 across Egypt, 17 of them from the age of the pyramids. That is thousands of years after the story. Most specialists put the Sphinx around 2500 BC.",
       "pieces": {
         "bloques": {
           "name": "Blocks that float",
@@ -153,7 +153,6 @@
   "sources": {
     "Ministerio de Antigüedades de Egipto": "Egyptian Ministry of Antiquities",
     "Wikipedia: Gran Pirámide de Giza": "Wikipedia: Great Pyramid of Giza",
-    "Estudio del diario de Merer": "Study of Merer’s diary",
     "Sin consenso: Nature, 2017": "No consensus: Nature, 2017",
     "AERA: la cantera de la Gran Pirámide": "AERA: the Great Pyramid quarry",
     "Pierre Tallet y Gregory Marouard, 2014": "Pierre Tallet and Gregory Marouard, 2014",
@@ -166,6 +165,8 @@
     "El diario de Merer": "Merer’s diary",
     "Wikipedia: obelisco": "Wikipedia: Obelisk",
     "Wikipedia: barcos de madera más largos": "Wikipedia: longest wooden ships",
-    "Wikipedia: Esfinge de Giza": "Wikipedia: Great Sphinx of Giza"
+    "Wikipedia: Esfinge de Giza": "Wikipedia: Great Sphinx of Giza",
+    "La tumba de Dedi, quizá el jefe de Merer, 2025": "The tomb of Dedi, perhaps Merer’s superior, 2025",
+    "Wikipedia: las pirámides de Giza": "Wikipedia: Giza pyramid complex"
   }
 }
