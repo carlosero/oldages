@@ -42,7 +42,7 @@ CREST = [[(-4700, 6500, 175), (-4950, 5300, 190), (-4500, 4000, 215), (-3800, 28
 # --- Lo que cambia de una versión a otra ------------------------------------------------------
 ZONES = {}  # trozos de agua que son otra pieza: solo en la isla entera
 VERSIONS = {
-    "evidencia": {  # la ciudad, una mañana de primeros de septiembre, sobre las nueve y media de sol
+    "evidencia": {  # la ciudad, una mañana de finales de septiembre, sobre las nueve y media de sol
         "CENTER": (-10.0, -5.0), "RADIUS": 270.0, "HALF": 274.0, "FLOOR": -34.0, "EDGE_TOP": 38.0, "GRAIN": 0.30,
         "LIGHT": {
             "azimuth": 128, "height": 40, "sun": (1.0, 0.90, 0.75), "power": 3.25, "disc": 0.9,

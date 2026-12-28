@@ -100,7 +100,7 @@ VERSIONS = {
                   "sky": (0.50, 0.65, 1.0), "glow": 0.34, "water": RIVER},
         "GREEN": {"piece": "palmeras", "bare": [0.40, 0.31, 0.19]},
     },
-    "jubileos": {  # una tarde de invierno
+    "jubileos": {  # un sol bajo elegido a mano: en Babilonia no baja tanto a mediodía
         "LIGHT": {"azimuth": 188, "height": 27, "sun": (1.0, 0.87, 0.70), "power": 4.7, "disc": 0.8,
                   "sky": (0.46, 0.60, 1.0), "glow": 0.36, "water": RIVER},
         "GREEN": {"piece": "palmeras", "bare": [0.40, 0.31, 0.19]},

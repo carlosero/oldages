@@ -47,7 +47,7 @@ Pedersén, O. (2021). *Babylon Maps*. [Zenodo](https://doi.org/10.5281/zenodo.13
 
 ### Relieve de Santorini
 
-- **Tierra:** [Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/). *Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved*.
+- **Tierra:** [Copernicus DEM GLO-30](https://registry.opendata.aws/copernicus-dem/). *Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved*. Las organizaciones encargadas del programa Copernicus, por ley o por delegación, no asumen ninguna responsabilidad por el uso del Copernicus WorldDEM-30.
 - **Fondo del mar:** [EMODnet Digital Bathymetry](https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1), del EMODnet Bathymetry Consortium. Licencia CC BY 4.0.
 - **La isla antes de la erupción:** Karátson, D. y otros (2018). [*Scientific Reports*](https://doi.org/10.1038/s41598-018-25301-2). Licencia CC BY 4.0.
 
@@ -107,6 +107,6 @@ Los edificios, barcos, plantas, animales y personas son modelos propios. No se u
 
 ## Programas
 
-En la página: [Three.js](https://threejs.org) y [React](https://react.dev), con licencia MIT. Three.js incluye el descompresor de [meshoptimizer](https://github.com/zeux/meshoptimizer), también MIT.
+En la página: [Three.js](https://threejs.org) y [React](https://react.dev), con licencia MIT. Three.js incluye el descompresor de [meshoptimizer](https://github.com/zeux/meshoptimizer), también MIT. Los textos de las licencias de lo que viaja con la página están en [licencias.md](https://carlosero.github.io/oldages/licencias.md).
 
 Para hacerla: [Vite](https://vite.dev), [glTF Transform](https://gltf-transform.dev), meshoptimizer y [pydelatin](https://github.com/kylebarron/pydelatin), con licencia MIT, y [Blender](https://www.blender.org), con licencia GPL. La licencia de Blender no afecta a los modelos que se hacen con él.

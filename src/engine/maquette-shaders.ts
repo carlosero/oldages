@@ -46,10 +46,10 @@ const FRAGMENT = /* glsl */ `
     float ghost = split * supposed;
     #ifdef LAND
       // Debajo del suelo no hay nada que enseñar: sigue macizo, y solo toma algo del color de su nivel.
-      c = mix(c, tint * (0.02 + 0.5 * sqrt(grey(c))), 0.6 * ghost);
+      c = mix(c, tint * (0.02 + 0.5 * sqrt(max(grey(c), 0.0))), 0.6 * ghost);
       ghost = 0.0;
     #endif
-    vec3 glass = tint * (0.10 + 0.95 * sqrt(grey(c)) + 0.35 * rim);
+    vec3 glass = tint * (0.10 + 0.95 * sqrt(max(grey(c), 0.0)) + 0.35 * rim);
     c = mix(c, glass, 0.88 * ghost);
     c = mix(c, tint * (0.12 + 1.15 * grey(c)), 0.45 * picked) + tint * (0.05 + 0.25 * rim) * picked;
     return vec4(through(c, vAt), mix(1.0, 0.30 + 0.45 * rim, ghost));

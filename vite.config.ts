@@ -39,7 +39,8 @@ export default defineConfig({
   plugins: [react(), preloadLanguage()],
   // Rutas relativas: el mismo compilado sirve en un dominio propio o en una subcarpeta.
   base: './',
-  build: { target: 'es2023', chunkSizeWarningLimit: 900, rolldownOptions: { input: Object.values(PAGES) } },
+  // Las licencias MIT y OFL piden que su aviso viaje con la página.
+  build: { target: 'es2023', license: { fileName: 'licencias.md' }, chunkSizeWarningLimit: 900, rolldownOptions: { input: Object.values(PAGES) } },
   worker: { format: 'es' },
   test: { setupFiles: ['tests/setup.ts'] },
 });

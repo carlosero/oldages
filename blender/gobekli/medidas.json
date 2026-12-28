@@ -2,7 +2,7 @@
  "nota": "Medidas de la maqueta en metros: e al este y n al norte de la cuadrícula (965, 965) de la excavación; z es la altura sobre el mar menos 770. Posiciones de pilares y casas: leídas del plano de 2018 (M. Kinzel, DAI) publicado en Verhoeven 2025, https://doi.org/10.1017/S0959774325000113, CC BY 4.0.",
  "origen": {"lat": 37.2232, "lon": 38.9224, "cuadricula": [965, 965], "z0": 770, "error_metros": 10},
  "disco": {"centro": [-55, 15], "radio": 160, "medio_lado": 163, "suelo": -38, "borde_alto": 8},
- "sol": {"rumbo": 236, "altura": 21, "cuando": "dos semanas despues del equinoccio de otono, 1 h 50 min antes de ponerse"},
+ "sol": {"rumbo": 236, "altura": 21, "cuando": "un mes despues del equinoccio de otono, 1 h 50 min antes de ponerse"},
  "suelos": {"D": 1.65, "D_pedestal": 1.9, "C": -0.6, "C_pedestal": -0.35, "C_banco": 1.0, "C_entre_muros": 1.5, "C_dromos": 2.4, "C_escalera": [-1.2, 1.41], "B": 2.1, "B_roca": 0.9, "E": 1.58, "E_borde": 2.26, "H": 2.4, "H_borde": 3.4, "pozo_fondo": 1.45, "pozo_borde": 4.45, "canal_K10_35": 3.5, "canal_K10_54": 4.3, "casas_K10_13": 2.4, "DR2_S1": -2.3, "DR2_S3": 0.85},
  "muros_arriba": {"D": 4.6, "D_entre_P41_y_P43": 4.0, "junto_a_caras_talladas": 3.4, "C_primero": 2.8, "C_segundo": 3.4, "B_hallado": 4.2, "B_con_techo": 5.3, "H": 4.4},
  "pilares": [

@@ -28,6 +28,7 @@ from comun import fields, place
 from comun.fields import smoothstep
 
 OUT = place.DATA
+OUT.mkdir(parents=True, exist_ok=True)  # no viaja en Git
 
 
 def use(version):

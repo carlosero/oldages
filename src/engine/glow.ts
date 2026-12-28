@@ -83,7 +83,7 @@ const beamFragment = /* glsl */ `
     vec3 c = hue * halo + mix(hue, vec3(1.0), 0.8) * core;
     c = mix(c, tint * (halo * 1.4 + core * 0.35), 0.8 * split * supposed);
     c = c * (1.0 + 0.9 * picked) + tint * 0.35 * halo * picked;
-    gl_FragColor = vec4(c * pow(1.0 - vUp, 1.5) * shown * clearness(vAt), 1.0);
+    gl_FragColor = vec4(c * pow(max(1.0 - vUp, 0.0), 1.5) * shown * clearness(vAt), 1.0);
     ${OUTPUT}
   }
 `;
@@ -139,7 +139,7 @@ const rayFragment = /* glsl */ `
   varying float vSide, vPower;
   void main() {
     float s = abs(vSide);
-    float halo = 0.55 * pow(1.0 - s, 2.6);
+    float halo = 0.55 * pow(max(1.0 - s, 0.0), 2.6);
     float core = smoothstep(0.22, 0.04, s);
     vec3 c = hue * halo + mix(hue, vec3(1.0), 0.75) * core;
     c = mix(c, tint * (halo + 0.5 * core), 0.8 * split * supposed);

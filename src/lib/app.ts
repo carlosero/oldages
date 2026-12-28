@@ -104,9 +104,14 @@ export function scrubTo(years: number) {
   clock.set({ years: value, goal: value });
 }
 
-/** Al soltar, la fecha queda en la dirección para poder compartirla. */
+let remembering = 0;
+
+/** Al soltar, la fecha queda en la dirección para poder compartirla. Se espera al último paso: Safari no deja escribirla más de diez veces por segundo. */
 export function rememberDate() {
-  if (!route.get().world) history.replaceState(null, '', `#/hace/${Math.round(clock.get().years)}`);
+  clearTimeout(remembering);
+  remembering = window.setTimeout(() => {
+    if (!route.get().world) history.replaceState(null, '', `#/hace/${Math.round(clock.get().years)}`);
+  }, 250);
 }
 
 /** Eras con fecha en orden, de la más antigua a la más reciente. */
