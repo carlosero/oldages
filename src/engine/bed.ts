@@ -10,6 +10,7 @@ import {
   Mesh,
   OneFactor,
   RGFormat,
+  RedFormat,
   Scene,
   ShaderMaterial,
   Shape,
@@ -49,6 +50,15 @@ const pondFragment = /* glsl */ `
   void main() { gl_FragColor = vec4(-6.0e4, vUp - base, 0.0, 1.0); }
 `;
 
+const pierFragment = /* glsl */ `
+  uniform float base;
+  varying float vUp;
+  void main() {
+    if (vUp < base) discard;
+    gl_FragColor = vec4(1.0);
+  }
+`;
+
 const zoneVertex = /* glsl */ `
   uniform float side;
   uniform vec2 nudge;
@@ -59,6 +69,9 @@ const zoneFragment = /* glsl */ `
   uniform vec3 which;
   void main() { gl_FragColor = vec4(which, 1.0); }
 `;
+
+/** Todo a la misma distancia de quien mira: lo que se dibuja no se tapa ni se sale por arriba. */
+const flat = (side: number) => ({ side: { value: side }, grow: { value: 1 }, low: { value: 0 }, tall: { value: 1e9 } });
 
 /** Un dibujo suelto, que no se mueve y se tapa por orden. */
 function still(mesh: Mesh, order: number): Mesh {
@@ -92,7 +105,7 @@ export function drawBed(renderer: WebGLRenderer, soils: Mesh[], ponds: Mesh[], s
       scene.add(still(copy, order));
     }
   }
-  const uniforms = { side: { value: side }, grow: { value: 1 }, low: { value: low }, tall: { value: 1 }, base: { value: base } };
+  const uniforms = { ...flat(side), base: { value: base } };
   const highest = { blending: CustomBlending, blendEquation: MaxEquation, blendSrc: OneFactor, blendDst: OneFactor, depthTest: false } as const;
   for (const pond of ponds) {
     const copy = new Mesh(pond.geometry, new ShaderMaterial({ vertexShader: soilVertex, fragmentShader: pondFragment, uniforms, side: DoubleSide, ...highest }));
@@ -101,6 +114,22 @@ export function drawBed(renderer: WebGLRenderer, soils: Mesh[], ponds: Mesh[], s
   }
   paint(renderer, scene, target);
   for (const child of scene.children) ((child as Mesh).material as ShaderMaterial).dispose();
+  return target;
+}
+
+/** Imagen con lo construido que asoma del agua, visto desde arriba. */
+export function drawPiers(renderer: WebGLRenderer, works: Mesh[], side: number, level: number): WebGLRenderTarget {
+  const target = new WebGLRenderTarget(SIZE, SIZE, { format: RedFormat, depthBuffer: false });
+  const uniforms = { ...flat(side), base: { value: level } };
+  const material = new ShaderMaterial({ vertexShader: soilVertex, fragmentShader: pierFragment, uniforms, side: DoubleSide, depthTest: false });
+  const scene = new Scene();
+  for (const work of works) {
+    const copy = new Mesh(work.geometry, material);
+    copy.matrixWorld.copy(work.matrixWorld);
+    scene.add(still(copy, 0));
+  }
+  paint(renderer, scene, target);
+  material.dispose();
   return target;
 }
 

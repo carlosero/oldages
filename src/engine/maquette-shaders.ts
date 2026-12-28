@@ -317,7 +317,11 @@ export const waterFragment = /* glsl */ `
   uniform float rough, swell;     // fuerza de las olas y metros que cubre su imagen
   uniform float foam;             // espuma en la orilla
   uniform float surf;             // metros de hondo hasta donde llega, y donde empiezan a calmarse las olas
-  // ABYSS: a cuántas veces \`clear\` empieza lo hondo; FOAM: hay espuma. Solo se compilan si la maqueta los usa.
+  // STILL: el agua no sube ni baja; ABYSS: a cuántas veces \`clear\` empieza lo hondo; FOAM: hay espuma. Solo se
+  // compilan si la maqueta los usa.
+  #ifdef STILL
+    uniform sampler2D piers;      // lo construido que asoma del agua
+  #endif
   #ifdef ZONES
     uniform sampler2D zones;
     ${eachZone((i) => `uniform vec3 zoneTint${i}; uniform vec2 zoneState${i};`)}
@@ -340,7 +344,14 @@ export const waterFragment = /* glsl */ `
     s *= rough * smoothstep(0.0, 6.0 * surf, depth);
     vec3 n = normalize(vec3(-s.x, 1.0, -s.y));
 
-    vec3 light = mix(texture2D(groundA, at).rgb, texture2D(groundB, at).rgb, split) * lightTop;
+    vec2 spot = at;
+    #ifdef STILL
+      // La luz se midió en el fondo, y el rayo que toca el agua aquí llega allí algo más lejos del sol: mirando en
+      // ese sitio, la sombra de un barco nace en su casco y no a unos metros. Bajo un muelle no hay sombra que buscar.
+      vec2 under = at - toSun.xz / max(toSun.y, 0.5) * min(depth, 12.0) / side;
+      spot = mix(under, at, texture2D(piers, under).r);
+    #endif
+    vec3 light = mix(texture2D(groundA, spot).rgb, texture2D(groundB, spot).rgb, split) * lightTop;
     float open = grey(sun * toSun.y + sky);
     #ifdef FIRES
       light += firelight(n);

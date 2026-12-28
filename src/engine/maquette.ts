@@ -29,7 +29,7 @@ import {
 } from 'three';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { drawBed, drawZones, slopesOf } from './bed';
+import { drawBed, drawPiers, drawZones, slopesOf } from './bed';
 import { drawClouds } from './clouds';
 import { complete, Emitters, emptyFires, type Emitter, type Uniforms } from './emitters';
 import { BEAM, buildGlow, type Beam, type Halo, type Ray } from './glow';
@@ -494,6 +494,12 @@ export class Maquette {
     const bed = drawBed(renderer, [...soils, ...covers], this.sea ? [] : waters, stage.side, this.shared.bedBase.value as number);
     this.drawings.push(bed);
     this.shared.bed.value = bed.texture;
+    if (!this.sea && waters.length) {
+      const works = solid.filter((mesh) => !soils.includes(mesh) && !waters.includes(mesh) && made(mesh) !== 'edge');
+      const piers = drawPiers(renderer, works, stage.side, this.resting);
+      this.drawings.push(piers);
+      this.shared.piers = { value: piers.texture };
+    }
     if (this.zones.length) {
       const zones = drawZones(renderer, this.zones.map(([, rings]) => rings), stage.side);
       this.drawings.push(zones);
@@ -717,6 +723,7 @@ export class Maquette {
     const defines = {
       ...(beams.length && { BEAMS: beams.length }),
       ...(this.zones.length && { ZONES: this.zones.length }),
+      ...(!this.sea && { STILL: '' }),
       ...(foam.value > 0 && { FOAM: '' }),
       ...(deepest > ABYSS * clear.value && { ABYSS: ABYSS.toFixed(1) }),
     };
