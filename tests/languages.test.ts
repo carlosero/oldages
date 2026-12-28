@@ -52,7 +52,7 @@ const translated = [...inEnglish].filter(([path, text]) => text !== inSpanish.ge
 
 /** Nombres que se escriben igual en los dos idiomas. */
 const SAME_TEXTS = new Set([
-  'Alterwelt', 'Mexica', 'Inca', 'Hopi', 'Maui', 'Lanka', 'Popol Vuh', 'Jaguar', 'Sahara', 'Doggerland', 'Anamash', 'Numash', 'Karahan Tepe',
+  'Alterwelt', 'Roraima', 'Yggdrasil', 'Mexica', 'Inca', 'Hopi', 'Maui', 'Lanka', 'Popol Vuh', 'Jaguar', 'Sahara', 'Doggerland', 'Anamash', 'Numash', 'Karahan Tepe',
   'Budj Bim, Australia', 'Kalambo, Zambia', 'Flores, Indonesia', 'Xi’an, China', 'Xianyang, China', 'Pumapunku, Bolivia', 'Llanos de Mojos, Bolivia',
   'Ilopango, El Salvador', 'Delhi, India', 'Nalanda, India', 'Incas, Sarmiento', 'Mesopotamia, Atrahasis', '130 m', '400 m', 'CC BY 4.0',
 ]);

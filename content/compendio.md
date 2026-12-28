@@ -279,21 +279,21 @@ Otras bibliotecas perdidas están en la pestaña Textos antiguos.
 
 ### M01 · El árbol del mundo
 
-**Tiempo mítico. Relato pemón. Como geología, descartado.**
+**Tiempo mítico. Relato de los pueblos pemón y kapón. La montaña es de arenisca, no de madera.**
 
-- **Escena:** un árbol que da todos los frutos se alza sobre la selva. [Makunaima y sus hermanos lo talan](https://venezuelanindian.blogspot.com/2007/08/pemon-great-flood-and-creation-of.html). Del tocón [brota agua con peces](https://home.curioustaxonomy.net/FloodMyths/24SANo/arekuna.html), y empieza una inundación.
-- **La coincidencia:** para los pemones, [el tocón que quedó en pie es el Roraima](https://www.ecoticias.com/en/on-mount-roraima-where-venezuela-brazil-and-guyana-meet-pemon-storytellers-told-an-ethnologist-in-1911-it-was-the-stump-of-a-tree-bearing-every-fruit-and-brazils-2026-park-plan-names-that-tree/52553/). El relato se registró en 1911, un siglo antes del video de 2016 que popularizó la [teoría de los árboles gigantes](https://www.iflscience.com/flatearthers-have-a-wild-theory-about-trees--52772).
-- **Qué queda en pie:** el mito, que es antiguo, local y muy visual. Como mundo mítico es de los más fuertes del compendio.
-- **Otro árbol del mundo:** el [Yggdrasil nórdico](https://www.gutenberg.org/ebooks/18947), un fresno con ramas sobre el cielo y tres raíces. Viven en él un águila, una ardilla mensajera, cuatro ciervos y una serpiente que lo roe.
+- **Escena:** un árbol que da todos los frutos se alza sobre la selva. Makunaima y sus hermanos lo talan, del tocón [brota agua con peces](https://archive.org/details/b29827917_0002) y empieza una inundación. Quién da el golpe cambia con quien lo cuenta: Makunaima para los arekuna, Ma’nápe para los taurepang, [Siikë para los ingarikó](https://pib.socioambiental.org/pt/Povo:Ingarik%C3%B3).
+- **La coincidencia:** para [arekuna y taurepang](https://archive.org/details/b29827917_0002), [macuxi](https://pib.socioambiental.org/pt/Povo:Macuxi) e [ingarikó](https://cnuc-backend.mma.gov.br/api/v1/anexo/atolegal/72684/2), el tocón que quedó en pie es el Roraima. Se anotó en 1911, un siglo antes del video de 2016 que popularizó la [teoría de los árboles gigantes](https://www.iflscience.com/flatearthers-have-a-wild-theory-about-trees--52772). Ya en 1842 [Schomburgk oyó](https://archive.org/details/reiseninbritisch02scho) la historia de un árbol cortado por Makunaima, pero de otra peña cercana.
+- **Qué queda en pie:** el relato, que es local, sigue vivo y es muy visual. Como mundo mítico es de los más fuertes del compendio.
+- **Otro árbol del mundo:** el [Yggdrasil nórdico](https://www.gutenberg.org/ebooks/18947), un fresno con ramas sobre el cielo y tres raíces. Viven en él un águila, una ardilla mensajera, cuatro ciervos y una serpiente que lo roe. [Los poemas no coinciden](https://www.gutenberg.org/ebooks/73533) en adónde van las raíces ni en cuántos ciervos hay.
 
 #### ¿Pudo borrarse todo en 1.800 millones de años?
 
-En parte sí: casi todas las células se pierden, y que falten no prueba nada por sí solo. Pero a veces se conservan. En Canadá hay [microfósiles de 1.880 millones de años](https://doi.org/10.1073/pnas.1221965110), la misma edad del Roraima, con su forma todavía visible. Son microbios.
+En parte sí: casi todas las células se pierden, y que falten no prueba nada por sí solo. Pero a veces se conservan. En Canadá hay [microfósiles de 1.880 millones de años](https://doi.org/10.1073/pnas.1221965110), casi la edad de la ceniza que hay debajo del Roraima, con su forma todavía visible. Son microbios.
 
-Lo que descarta al Roraima es de qué está hecho:
+Lo que responde la pregunta es de qué está hecho el Roraima:
 
 - **Granos, no madera:** cuando un tronco se fosiliza, los minerales copian su forma. No se convierte en arena. Los granos del tepuy son [pedazos de montañas más viejas](https://doi.org/10.1130/0016-7606%282003%29115%3C0331:ASARSO%3E2.0.CO;2).
-- **Ceniza entre las capas:** en esa unidad hay [ceniza volcánica de hace 1.873 millones de años](https://doi.org/10.1130/0016-7606%282003%29115%3C0331:ASARSO%3E2.0.CO;2), atrapada entre arenas horizontales. Un tronco tendría anillos y fibras verticales.
+- **Ceniza debajo de las paredes:** las capas de abajo traen [ceniza volcánica de hace 1.873 millones de años](https://doi.org/10.1130/0016-7606%282003%29115%3C0331:ASARSO%3E2.0.CO;2). Las paredes están encima: son más jóvenes, y [su edad exacta no se conoce](https://doi.org/10.1590/2317-4889201720160139). Un tronco tendría anillos y fibras verticales.
 - **Tamaño:** la cuenca de arena cubría [cerca de 1.200.000 km²](https://doi.org/10.1130/0016-7606%282003%29115%3C0331:ASARSO%3E2.0.CO;2), más que toda Venezuela.
 - **Plantas:** los primeros restos de plantas terrestres tienen [unos 475 millones de años](https://doi.org/10.1038/nature01884).
 
@@ -311,7 +311,7 @@ La idea tiene lógica: con la misma masa, una Tierra más grande tendría menos 
 - **El caso más favorable:** a ese ritmo, en 1.800 millones de años se habría encogido 360 km. El árbol más alto pasaría de 130 a unos 145 metros.
 - **Lo que sí era distinto:** el día duraba [unas 19 horas](https://doi.org/10.1038/s41561-023-01202-6). Ese giro más rápido aligeraba el peso apenas un 0,2 % en el ecuador.
 
-**Conclusión:** el Roraima queda descartado como árbol. No se puede negar del todo que existieran organismos grandes aún desconocidos en otra época, pero no hay rastro de ellos.
+**Conclusión:** el Roraima no es un árbol: es arena hecha roca. No se puede negar del todo que existieran organismos grandes aún desconocidos en otra época, pero no hay rastro de ellos.
 
 **Para ambientarlo:** funciona como un mundo alterno con un tercio de la gravedad. Los árboles llegan a 400 metros, y una persona salta tres veces más alto.
 
@@ -604,7 +604,7 @@ El libro de Enoc quedó fuera de casi todas las Biblias, aunque [la Iglesia etí
 | [Vendidad, capítulo 2](https://www.avesta.org/vendidad/vd2sbe.htm), Persia | Un invierno mortal y un recinto con semillas de cada especie y [luz propia](https://jainqq.org/explore/007671/113) | E06 |
 | [Leyenda de los Soles](https://nahuatl.historicas.unam.mx/index.php/ecn/article/download/78558/69503/231625), 1558 | Cuatro mundos anteriores y sus finales | M02 |
 | [Popol Vuh](https://github.com/Multepal/SPAN7559/blob/master/textos/recinos.txt), siglo XVI | Gente de barro y de madera, Xibalbá, las lenguas que se separan y el primer amanecer | M02, M07, M08 |
-| [Relatos pemones](https://www.ecoticias.com/en/on-mount-roraima-where-venezuela-brazil-and-guyana-meet-pemon-storytellers-told-an-ethnologist-in-1911-it-was-the-stump-of-a-tree-bearing-every-fruit-and-brazils-2026-park-plan-names-that-tree/52553/), registrados en 1911 | El árbol Wazacá y la inundación | M01 |
+| [Relatos arekuna y taurepang](https://archive.org/details/b29827917_0002), recogidos por Koch-Grünberg de 1911 a 1913 | El árbol Wazacá y la inundación | M01 |
 | [Relatos aborígenes](https://doi.org/10.1080/00049182.2015.1077539) de 21 lugares de Australia | El mar que cubrió la costa hace más de 7.000 años | E09 |
 
 ### Más textos, de Babilonia a la Polinesia

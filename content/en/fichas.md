@@ -226,21 +226,21 @@
 
 ### M01 · The world tree
 
-**Mythic time. Pemon story. As geology, ruled out.**
+**Mythic time. A story of the Pemon and Kapon peoples. The mountain is sandstone, not wood.**
 
-- **Scene:** a tree that bears every fruit towers over the jungle. [Makunaima and his brothers cut it down](https://venezuelanindian.blogspot.com/2007/08/pemon-great-flood-and-creation-of.html). From the stump [pours water full of fish](https://home.curioustaxonomy.net/FloodMyths/24SANo/arekuna.html), and a flood begins.
-- **The coincidence:** for the Pemon, [the stump left standing is Roraima](https://www.ecoticias.com/en/on-mount-roraima-where-venezuela-brazil-and-guyana-meet-pemon-storytellers-told-an-ethnologist-in-1911-it-was-the-stump-of-a-tree-bearing-every-fruit-and-brazils-2026-park-plan-names-that-tree/52553/). The story was recorded in 1911, a century before the 2016 video that made the [giant tree theory](https://www.iflscience.com/flatearthers-have-a-wild-theory-about-trees--52772) popular.
-- **What still stands:** the myth, which is old, local and very visual. As a mythic world it is one of the strongest in the compendium.
-- **Another world tree:** the [Norse Yggdrasil](https://www.gutenberg.org/ebooks/18947), an ash with branches above the sky and three roots. It is home to an eagle, a messenger squirrel, four stags and a serpent that gnaws at it.
+- **Scene:** a tree that bears every fruit towers over the jungle. Makunaima and his brothers cut it down, [water full of fish](https://archive.org/details/b29827917_0002) pours from the stump, and a flood begins. Who strikes the blow depends on who tells it: Makunaima for the Arekuna, Ma’nápe for the Taurepang, [Siikë for the Ingarikó](https://pib.socioambiental.org/pt/Povo:Ingarik%C3%B3).
+- **The coincidence:** for the [Arekuna and Taurepang](https://archive.org/details/b29827917_0002), the [Macuxi](https://pib.socioambiental.org/pt/Povo:Macuxi) and the [Ingarikó](https://cnuc-backend.mma.gov.br/api/v1/anexo/atolegal/72684/2), the stump left standing is Roraima. It was written down in 1911, a century before the 2016 video that made the [giant tree theory](https://www.iflscience.com/flatearthers-have-a-wild-theory-about-trees--52772) popular. As early as 1842 [Schomburgk heard](https://archive.org/details/reiseninbritisch02scho) the story of a tree cut down by Makunaima, but it was about another rock nearby.
+- **What still stands:** the story, which is local, still alive and very visual. As a mythic world it is one of the strongest in the compendium.
+- **Another world tree:** the [Norse Yggdrasil](https://www.gutenberg.org/ebooks/18947), an ash with branches above the sky and three roots. It is home to an eagle, a messenger squirrel, four stags and a serpent that gnaws at it. [The poems disagree](https://www.gutenberg.org/ebooks/73533) on where the roots go and on how many stags there are.
 
 #### Could it all have been erased in 1.8 billion years?
 
-In part, yes: almost all cells are lost, and their absence proves nothing on its own. But sometimes they are preserved. Canada has [microfossils 1.88 billion years old](https://doi.org/10.1073/pnas.1221965110), the same age as Roraima, with their shape still visible. They are microbes.
+In part, yes: almost all cells are lost, and their absence proves nothing on its own. But sometimes they are preserved. Canada has [microfossils 1.88 billion years old](https://doi.org/10.1073/pnas.1221965110), almost as old as the ash beneath Roraima, with their shape still visible. They are microbes.
 
-What rules out Roraima is what it is made of:
+What answers the question is what Roraima is made of:
 
 - **Grains, not wood:** when a trunk turns to fossil, minerals copy its shape. It does not turn into sand. The grains of the tepui are [pieces of older mountains](https://doi.org/10.1130/0016-7606%282003%29115%3C0331:ASARSO%3E2.0.CO;2).
-- **Ash between the layers:** that unit holds [volcanic ash from 1.873 billion years ago](https://doi.org/10.1130/0016-7606%282003%29115%3C0331:ASARSO%3E2.0.CO;2), trapped between flat layers of sand. A trunk would have rings and vertical fibers.
+- **Ash beneath the walls:** the layers below hold [volcanic ash from 1.873 billion years ago](https://doi.org/10.1130/0016-7606%282003%29115%3C0331:ASARSO%3E2.0.CO;2). The walls sit on top: they are younger, and [their exact age is not known](https://doi.org/10.1590/2317-4889201720160139). A trunk would have rings and vertical fibers.
 - **Size:** the basin of sand covered [close to 1,200,000 km²](https://doi.org/10.1130/0016-7606%282003%29115%3C0331:ASARSO%3E2.0.CO;2), more than all of Venezuela.
 - **Plants:** the first remains of land plants are [some 475 million years old](https://doi.org/10.1038/nature01884).
 
@@ -258,7 +258,7 @@ The idea has its logic: with the same mass, a larger Earth would have less gravi
 - **The most favorable case:** at that rate, over 1.8 billion years it would have shrunk by 360 km. The tallest tree would go from 130 to about 145 meters.
 - **What really was different:** a day lasted [about 19 hours](https://doi.org/10.1038/s41561-023-01202-6). That faster spin took barely 0.2% off your weight at the equator.
 
-**Conclusion:** Roraima is ruled out as a tree. Nobody can completely deny that large organisms, still unknown, existed in another age, but there is no trace of them.
+**Conclusion:** Roraima is not a tree: it is sand turned to rock. Nobody can completely deny that large organisms, still unknown, existed in another age, but there is no trace of them.
 
 **To set the scene:** it works as an alternate world with a third of the gravity. The trees reach 400 meters, and a person jumps three times higher.
 

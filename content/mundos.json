@@ -185,11 +185,11 @@
     ]
   },
   "M01": {
-    "place": { "name": "Monte Roraima", "lat": 5.14, "lon": -60.76 },
+    "place": { "name": "Monte Roraima", "lat": 5.187, "lon": -60.757 },
     "zoom": 2.4,
     "versions": [
-      { "id": "pemon", "name": "Pemón", "level": "relato", "scene": "Escena" },
-      { "id": "nordico", "name": "Nórdico", "level": "relato", "scene": "Otro árbol del mundo", "place": { "name": "Islandia, donde se escribió", "lat": 64.6, "lon": -18.5 } }
+      { "id": "pemon", "name": "Roraima", "level": "relato", "scene": "Escena" },
+      { "id": "nordico", "name": "Yggdrasil", "level": "relato", "scene": "Otro árbol del mundo", "place": { "name": "Reykholt, Islandia", "lat": 64.667, "lon": -21.292 } }
     ]
   },
   "M02": {

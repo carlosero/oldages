@@ -151,8 +151,8 @@
   "M01": {
     "place": "Mount Roraima",
     "versions": {
-      "pemon": { "name": "Pemon" },
-      "nordico": { "name": "Norse", "place": "Iceland, where it was written down" }
+      "pemon": { "name": "Roraima" },
+      "nordico": { "name": "Yggdrasil", "place": "Reykholt, Iceland" }
     }
   },
   "M02": {
