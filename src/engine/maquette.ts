@@ -50,6 +50,7 @@ import {
   worksVertex,
 } from './maquette-shaders';
 import { decimal, entryFor, motionOf, type Bulk, type Motion } from './motions';
+import { roundOff } from './normals';
 import { airOf, glareOf, Sky, type Air } from './sky';
 import { emptySpot, Track, type Mover, type TrackData } from './tracks';
 import { levelAt, rimOf, sheetOf, shownAt, stopFor, WaterRim } from './water';
@@ -746,6 +747,7 @@ export class Maquette {
     const { piece, copies } = mesh.userData as { piece: string; copies: string };
     const { material, ways } = this.copyMaterial(copies, piece, false, mesh.geometry);
     mesh.material = material;
+    roundOff(mesh.geometry);
     mesh.computeBoundingBox();
     const { min, max } = mesh.boundingBox!.clone().applyMatrix4(mesh.matrixWorld);
     this.stretch(0, min.y, max.y);
@@ -764,6 +766,7 @@ export class Maquette {
     }
     for (const movers of groups.values()) {
       const [{ kind, piece }] = movers;
+      roundOff(models.get(kind)!);
       const geometry = models.get(kind)!.clone();
       for (const name of ['_LIGHT_A', '_LIGHT_B']) {
         geometry.setAttribute(name, new InstancedBufferAttribute(new Float32Array(movers.length * 4), 4).setUsage(DynamicDrawUsage));

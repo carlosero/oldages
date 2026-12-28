@@ -397,7 +397,7 @@ export const copyVertex = /* glsl */ `
   attribute vec4 _LIGHT_A; // luz medida en su sitio y, en w, qué tan clara es esta copia
   attribute vec4 _LIGHT_B; // lo mismo sin lo supuesto y, en w, un número propio
   uniform float time, split, supposed, lightTop;
-  varying vec3 vPaint, vLight;
+  varying vec3 vPaint, vLight, vRound;
   #ifdef SKIN
     varying vec3 vSkin; // el sitio de cada punto antes de que lo mueva el viento: así la imagen no resbala
   #endif
@@ -485,6 +485,8 @@ export const copyVertex = /* glsl */ `
       world.y += rise;
     #endif
     vAt = world.xyz;
+    mat3 turn = mat3(modelMatrix) * mat3(instanceMatrix);
+    vRound = turn * (normal / vec3(dot(turn[0], turn[0]), dot(turn[1], turn[1]), dot(turn[2], turn[2])));
     #ifdef SKIN
       vSkin = (modelMatrix * instanceMatrix * vec4(position, 1.0)).xyz / SKIN;
     #endif
@@ -500,7 +502,15 @@ export const copyFragment = /* glsl */ `
   ${APPEAR}
   ${OWN_LIGHT}
   ${SHEEN}
-  varying vec3 vPaint, vLight;
+  varying vec3 vPaint, vLight, vRound;
+
+  /** Lo redondo se ve redondo (engine/normals.ts). La cara plana dice de qué lado se mira, y vale ella donde no hay curva. */
+  vec3 rounded() {
+    vec3 n = facing();
+    float long_ = length(vRound);
+    if (long_ == 0.0) return n;
+    return dot(vRound, n) < 0.0 ? -vRound / long_ : vRound / long_;
+  }
 
   // SKIN: metros que cubre una imagen que se repite. Cae por los tres lados y en cada cara gana el que la ve de frente.
   #ifdef SKIN
@@ -517,7 +527,7 @@ export const copyFragment = /* glsl */ `
 
   void main() {
     appear();
-    vec3 n = facing();
+    vec3 n = rounded();
     // Solo se midió la luz que cae desde arriba. Se separa en cielo, sol y lo que sobra, que viene de focos cercanos.
     vec3 dome = min(vLight, sky);
     vec3 beam = min(vLight - dome, sun * toSun.y);
