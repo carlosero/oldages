@@ -5,7 +5,7 @@ import { addFiles, buildScenes, readModel } from '../scripts/build-content.mjs';
 import { Ash } from '../src/engine/ash';
 import { leastFlat } from '../src/engine/bed';
 import { complete, countOf, placePuff, type Emitter, type Puff } from '../src/engine/emitters';
-import { Heights, insideRing } from '../src/engine/heights';
+import { cellsFor, Heights, insideRing } from '../src/engine/heights';
 import { spreadLabels, type Placed } from '../src/engine/labels';
 import { clipOf, limitsOf } from '../src/engine/limits';
 import { entryFor, motionOf } from '../src/engine/motions';
@@ -174,6 +174,15 @@ describe('movimientos', () => {
     expect(entryFor('crown')).toBeUndefined();
   });
 
+  it('lo que anda con muchas patas sabe hasta dónde llega su cuerpo, y los remos son de los barcos en marcha', () => {
+    const own = { bug: { CRAWL: '' }, crab: { CRAWL: '4.0', BODY: '0.2' }, galley: { FLOAT: '', ROW: '2.75' } };
+    expect(motionOf('bug', true, bulk, own)).toEqual({ CRAWL: '1.6', BODY: '0.35' });
+    expect(motionOf('crab', true, bulk, own)).toEqual({ CRAWL: '4.0', BODY: '0.2' });
+    expect(motionOf('bug', false, bulk, own)).toEqual({});
+    expect(motionOf('galley-a', true, bulk, own)).toEqual({ FLOAT: '', ROW: '2.75' });
+    expect(motionOf('galley-a', false, bulk, own)).toEqual({ FLOAT: '' });
+  });
+
   it('las medidas que pone la página llevan punto decimal', () => {
     for (const value of Object.values(motionOf('bird-a', false, { tall: 1, wide: 100 / 12 }))) expect(value).toMatch(/^\d+\.\d+$/);
   });
@@ -207,6 +216,10 @@ describe('alturas', () => {
     geometry.setIndex([0, 1, 2, 1, 3, 2, 1, 3, 4]);
     const least = [...leastFlat(new Mesh(geometry)).array];
     expect(least.map((flat) => Number(flat.toFixed(2)) + 0)).toEqual([0.98, -0.02, 0.98, -0.02, -0.02]);
+  });
+
+  it('la cuadrícula es más fina en un disco pequeño', () => {
+    expect([1200, 11000, 250, 150, 40].map(cellsFor)).toEqual([160, 160, 160, 267, 480]);
   });
 
   it('reconoce si un punto cae dentro de una zona', () => {
@@ -391,7 +404,7 @@ describe('cielo', () => {
 });
 
 describe('escala', () => {
-  it.each([[1, 100, '100 m'], [20, 100, '2 km'], [0.25, 80, '20 m'], [0.5, 100, '50 m'], [0.003, 67, '20 cm'], [100, 100, '10 km']])(
+  it.each([[1, 100, '100 m'], [20, 100, '2 km'], [0.25, 80, '20 m'], [0.5, 100, '50 m'], [0.003, 67, '20 cm'], [100, 100, '10 km'], [0.0001, 100, '1 cm'], [0.00005, 100, '5 mm'], [0.00001, 100, '1 mm']])(
     'a %d metros por punto mide %i puntos y dice «%s»',
     (scale, width, text) => {
       const rule = ruleFor(scale);
@@ -401,7 +414,7 @@ describe('escala', () => {
   );
 
   it('siempre cabe y nunca es diminuta', () => {
-    for (let scale = 0.001; scale < 200; scale *= 1.07) {
+    for (let scale = 0.00001; scale < 200; scale *= 1.07) {
       expect(ruleFor(scale).width).toBeGreaterThanOrEqual(48 - 1e-9);
       expect(ruleFor(scale).width).toBeLessThanOrEqual(120 + 1e-9);
     }

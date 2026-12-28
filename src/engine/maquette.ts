@@ -32,7 +32,7 @@ import { drawBed, drawZones, leastFlat } from './bed';
 import { drawClouds } from './clouds';
 import { complete, Emitters, emptyFires, type Emitter, type Uniforms } from './emitters';
 import { BEAM, buildGlow, type Beam, type Halo, type Ray } from './glow';
-import { Heights, insideRing } from './heights';
+import { cellsFor, Heights, insideRing } from './heights';
 import type { Extent } from './limits';
 import {
   copyFragment,
@@ -214,7 +214,7 @@ export class Maquette {
     private readonly sea: number[] | undefined,
   ) {
     const { mood, stage } = extras;
-    this.heights = new Heights(stage.half, 160, stage.radius);
+    this.heights = new Heights(stage.half, cellsFor(stage.radius), stage.radius);
     this.extent = { radius: stage.radius, reach: stage.radius, low: Infinity, high: -Infinity, ground: 0 };
     const flat = Math.cos(radians(mood.height));
     const toSun = new Vector3(

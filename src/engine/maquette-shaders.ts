@@ -360,48 +360,63 @@ export const copyVertex = /* glsl */ `
     uniform float side, bedBase, level, rise; // cuánto ha subido el agua desde donde se colocaron los barcos
   #endif
 
+  #ifndef PACE
+    #define PACE 1.0 // lo muy grande se mueve más despacio
+  #endif
+  #ifndef WAIST
+    #define WAIST 0.9
+  #endif
+
   vec3 stir(vec3 p, float own) {
     float a = own * 6.2831;
+    float now = time * PACE;
+    #ifdef ROW
+      // Los remos, todos a una: hacia atrás por dentro del agua y hacia delante por el aire. La vela y las vergas van más altas.
+      float oar = max(abs(p.z) - ROW, 0.0) * step(p.y, ROW);
+      float sweep = 0.42 * cos(now * 2.5 + a);
+      p += oar * vec3(sin(sweep), 0.22 * max(0.0, -sin(now * 2.5 + a)), -sign(p.z) * (1.0 - cos(sweep)));
+    #endif
     #if defined(WALK)
       // Las piernas se cruzan; el cuerpo sube y baja un poco.
-      float swing = sin(time * 5.4 + a) * (p.z > 0.0 ? 1.0 : -1.0);
+      float swing = sin(now * 5.4 + a) * (p.z > 0.0 ? 1.0 : -1.0);
       float leg = max(0.86 - p.y, 0.0);
       p.x += swing * 0.46 * leg;
-      p.y += 0.12 * leg * max(0.0, cos(time * 5.4 + a) * (p.z > 0.0 ? 1.0 : -1.0)) + 0.025 * abs(cos(time * 5.4 + a));
+      p.y += 0.12 * leg * max(0.0, cos(now * 5.4 + a) * (p.z > 0.0 ? 1.0 : -1.0)) + 0.025 * abs(cos(now * 5.4 + a));
     #elif defined(TROT)
       float leg = max(0.62 - p.y, 0.0);
-      p.x += sin(time * 5.0 + a) * sign(p.x * p.z) * 0.42 * leg;
+      p.x += sin(now * 5.0 + a) * sign(p.x * p.z) * 0.42 * leg;
     #elif defined(CRAWL)
-      // Muchas patas: la onda recorre el cuerpo de atrás adelante, y cada lado va a contrapié.
-      float step_ = time * 9.0 + p.x * CRAWL + a + (p.z > 0.0 ? 0.0 : 3.1416);
-      p.x += 0.45 * abs(p.z) * sin(step_);
-      p.y += 0.22 * abs(p.z) * max(0.0, cos(step_));
+      // Muchas patas: la onda las recorre de atrás adelante, y cada lado va a contrapié. El cuerpo no se mueve.
+      float step_ = now * 9.0 + p.x * CRAWL + a + (p.z > 0.0 ? 0.0 : 3.1416);
+      float leg = abs(p.z) * smoothstep(BODY, BODY * 1.8, abs(p.z));
+      p.x += 0.45 * leg * sin(step_);
+      p.y += 0.22 * leg * max(0.0, cos(step_));
     #elif defined(FLAP)
       // Bate las alas a ratos y entre medias planea.
       float wing = max(abs(p.z) - FLAP, 0.0);
-      float effort = smoothstep(-0.4, 0.4, sin(time * 0.45 * PACE + a * 3.0));
-      float lift = mix(0.16 + 0.04 * sin(time * 1.1 + a), 0.62 * sin(time * 8.5 * PACE + a), effort);
-      p.y += wing * lift + 0.10 * FLAP * effort * cos(time * 8.5 * PACE + a);
+      float effort = smoothstep(-0.4, 0.4, sin(now * 0.45 + a * 3.0));
+      float lift = mix(0.16 + 0.04 * sin(now * 1.1 + a), 0.62 * sin(now * 8.5 + a), effort);
+      p.y += wing * lift + 0.10 * FLAP * effort * cos(now * 8.5 + a);
       p.z -= sign(p.z) * wing * 0.5 * lift * lift;
     #elif defined(WORK)
       // De la cintura para arriba, un golpe de herramienta detrás de otro.
-      float beat = 0.16 * sin(time * 3.4 + a) + 0.07 * sin(time * 6.8 + a);
-      float up = max(p.y - 0.9, 0.0);
+      float beat = 0.16 * sin(now * 3.4 + a) + 0.07 * sin(now * 6.8 + a);
+      float up = max(p.y - WAIST, 0.0);
       p.x += beat * up;
       p.y -= 0.4 * abs(beat) * up * step(0.0, p.x);
     #elif defined(FLOAT)
-      float roll = 0.016 * sin(time * 0.9 + a);
-      p.y += 0.05 * sin(time * 1.1 + a) + p.z * roll;
+      float roll = 0.016 * sin(now * 0.9 + a);
+      p.y += 0.05 * sin(now * 1.1 + a) + p.z * roll;
       p.z -= p.y * roll;
     #elif defined(HOVER)
       // Lo que flota sube, baja y gira apenas.
-      float beat = time * PACE + a;
+      float beat = now + a;
       float turn = 0.05 * sin(beat * 0.6 + a);
       p = vec3(p.x - p.z * turn, p.y + HOVER * sin(beat), p.z + p.x * turn);
     #elif defined(SWAY)
       float up = p.y * p.y * SWAY;
-      p.x += up * (0.6 + sin(time * 0.9 + a));
-      p.z += up * 0.7 * sin(time * 1.3 + a * 2.0);
+      p.x += up * (0.6 + sin(now * 0.9 + a));
+      p.z += up * 0.7 * sin(now * 1.3 + a * 2.0);
     #endif
     return p;
   }

@@ -105,7 +105,7 @@ Lo escribe Blender en `data/<lugar>/<versión>-raw.json` y `scripts/pack-scene.m
 
 - **`zones`**: trozos del agua que al tocarse son otra pieza. Hasta tres.
 - **`green`**: a qué pieza pertenece el verde pintado en el suelo. Si es supuesta, al separar se vuelve de color `bare`.
-- **`motions`**: gente, animales, barcos, aves y plantas ya se mueven según empieza su nombre (`man`, `cow`, `boat`, `bird`, `tree`…). Aquí se cambia o se añade: `WALK` y `TROT` (dos y cuatro patas), `CRAWL` (muchas), `WORK`, `FLOAT`, `ROW`, `FLAP`, `SWAY`, `HOVER` con `PACE` y `TILT`. `{}` lo deja quieto. La tabla de abajo dice qué número lleva cada uno.
+- **`motions`**: gente, animales, barcos, aves y plantas ya se mueven según empieza su nombre (`man`, `cow`, `boat`, `bird`, `tree`…). Aquí se cambia o se añade: `WALK` y `TROT` (dos y cuatro patas), `CRAWL` (muchas), `WORK`, `FLOAT`, `ROW`, `FLAP`, `SWAY`, `HOVER` y `TILT`. `{}` lo deja quieto. Con cualquiera se puede poner `PACE`, el ritmo: 1 es lo normal, y un gigante que trabaja a 0.3 parece de verdad enorme. La tabla de abajo dice qué número lleva cada uno.
 - **`metals`**: piedras que son de metal, por el nombre de su imagen, y su aspereza: de 0.2, casi un espejo, a 0.5, mate.
 - **`skins`**: las copias solo tienen el color de cada cara. Con esto, las que no andan (árboles, rocas, tejados) llevan además una imagen que se repite: cuál y cuántos metros cubre. Se elige por cómo empieza su nombre, como en `motions`, y multiplica al color del modelo: para verla tal cual, ese color va en blanco. Está sujeta al sitio, así que miles de copias juntas se funden con una obra que use la misma imagen a la misma medida.
 - **`mood.water`**: `clear` son los metros a los que deja de verse el fondo; `rough`, la fuerza de las olas; `foam`, la espuma en la orilla, de 0 a 1, y `surf`, los metros de hondo hasta donde llega (sin él, algo menos de la mitad de `clear`).
@@ -113,12 +113,12 @@ Lo escribe Blender en `data/<lugar>/<versión>-raw.json` y `scripts/pack-scene.m
 
 | Movimiento | Qué hace | Número |
 | --- | --- | --- |
-| `CRAWL` | Una onda recorre las patas | ondas por metro. `BODY`, aparte: medio ancho del cuerpo, que no se mueve |
+| `CRAWL` | Una onda recorre las patas | ondas por metro. `BODY`, aparte: medio ancho del cuerpo, que no se mueve (un tercio del ancho con patas) |
 | `WORK` | Golpes de cintura para arriba | ninguno. `WAIST`, aparte: desde qué altura se mueve (0.9). Para quien trabaja de rodillas, 0.45 |
 | `SWAY` | Plantas con viento | cuánto se doblan: 0.004 un árbol |
 | `FLAP` | Aleteo | medio ancho del cuerpo |
-| `HOVER` | Sube y baja | metros. `PACE`, aparte: el ritmo |
-| `ROW` | Remos, mientras el barco avanza | a cuántos metros del eje empieza el remo |
+| `HOVER` | Sube y baja | metros |
+| `ROW` | Remos, mientras el barco avanza. Va junto a `FLOAT` | a cuántos metros del eje empieza el remo. Lo que está más alto que esa medida no rema: es la vela |
 | `SHORE` | Solo existe con cierta agua encima del pie | `"desde, hasta"`, en metros: `"-1.5, 0.3"` está siempre en la orilla y `"-1000.0, 0.4"` se va al mojarse |
 | `METAL` | No es un movimiento: brilla como el metal | su aspereza, como en `metals` |
 

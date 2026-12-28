@@ -7,6 +7,9 @@ interface Point {
 /** Casillas gruesas por lado con las que se busca lo más cercano. */
 const COARSE = 40;
 
+/** Casillas por lado. En un disco pequeño se mira desde más cerca y hay que pasar entre cosas más juntas. */
+export const cellsFor = (radius: number) => Math.round(Math.min(480, Math.max(160, 40000 / radius)));
+
 /** Tramo de una casilla que ocupa una obra, y el que se apuntó antes en esa misma casilla. */
 interface Run {
   low: number;

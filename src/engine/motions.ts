@@ -7,8 +7,8 @@ export interface Bulk {
   wide: number;
 }
 
-/** Mover las patas sin avanzar no tiene sentido: esto es solo para lo que sigue un recorrido. */
-const STEPS = ['WALK', 'TROT', 'CRAWL'];
+/** Mover las patas o los remos sin avanzar no tiene sentido: esto es solo para lo que sigue un recorrido. */
+const STEPS = ['WALK', 'TROT', 'CRAWL', 'ROW'];
 
 /** Lo habitual según cómo empieza el nombre del modelo. Cada maqueta puede cambiarlo en `motions`. */
 const USUAL: [names: RegExp, motion: Motion][] = [
@@ -26,6 +26,9 @@ const measureOf: Record<string, (bulk: Bulk) => number> = {
   SWAY: ({ tall }) => 0.03 / Math.max(tall, 0.01),
   FLAP: ({ wide }) => wide * 0.12,
   CRAWL: ({ wide }) => 1.6 / Math.max(wide, 0.001),
+  BODY: ({ wide }) => wide * 0.35,
+  ROW: ({ wide }) => wide * 0.45,
+  WAIST: ({ tall }) => tall * 0.53,
   HOVER: () => 1,
   PACE: () => 1,
 };
@@ -47,6 +50,6 @@ export function motionOf(kind: string, moving: boolean, bulk: Bulk, own?: Record
   const { MOVING, ...motion } = wanted;
   if (MOVING !== undefined && !moving) return {};
   const entries = Object.entries(motion).filter(([key]) => moving || !STEPS.includes(key));
-  if (entries.some(([key]) => key === 'HOVER' || key === 'FLAP') && !('PACE' in motion)) entries.push(['PACE', '']);
+  if (entries.some(([key]) => key === 'CRAWL') && !('BODY' in motion)) entries.push(['BODY', '']);
   return Object.fromEntries(entries.map(([key, value]) => [key, value === '' && measureOf[key] ? decimal(measureOf[key](bulk)) : value]));
 }
