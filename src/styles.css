@@ -207,6 +207,9 @@ h1, h2, h4 { font-weight: 500; line-height: 1.2; text-wrap: balance; }
 .pin.is-main .pin-label { font-size: 17px; font-weight: 700; }
 .pin[data-flip] a, .pin[data-flip] button { left: auto; right: -15px; flex-direction: row-reverse; }
 .pin[data-tight]:not(:hover, :focus-within) .pin-label { opacity: 0; }
+/* El nombre que no cabe está, pero no se ve: que no reciba los toques de la marca vecina. */
+.pin[data-tight]:not(:hover, :focus-within) :is(a, button) { pointer-events: none; }
+.pin[data-tight]:not(:hover, :focus-within) .level-icon { pointer-events: auto; }
 .pin:hover, .pin:focus-within { z-index: 2; }
 .pin:hover .pin-label { text-decoration: underline; text-underline-offset: 3px; }
 .pin-label .cube { margin-left: 6px; vertical-align: -1.5px; stroke-width: 2.2; }
