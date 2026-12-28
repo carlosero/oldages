@@ -273,7 +273,7 @@ def horns(kit):
     c, deep = p - n * 0.32, 0.17
     prof = [(-0.55, 0), (0.55, 0), (0.62, 0.95), (0.47, 0.98), (0.3, 0.42), (0.12, 0.3), (-0.12, 0.3), (-0.3, 0.42), (-0.47, 0.98), (-0.62, 0.95)]
     pts = [np.r_[c + t * x + n * s, top + z] for s in (deep, -deep) for x, z in prof]
-    m, k = len(prof), srgb(184, 146, 116)
+    m, k = len(prof), srgb(226, 214, 192)
     quads = [(0, 1, 5, 6), (1, 2, 3, 4), (1, 4, 5), (0, 6, 7), (0, 7, 8, 9)]
     faces = quads + [tuple(m + i for i in reversed(q)) for q in quads] + [(i, m + i, m + (i + 1) % m, (i + 1) % m) for i in range(m)]
     kit.part("plain", "cuernos", 3.0).add(pts, faces, k)

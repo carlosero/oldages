@@ -345,8 +345,8 @@
               "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
             }
           ],
-          "pins": [[-125, 133, 7.0]],
-          "from": [215, 22, 60],
+          "pins": [[-125, 133, 3.0]],
+          "from": [250, 12, 75],
           "main": true
         },
         {

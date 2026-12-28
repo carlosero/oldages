@@ -637,8 +637,9 @@ def bomb(size, seed):
 def breaker(length, high, seed):
     """Frente de una ola que llega rota a la costa: un lomo de agua oscura, cubierto y seguido por manchas de espuma."""
     p, rng = Part(), np.random.default_rng(seed)
-    x = np.array([-13.0, -8, -4.6, -2.2, -0.4, 0.8, 2.0, 3.4, 5.4, 8.0])
-    swell = np.array([-1.0, 0.03, 0.30, 0.70, 0.96, 1.0, 0.72, 0.36, 0.05, -1.0])
+    # Por detrás baja despacio hasta perderse en el mar; por delante, de golpe.
+    x = np.array([-26.0, -18, -12, -8, -5, -2.8, -1.1, 0.2, 1.4, 2.6, 4.2, 6.5, 9.5])
+    swell = np.array([-0.5, 0.03, 0.12, 0.28, 0.50, 0.76, 0.95, 1.0, 0.80, 0.45, 0.15, 0.02, -1.0])
     n = int(length / 4)
     u = np.linspace(-1, 1, n)
 
@@ -649,27 +650,28 @@ def breaker(length, high, seed):
 
     ends = np.clip(1 - u * u, 0, 1) ** 0.7 * np.clip(0.80 + 0.18 * ripple(34, 1) + 0.12 * ripple(14, 2), 0.3, 1.15)
     bow = -0.05 * length * u * u + 3.4 * ripple(46, 3) + 1.3 * ripple(16, 4)
-    rows = [np.c_[x * (0.5 + 0.5 * k) + b, np.full(len(x), -v * length / 2), np.where(swell > 0, swell * high * k, swell * 0.8) - 1.0 * (1 - min(1, 3 * k))] for v, k, b in zip(u, ends, bow)]
-    tone = [[srgb(*(np.array((98, 118, 106)) + np.array((40, 44, 40)) * max(0, swell[q])))] * 1 for q in range(len(x) - 1)]
+    loose, wander = np.r_[1.0, 1.0, 0.7, 0.35, np.zeros(len(x) - 4)], 2.6 * ripple(22, 5) + 1.4 * ripple(9, 6)  # el pie de atrás no es una línea
+    rows = [np.c_[x * (0.75 + 0.25 * k) + b + loose * w, np.full(len(x), -v * length / 2), np.where(swell > 0, swell * high * k, swell * 0.8) - 1.0 * (1 - min(1, 3 * k))] for v, k, b, w in zip(u, ends, bow, wander)]
+    tone = [[srgb(*(np.array((152, 171, 166)) + np.array((40, 26, 18)) * max(0, swell[q])))] * 1 for q in range(len(x) - 1)]
     p.sheet(rows, [[t[0] for t in tone] for _ in range(n - 1)], flip=True)
 
     def face(e, v):
         """Altura del lomo a `e` metros de la cresta."""
         k, b = np.interp(v, u, ends), np.interp(v, u, bow)
-        return max(0.0, float(np.interp((e - b) / (0.5 + 0.5 * k), x, swell))) * high * k - (0.0 if k > 0.33 else 1.0 - 3 * k)
+        return max(0.0, float(np.interp((e - b) / (0.75 + 0.25 * k), x, swell))) * high * k - (0.0 if k > 0.33 else 1.0 - 3 * k)
 
     # La cresta, blanca y de bordes rotos.
     m = int(length / 1.5)
     ragged = rng.normal(0, 1, (m, 2)) + 0.7 * rng.normal(0, 1, (m, 1))
     band = []
-    for v, (left, right) in zip(np.linspace(-0.97, 0.97, m), ragged):
+    for v, (left, right) in zip(np.linspace(-0.93, 0.93, m), ragged):
         k, b = np.interp(v, u, ends), np.interp(v, u, bow)
-        lo, hi = -max(0.25, (1.9 + 1.2 * left) * k), max(0.25, (2.6 + 1.5 * right) * k)
+        lo, hi = -max(0.25, (2.8 + 1.7 * left) * k), max(0.25, (3.0 + 1.6 * right) * k)
         band.append([(b + q, -v * length / 2, face(b + q, v) + (0.16 if t in (1, 2) else -0.06)) for t, q in enumerate((lo, lo * 0.35, hi * 0.4, hi))])
     p.sheet(band, [[tuple(np.array(srgb(238, 241, 239)) * f * rng.uniform(0.93, 1.0)) for f in (0.90, 1.0, 0.94)] for _ in range(m - 1)], flip=True)
     for k in range(int(length * 2.0)):
         v, share = rng.uniform(-0.96, 0.96), rng.random()
-        e = rng.normal(-0.4, 2.2) if share < 0.34 else 2.0 + rng.exponential(2.0) if share < 0.62 else -2.5 - rng.exponential(8.0)
+        e = rng.normal(-0.4, 2.2) if share < 0.34 else 2.0 + rng.exponential(2.0) if share < 0.62 else -3.0 - min(19.0, rng.exponential(8.0))
         crest = share < 0.62
         size = rng.uniform(0.35, 1.05) if crest else rng.uniform(0.5, 1.7)
         e += float(np.interp(v, u, bow))

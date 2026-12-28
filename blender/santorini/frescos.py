@@ -306,11 +306,12 @@ def warriors():
 
 def river():
     """Friso del este: un río entre palmeras y juncos, con patos, un gato montés y un grifo [D16]."""
-    w = Wall(3.7, 0.43, 264, (236, 224, 196))
-    path = [(0, 0.20), (0.45, 0.13), (0.9, 0.24), (1.4, 0.15), (1.9, 0.22), (2.4, 0.13), (2.9, 0.23), (3.3, 0.16), (3.7, 0.21)]
+    # Mide 3,7 por 0,20 metros. Se dibuja a otra escala, 2,15 veces mayor.
+    w = Wall(7.96, 0.43, 123, (236, 224, 196))
+    path = [(0, 0.20), (0.45, 0.13), (0.9, 0.24), (1.4, 0.15), (1.9, 0.22), (2.4, 0.13), (2.9, 0.23), (3.35, 0.16), (3.85, 0.22), (4.3, 0.14), (4.8, 0.24), (5.35, 0.15), (5.9, 0.21), (6.35, 0.13), (6.9, 0.23), (7.45, 0.15), (7.96, 0.21)]
     for wide, color in ((0.125, INK), (0.118, OCHRE), (0.090, INK), (0.084, BLUE)):
         w.line(path, wide, color, 4)
-    for i in range(26):
+    for i in range(56):
         x = 0.08 + 0.14 * i
         y = np.interp(x, *curve(path, 4).T)
         w.line([(x, y - 0.015), (x + 0.03, y - 0.008), (x + 0.06, y - 0.016)], 0.0035, SKY)
@@ -320,11 +321,12 @@ def river():
             w.line([(x, base), (x, base + 0.06)], 0.006, BROWN)
             for a in np.linspace(0.15, np.pi - 0.15, 7):
                 w.line([(x, base + 0.06), (x + 0.035 * np.cos(a), base + 0.065 + 0.03 * np.sin(a)), (x + 0.062 * np.cos(a), base + 0.052 + 0.012 * np.sin(a))], 0.0055, (92, 116, 132) if i % 3 else GREEN)
-    for x, y, tone in ((0.62, 0.34, BLUE), (2.18, 0.33, BLUE), (1.12, 0.05, BROWN)):
+    for x, y, tone in ((0.62, 0.34, BLUE), (2.18, 0.33, BLUE), (1.12, 0.05, BROWN), (3.72, 0.34, BLUE), (4.55, 0.05, BROWN), (5.6, 0.34, BLUE), (6.62, 0.05, BLUE), (7.42, 0.34, BROWN)):
         w.limb([(x, y), (x + 0.045, y + 0.004)], [0.015, 0.011], tone, INK, 0.002).ball(x + 0.066, y + 0.017, 0.009, tone, INK, 0.002)
         w.shape([(x + 0.005, y + 0.005), (x - 0.03, y + 0.06), (x + 0.035, y + 0.014)], SKY, INK, 0.002, 1)
-    w.limb([(1.62, 0.335), (1.70, 0.345), (1.77, 0.335)], [0.013, 0.017, 0.014], OCHRE, INK, 0.0022).ball(1.795, 0.352, 0.014, OCHRE, INK, 0.0022)
-    w.line([(1.61, 0.34), (1.57, 0.37), (1.54, 0.35)], 0.006, OCHRE)
+    for s in (0.0, 4.9):  # un gato montés que persigue a los patos
+        w.limb([(1.62 + s, 0.335), (1.70 + s, 0.345), (1.77 + s, 0.335)], [0.013, 0.017, 0.014], OCHRE, INK, 0.0022).ball(1.795 + s, 0.352, 0.014, OCHRE, INK, 0.0022)
+        w.line([(1.61 + s, 0.34), (1.57 + s, 0.37), (1.54 + s, 0.35)], 0.006, OCHRE)
     w.limb([(2.98, 0.35), (3.07, 0.36), (3.15, 0.35)], [0.014, 0.017, 0.015], STRAW, INK, 0.0022).shape([(3.02, 0.37), (3.0, 0.415), (3.12, 0.375)], BLUE, INK, 0.0022, 1).ball(3.175, 0.375, 0.013, PALE, INK, 0.0022)
     w.bands(0, [(0.010, DEEP), (0.006, OCHRE)]).bands(0.412, [(0.006, OCHRE), (0.012, DEEP)])
     return w.done(5, 0.5)

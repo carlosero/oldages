@@ -345,7 +345,7 @@ def paint(kit):
     fresco(kit, "pescador-b", "pescadores", *w, f + 0.72, 1.32, 0.74, -wide(w) / 2 + 0.39)
     fresco(kit, "flota", "flota", *s, f + 2.1, 0.46)
     fresco(kit, "guerreros", "flota", *n, f + 2.1, 0.46)
-    fresco(kit, "rio", "flota", *e, f + 2.1, 0.46)
+    fresco(kit, "rio", "flota", *e, f + 2.1, 0.20)  # el del este es más bajo que los otros dos [D16]
     for q, side in ((n, -1), (w, 1)):
         for k in range(2):
             fresco(kit, "marmol", "casa-oeste", *q, f + 0.02, 0.7, 1.5, side * (wide(q) / 2 - 0.77 - 1.5 * k), 0.015)

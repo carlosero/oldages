@@ -55,7 +55,8 @@ def city():
     kit = walls.Kit()
     found.build(kit, relief)
     forge = town.build(kit, relief)
-    ground.terrain("evidencia", "cabo", found.hole(relief))
+    west, east = P.FIELDS  # los bancales son supuestos: su suelo se separa con ellos. Un solo contorno, unido por un hilo sin ancho
+    ground.terrain("evidencia", "cabo", found.hole(relief), {"campos": [*west, west[0], *east, east[0]]})
     ground.water(relief, "mar")
     kit.finish()
     lamps(found)
