@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { BufferAttribute, BufferGeometry, Color, Mesh, Vector3, type ShaderMaterial } from 'three';
+import { BufferAttribute, BufferGeometry, Color, Mesh, Ray, Vector3, type ShaderMaterial } from 'three';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { addFiles, buildScenes, readModel } from '../scripts/build-content.mjs';
 import { Ash } from '../src/engine/ash';
@@ -12,6 +12,7 @@ import { entryFor, motionOf } from '../src/engine/motions';
 import { ruleFor } from '../src/engine/ruler';
 import { airOf, presenceOf } from '../src/engine/sky';
 import { emptySpot, Track } from '../src/engine/tracks';
+import { runOf, sideOf, Surge } from '../src/engine/surge';
 import { levelAt, rimOf, seaText, shownAt, WaterRim } from '../src/engine/water';
 import { findWorld, worlds } from '../src/lib/content';
 import { findScene, groundOf, toStage, type MaquetteScene, type SceneVersion } from '../src/lib/scenes';
@@ -543,6 +544,39 @@ describe('emisores', () => {
     split.value = 1;
     expect(spent(lit)).toBe(0);
     expect(spent(() => body.visible)).toBe(0);
+  });
+
+  it('la nube ardiente sale del volcán, llega a su sitio y se deshace antes de que salga otra', () => {
+    const cloud = { size: 7000, height: 450, every: 25 };
+    const life = Array.from({ length: 100 }, (_, i) => runOf(cloud, (i / 100 + 0.58) * 25 + 0.001));
+    expect(life[0].front).toBeLessThan(7000 * 0.08);
+    expect(life[99].front).toBeCloseTo(7000, -1);
+    for (let i = 1; i < 100; i++) expect(life[i].front).toBeGreaterThanOrEqual(life[i - 1].front);
+    expect(life[0].wear).toBe(0);
+    expect(life[99].wear).toBeGreaterThan(0.95);
+    // Con el movimiento apagado se queda a medio camino, entera.
+    const still = runOf(cloud, 0);
+    expect(still.front).toBeGreaterThan(3000);
+    expect(still.wear).toBe(0);
+  });
+
+  it('la nube ardiente solo corre entre sus rumbos, también si cruza el norte', () => {
+    const degrees = Math.PI / 180;
+    expect([0, 90, 200].map((at) => sideOf([0, 360], at * degrees))).toEqual([1, 1, 1]);
+    expect([140, 150, 200, 250, 260].map((at) => Math.round(sideOf([150, 250], at * degrees)))).toEqual([0, 0, 1, 0, 0]);
+    expect([290, 330, 0, 20, 70, 180].map((at) => Math.round(sideOf([300, 60], at * degrees)))).toEqual([0, 1, 1, 1, 0, 0]);
+  });
+
+  it('se toca lo que tapa la nube ardiente, y nada más', () => {
+    const emitter = complete({ kind: 'surge', piece: 'oleada', at: [0, 100, 0], size: 7000, height: 450, arc: [90, 270] }, state);
+    const surge = new Surge(emitter, { side: { value: 20000 } });
+    surge.update(0);
+    const flat = () => 0;
+    const from = (x: number, z: number) => new Ray(new Vector3(x, 9000, z), new Vector3(0, -1, 0));
+    expect(surge.hides(from(0, 3000), 9000, flat)).toBe(true); // al sur, dentro
+    expect(surge.hides(from(0, 6900), 9000, flat)).toBe(false); // todavía no ha llegado
+    expect(surge.hides(from(0, -3000), 9000, flat)).toBe(false); // al norte no corre
+    expect(surge.hides(from(0, 3000), 8000, flat)).toBe(false); // algo más alto que la nube
   });
 
   it('por encima de la nube de ceniza se dibuja la que deja ver el disco', () => {

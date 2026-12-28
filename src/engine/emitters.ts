@@ -15,11 +15,13 @@ import {
   Vector3,
   Vector4,
   type IUniform,
+  type Ray,
 } from 'three';
 import { Ash } from './ash';
 import { Falls } from './falls';
 import { FIRES } from './maquette-shaders';
 import { AIR } from './sky';
+import { Surge } from './surge';
 
 /** Algo que sale de un sitio y se mueve. Los sitios vienen con el modelo; las medidas, en metros. */
 export interface Emitter {
@@ -288,6 +290,7 @@ export class Emitters {
   private readonly away: Float32Array;
   private readonly made: Puff[];
   private readonly ashes: Ash[] = [];
+  private readonly surges: Surge[] = [];
   private readonly falls: Falls | null = null;
   private readonly fires: { emitter: Full; at: Vector3; own: number; away: number }[];
   private readonly color = new Color();
@@ -304,8 +307,9 @@ export class Emitters {
         this.puffs.push({ source, at: k, count, lane: (k + n * 0.37) / count, own: part(n * 0.618 + k * 0.381) });
       }
       this.reachOut(emitter);
-      if (emitter.piece) this.addBody(emitter);
+      if (emitter.piece && emitter.kind !== 'surge') this.addBody(emitter);
       if (emitter.kind === 'ash') this.ashes.push(new Ash(emitter, shared));
+      if (emitter.kind === 'surge') this.surges.push(new Surge(emitter, shared));
     });
     const falls = emitters.filter(({ kind }) => kind === 'fall');
     if (falls.length) {
@@ -316,6 +320,7 @@ export class Emitters {
       this.shown.push(...shown);
       if (body) this.touchable.push(body);
     }
+    this.shown.push(...this.surges.map(({ mesh }) => mesh));
 
     this.fires = emitters
       .filter(({ kind, light }) => kind === 'fire' && light > 0)
@@ -357,6 +362,7 @@ export class Emitters {
   /** Coloca las bocanadas y las ordena de atrás adelante, para que se tapen como es debido. */
   update(time: number, eye: Vector3) {
     for (const ash of this.ashes) ash.update(time, eye);
+    for (const surge of this.surges) surge.update(time);
     this.falls?.update((emitter) => this.look(emitter));
     this.kindle(time, eye);
     if (!this.puffs.length) return;
@@ -395,6 +401,11 @@ export class Emitters {
     this.color.set(color).lerp(tint.value, Math.max(0.8 * apart, 0.5 * picked.value));
     // Lo que no es de ninguna pieza casi se quita al separar, para que no estorbe.
     return { color: this.color, seen: shown.value * (piece ? 1 - 0.45 * apart : 1 - 0.75 * split) * amount };
+  }
+
+  /** La pieza de la nube que tapa lo que hay a esos metros en ese rayo, si alguna lo tapa ahora. */
+  hiding(ray: Ray, reach: number, ground: (x: number, z: number) => number): string | null {
+    return this.surges.find((surge) => surge.hides(ray, reach, ground))?.emitter.piece ?? null;
   }
 
   dispose() {

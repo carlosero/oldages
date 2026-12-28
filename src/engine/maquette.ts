@@ -406,7 +406,9 @@ export class Maquette {
     if (hit.object.userData.water) {
       piece = this.zones.find(([, rings]) => rings.some((ring) => insideRing(ring, hit.point.x, hit.point.z)))?.[0] ?? piece;
     }
-    return { piece, point: hit.point };
+    const level = this.shared.level.value as number;
+    const cloud = this.emitters?.hiding(ray.ray, hit.distance, (x, z) => Math.max(this.heights.at(x, z), level));
+    return { piece: cloud ?? piece, point: hit.point };
   }
 
   /** Lo que cruza ese rayo, de cerca a lejos. A los barcos los sube el sombreador: para tocarlos se baja el rayo lo mismo. */
@@ -473,8 +475,8 @@ export class Maquette {
         this.shared[`zoneState${i}`] = { value: new Vector2() };
       });
     }
-    // La nube ardiente y la lluvia ya se aceptan en los datos; todavía no se dibujan.
-    const emitters = spots.emitters?.filter(({ kind }) => kind !== 'surge' && kind !== 'rain') ?? [];
+    // La lluvia ya se acepta en los datos; todavía no se dibuja.
+    const emitters = spots.emitters?.filter(({ kind }) => kind !== 'rain') ?? [];
     if (emitters.length) {
       const clouds = drawClouds(renderer);
       this.drawings.push(clouds);

@@ -133,7 +133,7 @@ Todos llevan `kind`, `at` y `size`. Lo demás es opcional: `height`, `amount` (1
 | `smoke` | Humo de hornos y hogueras | ancho al salir | hasta dónde sube | |
 | `steam` | Vapor: más claro, se abre más | ancho al salir | hasta dónde sube | |
 | `ash` | Columna de un volcán, de cientos de metros a decenas de kilómetros | ancho de la boca | altura | `spread`: cuánto se abre arriba (0.5). `bolts`: rayos por minuto (0). `boltsPiece`: de qué pieza son los rayos, si no son de la columna. Vista desde arriba, deja ver el disco |
-| `surge` | Nube ardiente que corre pegada al suelo desde `at` | hasta dónde llega | alto del frente | `every`: segundos entre una y otra (25). `arc`: entre qué rumbos corre (`[0, 360]`) |
+| `surge` | Nube ardiente que corre pegada al suelo desde `at` | hasta dónde llega | alto del frente | `every`: segundos entre una y otra (25). `arc`: entre qué rumbos corre, en el sentido del reloj (`[0, 360]`). Sigue el terreno y el mar, y lo que tapa no se puede tocar |
 | `rain` | Lluvia, nieve o piedra que cae dentro de un cilindro. `at` es el centro, a ras de suelo | radio | desde dónde cae | |
 | `fire` | Fuego | ancho | alto de la llama | `light`: metros que alumbra. Con 0 no alumbra, para cuando su luz ya va calculada |
 | `mist` | Niebla baja, o un anillo de nubes | radio | grosor | `hole`: radio sin niebla, para no cortar una torre |
