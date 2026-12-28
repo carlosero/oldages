@@ -20,6 +20,7 @@ Algunos mundos tienen una maqueta 3D hecha para este proyecto. Se gira, se acerc
 | Maqueta | Qué se ve |
 | --- | --- |
 | [Las columnas gigantes](https://carlosero.github.io/oldages/#/E01/maqueta) | Un valle de Escocia hace 407 millones de años, desde los troncos de ocho metros hasta bichos de un milímetro |
+| [Göbekli Tepe](https://carlosero.github.io/oldages/#/E08/maqueta) | Hacia 9000 a.C.: recintos con pilares tallados, de los más antiguos que se conocen, y la aldea, las hogueras y la gente alrededor |
 | [Giza en plena construcción](https://carlosero.github.io/oldages/#/E10/maqueta) | La Gran Pirámide a medio subir, según lo medido y según el relato de Alterwelt |
 | [La torre de Babel](https://carlosero.github.io/oldages/#/M04/maqueta) | La obra que cuenta el Génesis, la torre de 2.430 metros del libro de los Jubileos y la torre real, con toda Babilonia alrededor |
 | [La Atlántida](https://carlosero.github.io/oldages/#/E07/maqueta) | Una isla real del Estrecho mientras sube el mar, la gente que pudo vivir en ella y la ciudad de anillos que describe Platón |

@@ -1,0 +1,154 @@
+{
+  "title": "Göbekli Tepe at sunset",
+  "versions": {
+    "evidencia": {
+      "when": "Around 9000 BC",
+      "intro": "Göbekli Tepe at sunset, in early fall, around 9000 BC. The model is 320 meters across and true to scale. The mound of rubble that covers almost all of it today was only beginning to form: the enclosures stand on the bedrock.",
+      "missing": "Enclosure A and the rectangular houses are not here because they seem to be later, and neither are today’s roofs and paths. Nor are the painted stone boar and the graves, which are centuries younger. The excavators now prefer “special buildings” to “temples.”",
+      "pieces": {
+        "recinto-d": {
+          "name": "Enclosure D",
+          "text": "The best preserved. Its wall was still standing to a height of more than 3 meters, with eleven pillars, and there are two more in the center. Its clay mortar dates to between 9745 and 9314 BC. How much of it showed from the outside is not known: the earth banked against it is our addition."
+        },
+        "pilares-gemelos": {
+          "name": "The two central pillars",
+          "text": "They stand about 5.5 meters tall and face south. They have arms, hands over the belly, a belt and a loincloth: they are human figures without a face. The eastern one carries a fox in the crook of its arm. Whom they represent is not known."
+        },
+        "piedra-del-buitre": {
+          "name": "Vulture Stone",
+          "text": "A vulture raises a circle, perhaps a human head. Below are a scorpion and a man without a head. What they tell is not known. The drawings are ours, simplified. The wall that holds the stone was rebuilt centuries later, between 8600 and 8370 BC."
+        },
+        "cometa": {
+          "name": "The date of a comet?",
+          "text": "Two engineering researchers read the animals as constellations and the circle as the Sun. According to them, the stone records the date of a collision with a comet, around 10,950 BC. They admit that part of this is speculative.",
+          "against": "That date is 700 to 1,000 years earlier than the oldest one from the enclosure. Constellations change from one culture to another, the study leaves out other carvings on the same stone, and no pillar shows a comet."
+        },
+        "grullas": {
+          "name": "Cranes and snakes",
+          "text": "Two cranes, one above the other, and below them many snakes side by side that form waves. The cranes’ legs look human: perhaps they are dancers in disguise. The drawings are ours, simplified."
+        },
+        "uro": {
+          "name": "The snake and the aurochs",
+          "text": "A snake comes down toward an aurochs, the wild ox, which seems to be folding its legs. Below is a fox. Other pillars in the enclosure carry a gazelle, a wild ass, a boar and spiders. The drawings are ours, simplified."
+        },
+        "recinto-c": {
+          "name": "Enclosure C",
+          "text": "Two round walls, one inside the other, about 11 and 17 meters across on the inside, with 19 pillars found and two more in the center. The floor is the bedrock itself, smoothed. It was altered several times, and how it looked in that exact year is not known."
+        },
+        "fiera": {
+          "name": "The beast on pillar 27",
+          "text": "A predator, perhaps a leopard, bares its teeth and climbs down the edge of the pillar, above a carved boar. It was not added on: the beast and the pillar are a single block of stone."
+        },
+        "jabalies": {
+          "name": "Boars and ducks",
+          "text": "Boars abound in Enclosure C, both on the pillars and as separate statues. This one shows its tusks, and above it are five ducks among lines that nobody can read. The drawings are ours, simplified."
+        },
+        "entrada-c": {
+          "name": "Gate and stairs",
+          "text": "Enclosure C was reached from the south. There are eight steps, a U-shaped stone with a beast on top, and a broken slab that must have had an opening, with a boar on its back below it. Later the passage was walled up; when is not known."
+        },
+        "recinto-b": {
+          "name": "Enclosure B",
+          "text": "A round wall about 9 meters across, with nine pillars seen and two in the center, each with a fox that faces south. The floor is made of lime. It has no secure date: the excavators draw it in this period."
+        },
+        "techos": {
+          "name": "Roofs",
+          "text": "None survives. The excavators draw the three enclosures with roofs, with beams resting on the pillars, although this is not settled. Here B is covered and entered from above, C is half done, and D has only three beams, so that the carvings can be seen."
+        },
+        "completado": {
+          "name": "What we filled in",
+          "text": "These are the missing walls, pillars and house roofs: what is still unexcavated in B, C and H, what is broken, and the upper part of the houses that were found. They copy the shape of what was found beside them."
+        },
+        "casas": {
+          "name": "Round houses",
+          "text": "Several houses built against one another, right on the bedrock, with hearths beside them, bone tools and half-finished beads. From their shape and their chipped stone tools, they would date to between 9500 and 8700 BC. They changed the idea that nobody lived here."
+        },
+        "aldea": {
+          "name": "More houses around",
+          "text": "The excavators draw about twenty round houses next to the enclosures, and we follow their idea. Some stand where there are curved walls with no date. How many people lived here, and whether it was all year round, is not known."
+        },
+        "pozo": {
+          "name": "Pit cut into the rock",
+          "text": "It is 8 meters wide and 2.8 deep, with slabs around the rim. About 12 meters away there is a carved channel covered with slabs. Perhaps it collected rain, because no spring is known. It is from the time of the site, with no exact date."
+        },
+        "agua": {
+          "name": "Rainwater",
+          "text": "It is not proven that the pit held water. We add it because no spring is known: without stored rain, water would have to be carried from several kilometers away. At the end of summer little would be left. How high it reaches is our choice."
+        },
+        "recinto-e": {
+          "name": "Enclosure E",
+          "text": "Only the floor remains: the smoothed bedrock, with two bases for the central pillars. We show it that way because it has no date, and whether it was still standing is not known. About 35 meters away, the rock has a series of small hollows made by hand."
+        },
+        "recinto-h": {
+          "name": "Enclosure H",
+          "text": "In the northwestern part, about 160 meters away, another enclosure came to light. Pieces of its two central pillars and several from the wall have been seen; on one, two snakes face each other. We know of no published date: we place it here because it resembles the others."
+        },
+        "cantera": {
+          "name": "Quarry",
+          "text": "The limestone lies in layers. With stone picks they marked the outline down to the crack below and lifted the piece out sideways. At 300 meters or more from the enclosures there is an unfinished pillar 7 meters long. Where this quarry stands is our choice."
+        },
+        "arrastre": {
+          "name": "A pillar on the way",
+          "text": "How they were moved is not known; perhaps on a sled, with logs, ropes and levers. One estimate calls for nine people per metric ton uphill. Another says that fewer than 20 adults could move almost any of them. This one would weigh about three metric tons."
+        },
+        "reunion": {
+          "name": "Hundreds of people",
+          "text": "The heaps of bones and grinding stones suggest great feasts and shared work, between summer and fall, when the gazelles passed through. How many people came is not known: we placed about 400.",
+          "against": "It can also be read the other way around: many people lived here, and those remains would come from their daily life."
+        },
+        "caza": {
+          "name": "Gazelles, aurochs and boars",
+          "text": "More than half of the mammal bones that were identified are from gazelles. Even so, about half of the meat came from the aurochs, the wild ox. There are also wild ass, boar and deer. There is no livestock: all of it was hunted."
+        },
+        "molienda": {
+          "name": "Grinding wild cereals",
+          "text": "More than 7,000 grinding tools have been studied, many made of a basalt found about 2 kilometers away. In eight hours, a single handstone can produce almost 5 kilos of flour. Perhaps they also ground grain on the rooftops."
+        },
+        "cocina": {
+          "name": "Fires and porridge",
+          "text": "No hearths have been found inside the enclosures, but there are some beside the round houses. A few centuries later, people cooked porridge in stone troughs: they dropped hot stones into water with cereal. Perhaps they also made beer, which is not proven."
+        },
+        "danza": {
+          "name": "Dance",
+          "text": "There is no proof that people danced here. The idea comes from a bowl from Nevalı Çori, another ancient settlement in the region: two people with their arms raised and, between them, a being that looks like a turtle."
+        },
+        "craneos": {
+          "name": "Carved skulls",
+          "text": "Pieces of three skulls were found with deep grooves, made with stone tools. One also has a hole and traces of red paint: perhaps it was hung on display. They have no exact date, and the place is our choice."
+        },
+        "aves": {
+          "name": "Vultures and cranes",
+          "text": "The food remains include bones of vulture, eagle and crane. Vultures and cranes are also carved on the pillars. Cranes pass over these lands from August to October. How many birds are flying is our choice."
+        },
+        "paisaje": {
+          "name": "Pistachio, almond and grass",
+          "text": "Nine out of every ten pieces of charcoal are from wild pistachio or almond. It was a grassy steppe with a few trees. Perhaps there was more soil and less bare rock than today. Where each tree stood is our choice."
+        },
+        "meseta": {
+          "name": "The limestone plateau",
+          "text": "The surrounding plateau, with today’s relief measured from space and without roads or olive trees. The bedrock was measured at 26 points during the excavation, and there we follow it. The soil, the cracks and the loose stones are our addition."
+        },
+        "loma": {
+          "name": "The bedrock, without the mound",
+          "text": "Today it is covered by a mound of rubble several meters deep, which we removed: it was only beginning. It was once thought that the enclosures were buried on purpose; the excavators now see a landslide as more likely. The bedrock has barely been seen: its shape is estimated."
+        }
+      }
+    }
+  },
+  "sources": {
+    "Daniel Knitter y otros, 2019": "Daniel Knitter and others, 2019",
+    "Gil Haklay y Avi Gopher, 2020": "Gil Haklay and Avi Gopher, 2020",
+    "Joris Peters y Klaus Schmidt, 2004": "Joris Peters and Klaus Schmidt, 2004",
+    "Julia Gresky y otros, Science Advances, 2017": "Julia Gresky and others, Science Advances, 2017",
+    "Laura Dietrich y otros, 2020": "Laura Dietrich and others, 2020",
+    "Laura Dietrich y otros, PLOS ONE, 2019": "Laura Dietrich and others, PLOS ONE, 2019",
+    "Martin Sweatman y Dimitrios Tsikritsis, 2017": "Martin Sweatman and Dimitrios Tsikritsis, 2017",
+    "Moritz Kinzel, Lee Clare y Devrim Sönmez, 2020": "Moritz Kinzel, Lee Clare and Devrim Sönmez, 2020",
+    "Oliver Dietrich y otros, Antiquity, 2012": "Oliver Dietrich and others, Antiquity, 2012",
+    "Oliver Dietrich y otros, Neo-Lithics, 2013": "Oliver Dietrich and others, Neo-Lithics, 2013",
+    "Oliver Dietrich y otros, Neo-Lithics, 2014": "Oliver Dietrich and others, Neo-Lithics, 2014",
+    "Plano y animales: Marc Verhoeven, 2025": "Plan and animals: Marc Verhoeven, 2025",
+    "Relieve de hoy: EU-DEM en Terrain Tiles": "Today’s relief: EU-DEM in Terrain Tiles",
+    "Respuesta de los excavadores, 2017": "Reply from the excavators, 2017"
+  }
+}

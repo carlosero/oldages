@@ -1,0 +1,140 @@
+{
+  "gobekli-materiales": {
+    "title": "Materiales de Poly Haven: muros de piedra seca, caliza, barro, suelo pedregoso y hierba seca",
+    "authors": "Poly Haven (Amal Kumar, Charlotte Baglioni, Rob Tuytel, Dimitrios Savva, Rico Cilliers)",
+    "covers": "Color de los muros, los pilares, las casas y el suelo de la maqueta de Göbekli Tepe",
+    "license": "CC0",
+    "page": "https://polyhaven.com/license",
+    "files": [
+      {
+        "to": "gobekli/materiales/rustic_stone_wall_02_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rustic_stone_wall_02/rustic_stone_wall_02_diff_2k.jpg",
+        "bytes": 2946775,
+        "md5": "b2459f26bf75da47d7b828044049d3cd"
+      },
+      {
+        "to": "gobekli/materiales/old_stone_wall_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_stone_wall/old_stone_wall_diff_2k.jpg",
+        "bytes": 3603324,
+        "md5": "139dbf185244e9db6c211e2e87d234c1"
+      },
+      {
+        "to": "gobekli/materiales/rocks_ground_06_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocks_ground_06/rocks_ground_06_diff_2k.jpg",
+        "bytes": 3086386,
+        "md5": "09bd70949592aa9b26981455928139da"
+      },
+      {
+        "to": "gobekli/materiales/rocks_ground_05_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocks_ground_05/rocks_ground_05_diff_2k.jpg",
+        "bytes": 2880723,
+        "md5": "ec040959e4fdf2d45865fed4bafb41d9"
+      },
+      {
+        "to": "gobekli/materiales/worn_rock_natural_01_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_rock_natural_01/worn_rock_natural_01_diff_2k.jpg",
+        "bytes": 3376056,
+        "md5": "7fd6546ffdb78eb3d1a541f6c25a0fcf"
+      },
+      {
+        "to": "gobekli/materiales/rock_surface_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_surface/rock_surface_diff_2k.jpg",
+        "bytes": 3750802,
+        "md5": "2d4912a91f73f08ed11734c044cd83b6"
+      },
+      {
+        "to": "gobekli/materiales/stadium_limestone_gravel_floor_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stadium_limestone_gravel_floor/stadium_limestone_gravel_floor_diff_2k.jpg",
+        "bytes": 3640011,
+        "md5": "88d90fa831bf0ad67d6077c1dc626ce7"
+      },
+      {
+        "to": "gobekli/materiales/withered_grass_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/withered_grass/withered_grass_diff_2k.jpg",
+        "bytes": 4632786,
+        "md5": "503d5c7262c46351e5b0acdcc90dd30b"
+      },
+      {
+        "to": "gobekli/materiales/dry_ground_rocks_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dry_ground_rocks/dry_ground_rocks_diff_2k.jpg",
+        "bytes": 3428360,
+        "md5": "3106a1157ea4c6823b78494988ac0269"
+      },
+      {
+        "to": "gobekli/materiales/clay_plaster_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_plaster/clay_plaster_diff_2k.jpg",
+        "bytes": 1621557,
+        "md5": "8e16660ba21ffad2e5fb93282b28015b"
+      },
+      {
+        "to": "gobekli/materiales/clay_floor_001_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_floor_001/clay_floor_001_diff_2k.jpg",
+        "bytes": 486125,
+        "md5": "d13c43c7e33ca1b774ff4ab003c2daa3"
+      },
+      {
+        "to": "gobekli/materiales/patterned_clay_plaster_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/patterned_clay_plaster/patterned_clay_plaster_diff_2k.jpg",
+        "bytes": 2523745,
+        "md5": "b04c26c55ed69c51176e70a38f1fbe41"
+      },
+      {
+        "to": "gobekli/materiales/rustic_stone_wall_02_height.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rustic_stone_wall_02/rustic_stone_wall_02_disp_1k.jpg",
+        "bytes": 356509,
+        "md5": "bce106708b717cceb89a9c7652e2b5ed"
+      },
+      {
+        "to": "gobekli/materiales/old_stone_wall_height.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/old_stone_wall/old_stone_wall_disp_1k.jpg",
+        "bytes": 275136,
+        "md5": "4bc49bafdab91b87a3ca49229b7b0a7d"
+      },
+      {
+        "to": "gobekli/materiales/rocks_ground_06_height.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocks_ground_06/rocks_ground_06_disp_1k.jpg",
+        "bytes": 132567,
+        "md5": "1b0623c48ecfbe1cbfcb8f5637f316a6"
+      },
+      {
+        "to": "gobekli/materiales/worn_rock_natural_01_height.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_rock_natural_01/worn_rock_natural_01_disp_1k.jpg",
+        "bytes": 254097,
+        "md5": "58c4ab2682f6fe3141945fb4d93d9024"
+      }
+    ]
+  },
+  "gobekli-relieve": {
+    "title": "Terrain Tiles: relieve del lugar",
+    "authors": "Mapzen, con datos de USGS (SRTM y GMTED), NOAA (ETOPO1) y agencias de cada país",
+    "covers": "Relieve de hoy alrededor de 37.223, 38.922",
+    "license": "Uso libre con atribución: https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+    "page": "https://registry.opendata.aws/terrain-tiles/",
+    "files": [
+      {
+        "to": "gobekli/relieve/14_9962_6363.png",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9962/6363.png",
+        "bytes": 99960,
+        "md5": "26a10748f5148c991e43ea5bec00eaf3"
+      },
+      {
+        "to": "gobekli/relieve/14_9962_6364.png",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9962/6364.png",
+        "bytes": 97658,
+        "md5": "9726a5b433bee1e8cb12045ca76f86b7"
+      },
+      {
+        "to": "gobekli/relieve/14_9963_6363.png",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9963/6363.png",
+        "bytes": 93161,
+        "md5": "bc2acc45069ea79d08b1ef02fca1f924"
+      },
+      {
+        "to": "gobekli/relieve/14_9963_6364.png",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/9963/6364.png",
+        "bytes": 102036,
+        "md5": "306c346404df1ca5759d6a7cf0001b26"
+      }
+    ]
+  }
+}

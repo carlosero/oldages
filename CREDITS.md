@@ -67,6 +67,13 @@ Pedersén, O. (2021). *Babylon Maps*. [Zenodo](https://doi.org/10.5281/zenodo.13
 
 **Cambios:** se subieron dos cimas y se rehízo otra que en el relieve no sale. Se combinaron las fotos de los dos años y se repintó lo que tapaban las nubes.
 
+### Göbekli Tepe
+
+- **Planta de los recintos:** plano de Moritz Kinzel, del Instituto Arqueológico Alemán, publicado en [Marc Verhoeven (2025)](https://doi.org/10.1017/S0959774325000113). Licencia CC BY 4.0. Se volvió a dibujar y se simplificó.
+- **Relieve:** EU-DEM, producido con datos e información de Copernicus que financia la Unión Europea, a través de [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/).
+
+**Cambios:** se quitó la loma de escombros que hoy lo cubre, se bajó el suelo hasta la roca y se tallaron los recintos, el pozo y la cantera.
+
 ### Plano de Akrotiri
 
 El trazado de la ciudad de Santorini sigue los planos de la excavación, de Clairy Palyvou, que publica Christos Doumas en *Prehistoric Thera* (2016). Se midieron y se simplificaron.
@@ -84,6 +91,7 @@ El suelo, la piedra y el barro de las maquetas salen de fotos de [Poly Haven](ht
 | Santorini | Castle Wall Slates, Stacked Stone Wall, Broken Wall, Medieval Blocks 03, Clay Plaster, Mixed Rock Tiles, Pebble Cemented Floor, Seaside Rock, Terrain Red 01, Coast Sand 04, Dry Ground Rocks, Moon Dusted 02, Cliff Side y Aerial Grass Rock |
 | Columnas gigantes | Damp Beach Sand, Brown Mud 02 y Low Tide Rocks. De ambientCG: Rock 021, Ground 061 y Ground 083 |
 | El árbol del mundo | Bark Willow 02 y Lichen Rock. De ambientCG: Moss 002 y Rock 023 |
+| Göbekli Tepe | Rock Boulder Dry, Stadium Limestone Gravel Floor, Worn Rock Natural 01, Rock Surface, Sandstone Cracks, Clay Floor 001, Patterned Clay Plaster, Dry Ground Rocks, Coast Sand 01 y Rocks Ground 05 |
 | La Atlántida, ciudad | White Sandstone Blocks 02, Red Sandstone Wall, Stone Brick Wall 001, Large Sandstone Blocks 01, Marble 01, Roof 09, Clay Roof Tiles 02, Plastered Stone Wall, Quarry Wall, Marble Cliff 02, Cliff Side, Stadium Limestone Gravel Floor, Forrest Ground 01, Cobblestone Floor 04, Wood Planks, Old Planks 02, Dark Rock, Red Sandstone Tiles y Withered Grass |
 | La Atlántida, isla | Aerial Beach 01, Coast Sand 01, Coast Sand 05, Damp Sand, Coast Sand Rocks 02, Aerial Rocks 02, Coast Land Rocks 01, Aerial Grass Rock, Forrest Sand 01, Sparse Grass, Low Tide Rocks, Shell Floor 01, Seaside Rock, Rock Face 03, Pine Bark, Brown Leather y Reed Roof 03 |
 

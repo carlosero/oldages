@@ -1,0 +1,932 @@
+{
+  "world": "E08",
+  "title": "Göbekli Tepe al atardecer",
+  "center": [
+    -55,
+    15
+  ],
+  "radius": 160,
+  "versions": {
+    "evidencia": {
+      "file": "evidencia",
+      "when": "Hacia 9000 a.C.",
+      "intro": "Göbekli Tepe al atardecer, a comienzos del otoño, hacia 9000 a.C. La maqueta mide 320 metros de ancho y está a escala real. La loma de escombros que hoy lo cubre casi todo apenas empezaba a formarse: los recintos se apoyan en la roca.",
+      "missing": "No salen el recinto A ni las casas rectangulares, que parecen posteriores, ni los techos y caminos de hoy. Tampoco el jabalí de piedra pintado y las tumbas, que son de siglos después. Quienes excavan prefieren hoy «edificios especiales» a «templos».",
+      "view": {
+        "at": [
+          9,
+          -6,
+          1.5
+        ],
+        "from": [
+          182,
+          24,
+          76
+        ]
+      },
+      "pieces": [
+        {
+          "id": "recinto-d",
+          "name": "Recinto D",
+          "level": "comprobado",
+          "text": "El mejor conservado. Su muro seguía en pie hasta más de 3 metros, con once pilares, y hay otros dos en el centro. Su barro es de entre 9745 y 9314 a.C. Cuánto se veía por fuera no se sabe: la tierra arrimada es nuestra.",
+          "sources": [
+            {
+              "name": "Gil Haklay y Avi Gopher, 2020",
+              "url": "https://doi.org/10.1017/S0959774319000660"
+            },
+            {
+              "name": "Oliver Dietrich y otros, Neo-Lithics, 2013",
+              "url": "https://www.exoriente.org/repository/NEO-LITHICS/NEO-LITHICS_2013_1.pdf"
+            },
+            {
+              "name": "Plano y animales: Marc Verhoeven, 2025",
+              "url": "https://doi.org/10.1017/S0959774325000113"
+            }
+          ],
+          "pins": [[4.2, 2.2, 4.6]],
+          "from": [200, 46, 36],
+          "main": true
+        },
+        {
+          "id": "pilares-gemelos",
+          "name": "Los dos pilares del centro",
+          "level": "comprobado",
+          "text": "Miden unos 5,5 metros y miran al sur. Tienen brazos, manos sobre el vientre, cinturón y taparrabos: son figuras humanas sin cara. El del este lleva un zorro en el hueco del brazo. A quién representan no se sabe.",
+          "sources": [
+            {
+              "name": "Oliver Dietrich y otros, Antiquity, 2012",
+              "url": "https://doi.org/10.1017/S0003598X00047840"
+            },
+            {
+              "name": "Gil Haklay y Avi Gopher, 2020",
+              "url": "https://doi.org/10.1017/S0959774319000660"
+            }
+          ],
+          "pins": [
+            [
+              6.4,
+              10.9,
+              5.6
+            ],
+            [
+              1.4,
+              10.1,
+              5.6
+            ]
+          ],
+          "from": [
+            205,
+            12,
+            13
+          ],
+          "main": true
+        },
+        {
+          "id": "piedra-del-buitre",
+          "name": "Piedra del Buitre",
+          "level": "comprobado",
+          "text": "Un buitre levanta un círculo, quizá una cabeza humana. Debajo hay un escorpión y un hombre sin cabeza. Qué cuentan no se sabe. Los dibujos son nuestros, simplificados. El muro que la sujeta se rehízo siglos después, entre 8600 y 8370 a.C.",
+          "sources": [
+            {
+              "name": "Klaus Schmidt, Neo-Lithics, 2006",
+              "url": "https://www.exoriente.org/repository/NEO-LITHICS/NEO-LITHICS_2006_2.pdf"
+            },
+            {
+              "name": "Plano y animales: Marc Verhoeven, 2025",
+              "url": "https://doi.org/10.1017/S0959774325000113"
+            },
+            {
+              "name": "Moritz Kinzel, Lee Clare y Devrim Sönmez, 2020",
+              "url": "https://doi.org/10.34780/n42qpb15"
+            }
+          ],
+          "pins": [
+            [
+              -1.4,
+              13.9,
+              4.0
+            ]
+          ],
+          "from": [
+            225,
+            30,
+            5.6
+          ],
+          "main": true
+        },
+        {
+          "id": "cometa",
+          "name": "¿La fecha de un cometa?",
+          "level": "especulativo",
+          "text": "Dos investigadores de ingeniería leyeron los animales como constelaciones y el círculo como el Sol. Según ellos, la piedra guarda la fecha de un choque con un cometa, hacia 10950 a.C. Reconocen que una parte es especulativa.",
+          "against": "Esa fecha es de 700 a 1000 años antes que la más antigua del recinto. Las constelaciones cambian de una cultura a otra, el estudio deja fuera otros relieves de la misma piedra y ningún pilar muestra un cometa.",
+          "sources": [
+            {
+              "name": "Martin Sweatman y Dimitrios Tsikritsis, 2017",
+              "url": "https://doi.org/10.5281/zenodo.400780"
+            }
+          ],
+          "againstSources": [
+            {
+              "name": "Respuesta de los excavadores, 2017",
+              "url": "https://doi.org/10.5281/zenodo.581724"
+            },
+            {
+              "name": "Edward Banning, 2023",
+              "url": "https://doi.org/10.1515/opar-2022-0317"
+            }
+          ],
+          "pins": [
+            [
+              -1.2,
+              14.2,
+              5.6
+            ]
+          ],
+          "from": [
+            238,
+            22,
+            6.4
+          ],
+          "unseen": true
+        },
+        {
+          "id": "grullas",
+          "name": "Grullas y serpientes",
+          "level": "comprobado",
+          "text": "Dos grullas, una sobre otra, y debajo muchas serpientes juntas que forman olas. Las patas de las grullas parecen de persona: quizá sean bailarines disfrazados. Los dibujos son nuestros, simplificados.",
+          "sources": [
+            {
+              "name": "Joris Peters y Klaus Schmidt, 2004",
+              "url": "https://sciencepress.mnhn.fr/sites/default/files/articles/pdf/az2004n1a13.pdf"
+            },
+            {
+              "name": "Plano y animales: Marc Verhoeven, 2025",
+              "url": "https://doi.org/10.1017/S0959774325000113"
+            }
+          ],
+          "pins": [
+            [
+              0.5,
+              4.9,
+              3.6
+            ]
+          ],
+          "from": [
+            55,
+            22,
+            5
+          ]
+        },
+        {
+          "id": "uro",
+          "name": "La serpiente y el uro",
+          "level": "comprobado",
+          "text": "Una serpiente baja hacia un uro, el toro salvaje, que parece doblar las patas. Abajo hay un zorro. Otros pilares del recinto llevan una gacela, un asno salvaje, un jabalí y arañas. Los dibujos son nuestros, simplificados.",
+          "sources": [
+            {
+              "name": "Joris Peters y Klaus Schmidt, 2004",
+              "url": "https://sciencepress.mnhn.fr/sites/default/files/articles/pdf/az2004n1a13.pdf"
+            },
+            {
+              "name": "Plano y animales: Marc Verhoeven, 2025",
+              "url": "https://doi.org/10.1017/S0959774325000113"
+            }
+          ],
+          "pins": [
+            [
+              9.75,
+              7.85,
+              3.4
+            ]
+          ],
+          "from": [
+            330,
+            20,
+            4.6
+          ]
+        },
+        {
+          "id": "recinto-c",
+          "name": "Recinto C",
+          "level": "comprobado",
+          "text": "Dos muros redondos, uno dentro de otro, de unos 11 y 17 metros por dentro, con 19 pilares hallados y dos más en el centro. El suelo es la propia roca, alisada. Se reformó varias veces, y cómo estaba justo ese año no se sabe.",
+          "sources": [
+            {
+              "name": "Gil Haklay y Avi Gopher, 2020",
+              "url": "https://doi.org/10.1017/S0959774319000660"
+            },
+            {
+              "name": "Plano y animales: Marc Verhoeven, 2025",
+              "url": "https://doi.org/10.1017/S0959774325000113"
+            }
+          ],
+          "pins": [
+            [
+              17,
+              -2.6,
+              -0.2
+            ]
+          ],
+          "from": [
+            210,
+            46,
+            36
+          ],
+          "main": true
+        },
+        {
+          "id": "fiera",
+          "name": "La fiera del pilar 27",
+          "level": "comprobado",
+          "text": "Un depredador, quizá un leopardo, enseña los dientes y baja por el borde del pilar, encima de un jabalí tallado. No está pegado: la fiera y el pilar son un solo bloque de piedra.",
+          "sources": [
+            {
+              "name": "Klaus Schmidt, Neo-Lithics, 2006",
+              "url": "https://www.exoriente.org/repository/NEO-LITHICS/NEO-LITHICS_2006_2.pdf"
+            },
+            {
+              "name": "Oliver Dietrich y otros, Antiquity, 2012",
+              "url": "https://doi.org/10.1017/S0003598X00047840"
+            },
+            {
+              "name": "Plano y animales: Marc Verhoeven, 2025",
+              "url": "https://doi.org/10.1017/S0959774325000113"
+            }
+          ],
+          "pins": [[12.3, -2.87, 2.1]],
+          "from": [38, 14, 2.6]
+        },
+        {
+          "id": "jabalies",
+          "name": "Jabalíes y patos",
+          "level": "comprobado",
+          "text": "En el recinto C abundan los jabalíes: están en los pilares y en estatuas sueltas. Este enseña los colmillos, y encima lleva cinco patos entre líneas que nadie sabe leer. Los dibujos son nuestros, simplificados.",
+          "sources": [
+            {
+              "name": "Joris Peters y Klaus Schmidt, 2004",
+              "url": "https://sciencepress.mnhn.fr/sites/default/files/articles/pdf/az2004n1a13.pdf"
+            },
+            {
+              "name": "Plano y animales: Marc Verhoeven, 2025",
+              "url": "https://doi.org/10.1017/S0959774325000113"
+            }
+          ],
+          "pins": [
+            [
+              11.8,
+              -8.8,
+              2.9
+            ]
+          ],
+          "from": [
+            100,
+            22,
+            5.5
+          ]
+        },
+        {
+          "id": "entrada-c",
+          "name": "Puerta y escalera",
+          "level": "comprobado",
+          "text": "Al recinto C se llegaba por el sur. Hay ocho peldaños, una piedra en forma de U con una fiera encima y una losa rota que debía de tener un hueco, con un jabalí boca arriba debajo. Luego tapiaron el paso, no se sabe cuándo.",
+          "sources": [
+            {
+              "name": "Oliver Dietrich y otros, Neo-Lithics, 2014",
+              "url": "https://www.exoriente.org/repository/NEO-LITHICS/NEO-LITHICS_2014_1.pdf"
+            }
+          ],
+          "pins": [
+            [
+              18.5,
+              -19.0,
+              3.9
+            ]
+          ],
+          "from": [
+            185,
+            22,
+            17
+          ]
+        },
+        {
+          "id": "recinto-b",
+          "name": "Recinto B",
+          "level": "comprobado",
+          "text": "Un muro redondo de unos 9 metros, con nueve pilares vistos y dos en el centro, cada uno con un zorro que mira al sur. El suelo es de cal. No tiene una fecha segura: los excavadores lo dibujan en esta época.",
+          "sources": [
+            {
+              "name": "Gil Haklay y Avi Gopher, 2020",
+              "url": "https://doi.org/10.1017/S0959774319000660"
+            },
+            {
+              "name": "Moritz Kinzel, Lee Clare y Devrim Sönmez, 2020",
+              "url": "https://doi.org/10.34780/n42qpb15"
+            }
+          ],
+          "pins": [
+            [
+              -0.7,
+              -13.4,
+              4.6
+            ]
+          ],
+          "from": [
+            195,
+            24,
+            26
+          ],
+          "main": true
+        },
+        {
+          "id": "techos",
+          "name": "Techos",
+          "level": "posible",
+          "text": "No queda ninguno. Los excavadores dibujan los tres recintos techados, con vigas apoyadas en los pilares, aunque no está resuelto. Aquí B va cubierto y se entra por arriba, C está a medias y D solo lleva tres vigas, para que se vean los relieves.",
+          "sources": [
+            {
+              "name": "Moritz Kinzel, Lee Clare y Devrim Sönmez, 2020",
+              "url": "https://doi.org/10.34780/n42qpb15"
+            },
+            {
+              "name": "Dietmar Kurapkat, 2014",
+              "url": "https://www.mprl-series.mpg.de/studies/3/4/index.html"
+            },
+            {
+              "name": "Edward Banning, 2023",
+              "url": "https://doi.org/10.1515/opar-2022-0317"
+            }
+          ],
+          "pins": [
+            [
+              -0.7,
+              -8.2,
+              6.8
+            ],
+            [
+              17,
+              -1.5,
+              5.4
+            ],
+            [
+              3.7,
+              11.7,
+              7.8
+            ]
+          ],
+          "from": [
+            190,
+            30,
+            38
+          ],
+          "main": true
+        },
+        {
+          "id": "completado",
+          "name": "Lo que completamos",
+          "level": "posible",
+          "text": "Son los muros, pilares y techos de casa que faltan: lo que sigue sin excavar en B, C y H, lo que está roto y lo alto de las casas halladas. Copian la forma de lo hallado al lado.",
+          "sources": [
+            {
+              "name": "Plano y animales: Marc Verhoeven, 2025",
+              "url": "https://doi.org/10.1017/S0959774325000113"
+            },
+            {
+              "name": "Moritz Kinzel, Lee Clare y Devrim Sönmez, 2020",
+              "url": "https://doi.org/10.34780/n42qpb15"
+            }
+          ],
+          "pins": [
+            [
+              27.5,
+              2.8,
+              4.2
+            ],
+            [
+              -132.5,
+              78,
+              5.4
+            ],
+            [
+              -144.3,
+              61.2,
+              5.2
+            ]
+          ],
+          "from": [
+            130,
+            32,
+            30
+          ]
+        },
+        {
+          "id": "casas",
+          "name": "Casas redondas",
+          "level": "comprobado",
+          "text": "Varias casas pegadas, levantadas sobre la roca, con hogueras al lado, herramientas de hueso y cuentas a medio hacer. Por su forma y sus piedras talladas serían de entre 9500 y 8700 a.C. Con ellas cambió la idea de que aquí no vivía nadie.",
+          "sources": [
+            {
+              "name": "Lee Clare, 2020",
+              "url": "https://doi.org/10.34780/efb.v0i2.1012"
+            },
+            {
+              "name": "Moritz Kinzel, Lee Clare y Devrim Sönmez, 2020",
+              "url": "https://doi.org/10.34780/n42qpb15"
+            }
+          ],
+          "pins": [
+            [
+              -142.6,
+              57.6,
+              5.0
+            ],
+            [
+              -182,
+              74,
+              1.4
+            ]
+          ],
+          "from": [
+            200,
+            30,
+            26
+          ],
+          "main": true
+        },
+        {
+          "id": "aldea",
+          "name": "Más casas alrededor",
+          "level": "posible",
+          "text": "Los excavadores dibujan una veintena de casas redondas junto a los recintos, y seguimos su idea. Algunas van donde hay muros curvos sin fecha. Cuánta gente vivía aquí, y si era todo el año, no se sabe.",
+          "sources": [
+            {
+              "name": "Moritz Kinzel, Lee Clare y Devrim Sönmez, 2020",
+              "url": "https://doi.org/10.34780/n42qpb15"
+            },
+            {
+              "name": "Lee Clare, 2026",
+              "url": "https://doi.org/10.3390/heritage9050179"
+            }
+          ],
+          "pins": [
+            [
+              21.8,
+              22,
+              5.6
+            ],
+            [
+              -20.5,
+              -1,
+              6.1
+            ],
+            [
+              4,
+              43.5,
+              7.3
+            ]
+          ],
+          "from": [
+            160,
+            26,
+            40
+          ]
+        },
+        {
+          "id": "pozo",
+          "name": "Pozo tallado en la roca",
+          "level": "comprobado",
+          "text": "Mide 8 metros de ancho y 2,8 de hondo, con losas en el borde. A unos 12 metros hay un canal tallado y tapado con losas. Quizá recogía lluvia, porque no se conoce ningún manantial. Es de la época del sitio, sin fecha exacta.",
+          "sources": [
+            {
+              "name": "Lee Clare, 2020",
+              "url": "https://doi.org/10.34780/efb.v0i2.1012"
+            },
+            {
+              "name": "Lee Clare, 2026",
+              "url": "https://doi.org/10.3390/heritage9050179"
+            }
+          ],
+          "pins": [
+            [
+              -105.6,
+              78.5,
+              5.4
+            ]
+          ],
+          "from": [
+            200,
+            38,
+            22
+          ],
+          "main": true
+        },
+        {
+          "id": "agua",
+          "name": "Agua de lluvia",
+          "level": "posible",
+          "text": "No está probado que el pozo guardara agua. La ponemos porque no se conoce ningún manantial: sin lluvia guardada, habría que traerla de varios kilómetros. Al acabar el verano quedaría poca. Hasta dónde llega lo elegimos nosotros.",
+          "sources": [
+            {
+              "name": "Lee Clare, 2026",
+              "url": "https://doi.org/10.3390/heritage9050179"
+            },
+            {
+              "name": "Laura Dietrich y otros, PLOS ONE, 2019",
+              "url": "https://doi.org/10.1371/journal.pone.0215214"
+            }
+          ],
+          "pins": [[-109.5, 78.5, 3.2]],
+          "from": [200, 60, 18]
+        },
+        {
+          "id": "recinto-e",
+          "name": "Recinto E",
+          "level": "comprobado",
+          "text": "Solo queda el suelo: la roca alisada, con dos bases para los pilares del centro. Así lo mostramos, porque no tiene fecha y no se sabe si seguía en pie. A unos 35 metros, la roca tiene una serie de hoyitos hechos a mano.",
+          "sources": [
+            {
+              "name": "Moritz Kinzel, Lee Clare y Devrim Sönmez, 2020",
+              "url": "https://doi.org/10.34780/n42qpb15"
+            }
+          ],
+          "pins": [
+            [
+              -140.4,
+              -61.4,
+              2.6
+            ]
+          ],
+          "from": [
+            170,
+            44,
+            22
+          ]
+        },
+        {
+          "id": "recinto-h",
+          "name": "Recinto H",
+          "level": "comprobado",
+          "text": "En la parte noroeste, a unos 160 metros, apareció otro recinto. Se han visto trozos de sus dos pilares centrales y varios del muro; en uno, dos serpientes se miran. No conocemos una fecha publicada: lo ponemos por su parecido con los demás.",
+          "sources": [
+            {
+              "name": "Oliver Dietrich y otros, Neo-Lithics, 2014",
+              "url": "https://www.exoriente.org/repository/NEO-LITHICS/NEO-LITHICS_2014_1.pdf"
+            },
+            {
+              "name": "Moritz Kinzel, Lee Clare y Devrim Sönmez, 2020",
+              "url": "https://doi.org/10.34780/n42qpb15"
+            }
+          ],
+          "pins": [
+            [
+              -138.5,
+              77.7,
+              6.8
+            ]
+          ],
+          "from": [
+            190,
+            36,
+            32
+          ]
+        },
+        {
+          "id": "cantera",
+          "name": "Cantera",
+          "level": "comprobado",
+          "text": "La caliza está en capas. Con picos de piedra marcaban el contorno hasta la grieta de abajo y sacaban la pieza de lado. A 300 metros o más de los recintos hay un pilar de 7, sin terminar. Dónde va esta cantera lo elegimos nosotros.",
+          "sources": [
+            {
+              "name": "Dietmar Kurapkat, 2014",
+              "url": "https://www.mprl-series.mpg.de/studies/3/4/index.html"
+            },
+            {
+              "name": "Moritz Kinzel, Lee Clare y Devrim Sönmez, 2020",
+              "url": "https://doi.org/10.34780/n42qpb15"
+            }
+          ],
+          "pins": [
+            [
+              -165,
+              -78,
+              2.6
+            ]
+          ],
+          "from": [
+            150,
+            32,
+            34
+          ],
+          "main": true
+        },
+        {
+          "id": "arrastre",
+          "name": "Un pilar en camino",
+          "level": "posible",
+          "text": "Cómo los llevaban no se sabe; quizá en trineo, con troncos, cuerdas y palancas. Un cálculo pide nueve personas por tonelada cuesta arriba. Otro dice que menos de 20 adultos movían casi cualquiera. Este pesaría unas tres toneladas.",
+          "sources": [
+            {
+              "name": "Dietmar Kurapkat, 2014",
+              "url": "https://www.mprl-series.mpg.de/studies/3/4/index.html"
+            },
+            {
+              "name": "Edward Banning, 2023",
+              "url": "https://doi.org/10.1515/opar-2022-0317"
+            }
+          ],
+          "pins": [
+            [
+              -60,
+              -31,
+              4.4
+            ]
+          ],
+          "from": [
+            190,
+            18,
+            24
+          ]
+        },
+        {
+          "id": "reunion",
+          "name": "Cientos de personas",
+          "level": "posible",
+          "text": "Los montones de huesos y de piedras de moler hacen pensar en grandes comidas y en trabajo en común, entre el verano y el otoño, cuando pasaban las gacelas. Cuánta gente venía no se sabe: pusimos unas 400 personas.",
+          "against": "También se puede leer al revés: mucha gente vivía aquí, y esos restos serían los de su vida diaria.",
+          "sources": [
+            {
+              "name": "Oliver Dietrich y otros, Antiquity, 2012",
+              "url": "https://doi.org/10.1017/S0003598X00047840"
+            },
+            {
+              "name": "Laura Dietrich y otros, PLOS ONE, 2019",
+              "url": "https://doi.org/10.1371/journal.pone.0215214"
+            }
+          ],
+          "againstSources": [
+            {
+              "name": "Edward Banning, 2023",
+              "url": "https://doi.org/10.1515/opar-2022-0317"
+            }
+          ],
+          "pins": [
+            [
+              8,
+              -31,
+              1.2
+            ]
+          ],
+          "from": [
+            190,
+            18,
+            40
+          ],
+          "main": true
+        },
+        {
+          "id": "caza",
+          "name": "Gacelas, uros y jabalíes",
+          "level": "comprobado",
+          "text": "Más de la mitad de los huesos de mamífero identificados son de gacela. Aun así, cerca de la mitad de la carne venía del uro, el toro salvaje. También hay asno salvaje, jabalí y ciervo. No hay ganado: todo es caza.",
+          "sources": [
+            {
+              "name": "Joris Peters y Klaus Schmidt, 2004",
+              "url": "https://sciencepress.mnhn.fr/sites/default/files/articles/pdf/az2004n1a13.pdf"
+            }
+          ],
+          "pins": [
+            [
+              22,
+              -40,
+              0.6
+            ]
+          ],
+          "from": [
+            195,
+            16,
+            15
+          ]
+        },
+        {
+          "id": "molienda",
+          "name": "Moler cereal silvestre",
+          "level": "comprobado",
+          "text": "Se han estudiado más de 7000 herramientas de moler, muchas de un basalto que está a unos 2 kilómetros. En ocho horas, una sola piedra de mano puede dar casi 5 kilos de harina. Quizá molían también en las azoteas.",
+          "sources": [
+            {
+              "name": "Laura Dietrich y otros, PLOS ONE, 2019",
+              "url": "https://doi.org/10.1371/journal.pone.0215214"
+            },
+            {
+              "name": "Reinder Neef, Neo-Lithics, 2003",
+              "url": "https://www.exoriente.org/repository/NEO-LITHICS/NEO-LITHICS_2003_2.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -6,
+              -28,
+              1.0
+            ]
+          ],
+          "from": [
+            195,
+            18,
+            11
+          ]
+        },
+        {
+          "id": "cocina",
+          "name": "Hogueras y gachas",
+          "level": "posible",
+          "text": "Dentro de los recintos no se han hallado hogueras, pero sí junto a las casas redondas. Unos siglos después cocían gachas en tinas de piedra: echaban piedras calientes al agua con cereal. Quizá hacían también cerveza, que no está probada.",
+          "sources": [
+            {
+              "name": "Lee Clare, 2020",
+              "url": "https://doi.org/10.34780/efb.v0i2.1012"
+            },
+            {
+              "name": "Laura Dietrich y otros, 2020",
+              "url": "https://doi.org/10.1016/j.jasrep.2020.102618"
+            },
+            {
+              "name": "Laura Dietrich y otros, PLOS ONE, 2019",
+              "url": "https://doi.org/10.1371/journal.pone.0215214"
+            }
+          ],
+          "pins": [
+            [
+              -3,
+              -33.5,
+              0.4
+            ]
+          ],
+          "from": [
+            190,
+            18,
+            11
+          ]
+        },
+        {
+          "id": "danza",
+          "name": "Danza",
+          "level": "posible",
+          "text": "No hay prueba de que se bailara aquí. La idea viene de un cuenco de Nevalı Çori, otro poblado antiguo de la región: dos personas con los brazos en alto y, entre ellas, un ser que parece una tortuga.",
+          "sources": [
+            {
+              "name": "Oliver Dietrich y otros, Antiquity, 2012",
+              "url": "https://doi.org/10.1017/S0003598X00047840"
+            }
+          ],
+          "pins": [
+            [
+              36,
+              -29,
+              0.2
+            ]
+          ],
+          "from": [
+            200,
+            22,
+            17
+          ]
+        },
+        {
+          "id": "craneos",
+          "name": "Cráneos tallados",
+          "level": "posible",
+          "text": "Se hallaron trozos de tres cráneos con surcos profundos, hechos con herramientas de piedra. Uno tiene además un agujero y restos de pintura roja: quizá se colgaba a la vista. No tienen fecha exacta, y el sitio lo elegimos nosotros.",
+          "sources": [
+            {
+              "name": "Julia Gresky y otros, Science Advances, 2017",
+              "url": "https://doi.org/10.1126/sciadv.1700564"
+            }
+          ],
+          "pins": [
+            [
+              0.5,
+              18.6,
+              5.6
+            ]
+          ],
+          "from": [
+            190,
+            12,
+            7
+          ]
+        },
+        {
+          "id": "aves",
+          "name": "Buitres y grullas",
+          "level": "comprobado",
+          "text": "Entre los restos de comida hay huesos de buitre, águila y grulla. Los buitres y las grullas también están tallados en los pilares. Las grullas cruzan estas tierras de agosto a octubre. Cuántas aves vuelan lo elegimos nosotros.",
+          "sources": [
+            {
+              "name": "Joris Peters y Klaus Schmidt, 2004",
+              "url": "https://sciencepress.mnhn.fr/sites/default/files/articles/pdf/az2004n1a13.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -25,
+              45,
+              38
+            ]
+          ],
+          "from": [
+            205,
+            8,
+            75
+          ]
+        },
+        {
+          "id": "paisaje",
+          "name": "Pistachos, almendros y hierba",
+          "level": "comprobado",
+          "text": "Nueve de cada diez trozos de carbón son de pistacho o almendro silvestre. Era una estepa de hierba con algunos árboles. Quizá había más tierra y menos roca a la vista que hoy. Dónde estaba cada árbol lo elegimos nosotros.",
+          "sources": [
+            {
+              "name": "Reinder Neef, Neo-Lithics, 2003",
+              "url": "https://www.exoriente.org/repository/NEO-LITHICS/NEO-LITHICS_2003_2.pdf"
+            },
+            {
+              "name": "Daniel Knitter y otros, 2019",
+              "url": "https://doi.org/10.3390/land8040072"
+            }
+          ],
+          "pins": [
+            [
+              54,
+              4,
+              5.4
+            ]
+          ],
+          "from": [
+            150,
+            18,
+            36
+          ]
+        },
+        {
+          "id": "meseta",
+          "name": "La meseta de caliza",
+          "level": "comprobado",
+          "text": "La meseta de alrededor, con el relieve de hoy medido desde el espacio y sin caminos ni olivos. La roca se midió en 26 puntos al excavar, y ahí la seguimos. La tierra, las grietas y las piedras sueltas las añadimos nosotros.",
+          "sources": [
+            {
+              "name": "Moritz Kinzel, Lee Clare y Devrim Sönmez, 2020",
+              "url": "https://doi.org/10.34780/n42qpb15"
+            },
+            {
+              "name": "Relieve de hoy: EU-DEM en Terrain Tiles",
+              "url": "https://registry.opendata.aws/terrain-tiles/"
+            }
+          ],
+          "pins": [
+            [
+              55,
+              -60,
+              -2.1
+            ]
+          ],
+          "from": [
+            190,
+            26,
+            120
+          ],
+          "backdrop": true
+        },
+        {
+          "id": "loma",
+          "name": "La roca, sin la loma",
+          "level": "posible",
+          "text": "Hoy la cubre una loma de escombros de varios metros, que quitamos: apenas empezaba. Se creyó que enterraron los recintos a propósito; quienes excavan ven más probable un deslizamiento de la ladera. La roca casi no se ha visto: su forma es estimada.",
+          "sources": [
+            {
+              "name": "Moritz Kinzel, Lee Clare y Devrim Sönmez, 2020",
+              "url": "https://doi.org/10.34780/n42qpb15"
+            },
+            {
+              "name": "Lee Clare, 2020",
+              "url": "https://doi.org/10.34780/efb.v0i2.1012"
+            }
+          ],
+          "pins": [
+            [
+              -60,
+              40,
+              7.6
+            ]
+          ],
+          "from": [
+            215,
+            24,
+            130
+          ],
+          "backdrop": true
+        }
+      ]
+    }
+  }
+}
