@@ -9,6 +9,7 @@ import {
   Group,
   InstancedBufferAttribute,
   InstancedMesh,
+  Matrix4,
   Mesh,
   NoColorSpace,
   RepeatWrapping,
@@ -51,7 +52,8 @@ import {
 } from './maquette-shaders';
 import { decimal, entryFor, motionOf, type Bulk, type Motion } from './motions';
 import { roundOff } from './normals';
-import { airOf, glareOf, Sky, type Air } from './sky';
+import { needsShade, shadeOf } from './shades';
+import { airOf, glareOf, onGround, Sky, type Air } from './sky';
 import { emptySpot, Track, type Mover, type TrackData } from './tracks';
 import { levelAt, rimOf, sheetOf, shownAt, stopFor, WaterRim } from './water';
 
@@ -604,7 +606,10 @@ export class Maquette {
     this.touchable.push(mesh);
     const look = this.piece(piece);
     if (look.span) this.spanned.push([mesh, look]);
-    return (mesh.material as ShaderMaterial).transparent ? this.veil(mesh) : null;
+    if ((mesh.material as ShaderMaterial).transparent) return this.veil(mesh);
+    // Primero el suelo y las obras, luego las sombras de la gente y al final la gente: así no se oscurece ella misma.
+    if (!(mesh instanceof InstancedMesh)) mesh.renderOrder = -2;
+    return null;
   }
 
   private addSolid(mesh: Mesh, stone: string) {
@@ -763,6 +768,33 @@ export class Maquette {
     if (this.sea) mesh.boundingSphere!.radius += Math.max(...this.sea.map((level) => Math.abs(level - this.resting)));
     this.place(mesh, piece);
     Object.assign(mesh.userData, ways);
+    if (!ways.floats) this.addShade(mesh, copies, piece, {});
+  }
+
+  /**
+   * La sombra de la gente y de los animales. Quien anda no la tiene en la luz del suelo; quien está quieto, solo en una
+   * maqueta pequeña: en las grandes, una persona ocupa menos que un punto de esa imagen.
+   */
+  private addShade(mesh: InstancedMesh, kind: string, piece: string, defines: Record<string, string>) {
+    const { tall } = this.bulkOf(mesh.geometry);
+    const { width = 1 } = (this.textures.groundA?.image ?? {}) as { width?: number };
+    const first = new Matrix4();
+    mesh.getMatrixAt(0, first);
+    const real = 'MARCH' in defines ? tall : tall * first.premultiply(mesh.matrixWorld).getMaxScaleOnAxis();
+    if (!needsShade(kind, real) || (!('MARCH' in defines) && (2 * this.extras.stage.half) / width < 0.35)) return;
+    const look = this.piece(piece);
+    const { supposed, shown } = look;
+    const bright = { value: onGround(this.extras.mood) / this.extras.lightTop };
+    const shade = shadeOf(mesh, tall, { ...this.shared, supposed, shown, bright }, { ...defines, ...(this.sea && { SEA: '' }) });
+    shade.matrixAutoUpdate = false;
+    shade.matrix.copy(mesh.matrixWorld);
+    if (supposed.value) {
+      (shade.material as ShaderMaterial).transparent = true;
+      mesh.renderOrder = 2.2;
+    }
+    shade.renderOrder = supposed.value ? 2.1 : -1;
+    if (look.span) this.spanned.push([shade, look]);
+    this.root.add(shade);
   }
 
   private addTroops(models: Map<string, BufferGeometry>) {
@@ -790,6 +822,7 @@ export class Maquette {
       this.troops.push({ mesh, movers, tilts });
       this.place(mesh, piece);
       Object.assign(mesh.userData, ways);
+      if (!ways.floats) this.addShade(mesh, kind, piece, { MARCH: '' });
       const tall = this.bulkOf(geometry).tall;
       for (const path of new Set(movers.map((mover) => mover.path))) {
         const heights = this.extras.paths[path].points.map(([, y]) => y);

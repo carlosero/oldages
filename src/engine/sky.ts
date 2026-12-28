@@ -38,7 +38,7 @@ const each = (make: (i: 0 | 1 | 2) => number): Triple => [make(0), make(1), make
 const lit = (color: Triple, grey: number) => each((i) => (color[i] * grey) / Math.max(greyOf(color), 1e-6));
 
 /** La luz que llega al suelo. Es parecida en todas las maquetas de día, esté el sol alto o bajo. */
-const onGround = ({ height, sun, sky }: Light) => greyOf(sun) * Math.sin((height * Math.PI) / 180) + greyOf(sky);
+export const onGround = ({ height, sun, sky }: Light) => greyOf(sun) * Math.sin((height * Math.PI) / 180) + greyOf(sky);
 
 /** El resplandor alrededor del sol: su color, y tan claro como lo que alumbra. */
 export const glareOf = (light: Light) => lit(light.sun, onGround(light));
