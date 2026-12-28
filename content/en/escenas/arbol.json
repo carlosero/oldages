@@ -96,6 +96,72 @@
           "text": "The summit spends most of the year in cloud and fog. In January 2006 a team of researchers had sun in the morning, fog at noon and sun again in the afternoon. Here we chose one of those afternoons."
         }
       }
+    },
+    "nordico": {
+      "when": "As told in the Eddas, written in the 13th century",
+      "intro": "Yggdrasil, the ash tree whose branches cover the world, according to the Norse poems and Snorri Sturluson’s book. We placed it in Reykholt, the farm in Iceland where Snorri lived. The disc is 3 kilometers across. The figures from the story are drawn much larger than life, so that you can see them.",
+      "missing": "Not shown: the goat and the stag that feed from the roof of Odin’s hall, or Odin hanging for nine nights. The poems do not say clearly that it was this tree.",
+      "against": "No tree comes close to this size: the tallest known in 2004 stood 112.7 meters high. And the texts themselves do not agree on where the roots go or how many stags there are.",
+      "pieces": {
+        "fresno": {
+          "name": "Yggdrasil, the ash",
+          "text": "“The best and greatest of all trees,” says Snorri: its branches cover the whole world and reach beyond the sky. It is always green and sprinkled with white clay. He gives no measurements: we chose a height of about 2,500 meters.",
+          "against": "The common ash is a medium-sized tree that loses its leaves in winter. And no tree would grow past about 130 meters."
+        },
+        "urd": {
+          "name": "The well of Urd",
+          "text": "One root reaches the sky. There the gods meet to sit in judgment, and three women, Urd, Verdandi and Skuld, set the course of every life. Each day they water the tree with water and white clay. Two swans live in the well.",
+          "against": "The poem Grímnismál divides the roots differently: one over Hel, one over the giants and one over humans. None goes to the sky."
+        },
+        "mimir": {
+          "name": "Mímir’s well",
+          "text": "Another root runs toward the frost giants. Beneath it is the well where wisdom is kept. Mímir would not let Odin drink until he gave up an eye. The ice around it is our addition."
+        },
+        "niflheim": {
+          "name": "The root Nídhögg gnaws",
+          "text": "The third root goes down to Niflheim, a world of cold and mist. There Nídhögg gnaws it, and with him are more serpents than anyone could count. That is why we drew it hanging below the disc."
+        },
+        "puente": {
+          "name": "Bifröst, the rainbow",
+          "text": "The rainbow is the bridge of the gods. It has three colors, and the red is fire that burns to keep the giants from climbing it. The gods ride over it every day to the well of Urd. Thor goes on foot, wading through rivers."
+        },
+        "aguila": {
+          "name": "The eagle and the hawk",
+          "text": "On a branch sits an eagle that knows many things. Snorri does not give its name, but he does name the hawk perched between its eyes: Vedrfölnir. In the poems the hawk does not appear."
+        },
+        "ratatosk": {
+          "name": "Ratatosk, the squirrel",
+          "text": "It runs up and down the trunk carrying spiteful words from the eagle to Nídhögg, and back again. In the poem Grímnismál it only carries them down. We made it giant so you can watch it run."
+        },
+        "ciervos": {
+          "name": "Four stags, or one",
+          "text": "Dáin, Dvalin, Duneyr and Durathrór bite the highest branches, says the poem Grímnismál. Two stanzas later it speaks of a single stag. One translator thinks the others were added later."
+        },
+        "libro": {
+          "name": "The books that tell of it",
+          "text": "The tree is described in poems copied around 1270 and in Snorri’s book, whose oldest copy seems to be from the early 14th century. They were written down more than two centuries after Iceland became Christian."
+        },
+        "reykholt": {
+          "name": "Snorri’s farm",
+          "text": "Snorri Sturluson, credited with the Prose Edda, moved here in 1206 and was killed here in 1241. Digs have found two medieval stone foundations, the passage that led from the pool, and four churches, one on top of another."
+        },
+        "poza": {
+          "name": "The hot pool",
+          "text": "A hot spring fills it through stone channels, and a passage joined it to the house. We do not know what it was like in Snorri’s time: the shape and the distance to the house are ours."
+        },
+        "casas": {
+          "name": "The farm standing",
+          "text": "Houses of wood, stone and turf, with people, cows, sheep and horses. Foundations and bones of those animals were found. The roofs, the walls and where each thing stood are our reconstruction."
+        },
+        "abedules": {
+          "name": "The trees that were left",
+          "text": "According to the pollen, the birches on the slopes began to disappear around 1150, and by about 1300 none were left. Snorri wrote about the greatest of all trees in a valley that was running out of them."
+        },
+        "valle": {
+          "name": "The Reykholt valley",
+          "text": "The Eddas do not say where the tree stands. We placed it in the valley in Iceland where Snorri lived. The terrain is today’s, measured from space; the river, the color of the grass, the paths and the field are approximate."
+        }
+      }
     }
   },
   "sources": {
@@ -116,6 +182,16 @@
     "NASA: alturas del láser ICESat-2": "NASA: ICESat-2 laser heights",
     "ESA WorldCover: mapa de vegetación de 2021": "ESA WorldCover: 2021 land cover map",
     "Koch y otros (2004): hasta dónde puede crecer un árbol": "Koch and others (2004): how tall a tree can grow",
-    "Nunn y Qian (2010): el intercambio colombino": "Nunn and Qian (2010): the Columbian exchange"
+    "Nunn y Qian (2010): el intercambio colombino": "Nunn and Qian (2010): the Columbian exchange",
+    "Snorri Sturluson: Edda en prosa, capítulos 13 a 17": "Snorri Sturluson: Prose Edda, chapters 13 to 17",
+    "Edda poética: Grímnismál, estrofas 29 a 35": "Poetic Edda: Grímnismál, stanzas 29 to 35",
+    "Edda poética: Völuspá, estrofas 19 y 20": "Poetic Edda: Völuspá, stanzas 19 and 20",
+    "EUFORGEN: el fresno común": "EUFORGEN: the common ash",
+    "Snorrastofa: vida de Snorri Sturluson": "Snorrastofa: the life of Snorri Sturluson",
+    "Sveinbjarnardóttir y otros (2007): la granja de Reykholt": "Sveinbjarnardóttir and others (2007): the farm at Reykholt",
+    "Sveinbjarnardóttir (2018): cómo cambió el paisaje de Islandia": "Sveinbjarnardóttir (2018): how Iceland’s landscape changed",
+    "Museo Nacional de Islandia: las iglesias de Reykholt": "National Museum of Iceland: the churches of Reykholt",
+    "Universidad de Uppsala: el manuscrito de la Edda": "Uppsala University: the Edda manuscript",
+    "Pettit (2023): introducción a la Edda poética": "Pettit (2023): introduction to the Poetic Edda"
   }
 }

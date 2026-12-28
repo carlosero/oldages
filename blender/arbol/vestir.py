@@ -263,6 +263,61 @@ def flatten(v, f, plane, part, rounds=14):
     return uv[t]
 
 
+def apart(f, plane, part):
+    """Parte en dos los trozos que, ya aplanados, se montan sobre sí mismos: si no, la luz de un sitio caería también en otro.
+
+    Va añadiendo triángulos vecinos mientras no pisen lo ya puesto; los que pisan empiezan un trozo nuevo.
+    """
+    flat = np.asarray(plane, float).reshape(-1, 3, 2)
+    e, g = flat[:, 1] - flat[:, 0], flat[:, 2] - flat[:, 0]
+    area = np.abs(e[:, 0] * g[:, 1] - e[:, 1] * g[:, 0]) / 2
+    cell = np.sqrt(np.median(area)) / 3
+    middle = flat.mean(1, keepdims=True)
+    inner = (middle + (flat - middle) * 0.86) / cell  # un poco encogidos: así el roce con el vecino no cuenta
+
+    def covers(i):
+        """Casillas cuyo centro cae dentro del triángulo."""
+        (ax, ay), (bx, by), (cx, cy) = inner[i]
+        x = np.arange(np.floor(min(ax, bx, cx)), np.ceil(max(ax, bx, cx)) + 1) + 0.5
+        y = np.arange(np.floor(min(ay, by, cy)), np.ceil(max(ay, by, cy)) + 1)[:, None] + 0.5
+        w = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
+        if abs(w) < 1e-9:
+            return []
+        s = ((x - ax) * (cy - ay) - (y - ay) * (cx - ax)) / w
+        r = ((y - ay) * (bx - ax) - (x - ax) * (by - ay)) / w
+        row, col = np.nonzero((s >= 0) & (r >= 0) & (s + r <= 1))
+        return [(int(x[k] * 2), int(y[j, 0] * 2)) for j, k in zip(row, col)]
+
+    sides, near = {}, [[] for _ in f]
+    for i, (tri, own) in enumerate(zip(f.tolist(), part.tolist())):
+        for a, b in ((0, 1), (1, 2), (2, 0)):
+            key = (own, min(tri[a], tri[b]), max(tri[a], tri[b]))
+            if key in sides:
+                near[i].append(sides[key])
+                near[sides[key]].append(i)
+            else:
+                sides[key] = i
+    out, count = np.full(len(f), -1), 0
+    order = np.lexsort((-area, part))
+    for own in np.split(order, np.nonzero(np.diff(part[order]))[0] + 1):
+        left = own.tolist()
+        while left:
+            taken, tried, line = set(), {left[0]}, [left[0]]
+            for i in line:  # la lista crece mientras se recorre
+                spots = covers(i)
+                if any(q in taken for q in spots):
+                    continue
+                taken.update(spots)
+                out[i] = count
+                for k in near[i]:
+                    if out[k] < 0 and k not in tried:
+                        tried.add(k)
+                        line.append(k)
+            left = [i for i in left if out[i] < 0]
+            count += 1
+    return out
+
+
 def layers(plane, part, tile, seed=0, aligned=False):
     """De metros en el plano de cada trozo a los dos repartos: el de la imagen que se repite y el de la luz.
 

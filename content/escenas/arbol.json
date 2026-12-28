@@ -457,6 +457,459 @@
           "from": [165, 7, 4400]
         }
       ]
+    },
+    "nordico": {
+      "file": "nordico",
+      "when": "Como lo cuentan las Eddas, escritas en el siglo XIII",
+      "intro": "Yggdrasil, el fresno que cubre el mundo con sus ramas, según los poemas nórdicos y el libro de Snorri Sturluson. Lo ponemos en Reykholt, la granja de Islandia donde vivió Snorri. El disco mide 3 kilómetros de ancho. Las figuras del relato van muy agrandadas, para que se vean.",
+      "missing": "No salen la cabra y el ciervo que comen desde el tejado de Odín, ni Odín colgado nueve noches. Los poemas no dicen claramente que fuera este árbol.",
+      "against": {
+        "text": "Ningún árbol se acerca a este tamaño: el más alto que se conocía en 2004 medía 112,7 metros. Y los propios textos no coinciden en adónde van las raíces ni en cuántos ciervos hay.",
+        "sources": [
+          {
+            "name": "Koch y otros (2004): hasta dónde puede crecer un árbol",
+            "url": "https://doi.org/10.1038/nature02417"
+          },
+          {
+            "name": "Edda poética: Grímnismál, estrofas 29 a 35",
+            "url": "https://www.gutenberg.org/ebooks/73533"
+          },
+          {
+            "name": "Snorri Sturluson: Edda en prosa, capítulos 13 a 17",
+            "url": "https://www.gutenberg.org/ebooks/18947"
+          }
+        ]
+      },
+      "center": [
+        0,
+        0
+      ],
+      "radius": 1500,
+      "view": {
+        "at": [
+          0,
+          0,
+          800
+        ],
+        "from": [
+          203,
+          6,
+          5600
+        ]
+      },
+      "pieces": [
+        {
+          "id": "fresno",
+          "name": "Yggdrasil, el fresno",
+          "level": "relato",
+          "text": "«El mejor y el mayor de los árboles», dice Snorri: sus ramas cubren el mundo entero y pasan del cielo. Está siempre verde y rociado de barro blanco. Medidas no da ninguna: elegimos unos 2.500 metros de alto.",
+          "against": "El fresno común es un árbol mediano que pierde la hoja en invierno. Y ningún árbol pasaría de unos 130 metros.",
+          "sources": [
+            {
+              "name": "Snorri Sturluson: Edda en prosa, capítulos 13 a 17",
+              "url": "https://www.gutenberg.org/ebooks/18947"
+            },
+            {
+              "name": "Edda poética: Völuspá, estrofas 19 y 20",
+              "url": "https://www.gutenberg.org/ebooks/73533"
+            }
+          ],
+          "againstSources": [
+            {
+              "name": "EUFORGEN: el fresno común",
+              "url": "https://www.euforgen.org/species/fraxinus-excelsior/"
+            },
+            {
+              "name": "Koch y otros (2004): hasta dónde puede crecer un árbol",
+              "url": "https://doi.org/10.1038/nature02417"
+            }
+          ],
+          "pins": [
+            [
+              -60,
+              215,
+              1010
+            ]
+          ],
+          "from": [
+            202,
+            3,
+            4500
+          ],
+          "main": true,
+          "backdrop": true
+        },
+        {
+          "id": "urd",
+          "name": "La fuente de Urd",
+          "level": "relato",
+          "text": "Una raíz llega al cielo. Allí los dioses se reúnen a juzgar, y tres mujeres, Urd, Verdandi y Skuld, fijan la vida de cada persona. Cada día riegan el árbol con agua y barro blanco. En la fuente viven dos cisnes.",
+          "against": "El poema Grímnismál reparte las raíces de otro modo: una sobre Hel, otra sobre los gigantes y otra sobre los humanos. Ninguna va al cielo.",
+          "sources": [
+            {
+              "name": "Snorri Sturluson: Edda en prosa, capítulos 13 a 17",
+              "url": "https://www.gutenberg.org/ebooks/18947"
+            },
+            {
+              "name": "Edda poética: Völuspá, estrofas 19 y 20",
+              "url": "https://www.gutenberg.org/ebooks/73533"
+            }
+          ],
+          "againstSources": [
+            {
+              "name": "Edda poética: Grímnismál, estrofas 29 a 35",
+              "url": "https://www.gutenberg.org/ebooks/73533"
+            }
+          ],
+          "pins": [
+            [
+              1090,
+              60,
+              1052
+            ]
+          ],
+          "from": [
+            212,
+            10,
+            600
+          ],
+          "main": true
+        },
+        {
+          "id": "mimir",
+          "name": "El pozo de Mímir",
+          "level": "relato",
+          "text": "Otra raíz va hacia los gigantes de escarcha. Debajo está el pozo donde se guarda la sabiduría. Mímir no dejó beber a Odín hasta que entregó un ojo. El hielo de alrededor lo ponemos nosotros.",
+          "sources": [
+            {
+              "name": "Snorri Sturluson: Edda en prosa, capítulos 13 a 17",
+              "url": "https://www.gutenberg.org/ebooks/18947"
+            }
+          ],
+          "pins": [
+            [
+              -1060,
+              150,
+              116
+            ]
+          ],
+          "from": [
+            222,
+            14,
+            700
+          ]
+        },
+        {
+          "id": "niflheim",
+          "name": "La raíz que roe Nídhögg",
+          "level": "relato",
+          "text": "La tercera raíz baja a Niflheim, un mundo de frío y niebla. Allí la roe Nídhögg, y con él hay más serpientes de las que se pueden contar. Por eso la dibujamos colgando por debajo del disco.",
+          "sources": [
+            {
+              "name": "Snorri Sturluson: Edda en prosa, capítulos 13 a 17",
+              "url": "https://www.gutenberg.org/ebooks/18947"
+            },
+            {
+              "name": "Edda poética: Grímnismál, estrofas 29 a 35",
+              "url": "https://www.gutenberg.org/ebooks/73533"
+            }
+          ],
+          "pins": [
+            [
+              -838,
+              -1238,
+              -400
+            ]
+          ],
+          "from": [
+            212,
+            2,
+            500
+          ],
+          "main": true
+        },
+        {
+          "id": "puente",
+          "name": "Bifröst, el arcoíris",
+          "level": "relato",
+          "text": "El arcoíris es el puente de los dioses. Tiene tres colores, y el rojo es fuego que arde para que no suban los gigantes. Por él cabalgan cada día hasta la fuente de Urd. Thor va a pie, vadeando ríos.",
+          "sources": [
+            {
+              "name": "Snorri Sturluson: Edda en prosa, capítulos 13 a 17",
+              "url": "https://www.gutenberg.org/ebooks/18947"
+            },
+            {
+              "name": "Edda poética: Grímnismál, estrofas 29 a 35",
+              "url": "https://www.gutenberg.org/ebooks/73533"
+            }
+          ],
+          "pins": [
+            [
+              346,
+              -863,
+              722
+            ]
+          ],
+          "from": [
+            186,
+            5,
+            2600
+          ],
+          "main": true
+        },
+        {
+          "id": "aguila",
+          "name": "El águila y el halcón",
+          "level": "relato",
+          "text": "En una rama hay un águila que sabe muchas cosas. Snorri no dice su nombre, pero sí el del halcón que se posa entre sus ojos: Vedrfölnir. En los poemas el halcón no sale.",
+          "sources": [
+            {
+              "name": "Snorri Sturluson: Edda en prosa, capítulos 13 a 17",
+              "url": "https://www.gutenberg.org/ebooks/18947"
+            },
+            {
+              "name": "Edda poética: Grímnismál, estrofas 29 a 35",
+              "url": "https://www.gutenberg.org/ebooks/73533"
+            }
+          ],
+          "pins": [
+            [
+              -304,
+              60,
+              2668
+            ]
+          ],
+          "from": [
+            188,
+            4,
+            380
+          ]
+        },
+        {
+          "id": "ratatosk",
+          "name": "Ratatosk, la ardilla",
+          "level": "relato",
+          "text": "Sube y baja por el tronco llevando palabras de envidia del águila a Nídhögg, y al revés. En el poema Grímnismál solo las lleva hacia abajo. La hicimos gigante para que la veas correr.",
+          "sources": [
+            {
+              "name": "Snorri Sturluson: Edda en prosa, capítulos 13 a 17",
+              "url": "https://www.gutenberg.org/ebooks/18947"
+            },
+            {
+              "name": "Edda poética: Grímnismál, estrofas 29 a 35",
+              "url": "https://www.gutenberg.org/ebooks/73533"
+            }
+          ],
+          "pins": [
+            [
+              -92,
+              262,
+              640
+            ]
+          ],
+          "from": [
+            222,
+            3,
+            560
+          ],
+          "main": true
+        },
+        {
+          "id": "ciervos",
+          "name": "Cuatro ciervos, o uno",
+          "level": "relato",
+          "text": "Dáin, Dvalin, Duneyr y Durathrór muerden las ramas más altas, dice el poema Grímnismál. Dos estrofas después habla de un solo ciervo. Un traductor cree que los otros se añadieron más tarde.",
+          "sources": [
+            {
+              "name": "Snorri Sturluson: Edda en prosa, capítulos 13 a 17",
+              "url": "https://www.gutenberg.org/ebooks/18947"
+            },
+            {
+              "name": "Edda poética: Grímnismál, estrofas 29 a 35",
+              "url": "https://www.gutenberg.org/ebooks/73533"
+            }
+          ],
+          "pins": [
+            [
+              -165,
+              -905,
+              1835
+            ]
+          ],
+          "from": [
+            196,
+            4,
+            520
+          ]
+        },
+        {
+          "id": "libro",
+          "name": "Los libros que lo cuentan",
+          "level": "comprobado",
+          "text": "Del árbol hablan unos poemas copiados hacia 1270 y el libro de Snorri, cuya copia más antigua parece de comienzos del siglo XIV. Se escribieron más de dos siglos después de que Islandia se hiciera cristiana.",
+          "sources": [
+            {
+              "name": "Pettit (2023): introducción a la Edda poética",
+              "url": "https://books.openbookpublishers.com/10.11647/obp.0308/introduction.xhtml"
+            },
+            {
+              "name": "Universidad de Uppsala: el manuscrito de la Edda",
+              "url": "https://www.uu.se/press/pressmeddelanden/2013/2013-06-11-uppsalaeddan---en-handskrift-som-avviker-fran-normen"
+            }
+          ],
+          "pins": [
+            [
+              -14,
+              -250,
+              47
+            ]
+          ],
+          "from": [
+            200,
+            22,
+            110
+          ],
+          "main": true,
+          "unseen": true
+        },
+        {
+          "id": "reykholt",
+          "name": "La granja de Snorri",
+          "level": "comprobado",
+          "text": "Snorri Sturluson, a quien se atribuye la Edda en prosa, se mudó aquí en 1206 y aquí lo mataron en 1241. Se han excavado dos cimientos medievales de piedra, el pasadizo que llegaba de la poza y cuatro iglesias, una sobre otra.",
+          "sources": [
+            {
+              "name": "Snorrastofa: vida de Snorri Sturluson",
+              "url": "https://www.snorrastofa.is/en/snorri-sturluson"
+            },
+            {
+              "name": "Sveinbjarnardóttir y otros (2007): la granja de Reykholt",
+              "url": "https://doi.org/10.1179/174963107x226453"
+            },
+            {
+              "name": "Museo Nacional de Islandia: las iglesias de Reykholt",
+              "url": "https://thjodminjasafn.is/en/baekur-og-syningarskrar/reykholt-the-church-excavations"
+            }
+          ],
+          "pins": [
+            [
+              4,
+              -262,
+              41
+            ]
+          ],
+          "from": [
+            192,
+            30,
+            80
+          ]
+        },
+        {
+          "id": "poza",
+          "name": "La poza de agua caliente",
+          "level": "comprobado",
+          "text": "La llena una fuente caliente por canales de piedra, y un pasadizo la unía con la casa. No sabemos cómo era en tiempos de Snorri: la forma y la distancia a la casa son nuestras.",
+          "sources": [
+            {
+              "name": "Sveinbjarnardóttir y otros (2007): la granja de Reykholt",
+              "url": "https://doi.org/10.1179/174963107x226453"
+            }
+          ],
+          "pins": [
+            [
+              22,
+              -318,
+              40.5
+            ]
+          ],
+          "from": [
+            165,
+            20,
+            40
+          ]
+        },
+        {
+          "id": "casas",
+          "name": "La granja en pie",
+          "level": "posible",
+          "text": "Casas de madera, piedra y turba, con gente, vacas, ovejas y caballos. Salieron cimientos y huesos de esos animales. Los tejados, las paredes y el lugar de cada cosa los completamos nosotros.",
+          "sources": [
+            {
+              "name": "Sveinbjarnardóttir y otros (2007): la granja de Reykholt",
+              "url": "https://doi.org/10.1179/174963107x226453"
+            },
+            {
+              "name": "Museo Nacional de Islandia: las iglesias de Reykholt",
+              "url": "https://thjodminjasafn.is/en/baekur-og-syningarskrar/reykholt-the-church-excavations"
+            }
+          ],
+          "pins": [
+            [
+              -24,
+              -240,
+              46.5
+            ]
+          ],
+          "from": [
+            166,
+            13,
+            130
+          ]
+        },
+        {
+          "id": "abedules",
+          "name": "Los árboles que quedaban",
+          "level": "comprobado",
+          "text": "Según el polen, los abedules de las laderas empezaron a perderse hacia 1150, y hacia 1300 ya no quedaban. Snorri escribió sobre el mayor de los árboles en un valle que se estaba quedando sin ellos.",
+          "sources": [
+            {
+              "name": "Sveinbjarnardóttir (2018): cómo cambió el paisaje de Islandia",
+              "url": "https://eaglehill.us/JONAonline2/access-pages/spec11/Sveinbjarnardottir-accesspage.shtml"
+            }
+          ],
+          "pins": [
+            [
+              905,
+              880,
+              122
+            ]
+          ],
+          "from": [
+            57,
+            5,
+            150
+          ]
+        },
+        {
+          "id": "valle",
+          "name": "El valle de Reykholt",
+          "level": "comprobado",
+          "text": "Las Eddas no dicen dónde está el árbol. Lo ponemos en el valle de Islandia donde vivió Snorri. El relieve es el de hoy, medido desde el espacio; el río, el color de la hierba, los caminos y el campo son aproximados.",
+          "sources": [
+            {
+              "name": "Copernicus: modelo de relieve GLO-30",
+              "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM"
+            },
+            {
+              "name": "Snorrastofa: vida de Snorri Sturluson",
+              "url": "https://www.snorrastofa.is/en/snorri-sturluson"
+            }
+          ],
+          "pins": [
+            [
+              300,
+              -745,
+              32
+            ]
+          ],
+          "from": [
+            174,
+            9,
+            720
+          ],
+          "backdrop": true
+        }
+      ]
     }
   }
 }

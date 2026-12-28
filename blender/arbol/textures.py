@@ -1,6 +1,6 @@
 """Pinta las imágenes que se repiten (corteza, follaje, roca y madera cortada) y el suelo.
 
-    .venv/bin/python -I blender/arbol/textures.py [imágenes] [pemon]
+    .venv/bin/python -I blender/arbol/textures.py [imágenes] [pemon] [turba] [fuente] [escamas] [grano] [nordico]
 """
 
 import sys
@@ -14,6 +14,7 @@ from scipy.spatial import cKDTree
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import plan as P  # noqa: E402
+from comun import fields  # noqa: E402
 from comun import textures as T  # noqa: E402
 from comun.textures import cloud, flat, grey, load, mix, rgb, smoothstep  # noqa: E402
 from recortes import need  # noqa: E402
@@ -216,6 +217,140 @@ def pemon():
     p.save(np.where(c <= 0.0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - 0.055).astype(np.float32))
 
 
+# --- Reykholt --------------------------------------------------------------------------------------
+def turf(name="turba"):
+    """Tepe de hierba: matas peinadas hacia abajo, con algo de tierra entre ellas. Vale para tejados, muros y prados."""
+    side = 512
+    comb = ndi.gaussian_filter1d(cloud(71, side, 7, 0.7), 9, axis=0, mode="wrap")
+    comb /= comb.std() * 2
+    clump = cloud(72, side, 34, 1.5)
+    c = mix(T.paint(rgb(128, 146, 82), (side, side)), rgb(174, 170, 104), smoothstep(-0.2, 1.0, clump + 0.3 * comb))
+    c = mix(c, rgb(110, 96, 68), 0.55 * smoothstep(0.6, 1.1, cloud(73, side, 20, 1.2)))
+    T.save(np.clip(c * (0.86 + 0.20 * comb + 0.12 * clump)[..., None], 0, 1), name)
+
+
+def scales(name="escamas"):
+    """Escamas de serpiente, grises: el color lo pone cada una. Casi todas del mismo tamaño, montadas unas sobre otras."""
+    from scipy.spatial import cKDTree
+
+    side, many = 512, 14
+    rng = np.random.default_rng(78)
+    gx, gy = np.meshgrid(np.arange(many), np.arange(many))
+    p = np.c_[(gx.ravel() + 0.5 * (gy.ravel() % 2)) / many, gy.ravel() / many] + rng.normal(0, 0.10 / many, (many * many, 2))
+    p = np.concatenate([p + [i, j] for i in (-1, 0, 1) for j in (-1, 0, 1)])
+    y, x = (np.mgrid[:side, :side] + 0.5) / side
+    far, i = cKDTree(p).query(np.c_[x.ravel(), y.ravel()], k=2)
+    gap = ((far[:, 1] - far[:, 0]) * many).reshape(side, side)
+    rise = ((y.ravel() - p[i[:, 0], 1]) * many).reshape(side, side)
+    tone = rng.uniform(0.80, 1.15, len(p))[i[:, 0]].reshape(side, side)
+    c = (0.26 + 0.40 * smoothstep(0.02, 0.34, gap)) * (1 + 0.42 * rise) * tone + 0.05 * cloud(79, side, 6, 1.0)
+    T.save(np.clip(np.repeat(c[..., None], 3, -1) * [0.98, 1.0, 0.98], 0, 1), name)
+
+
+def tussocks(name="nordico-gravel", side=512, across=17):
+    """El grano del suelo de `nordico`: hierba corta sobre montículos bajos, como la de los prados de Islandia."""
+    from scipy.spatial import cKDTree
+
+    rng = np.random.default_rng(77)
+    step = side / across
+    p = ((np.stack(np.meshgrid(np.arange(across), np.arange(across), indexing="ij"), -1).reshape(-1, 2) + 0.5) + rng.uniform(-0.46, 0.46, (across * across, 2))) * step
+    p = np.concatenate([p + [i * side, j * side] for i in (-1, 0, 1) for j in (-1, 0, 1)])
+    x = np.arange(side) + 0.5
+    X, Y = np.meshgrid(x, x)
+    bend = 0.30 * step
+    far, _ = cKDTree(p).query(np.c_[(X + bend * cloud(70, side, 40)).ravel(), (Y + bend * cloud(69, side, 40)).ravel()], k=2)
+    mound = np.clip((far[:, 1] - far[:, 0]) / step, 0, 1).reshape(side, side) ** 0.7
+    blades = ndi.gaussian_filter1d(rng.normal(0, 1, (side, side)), 2.6, axis=0, mode="wrap")
+    g = 0.42 * mound + 0.16 * cloud(68, side, 60, 1.6) + 0.10 * cloud(67, side, 14, 1.2) + 0.09 * blades / blades.std()
+    g = 0.5 + 0.125 * (g - g.mean()) / g.std()
+    T.save(np.repeat(np.clip(g, 0, 1)[..., None], 3, 2), name)
+
+
+def spring(name="fuente"):
+    """El agua quieta de las fuentes: verde azulada, con vetas apenas visibles. La página la dibuja como un espejo."""
+    side = 128
+    c = mix(T.paint(rgb(126, 166, 170), (side, side)), rgb(152, 190, 192), smoothstep(-0.8, 1.1, cloud(75, side, 34, 1.8)))
+    T.save(np.clip(c * (1 + 0.05 * cloud(76, side, 9, 1.0))[..., None], 0, 1), name)
+
+
+def linear(c):
+    return np.where(c <= 0.0031308, c * 12.92, 1.055 * np.maximum(c, 1e-6) ** (1 / 2.4) - 0.055).astype(np.float32)
+
+
+def nordico():
+    """El valle de Reykholt: prado junto a la granja, brezal en las laderas y turbera cerca del río."""
+    p = T.Plane("nordico")
+    a = lambda *q: np.array(q)  # noqa: E731
+    big, mid, tiny = p.cloud(81, 420), p.cloud(82, 95), p.cloud(83, 14, 1.2)
+    grass = mix(T.paint(a(0.072, 0.098, 0.026), p.shape), a(0.150, 0.138, 0.052), smoothstep(-0.6, 0.8, big + 0.5 * mid))
+    heath = mix(T.paint(a(0.118, 0.092, 0.050), p.shape), a(0.070, 0.074, 0.034), smoothstep(-0.4, 0.7, mid + 0.4 * p.cloud(84, 40)))
+    heath = mix(heath, a(0.145, 0.078, 0.046), 0.55 * smoothstep(0.35, 0.95, p.cloud(85, 70)))  # arándano y brezo rojizos
+    c = mix(grass, heath, smoothstep(0.30, 0.85, p.hill + 0.35 * mid + 0.004 * (p.z - 95)))
+    stones = smoothstep(0.45, 0.95, p.cloud(86, 60) + 0.6 * p.hill - 0.25)
+    c = mix(c, a(0.150, 0.142, 0.130), 0.6 * stones * smoothstep(0.2, 0.6, p.hill))
+    # La turbera, junto al río: franjas de juncos amarillos y charcos oscuros.
+    wet = smoothstep(150, 40, -p.river + 60 * big) * smoothstep(0.35, 0.05, p.hill)
+    bog = mix(T.paint(a(0.165, 0.130, 0.050), p.shape), a(0.045, 0.058, 0.022), smoothstep(-0.25, 0.35, p.cloud(87, 34, 1.5)))
+    c = mix(c, bog, 0.75 * wet)
+    gravel = smoothstep(-20, -4, p.river + 9 * p.cloud(88, 60))
+    c = mix(c, a(0.165, 0.155, 0.140) * (1 + 0.25 * tiny)[..., None], gravel)
+    c = mix(c, a(0.060, 0.056, 0.048), smoothstep(1, 5, p.river))
+    # El prado de la granja, abonado y segado: el verde más vivo del valle, dentro de su cerca.
+    x, y = p.E - P.FARM[0] - 14, p.Y - P.FARM[1] - 6
+    field = np.hypot(x / 172, y / 118) + 0.05 * p.cloud(89, 90)
+    c = mix(c, mix(T.paint(a(0.074, 0.132, 0.026), p.shape), a(0.112, 0.156, 0.034), smoothstep(-0.5, 0.6, p.cloud(90, 26))), 0.92 * smoothstep(1.02, 0.96, field))
+    barley = (np.abs(x - 78) < 26) & (np.abs(y - 48) < 17)
+    rows = 0.5 + 0.5 * np.sin(p.E * 1.35)
+    c = np.where(barley[..., None], a(0.300, 0.215, 0.070) * (0.80 + 0.28 * rows + 0.10 * tiny)[..., None], c)
+    # Caminos de tierra: de la granja al río, a la poza y hacia el oeste.
+    for line in ([(-8, -276), (-30, -420), (-90, -610), (-120, -780)], [(-34, -246), (-210, -230), (-520, -330), (-1000, -420), (-1600, -520)], [(4, -276), (20, -308)], [(30, -240), (330, -150), (800, -190), (1600, -60)]):
+        far, _ = fields.polyline(p.E, p.Y, line)
+        c = mix(c, a(0.150, 0.112, 0.072), 0.75 * smoothstep(2.6, 0.9, far + 1.1 * tiny))
+    c *= (1 + 0.16 * tiny + 0.10 * p.cloud(95, 5, 1.0))[..., None]
+    c *= (1 - 0.22 * smoothstep(0.3, 2.2, p.hollow))[..., None]
+    p.save(linear(np.clip(c, 0, 1)))
+
+
+def lavas():
+    """El corte del disco: coladas de basalto con columnas, escoria rojiza entre una y otra, y la tierra encima. El dibujo es aproximado."""
+    r = T.Rim("nordico", 4096, 320)
+    metres = 2 * np.pi * P.RADIUS / r.w  # por punto, a lo largo
+    rng = np.random.default_rng(77)
+    wave = lambda seed, wide, tall: ndi.zoom(ndi.gaussian_filter1d(rng.standard_normal((1, r.w)) if seed is None else np.random.default_rng(seed).standard_normal((1, r.w)), wide / metres, axis=1, mode="wrap"), (1, 1)) * tall  # noqa: E731
+    line = lambda seed, wide, tall: (lambda q: q / q.std() * tall)(wave(seed, wide, 1.0))  # noqa: E731
+    c = np.zeros((*r.shape, 3))
+    z, x = np.broadcast_to(r.z, r.shape), np.arange(r.w)
+    top = np.broadcast_to(r.top[None, :], r.shape)
+    lid = top - 5 - line(101, 90, 1.5)  # tierra
+    dark, grey_, red = np.array([0.074, 0.072, 0.072]), np.array([0.128, 0.122, 0.116]), np.array([0.108, 0.060, 0.042])
+    height, k = 300.0, 0
+    floor_ = lid.copy()
+    while height > P.FLOOR - 60:
+        thick = rng.choice([rng.uniform(20, 34), rng.uniform(48, 92)])
+        low = np.broadcast_to(height - thick + line(200 + k, 420, 4.5) + line(300 + k, 60, 1.4), r.shape)
+        high = np.broadcast_to(height + line(200 + k - 1, 420, 4.5) + line(300 + k - 1, 60, 1.4), r.shape) if k else np.full(r.shape, 1e3)
+        t = np.clip((z - low) / np.maximum(high - low, 1), 0, 1)
+        # Columnas: juntas verticales cada pocos metros, más claras por un canto.
+        wide = rng.uniform(5.0, 9.5) / metres
+        cut = np.cumsum(rng.uniform(0.6, 1.4, int(r.w / wide) + 8) * wide)
+        at = x[None, :] + 0.35 * r.fine + 1.6 * (t - 0.5) * line(400 + k, 200, 1.0)
+        i = np.searchsorted(cut, at.ravel()).reshape(r.shape).clip(1, len(cut) - 1)
+        side = (at - cut[i - 1]) / (cut[i] - cut[i - 1])
+        tone = rng.uniform(0.78, 1.22, len(cut))[i] * (0.62 + 0.62 * np.sin(np.pi * np.clip(side, 0, 1)) ** 0.6) * (1 + 0.16 * (side - 0.5))
+        body = mix(T.paint(dark, r.shape), grey_, rng.uniform(0.2, 0.9) * np.ones(r.shape) + 0.25 * r.big)
+        body = body * tone[..., None]
+        up, down = (high - z) + 1.6 * r.fine + 1.5 * r.big, (z - low) + 1.2 * r.fine
+        rubble = np.maximum(smoothstep(7.5, 4.5, up), smoothstep(3.0, 1.2, down))
+        crust = mix(T.paint(red * rng.uniform(0.75, 1.15), r.shape), dark * 1.5, smoothstep(0.1, 1.1, r.fine + 0.6 * r.big))
+        body = mix(body, crust * (0.92 + 0.30 * r.fine)[..., None].clip(0.6, 1.3), 0.8 * rubble)
+        c = np.where(((z > low) & (z <= high))[..., None], body, c)
+        height, k = height - thick, k + 1
+    earth = mix(T.paint(np.array([0.070, 0.046, 0.028]), r.shape), np.array([0.135, 0.100, 0.064]), smoothstep(-0.4, 0.8, r.fine + 0.4 * r.big))
+    c = np.where((z > lid)[..., None], earth, c)
+    c = mix(c, np.array([0.060, 0.085, 0.024]), smoothstep(2.6, 0.6, top - z))
+    T.save(linear(np.clip(c * (1 + 0.14 * r.big)[..., None], 0, 1)), "edge")
+
+
 def tiles():
     bark()
     leaves()
@@ -231,3 +366,14 @@ if __name__ == "__main__":
         tiles()
     if "pemon" in what:
         pemon()
+    if "turba" in what:
+        turf()
+    if "fuente" in what:
+        spring()
+    if "escamas" in what:
+        scales()
+    if "grano" in what:
+        tussocks()
+    if "nordico" in what:
+        nordico()
+        lavas()

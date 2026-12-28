@@ -1,6 +1,6 @@
 """Prepara el terreno: el relieve de hoy, con las tres cimas que los mapas de satélite traen mal.
 
-    .venv/bin/python -I blender/arbol/relief.py
+    .venv/bin/python -I blender/arbol/relief.py [pemon] [nordico]
 
 Copernicus hunde las cimas del Roraima y del Kukenán, le falta una franja del Roraima y no trae Wei-Assipu. Se
 corrigen con el contorno de `contornos.json`, el láser de ICESat-2 y los puntos de GPS publicados: ver `plan.LIFT`.
@@ -15,6 +15,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from pydelatin import Delatin
 from scipy import ndimage as ndi
+from scipy.interpolate import CubicSpline
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
@@ -138,5 +139,46 @@ def pemon():
     print("disco de", z[r].min().round(), "a", z[r].max().round(), "| selva", round(float(forest[r].mean()), 3), "| cima", np.median(z[whole]).round())
 
 
+def nordico():
+    """El valle de Reykholt, tal como es hoy: Copernicus trae un punto cada 30 metros, y el grano más fino es inventado."""
+    R.use("nordico")
+    a, west, north, dx, dy = need("reykholt")
+    lat, lon = P.ORIGIN[0] + R.Y / P.DEGREE[0], P.ORIGIN[1] + R.E / P.DEGREE[1]
+    z = ndi.map_coordinates(a.astype(np.float32), [(north - lat) / dy - 0.5, (lon - west) / dx - 0.5], order=3, mode="nearest").astype(float)
+    z = R.blur(z, 16)
+    gy, gx = np.gradient(z, R.STEP)
+    hill = R.smoothstep(0.03, 0.20, np.hypot(gx, gy))
+    z += (0.9 * R.noise(31, 130, 1.9) + 0.35 * R.noise(32, 28, 1.6)) * (0.45 + 0.9 * hill)
+    # El río, encajado un par de metros. El agua baja sin parar de este a oeste.
+    bends = np.array(P.RIVER, float)
+    step = np.r_[0, np.cumsum(np.hypot(*np.diff(bends, axis=0).T))]
+    run = np.linspace(0, 1, 240)
+    here = CubicSpline(step, bends)(run * step[-1])
+    here[:, 1] += 16 * np.sin(run * step[-1] / 47) * np.sin(run * step[-1] / 390)
+    step = np.r_[0, np.cumsum(np.hypot(*np.diff(here, axis=0).T))]
+    away, along = R.near_line(here)
+    along = np.interp(along, step / step[-1], run)
+    level = np.minimum.accumulate(ndi.gaussian_filter1d(R.at(R.blur(z, 14), *np.clip(here, -P.HALF + 8, P.HALF - 8).T), 6)[::-1])[::-1] - 0.9  # sube hacia el este
+    level = ndi.gaussian_filter1d(level, 5)
+    flow = np.interp(along, run, level)
+    half = 13 + 5 * R.noise(33, 260, 1.8)
+    bank = R.smoothstep(half + 34, half + 2, away)
+    z = z * (1 - bank) + np.minimum(z, flow + 0.7) * bank
+    z = np.where(away < half + 3, np.minimum(z, flow - 1.3 * R.smoothstep(half + 3, half - 8, away) + 0.35), z)
+    ice = np.hypot((R.E - P.WELL[0]) / 1.2, R.Y - P.WELL[1])  # hasta dónde llega la nieve de Mímir, que va aparte del suelo
+    # La granja y su poza están en llano.
+    before = z.copy()
+    for at, half, flat in ((P.FARM, (62, 42), 26), (P.POOL, 9, 14)):
+        z = R.flatten(z, R.square(at, half, 4), float(R.at(R.blur(z, 30), *at)), flat)
+    farm = float(R.at(z, *P.FARM))
+    print("allanado en la granja, como mucho", np.abs(z - before).max().round(1), "m")
+    np.savez(R.OUT / "rio-nordico.npz", line=here, level=level)
+    R.save("nordico", z, error=0.62, river=np.clip(half - away, -200, 60), flow=flow, ice=np.clip(270 - ice, -300, 300), hill=hill)
+    r = np.hypot(R.E, R.Y) < P.RADIUS
+    print("disco de", z[r].min().round(1), "a", z[r].max().round(1), "| granja", round(farm, 1), "| árbol", round(float(R.at(z, *P.ASH["at"])), 1), "| poza", round(float(R.at(z, *P.POOL)), 1),
+          "| río de", level.min().round(1), "a", level.max().round(1), "| pozo", round(float(R.at(z, *P.WELL)), 1))
+
+
 if __name__ == "__main__":
-    pemon()
+    for name in sys.argv[1:] or ("pemon",):
+        {"pemon": pemon, "nordico": nordico}[name]()
