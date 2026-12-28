@@ -175,8 +175,12 @@ def person(pose="stand", dress="kilt", seed=0, skin=None, cloth=None, hair=HAIR,
 
 
 # --- Animales ---------------------------------------------------------------------------------
-def beast(length, height, bulk, tone, belly=None, neck=(0.42, 0.34), head=0.42, horns=0.0, ears=0.0, load=False, tail=0.5, seed=0):
-    """Cuadrúpedo: sirve de burro, vaca, oveja o cabra según las medidas."""
+def beast(length, height, bulk, tone, belly=None, neck=(0.42, 0.34), head=0.42, horns=0.0, ears=0.0, load=False, tail=0.5, seed=0, stout=1.0, mane=None, muzzle=None):
+    """Cuadrúpedo: sirve de burro, vaca, oveja o cabra según las medidas.
+
+    `stout` engorda el cuello y la cabeza; `mane` y `muzzle` son el color de la crin y del hocico. Sin ellos, un
+    burro de cuello fino se lee como una llama.
+    """
     p = Part()
     l, h, b = length, height, bulk
     leg = h * 0.52
@@ -193,20 +197,27 @@ def beast(length, height, bulk, tone, belly=None, neck=(0.42, 0.34), head=0.42, 
             limb(p, vec(x * l, side * b * 0.26, leg + b * 0.1), vec(x * l + 0.03, side * b * 0.25, 0), b * 0.13, b * 0.07, belly, 3)
     a = vec(0.40 * l, 0, mid + b * 0.22)
     c = a + vec(neck[0] * h * 0.62, 0, neck[1] * h)
-    limb(p, a, c, b * 0.24, b * 0.15, tone, 5)
+    limb(p, a, c, b * 0.24 * stout, b * 0.15 * stout, tone, 5)
     n = c + vec(head * h * 0.62, 0, -head * h * 0.30)
-    limb(p, c + vec(-0.05, 0, 0.03), n, b * 0.19, b * 0.10, tone, 5)
+    limb(p, c + vec(-0.05, 0, 0.03), n, b * 0.19 * stout, b * 0.10 * stout, tone, 5)
+    if mane:
+        up = vec(-neck[1], 0, neck[0] * 0.62) / np.hypot(neck[1], neck[0] * 0.62)
+        low, high = a + up * b * 0.20 * stout, c + vec(0.02, 0, 0.03) + up * b * 0.13 * stout
+        p.add([low, high, high + up * 0.07, low + up * 0.05], [(0, 1, 2, 3), (3, 2, 1, 0)], mane)
+    if muzzle:
+        limb(p, c + (n - c) * 0.66, c + (n - c) * 1.03, b * 0.135 * stout, b * 0.115 * stout, muzzle, 5)
     p.add([n + vec(0, y, z) for y, z in ((-0.07, -0.05), (0.07, -0.05), (0, 0.09))], [(0, 1, 2)], srgb(60, 48, 42))
     for side in (-1, 1):
         if horns:
             p.tube([c + vec(0, side * 0.07, 0.10), c + vec(0.02, side * horns * 0.7, 0.10 + horns * 0.5), c + vec(0.05, side * horns * 0.55, 0.12 + horns * 1.1)], [0.035, 0.026, 0.008], 3, srgb(214, 204, 180), caps=False)
         if ears:
-            p.add([c + vec(-0.03, side * 0.05, 0.08), c + vec(0.05, side * 0.07, 0.08), c + vec(-0.05, side * (0.10 + ears * 0.2), 0.08 + ears)], [(0, 1, 2), (2, 1, 0)], tone)
+            wide = max(0.08, ears * 0.5)
+            p.add([c + vec(0.05 - wide, side * 0.05, 0.08), c + vec(0.05, side * 0.07, 0.08), c + vec(-0.05, side * (0.10 + ears * 0.2), 0.08 + ears)], [(0, 1, 2), (2, 1, 0)], tone)
     limb(p, vec(-0.5 * l, 0, mid + b * 0.25), vec(-0.54 * l, 0, mid + b * 0.25 - tail * h), 0.03, 0.045, tone, 3)
     if load:
         for side in (-1, 1):
             p.blob((-0.04 * l, side * b * 0.62, mid + b * 0.12), (l * 0.24, b * 0.26, b * 0.40), 0.05, 3, REED, 4, 6)
-        p.box((-0.04 * l, 0, mid + b * 0.46), (l * 0.42, b * 0.95, 0.06), 0, 0.9, srgb(150, 60, 44))
+        p.box((-0.04 * l, 0, mid + b * 0.46), (l * 0.42, b * 0.95, 0.06), 0, 0.9, srgb(142, 112, 78))
     return p
 
 
@@ -476,7 +487,7 @@ MODELS.update({
     "woman": lambda: person("walk", "gown", 0),
     "woman-carry": lambda: person("carry", "gown", 2),
     "skiff": skiff,
-    "donkey": lambda: beast(1.35, 1.25, 0.52, srgb(138, 124, 108), srgb(196, 184, 166), (0.40, 0.36), 0.46, ears=0.24, load=True),
+    "donkey": lambda: beast(1.30, 1.18, 0.54, srgb(128, 116, 104), srgb(190, 178, 160), (0.40, 0.23), 0.60, ears=0.27, load=True, stout=1.45, mane=srgb(58, 50, 44), muzzle=srgb(206, 196, 180)),
     "cow": lambda: beast(2.1, 1.45, 0.78, srgb(134, 82, 52), None, (0.40, 0.18), 0.42, horns=0.44),
     "cow-pied": lambda: beast(2.1, 1.45, 0.78, srgb(208, 194, 172), srgb(96, 62, 44), (0.40, 0.18), 0.42, horns=0.44),
     "sheep": lambda: beast(1.05, 0.80, 0.50, srgb(204, 190, 162), srgb(120, 96, 74), (0.36, 0.22), 0.40, horns=0.16),
