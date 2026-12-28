@@ -35,8 +35,8 @@ def choose(version):
         setattr(P, name, P.VERSIONS[version].get(name, BASE.get(name)))
 
 
-def pieces(version):
-    """Las piezas de una versión con su nivel, o None si sus textos todavía no están escritos.
+def texts(version):
+    """Los textos de una versión, o None si todavía no están escritos.
 
     Salen de `content/escenas/<lugar>.json`. Mientras no exista, sirve un `escena.json` junto al plan.
     """
@@ -45,8 +45,21 @@ def pieces(version):
             versions = json.loads(path.read_text(encoding="utf-8"))["versions"]
             for name, data in versions.items():
                 if data.get("file", name) == version:
-                    return {q["id"]: q["level"] for q in data["pieces"]}
+                    return data
     return None
+
+
+def pieces(version):
+    """Las piezas de una versión con su nivel, o None si sus textos todavía no están escritos."""
+    data = texts(version)
+    return data and {q["id"]: q["level"] for q in data["pieces"]}
+
+
+def later(version):
+    """Las piezas que no están al llegar: aparecen cuando el mar cambia."""
+    data = texts(version) or {}
+    start = data.get("sea", {}).get("start", 0)
+    return {q["id"] for q in data.get("pieces", []) if q.get("span", [start])[0] > start}
 
 
 def zones(version):

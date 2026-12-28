@@ -214,6 +214,9 @@ def height_of(item, models):
 
 def lights(crowd, still, moving, models, supposed, out, version, sizes, samples):
     """Las dos luces: A con todo y B solo con lo comprobado."""
+    # Lo que aparece más tarde dejaría su sombra en el suelo cuando todavía no está.
+    later = place.later(version)
+    moving = moving + [o for o in still if o["piece"] in later]
     scene = bpy.context.scene
     scene.cycles.samples = samples
     solid = structures()

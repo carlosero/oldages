@@ -47,19 +47,17 @@ def great_pyramid():
     to_object(casing, "piramide-revestimiento", "casing", "piramide")
 
     # Las últimas hiladas están sin forrar: se ve el núcleo, retranqueado y escalonado.
-    z, step = done, 1.05
+    z, step, below = done, 1.05, P.half_at(done)
     while z < P.BUILT - 0.01:
         h = P.half_at(z) - 2.3
         top = min(z + step, P.BUILT)
         ring = [(-h, -h), (h, -h), (h, h), (-h, h)]
-        lower = P.half_at(done)
-        if z == done:
-            # Solo el borde que asoma: una tapa entera cortaría el foso de la cámara.
-            q = h - 1.0
-            for ax, ay, bx, by in ((-lower, -lower, lower, -q), (-lower, q, lower, lower), (-lower, -q, -q, q), (q, -q, lower, q)):
-                core.add([(ax, ay, base + z), (bx, ay, base + z), (bx, by, base + z), (ax, by, base + z)], [(0, 1, 2, 3)], shade(rng))
+        # La huella del escalón es solo el borde que asoma: una tapa entera cortaría el foso de la cámara.
+        q = h - 1.0
+        for ax, ay, bx, by in ((-below, -below, below, -q), (-below, q, below, below), (-below, -q, -q, q), (q, -q, below, q)):
+            core.add([(ax, ay, base + z), (bx, ay, base + z), (bx, by, base + z), (ax, by, base + z)], [(0, 1, 2, 3)], shade(rng))
         core.prism(ring, base + z, base + top, shade(rng), top=top >= P.BUILT - 0.01)
-        z = top
+        z, below = top, h
     # Superficie de trabajo: paños de bloques a distinta altura alrededor del foso de la cámara.
     h, n = P.half_at(P.BUILT) - 3.4, 24
     pit = lambda x, y: -15 < x < 19 and -26 < y < 5  # noqa: E731

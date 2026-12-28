@@ -101,10 +101,13 @@ class Crowd:
         return len(done)
 
     # --- Recorridos -----------------------------------------------------------------------------
-    def path(self, name, points, step=6.0, water=False, above=2.2):
-        """Recorrido apoyado en el suelo, o en el agua. `above` es a qué altura sobre él se mide la luz."""
+    def path(self, name, points, step=6.0, water=False, above=2.2, lid=None):
+        """Recorrido apoyado en el suelo, o en el agua. `above` es a qué altura sobre él se mide la luz.
+
+        Con `lid` se pasa por debajo de lo que esté a más de esos metros del terreno: puertas, toldos y tejados.
+        """
         p = resample([(q[0], q[1]) for q in points], step)
-        z = [self.water if water else self.floor(*q) for q in p]
+        z = [self.water if water else self.floor(*q, None if lid is None else float(self.relief.height(*q)) + lid) for q in p]
         z = np.convolve(np.r_[[z[0]] * 1, z, [z[-1]] * 1], [0.25, 0.5, 0.25], "valid")
         self.paths[name], self.above[name] = np.c_[p, z], above
 
