@@ -2,6 +2,8 @@
 
 **Entra en [carlosero.github.io/oldages](https://carlosero.github.io/oldages/).** Corre en el navegador, sin instalar nada. También está [en inglés](https://carlosero.github.io/oldages/en/).
 
+[![El globo y las siete maquetas](public/compartir.jpg)](https://carlosero.github.io/oldages/)
+
 Un globo para viajar a otras épocas de la Tierra. Arrastras el tiempo y ves moverse los continentes, crecer el hielo y bajar el mar. En el camino hay 25 mundos que puedes abrir: desde los primeros troncos gigantes hasta la Biblioteca de Alejandría, pasando por la Atlántida o la torre de Babel.
 
 Cada mundo dice qué tan seguro es lo que cuenta:
