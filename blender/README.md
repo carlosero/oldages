@@ -270,6 +270,8 @@ Cada maqueta apunta lo que baja en su `fuentes.json`, con el mismo formato que `
 - **Nombres de los modelos.** La página los mueve según cómo empiezan: `man`, `woman` y `child` caminan, `boat` flota, `tree` se mece. La lista está en `src/engine/motions.ts`. Para otros nombres, `life.add(…, motion={"SWAY": ""})`. Todos miran hacia +X.
 - **Discos de kilómetros.** Cada objeto guarda sus puntos en 65.536 pasos por eje: uno de 6 kilómetros se mueve a saltos de 10 centímetros. Reparte las casas en un objeto por barrio.
 - **Reparto de la luz.** Todas las obras comparten una imagen. Si hay casas junto a algo de cientos de metros, dales `density=3` en `to_object`, o sube `--works` a 4096.
+- **Copias con imagen.** `life.SKINS["crown"] = ("follaje", 560.0)` le pone a todas las copias quietas que empiezan por `crown` una imagen que se repite cada 560 metros. Sirve para que miles de árboles se fundan con el bosque.
+- **Formas llenas de bultos.** El taller corta las obras por ángulos, y una copa o una roca con mucho relieve sale en miles de trozos que desperdician la imagen de luz. Si el objeto ya trae una capa de coordenadas `Light`, se respeta su reparto.
 - **El suelo.** Su imagen tiene 2048 puntos de lado: con 1 kilómetro de radio son 1 metro por punto, y con 15 kilómetros, 15 metros. Lo pequeño se modela.
 - **Triángulos.** `build.py` los cuenta: hasta 1,2 millones por versión. El terreno se queda en 150.000 como mucho; con `error`, en `relief.save`, decides tú cuántos metros puede apartarse la malla.
 - **Versiones con otro centro o radio.** En `relief.py` usa `R.E` y `R.Y` después de `R.use(versión)`, y dale a cada una su corte: `T.edge(versión, capas, "edge-<versión>")`.

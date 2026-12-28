@@ -33,6 +33,7 @@ MODELS = {}
 PROBE = {"man": 2.1, "woman": 2.2, "robe": 2.1, "palm": 14.0, "tree": 7.5, "papyrus": 4.6, "boat": 5.4, "skiff": 2.4,
          "awning": 2.9, "jars": 1.0, "donkey": 1.9, "cow": 1.9, "sheep": 1.2, "goat": 1.3}
 MOTIONS = {}  # cómo lo mueve la página, si no basta con su tabla por nombre. Vale para todos los que empiezan así
+SKINS = {}  # copias quietas que llevan una imagen que se repite: `{"crown": ("follaje", 560.0)}`, cuál y metros que cubre
 REACH = {}  # a cuántos metros se oscurecen sus rincones, si no basta con lo que sale de su tamaño
 
 

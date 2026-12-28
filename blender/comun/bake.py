@@ -33,16 +33,33 @@ def size_of(ob):
 
 
 def unwrap(objects):
-    """Reparte todas las caras de las obras en una sola imagen de luz."""
-    bpy.ops.object.select_all(action="DESELECT")
+    """Reparte todas las caras de las obras en una sola imagen de luz.
+
+    Si una obra ya trae su capa «Light», se respeta su reparto y solo se le busca sitio: una copa o una roca
+    llenas de bultos se quedarían, cortadas por ángulos, en miles de trozos que desperdician la imagen.
+    """
+    ready = [o for o in objects if "Light" in o.data.uv_layers]
+    rest = [o for o in objects if o not in ready]
+    for o in rest:
+        o.data.uv_layers.new(name="Light")
     for o in objects:
-        layer = o.data.uv_layers.new(name="Light")
-        o.data.uv_layers.active = layer
-        o.select_set(True)
-    bpy.context.view_layer.objects.active = objects[0]
-    bpy.ops.object.mode_set(mode="EDIT")
-    bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.uv.smart_project(angle_limit=radians(48), island_margin=0.0, scale_to_bounds=False)
+        o.data.uv_layers.active = o.data.uv_layers["Light"]
+
+    def edit(some):
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in some:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = some[0]
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+
+    if rest:
+        edit(rest)
+        bpy.ops.uv.smart_project(angle_limit=radians(48), island_margin=0.0, scale_to_bounds=False)
+    if ready:
+        if rest:
+            bpy.ops.object.mode_set(mode="OBJECT")
+        edit(objects)
     bpy.ops.uv.select_all(action="SELECT")
     bpy.ops.uv.average_islands_scale()
     dense = [o for o in objects if "density" in o]
@@ -253,6 +270,9 @@ def about(crowd, version):
         data["stage"]["grain"] = P.GRAIN
     if getattr(P, "GREEN", None):
         data["green"] = P.GREEN
+    skins = {name: list(how) for name, how in life.SKINS.items() if any(k == name or k.startswith(f"{name}-") for k in used)}
+    if skins:
+        data["skins"] = skins
     if getattr(P, "METALS", None):  # qué imágenes de piedra son metal y con qué aspereza: {"bronze": 0.35}
         data["metals"] = {name: rough for name, rough in P.METALS.items() if name in stones}
     return data
