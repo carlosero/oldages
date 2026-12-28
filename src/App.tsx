@@ -2,9 +2,10 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import type { Globe, Insets } from './engine/globe';
 import { loadScenes, t } from './i18n';
 import { clock, HOME, hrefTo, MYTHS, route as routeStore, startRouter } from './lib/app';
-import { myths } from './lib/content';
+import { canVisit, myths } from './lib/content';
 import { useDerived, useStore } from './lib/store';
-import { About, WorldList } from './ui/Dialogs';
+import { Cube, VisitMark } from './ui/Cube';
+import { About, Visits, WorldList } from './ui/Dialogs';
 import { GlobeView } from './ui/GlobeView';
 import { COMPACT, PHONE, useMedia, useSize, useWindowHeight } from './ui/hooks';
 import { LanguageLinks } from './ui/LanguageLinks';
@@ -20,7 +21,7 @@ export function App() {
   const route = useStore(routeStore);
   const globe = useRef<Globe>(null);
   const band = useRef<HTMLElement>(null);
-  const [dialog, setDialog] = useState<'worlds' | 'about' | null>(null);
+  const [dialog, setDialog] = useState<'visits' | 'worlds' | 'about' | null>(null);
   const narrow = useMedia(COMPACT);
   const phone = useMedia(PHONE);
   const bandSize = useSize(band);
@@ -71,6 +72,10 @@ export function App() {
             {t.modes.myths}
           </a>
         </nav>
+        <button type="button" className="visit" onClick={() => setDialog('visits')}>
+          <Cube size={20} />
+          {t.menu.visit}
+        </button>
         <div className="menu">
           <button type="button" onClick={() => setDialog('worlds')}>
             <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
@@ -106,6 +111,7 @@ export function App() {
         )}
       </footer>
 
+      {dialog === 'visits' && <Visits onClose={closeDialog} />}
       {dialog === 'worlds' && <WorldList onClose={closeDialog} />}
       {dialog === 'about' && <About onClose={closeDialog} />}
     </div>
@@ -125,6 +131,7 @@ function MythChips({ open }: { open: string | null }) {
           <a className={`chip is-${myth.level}`} href={hrefTo(myth)} aria-current={myth.id === open ? 'true' : undefined}>
             <LevelIcon level={myth.level} size={11} />
             {myth.name}
+            {canVisit(myth) && <VisitMark />}
           </a>
         </li>
       ))}

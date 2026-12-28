@@ -72,6 +72,8 @@ export interface World {
   place: Place | null;
   zoom: number;
   versions: Version[];
+  /** Foto de su maqueta, si tiene. */
+  cover?: string;
   spots?: Spot[];
   notes: Note[];
   extras: { title: string | null; blocks: Block[] }[];
@@ -88,6 +90,9 @@ export const levelMeaning = content.levels;
 export const worlds = content.worlds;
 export const eras = worlds.filter((world) => world.dated);
 export const myths = worlds.filter((world) => !world.dated);
+
+/** Se puede entrar en alguna de sus versiones. */
+export const canVisit = (world: World) => world.versions.some((version) => version.maquette);
 
 const byId = new Map(worlds.map((world) => [world.id, world]));
 export const findWorld = (id: string | null | undefined) => (id ? byId.get(id) : undefined);

@@ -1,4 +1,4 @@
-import type { World } from '../lib/content';
+import { canVisit, type World } from '../lib/content';
 import { toPosition } from '../lib/time';
 
 export interface Bar {
@@ -14,6 +14,8 @@ export interface Bar {
 
 const FONT = '500 14px "Alegreya Sans"';
 const NAME_EXTRA = 22;
+/** Lo que ocupa el cubo de los mundos que se visitan. */
+const CUBE_EXTRA = 20;
 const GAP = 14;
 
 let ruler: CanvasRenderingContext2D | null = null;
@@ -35,7 +37,7 @@ export function layOut(worlds: World[], width: number, named: boolean, measure =
     .toSorted((a, b) => a.start - b.start);
 
   return bars.map((bar) => {
-    const name = named ? measure(bar.world.name) + NAME_EXTRA : 0;
+    const name = named ? measure(bar.world.name) + NAME_EXTRA + (canVisit(bar.world) ? CUBE_EXTRA : 0) : 0;
     const left = bar.start + name <= width ? bar.start : Math.max(0, Math.min(bar.start, bar.end - name));
     const right = Math.max(bar.end, left + name);
     const gap = named ? GAP : 3;

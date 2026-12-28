@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { build, inline, parseSection } from '../scripts/build-content.mjs';
-import { findNote, findVersion, isActive, momentOf, placeOf, worlds } from '../src/lib/content';
+import { canVisit, findNote, findVersion, isActive, momentOf, placeOf, worlds } from '../src/lib/content';
 
 const markdown = readFileSync('content/compendio.md', 'utf8');
 const places = JSON.parse(readFileSync('content/mundos.json', 'utf8'));
@@ -56,6 +56,14 @@ describe('los 25 mundos', () => {
         if (world.dated) expect(momentOf(world, version)).toBeGreaterThan(500);
         else expect(placeOf(world, version), world.id).toBeTruthy();
       }
+    }
+  });
+
+  it('los que se visitan tienen su foto, ligera, para la lista', () => {
+    for (const world of worlds.filter(canVisit)) {
+      expect(world.cover, `${world.id}: falta portada.webp junto a su maqueta`).toMatch(/^scenes\/\w+\/portada\.webp\?v=\w+$/);
+      const photo = readFileSync(`public/${world.cover!.split('?')[0]}`);
+      expect(photo.length, world.id).toBeLessThan(110_000);
     }
   });
 

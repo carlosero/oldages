@@ -1,10 +1,11 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { Globe, type Insets, type Marker } from '../engine/globe';
 import { siteUrl, t } from '../i18n';
-import { activeIds, clock, hrefTo, manifest, route as routeStore, type Route } from '../lib/app';
+import { activeIds, clock, go, hrefTo, insideHref, manifest, route as routeStore, type Route } from '../lib/app';
 import { eras, myths, placeOf, type Level } from '../lib/content';
 import { useDerived, useStore } from '../lib/store';
 import { useFontsReady } from './hooks';
+import { VisitMark } from './Cube';
 import { LevelIcon } from './LevelIcon';
 
 interface Pin {
@@ -15,6 +16,8 @@ interface Pin {
   level: Level;
   href?: string;
   main?: boolean;
+  /** Dirección de su maqueta, si tiene. */
+  inside?: string;
 }
 
 const ANYWHERE = { lat: 12, lon: 20 };
@@ -24,9 +27,10 @@ function pinsFor(route: Route, active: string): Pin[] {
   const { world, version, mode } = route;
   if (world && version) {
     const place = placeOf(world, version);
+    const inside = insideHref(world, version);
     const spots = (world.spots ?? []).filter((spot) => !spot.version || spot.version === version.id);
     return [
-      ...(place ? [{ key: 'main', ...place, label: place.name, level: version.level, main: true }] : []),
+      ...(place ? [{ key: 'main', ...place, label: place.name, level: version.level, main: true, ...(version.maquette && { inside, href: inside }) }] : []),
       ...spots.map((spot) => ({ key: spot.name, lat: spot.lat, lon: spot.lon, label: spot.name, level: spot.level })),
     ];
   }
@@ -40,7 +44,7 @@ function pinsFor(route: Route, active: string): Pin[] {
     if (!where?.place) return [];
     const { option, place } = where;
     taken.add(`${place.lat},${place.lon}`);
-    return [{ key: item.id, lat: place.lat, lon: place.lon, label: item.name, level: item.level, href: hrefTo(item, option), main: true }];
+    return [{ key: item.id, lat: place.lat, lon: place.lon, label: item.name, level: item.level, href: hrefTo(item, option), main: true, ...(option.maquette && { inside: insideHref(item, option) }) }];
   });
 }
 
@@ -128,6 +132,7 @@ export function GlobeView({ insets, globe, here }: Props) {
       element: elements[at],
       label: elements[at].querySelector<HTMLElement>('.pin-label'),
       main: pin.main ?? false,
+      dive: pin.inside ? () => go(pin.inside!) : undefined,
     }));
     globe.current?.setMarkers(markers);
   }, [globe, pins, status, fontsReady]);
@@ -139,7 +144,10 @@ export function GlobeView({ insets, globe, here }: Props) {
           const inside = (
             <>
               <LevelIcon level={pin.level} size={pin.main ? 14 : 10} />
-              <span className="pin-label">{pin.label}</span>
+              <span className="pin-label">
+                {pin.label}
+                {pin.inside && <VisitMark />}
+              </span>
             </>
           );
           return (

@@ -240,6 +240,9 @@ export function addFiles(name, scene, folder) {
   return Object.assign(scene, { folder: name, version: stamp(folder) });
 }
 
+/** Foto de cada maqueta para la lista de visitas: 640 × 400. */
+const COVER = 'portada.webp';
+
 /** Marca de los archivos de una maqueta: cambia cuando cambian, para que nadie se quede con los viejos. */
 function stamp(folder) {
   const hash = createHash('sha1');
@@ -272,6 +275,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     try {
       const scene = addFiles(name, JSON.parse(readFileSync(join(folder, file), 'utf8')), join(ROOT, 'public/scenes', name));
       Object.assign(scenes, buildScenes({ [name]: scene }, content.worlds));
+      const cover = `scenes/${name}/${COVER}`;
+      if (existsSync(join(ROOT, 'public', cover))) content.worlds.find(({ id }) => id === scene.world).cover = `${cover}?v=${scene.version}`;
     } catch (error) {
       // Una maqueta a medias no puede dejar sin sitio a quien trabaja en otra cosa. Las pruebas y la compilación sí la rechazan.
       if (process.argv.includes('--estricto') || process.env.CI) throw error;

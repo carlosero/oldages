@@ -20,7 +20,7 @@ const isRich = (node: unknown[]): node is Part[] =>
   node.every((part) => typeof part === 'string' || (typeof (part as { text?: unknown }).text === 'string' && !('id' in (part as object))));
 
 /** Lo que no se traduce: la forma, los ids, los niveles, las coordenadas y, viñeta por viñeta, los enlaces. */
-const SAME_FIELDS = new Set(['id', 'level', 'kind', 'world', 'version', 'file', 'folder', 'images', 'url', 'locale']);
+const SAME_FIELDS = new Set(['id', 'level', 'kind', 'world', 'version', 'file', 'folder', 'images', 'cover', 'url', 'locale']);
 function bones(node: unknown): unknown {
   if (typeof node === 'string') return 'texto';
   if (Array.isArray(node)) {

@@ -1,7 +1,8 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { t } from '../i18n';
-import { hrefTo } from '../lib/app';
-import { eras, levelMeaning, LEVELS, myths, type World } from '../lib/content';
+import { siteUrl, t } from '../i18n';
+import { hrefTo, insideHref } from '../lib/app';
+import { canVisit, eras, levelMeaning, LEVELS, myths, worlds, type World } from '../lib/content';
+import { Cube, VisitMark } from './Cube';
 import { LevelIcon, LevelName } from './LevelIcon';
 
 const REPOSITORY = 'https://github.com/carlosero/oldages';
@@ -12,7 +13,7 @@ const SOURCES = [
   { ...t.about.sources.etopo, url: 'https://www.ncei.noaa.gov/products/etopo-global-relief-model' },
 ];
 
-function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+function Dialog({ title, wide, onClose, children }: { title: string; wide?: boolean; onClose: () => void; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const element = dialog.current!;
@@ -22,6 +23,7 @@ function Dialog({ title, onClose, children }: { title: string; onClose: () => vo
   return (
     <dialog
       ref={dialog}
+      className={wide ? 'is-wide' : undefined}
       aria-labelledby="dialog-title"
       onClose={onClose}
       onClick={(event) => event.target === event.currentTarget && onClose()}
@@ -41,6 +43,37 @@ function Dialog({ title, onClose, children }: { title: string; onClose: () => vo
   );
 }
 
+/** Las maquetas, con su foto. Se entra directo, sin pasar por la ficha. */
+export function Visits({ onClose }: { onClose: () => void }) {
+  return (
+    <Dialog title={t.visits.title} onClose={onClose} wide>
+      <p className="visits-intro">{t.visits.intro}</p>
+      <ul className="visits">
+        {worlds.filter(canVisit).map((world) => {
+          const versions = world.versions.filter((version) => version.maquette);
+          return (
+            <li key={world.id}>
+              <a href={insideHref(world, versions[0])} onClick={onClose}>
+                <span className="visit-photo">{world.cover ? <img src={siteUrl(world.cover)} width="640" height="400" alt="" loading="lazy" /> : <Cube size={48} />}</span>
+                <span className="visit-name">{world.name}</span>
+                <span className="visit-when">{world.when}</span>
+                <span className="visit-versions">
+                  {versions.map((version) => (
+                    <span key={version.id} className={`is-${version.level}`}>
+                      <LevelIcon level={version.level} size={10} />
+                      {version.name}
+                    </span>
+                  ))}
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </Dialog>
+  );
+}
+
 export function WorldList({ onClose }: { onClose: () => void }) {
   const group = (title: string, worlds: World[]) => (
     <section>
@@ -50,7 +83,9 @@ export function WorldList({ onClose }: { onClose: () => void }) {
           <li key={world.id}>
             <a href={hrefTo(world)} onClick={onClose} className={`is-${world.level}`}>
               <LevelIcon level={world.level} size={13} />
-              <span className="world-name">{world.name}</span>
+              <span className="world-name">
+                {world.name} {canVisit(world) && <VisitMark />}
+              </span>
               {world.dated && <span className="world-when">{world.when}</span>}
               <span className="world-glimpse">{world.glimpse}</span>
             </a>
@@ -67,6 +102,10 @@ export function WorldList({ onClose }: { onClose: () => void }) {
             <LevelName level={level} />
           </li>
         ))}
+        <li className="visit-key">
+          <Cube />
+          {t.visits.mark.charAt(0).toUpperCase() + t.visits.mark.slice(1)}
+        </li>
       </ul>
       {group(t.list.eras, eras)}
       {group(t.list.myths, myths)}

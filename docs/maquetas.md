@@ -7,6 +7,8 @@ La página no sabe nada de ningún lugar: todo lo que muestra sale de dos sitios
 
 Para añadir una maqueta a un mundo del globo no hay que tocar el código.
 
+Al lado del modelo va su foto para la lista «Visitar en 3D»: `public/scenes/<lugar>/portada.webp`, de 640 × 400 y sacada de la propia página.
+
 ## Los textos
 
 ```jsonc

@@ -2,12 +2,13 @@ import { memo, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent
 import type { Manifest } from '../engine/moment';
 import { t } from '../i18n';
 import { activeIds, clock, hrefTo, manifest as manifestStore, rememberDate, route, scrubTo, stops } from '../lib/app';
-import { eras, findWorld } from '../lib/content';
+import { canVisit, eras, findWorld } from '../lib/content';
 import { useDerived, useStore } from '../lib/store';
 import { formatAgo, formatCalendar, NEWEST, OLDEST, PERIODS, TICKS, toPosition, toYears, usesCalendar } from '../lib/time';
 import { useFontsReady, useSize } from './hooks';
 import { layOut, type Bar } from './layout';
 import { LevelIcon } from './LevelIcon';
+import { VisitMark } from './Cube';
 
 const Lanes = memo(function Lanes({ bars, active, named, current }: { bars: Bar[]; active: string; named: boolean; current: string }) {
   const lanes = Math.max(...bars.map((bar) => bar.lane)) + 1;
@@ -35,6 +36,7 @@ const Lanes = memo(function Lanes({ bars, active, named, current }: { bars: Bar[
           <a key={world.id} className={classes.join(' ')} style={style} href={hrefTo(world)} title={world.when}>
             <LevelIcon level={world.level} size={10} />
             <span className="bar-name">{world.name}</span>
+            {canVisit(world) && <VisitMark size={13} />}
             {span}
           </a>
         );
@@ -183,6 +185,7 @@ export function ActiveWorlds() {
           <a className={`chip is-${world.level}`} href={hrefTo(world)}>
             <LevelIcon level={world.level} size={11} />
             {world.name}
+            {canVisit(world) && <VisitMark />}
           </a>
         </li>
       ))}

@@ -52,6 +52,8 @@ h1, h2, h4 { font-weight: 500; line-height: 1.2; text-wrap: balance; }
 :focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; border-radius: 3px; }
 [tabindex='-1']:focus { outline: none; }
 [hidden] { display: none !important; }
+/* Solo para quien escucha la página. */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .level-icon { flex: none; color: var(--level); }
 .level-name { display: inline-flex; align-items: center; gap: 7px; color: var(--level); font-weight: 700; }
@@ -127,6 +129,23 @@ h1, h2, h4 { font-weight: 500; line-height: 1.2; text-wrap: balance; }
 .modes a[aria-current] { color: var(--paper); }
 .modes a[aria-current]::after { transform: none; }
 
+/* La invitación principal: es el único botón claro de la portada. */
+.visit {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 18px 1px 13px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 21px;
+}
+.visit:hover { background: #fff; }
+
+.cube { flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
+
 .menu { display: grid; justify-items: start; gap: 2px; font-size: 16px; }
 .menu button { padding: 4px 0; color: var(--paper-soft); }
 .menu button:hover { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
@@ -189,6 +208,7 @@ h1, h2, h4 { font-weight: 500; line-height: 1.2; text-wrap: balance; }
 .pin[data-tight]:not(:hover, :focus-within) .pin-label { opacity: 0; }
 .pin:hover, .pin:focus-within { z-index: 2; }
 .pin:hover .pin-label { text-decoration: underline; text-underline-offset: 3px; }
+.pin-label .cube { margin-left: 6px; vertical-align: -1.5px; stroke-width: 2.2; }
 
 /* ---------- Franja del tiempo ---------- */
 
@@ -447,7 +467,7 @@ th:last-child, td:last-child { padding-right: 0; min-width: 9em; }
 }
 .enter:hover { background: #fff; }
 .enter strong { display: block; font-size: 19px; }
-.enter svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.enter .cube { stroke-width: 1.5; }
 
 .maquette { position: absolute; inset: 0; transition: opacity 0.7s ease; }
 .maquette canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
@@ -596,6 +616,22 @@ dialog::backdrop { background: rgb(4 6 7 / 0.72); }
 .dialog-body > :first-child, .dialog-body > section:first-child h2 { margin-top: 0; }
 
 .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.visit-key { display: inline-flex; align-items: center; gap: 7px; }
+.world-name .cube { margin-left: 3px; vertical-align: -1.5px; }
+
+dialog.is-wide { width: min(1060px, calc(100vw - 32px)); }
+.visits-intro { max-width: 62ch; color: var(--paper-soft); }
+.visits { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 26px 20px; margin-top: 18px; }
+.visits a { display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; align-items: baseline; text-decoration: none; }
+.visit-photo { grid-column: 1 / -1; display: grid; place-items: center; aspect-ratio: 8 / 5; margin-bottom: 9px; overflow: hidden; background: var(--ink); border-radius: 8px; color: var(--paper-faint); }
+.visit-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.visits a:hover img { transform: scale(1.035); }
+.visit-name { font: 500 21px/1.2 var(--serif); }
+.visits a:hover .visit-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.visit-when, .visit-versions { font-size: 16px; line-height: 1.4; color: var(--paper-soft); }
+.visit-when { grid-column: 1 / -1; }
+.visit-versions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 16px; }
+.visit-versions > span { display: inline-flex; align-items: center; gap: 6px; }
 .world-list { margin: 0 -12px; }
 .world-list a {
   display: grid;
@@ -665,6 +701,8 @@ dialog::backdrop { background: rgb(4 6 7 / 0.72); }
   }
   .wordmark { font-size: 22px; max-width: none; white-space: nowrap; }
   .modes { grid-row: 2; gap: 18px; white-space: nowrap; }
+  .visit { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin-top: 12px; }
+  .has-card .visit { display: none; }
   .menu { grid-column: 2; grid-row: 1; display: flex; gap: 0; }
   .menu button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; color: var(--paper); }
   .menu svg { display: block; }
@@ -710,6 +748,7 @@ dialog::backdrop { background: rgb(4 6 7 / 0.72); }
   dialog { width: 100vw; max-width: none; max-height: calc(100dvh - 24px); margin: auto 0 0; border-radius: 14px 14px 0 0; border-width: 1px 0 0; }
   .dialog-head { padding: 16px 56px 12px 16px; }
   .dialog-body { padding: 14px 16px calc(24px + env(safe-area-inset-bottom)); }
+  dialog.is-wide { width: 100vw; }
   .world-list { margin: 0 -8px; }
   .world-list a { grid-template-columns: 13px 1fr; padding: 9px 8px; }
   .world-when { grid-column: 2; }

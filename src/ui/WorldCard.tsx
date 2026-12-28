@@ -3,6 +3,7 @@ import { t } from '../i18n';
 import { go, HOME, hrefTo, insideHref, MYTHS, neighbours } from '../lib/app';
 import { findNote, isActive, levelMeaning, momentOf, placeOf, type Spot, type Version, type World } from '../lib/content';
 import { formatAgo, formatCalendar, usesCalendar } from '../lib/time';
+import { Cube } from './Cube';
 import { LevelIcon, LevelName } from './LevelIcon';
 import { BlockView, NoteView, RichText, TableView } from './RichText';
 
@@ -100,9 +101,7 @@ export function WorldCard({ world, version, onPlace }: Props) {
 
         {version.maquette && (
           <a className="enter" href={insideHref(world, version)}>
-            <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
-              <path d="M12 3.500 21 8v8l-9 4.500L3 16V8zM3 8l9 4.500L21 8M12 12.500v8" />
-            </svg>
+            <Cube size={30} />
             <span>
               <strong>{t.maquette.enter}</strong>
               {t.maquette.enterNote}

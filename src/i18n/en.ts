@@ -28,7 +28,7 @@ export const en: Texts = {
   },
 
   modes: { eras: 'Dated ages', myths: 'Mythic times', label: 'What to explore' },
-  menu: { worlds: 'The 25 worlds', about: 'How to read the globe', close: 'Close' },
+  menu: { visit: 'Visit in 3D', worlds: 'The 25 worlds', about: 'How to read the globe', close: 'Close' },
 
   levels: {
     comprobado: 'Proven',
@@ -131,6 +131,12 @@ export const en: Texts = {
     title: 'The 25 worlds',
     eras: 'Dated ages',
     myths: 'Mythic times, with no date',
+  },
+
+  visits: {
+    title: 'Worlds you can visit',
+    intro: 'They are 3D models made for this site. Turn them, zoom in and touch anything to see what it is and how sure we can be of it.',
+    mark: 'can be visited in 3D',
   },
 
   credits: { deep: 'Terrain: PaleoDEM', recent: 'Terrain: ETOPO 2022. Ice and sea: PaleoMIST', colour: 'Approximate color' },

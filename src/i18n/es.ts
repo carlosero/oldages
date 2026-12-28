@@ -30,7 +30,7 @@ export const es = {
   },
 
   modes: { eras: 'Eras con fecha', myths: 'Tiempos míticos', label: 'Qué recorrer' },
-  menu: { worlds: 'Los 25 mundos', about: 'Cómo leer el globo', close: 'Cerrar' },
+  menu: { visit: 'Visitar en 3D', worlds: 'Los 25 mundos', about: 'Cómo leer el globo', close: 'Cerrar' },
 
   levels: {
     comprobado: 'Comprobado',
@@ -133,6 +133,12 @@ export const es = {
     title: 'Los 25 mundos',
     eras: 'Eras con fecha',
     myths: 'Tiempos míticos, sin fecha',
+  },
+
+  visits: {
+    title: 'Mundos que puedes visitar',
+    intro: 'Son maquetas en 3D hechas para este sitio. Gíralas, acércate y toca cada cosa para saber qué es y qué tan segura es.',
+    mark: 'se puede visitar en 3D',
   },
 
   credits: { deep: 'Relieve: PaleoDEM', recent: 'Relieve: ETOPO 2022. Hielo y mar: PaleoMIST', colour: 'Color aproximado' },

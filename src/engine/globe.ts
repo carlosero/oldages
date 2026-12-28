@@ -32,6 +32,8 @@ export interface Marker {
   /** Nombre que acompaña al punto. Se esconde si taparía a otro más importante. */
   label: HTMLElement | null;
   main: boolean;
+  /** Qué hacer si alguien se acerca del todo a este punto: entrar en su maqueta. */
+  dive?: () => void;
 }
 
 type Placed = Marker & Label;
@@ -55,6 +57,8 @@ export interface GlobeOptions {
 const FOV = 35;
 const MIN_ZOOM = 0.55;
 const MAX_ZOOM = 5;
+/** A cuántos grados del centro de la vista tiene que estar un lugar para entrar en él al acercarse del todo. */
+const DIVE = 4;
 /** Parte del hueco libre que ocupa el planeta con zoom 1. */
 const FILL = 0.88;
 const HALF_VIEW = Math.tan((FOV * Math.PI) / 360);
@@ -98,6 +102,7 @@ export class Globe {
   private frame = 0;
   private last = 0;
   private slowFrames = 0;
+  private dived = false;
   private disposed = false;
 
   constructor(
@@ -359,6 +364,7 @@ export class Globe {
     this.controls.rotateSpeed = Math.min(1, (this.camera.position.length() - 1) * 0.42);
     const turning = !flying && this.controls.update();
     this.zoom = this.zoomAt(this.camera.position.length());
+    if (!flying) this.checkDive();
 
     this.draw();
     const busy = flying || sliding || dimming || turning;
@@ -366,6 +372,23 @@ export class Globe {
     this.last = busy ? now : 0;
     if (busy) this.invalidate();
   };
+
+  /** Acercarse hasta el tope sobre un lugar que se puede visitar es pedir entrar. */
+  private checkDive() {
+    if (this.zoom < MAX_ZOOM * 0.985) {
+      this.dived = false;
+      return;
+    }
+    if (this.dived) return;
+    this.dived = true;
+    const from = this.point.copy(this.camera.position).normalize();
+    const [target] = this.markers
+      .filter((marker) => marker.dive)
+      .map((marker) => ({ marker, away: degrees(from.angleTo(toPoint(marker.lat, marker.lon))) }))
+      .filter(({ away }) => away < DIVE)
+      .toSorted((a, b) => a.away - b.away);
+    target?.marker.dive!();
+  }
 
   private stepFlight(now: number): boolean {
     if (!this.flight) return false;
