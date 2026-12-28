@@ -55,7 +55,7 @@ export interface PieceState {
   shown: { value: number };
 }
 
-export type Full = Required<Emitter> & { state: PieceState };
+export type Full = Required<Emitter> & { state: PieceState; boltsState: PieceState };
 
 const USUAL: Record<Emitter['kind'], { size: number; height: (size: number) => number; color: string; wind: [number, number] }> = {
   smoke: { size: 0.9, height: () => 35, color: '#dddddd', wind: [0.765, 0.382] },
@@ -91,15 +91,15 @@ const smooth = (a: number, b: number, value: number) => {
 };
 const part = (value: number) => value - Math.floor(value);
 
-/** Lo que falta en un emisor toma un valor razonable. */
-export function complete(emitter: Emitter, state: PieceState): Full {
+/** Lo que falta en un emisor toma un valor razonable. Los rayos, si no dicen otra cosa, son de la columna. */
+export function complete(emitter: Emitter, state: PieceState, boltsState = state): Full {
   const usual = USUAL[emitter.kind];
   const size = emitter.size ?? usual.size;
   const height = emitter.height ?? usual.height(size);
   return {
     amount: 1, hole: 0, spread: 0.5, bolts: 0, boltsPiece: null, every: 25, arc: [0, 360], piece: null, color: usual.color, wind: usual.wind,
     ...emitter,
-    size, height, light: emitter.light ?? size * 14, state,
+    size, height, light: emitter.light ?? size * 14, state, boltsState,
   };
 }
 
@@ -312,7 +312,10 @@ export class Emitters {
       this.falls = new Falls(falls, shared);
       this.shown.push(this.falls.mesh);
     }
-    for (const ash of this.ashes) this.shown.push(...ash.shown);
+    for (const { shown, body } of this.ashes) {
+      this.shown.push(...shown);
+      if (body) this.touchable.push(body);
+    }
 
     this.fires = emitters
       .filter(({ kind, light }) => kind === 'fire' && light > 0)

@@ -481,7 +481,8 @@ export class Maquette {
       this.shared.clouds.value = clouds.texture;
       Object.assign(this.shared, emptyFires());
       const ambient = { supposed: { value: 0 }, tint: { value: new Color(...mood.sun) }, picked: { value: 0 }, shown: { value: 1 } };
-      this.emitters = new Emitters(emitters.map((emitter) => complete(emitter, emitter.piece ? this.piece(emitter.piece) : ambient)), this.shared);
+      const stateOf = (id?: string | null) => (id ? this.piece(id) : undefined);
+      this.emitters = new Emitters(emitters.map((emitter) => complete(emitter, stateOf(emitter.piece) ?? ambient, stateOf(emitter.boltsPiece))), this.shared);
     }
 
     for (const mesh of meshes) {

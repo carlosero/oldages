@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { BufferAttribute, BufferGeometry, Color, Mesh, Vector3 } from 'three';
+import { BufferAttribute, BufferGeometry, Color, Mesh, Vector3, type ShaderMaterial } from 'three';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { addFiles, buildScenes, readModel } from '../scripts/build-content.mjs';
 import { Ash } from '../src/engine/ash';
@@ -506,7 +506,7 @@ describe('emisores', () => {
   );
 
   it('una tormenta nunca da más de tres destellos por segundo', () => {
-    const ash = new Ash(complete({ kind: 'ash', at: [0, 0, 0], size: 500, height: 9000, bolts: 600 }, state), { time: { value: 0 } });
+    const ash = new Ash(complete({ kind: 'ash', at: [0, 0, 0], size: 500, height: 9000, bolts: 600 }, state), { split: { value: 0 } });
     const flash = (ash as unknown as { flash: { value: { w: number } } }).flash.value;
     const eye = new Vector3(20000, 3000, 0);
     ash.update(0, eye);
@@ -520,6 +520,39 @@ describe('emisores', () => {
     }
     expect(rises.length).toBeGreaterThan(50);
     for (const start of rises) expect(rises.filter((time) => time >= start && time < start + 1).length).toBeLessThanOrEqual(3);
+  });
+
+  it('los rayos supuestos son de su pieza: se tocan un momento después de caer y al separar se apagan', () => {
+    const split = { value: 0 };
+    const guess = { ...state, supposed: { value: 1 } };
+    const ash = new Ash(complete({ kind: 'ash', at: [0, 0, 0], size: 500, height: 9000, bolts: 8, piece: 'columna', boltsPiece: 'rayos' }, state, guess), { split });
+    const body = ash.body!;
+    expect(body.userData).toEqual({ piece: 'rayos' });
+    const eye = new Vector3(20000, 3000, 0);
+    const spent = (what: () => boolean) => {
+      let count = 0;
+      for (let i = 0; i < 7500; i++) {
+        ash.update(i / 100, eye);
+        count += Number(what());
+      }
+      return count / 100;
+    };
+    const lit = () => (ash as unknown as { bolt: { visible: boolean } }).bolt.visible;
+    expect(spent(lit)).toBeCloseTo(4.2, 0); // diez rayos en 75 segundos
+    expect(spent(() => body.visible)).toBeGreaterThan(15);
+    split.value = 1;
+    expect(spent(lit)).toBe(0);
+    expect(spent(() => body.visible)).toBe(0);
+  });
+
+  it('por encima de la nube de ceniza se dibuja la que deja ver el disco', () => {
+    const ash = new Ash(complete({ kind: 'ash', at: [0, 0, 0], size: 500, height: 9000 }, state), { split: { value: 0 } });
+    const seen = (high: number) => {
+      ash.update(0, new Vector3(20000, high, 0));
+      return ash.shown.filter(({ visible }) => visible).map(({ material }) => 'GLASS' in (material as ShaderMaterial).defines);
+    };
+    expect(seen(3000)).toEqual([false, false]);
+    expect(seen(9000)).toEqual([true, true]);
   });
 });
 

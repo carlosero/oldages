@@ -1,4 +1,19 @@
-import { BufferAttribute, BufferGeometry, Color, DoubleSide, Mesh, ShaderMaterial, Vector2, Vector3, Vector4 } from 'three';
+import {
+  BufferAttribute,
+  BufferGeometry,
+  Color,
+  CylinderGeometry,
+  DoubleSide,
+  FrontSide,
+  Mesh,
+  MeshBasicMaterial,
+  ShaderMaterial,
+  Vector2,
+  Vector3,
+  Vector4,
+  type ShaderMaterialParameters,
+  type Side,
+} from 'three';
 import type { Full, Uniforms } from './emitters';
 import { rayMesh } from './glow';
 import { AIR } from './sky';
@@ -7,8 +22,9 @@ import { AIR } from './sky';
 const MIDDLE = 0.8;
 /** Cuántas veces da la vuelta la imagen de nubes alrededor de la columna. */
 const TURNS = 2;
-/** Segundos que dura un rayo, con su repetición. */
+/** Segundos que dura un rayo, con su repetición, y los que se puede tocar donde cayó. */
 const STRIKE = 0.42;
+const LINGER = 2;
 
 const vertex = /* glsl */ `
   attribute vec3 skin; // vuelta, largo recorrido y radio
@@ -133,8 +149,18 @@ const fragment = /* glsl */ `
     c = mix(c, tint * (0.12 + 1.1 * grey_), 0.45 * picked);
     // El borde se deshilacha en vez de cortarse.
     float rim = abs(dot(normalize(vOut), v));
-    gl_FragColor = vec4(through(c, vAt), smoothstep(0.03, 0.30, rim + (hollow - 0.5) * 0.5) * shown);
-    if (gl_FragColor.a < 0.02) discard;
+    float alpha = smoothstep(0.03, 0.30, rim + (hollow - 0.5) * 0.5) * shown;
+    if (alpha < 0.02) discard;
+    #ifdef GLASS
+      // Desde arriba deja ver el disco que quedaría debajo. La columna, solo a plomo: de lado apenas estorba.
+      #ifdef TOP
+        vec2 below = vAt.xz - v.xz * (vAt.y - foot.y) / max(v.y, 0.001);
+        alpha *= mix(mix(1.0, 0.3, smoothstep(0.5, 0.9, v.y)), 0.08, smoothstep(1.3, 0.9, length(below) / radius));
+      #else
+        alpha *= mix(1.0, 0.12, smoothstep(0.84, 0.95, v.y));
+      #endif
+    #endif
+    gl_FragColor = vec4(through(c, vAt), alpha);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }
@@ -207,13 +233,18 @@ export class Ash {
   private readonly power = { value: 0 };
   private readonly seed = { value: 0 };
   private readonly bolt: Mesh | null = null;
+  /** Bulto invisible que recibe el toque de los rayos, si son de otra pieza. */
+  readonly body: Mesh | null = null;
   private readonly ends = [new Vector3(), new Vector3()] as const;
+  /** Cada superficie va dos veces: la maciza, y la que deja ver el disco, para cuando la cámara está por encima. */
+  private readonly clouds: Mesh[] = [];
+  private readonly glasses: Mesh[] = [];
 
   constructor(
     private readonly emitter: Full,
-    shared: Uniforms,
+    private readonly shared: Uniforms,
   ) {
-    const { at, size, height, wind, spread, color, bolts, amount } = emitter;
+    const { at, size, height, wind, spread, color, bolts, boltsPiece, amount } = emitter;
     const { supposed, tint, picked, shown } = emitter.state;
     const uniforms = {
       ...shared,
@@ -229,44 +260,61 @@ export class Ash {
       hue: { value: new Color(color).multiplyScalar(amount) },
       flash: this.flash,
     };
-    const add = (geometry: BufferGeometry, defines = {}) => {
-      const material = new ShaderMaterial({ vertexShader: vertex, fragmentShader: fragment, uniforms, defines, side: DoubleSide, alphaToCoverage: true });
-      const mesh = new Mesh(geometry, material);
-      mesh.frustumCulled = false;
-      this.shown.push(mesh);
+    const add = (geometry: BufferGeometry, side: Side, defines = {}) => {
+      const make = (more: ShaderMaterialParameters) => {
+        const mesh = new Mesh(geometry, new ShaderMaterial({ vertexShader: vertex, fragmentShader: fragment, uniforms, defines, ...more }));
+        mesh.frustumCulled = false;
+        this.shown.push(mesh);
+        return mesh;
+      };
+      this.clouds.push(make({ side: DoubleSide, alphaToCoverage: true }));
+      const glass = make({ side, transparent: true, defines: { ...defines, GLASS: '' } });
+      // Es lo que está más cerca: se dibuja encima de todo.
+      glass.renderOrder = 5 + this.glasses.length;
+      this.glasses.push(glass);
     };
     // Los bultos crecen con la columna, como en las de verdad: el avance se mide en vueltas, no en metros.
     const round = TURNS / (2 * Math.PI);
-    add(turnOnLathe(columnProfile(size, height, spread), 120, TURNS, (a, b) => (Math.hypot(b[0] - a[0], b[1] - a[1]) * round) / ((a[0] + b[0]) / 2)));
+    add(turnOnLathe(columnProfile(size, height, spread), 120, TURNS, (a, b) => (Math.hypot(b[0] - a[0], b[1] - a[1]) * round) / ((a[0] + b[0]) / 2)), DoubleSide);
     if (spread > 0) {
       const cell = height * 0.42;
       const turns = Math.max(1, Math.round((2 * Math.PI * spread * height) / cell));
-      add(turnOnLathe(crownProfile(height, spread), 160, turns, (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]) / cell), { TOP: '' });
+      add(turnOnLathe(crownProfile(height, spread), 160, turns, (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]) / cell), FrontSide, { TOP: '' });
     }
     if (bolts > 0) {
-      const more = { ...uniforms, power: this.power, seedOf: this.seed };
+      const { supposed, tint, picked, shown } = emitter.boltsState;
+      const more = { ...uniforms, supposed, tint, picked, shown, power: this.power, seedOf: this.seed };
       this.bolt = rayMesh(this.ends[0], this.ends[1], height * 0.0022, 0, '#a99cff', more, height / 600, 72);
-      this.bolt.visible = false;
       this.shown.push(this.bolt);
+      if (!boltsPiece) return;
+      this.body = new Mesh(new CylinderGeometry(height * 0.02, height * 0.02, 1, 6), new MeshBasicMaterial({ visible: false }));
+      this.body.userData = { piece: boltsPiece };
     }
   }
 
   /** Los rayos: siempre del lado que se ve, y nunca más de dos destellos seguidos. */
   update(time: number, eye: Vector3) {
-    const { bolt, emitter } = this;
-    for (const mesh of this.shown) mesh.visible = emitter.state.shown.value > 0;
+    const { bolt, body, emitter } = this;
+    const here = emitter.state.shown.value > 0;
+    const above = eye.y > emitter.at[1] + emitter.height * MIDDLE;
+    for (const cloud of this.clouds) cloud.visible = here && !above;
+    for (const glass of this.glasses) glass.visible = here && above;
     if (!bolt) return;
+    // Al separar, los supuestos se apagan.
+    const { supposed, shown } = emitter.boltsState;
+    const strength = shown.value * (1 - (this.shared.split.value as number) * supposed.value);
     // Un destello cada tres segundos como mucho: más podría hacer daño a quien tiene epilepsia.
     const every = Math.max(3, 60 / emitter.bolts);
     const turn = Math.floor(time / every);
     const since = time - (turn + 0.25 + 0.6 * random(turn)) * every;
-    const lit = since >= 0 && since < STRIKE && emitter.state.shown.value > 0;
-    bolt.visible = lit;
-    if (!lit) {
+    bolt.visible = strength > 0 && since >= 0 && since < STRIKE;
+    // Dura menos de lo que se tarda en llevar el dedo.
+    if (body) body.visible = strength > 0.5 && since >= 0 && since < LINGER;
+    if (!bolt.visible) {
       this.flash.value.w = this.power.value = 0;
       return;
     }
-    const pulse = Math.exp(-since * 11) + (since > 0.17 ? 0.8 * Math.exp(-(since - 0.17) * 13) : 0);
+    const pulse = strength * (Math.exp(-since * 11) + (since > 0.17 ? 0.8 * Math.exp(-(since - 0.17) * 13) : 0));
     this.power.value = pulse * 1.6;
     if (this.seed.value !== turn + 1) {
       this.seed.value = turn + 1;
@@ -280,6 +328,13 @@ export class Ash {
         const bend = height * up ** 1.8;
         end.set(at[0] + Math.cos(angle) * out + wind[0] * bend, at[1] + up * height, at[2] + Math.sin(angle) * out - wind[1] * bend);
       });
+      if (body) {
+        const way = this.ends[1].clone().sub(this.ends[0]);
+        body.scale.y = way.length();
+        body.position.copy(this.ends[0]).addScaledVector(way, 0.5);
+        body.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), way.normalize());
+        body.updateMatrixWorld();
+      }
     }
     const { value } = this.flash;
     const [a, b] = this.ends;
