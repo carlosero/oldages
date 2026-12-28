@@ -54,7 +54,8 @@ const translated = [...inEnglish].filter(([path, text]) => text !== inSpanish.ge
 const SAME_TEXTS = new Set([
   'Alterwelt', 'Roraima', 'Yggdrasil', 'Mexica', 'Inca', 'Hopi', 'Maui', 'Lanka', 'Popol Vuh', 'Jaguar', 'Sahara', 'Doggerland', 'Anamash', 'Numash', 'Karahan Tepe',
   'Budj Bim, Australia', 'Kalambo, Zambia', 'Flores, Indonesia', 'Xi’an, China', 'Xianyang, China', 'Pumapunku, Bolivia', 'Llanos de Mojos, Bolivia',
-  'Ilopango, El Salvador', 'Delhi, India', 'Nalanda, India', 'Incas, Sarmiento', 'Mesopotamia, Atrahasis', '130 m', '400 m', 'CC BY 4.0',
+  'Ilopango, El Salvador', 'Delhi, India', 'Nalanda, India', 'Incas, Sarmiento', 'Mesopotamia, Atrahasis', '130 m', '400 m', 'CC BY 4.0', 'Xeste 3', 'Xeste 4', 'Burj Khalifa',
+  'Rhynia', 'Aglaophyton', 'Horneophyton',
 ]);
 
 describe('el inglés dice lo mismo que el español', () => {

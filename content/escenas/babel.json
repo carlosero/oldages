@@ -439,6 +439,381 @@
           "backdrop": true
         }
       ]
+    },
+    "jubileos": {
+      "file": "jubileos",
+      "when": "Año 43 de la obra, según el relato",
+      "intro": "La misma llanura, con la torre que cuenta el libro de los Jubileos: 5.433 codos y dos palmos, unos 2.430 metros. Cerca, dibujadas con líneas de luz, la torre real y el Burj Khalifa.",
+      "missing": "No sale el viento que la derriba, ni la ruina, a la que llaman Derribo. Tampoco los muros de 13 y 30 estadios que añade una cita griega: no caben en la maqueta.",
+      "against": {
+        "text": "La torre real medía como mucho unos 91 metros. Según el ingeniero J. E. Gordon, una torre recta de ladrillo llegaría a 2,1 kilómetros antes de aplastarse; estrechándola, a más. Pero otro cálculo dice que el suelo de Babilonia no aguantaba ni una de 90.",
+        "sources": [
+          {
+            "name": "J. E. Gordon, citado en Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Tower_of_Babel"
+          },
+          {
+            "name": "Juan Luis Montero Fenollós, 2010",
+            "url": "https://cadmo.letras.ulisboa.pt/wp-content/uploads/2022/06/20_16.pdf"
+          },
+          {
+            "name": "Estudio de la estela, 2024",
+            "url": "https://doi.org/10.1017/irq.2024.4"
+          }
+        ]
+      },
+      "view": {
+        "at": [
+          0,
+          0,
+          1010
+        ],
+        "from": [
+          214,
+          7,
+          4350
+        ]
+      },
+      "fly": true,
+      "pieces": [
+        {
+          "id": "torre",
+          "name": "5.433 codos y dos palmos",
+          "level": "relato",
+          "text": "Es la altura que da el texto. Con codos de 45 centímetros son unos 2.430 metros; con los más largos, 2.850. El ancho, 203 ladrillos o 67 metros, solo lo da, de las que comparamos, la traducción de Charles.",
+          "against": "La torre real de Babilonia medía como mucho unos 91 metros.",
+          "againstSources": [
+            {
+              "name": "Estudio de la estela, 2024",
+              "url": "https://doi.org/10.1017/irq.2024.4"
+            }
+          ],
+          "sources": [
+            {
+              "name": "Jubileos 10, traducción de Charles, 1902",
+              "url": "https://archive.org/details/bookofjubileesor00char"
+            },
+            {
+              "name": "Enciclopedia Judía: medidas",
+              "url": "https://www.jewishencyclopedia.com/articles/14821-weights-and-measures"
+            }
+          ],
+          "pins": [
+            [
+              -29,
+              -50,
+              1900
+            ]
+          ],
+          "from": [
+            214,
+            4,
+            2600
+          ],
+          "main": true
+        },
+        {
+          "id": "base",
+          "name": "La base ensanchada",
+          "level": "relato",
+          "text": "No está en el texto. Una aguja de 67 metros de ancho no se sostendría ni en un cuento, así que la apoyamos en seis terrazas con contrafuertes, como las torres de Mesopotamia.",
+          "sources": [
+            {
+              "name": "Jubileos 10, traducción de Charles, 1902",
+              "url": "https://archive.org/details/bookofjubileesor00char"
+            },
+            {
+              "name": "Estudio de la estela, 2024",
+              "url": "https://doi.org/10.1017/irq.2024.4"
+            }
+          ],
+          "pins": [
+            [
+              -57,
+              -97,
+              562
+            ]
+          ],
+          "from": [
+            214,
+            10,
+            1500
+          ],
+          "main": true
+        },
+        {
+          "id": "subida",
+          "name": "El camino de subida",
+          "level": "relato",
+          "text": "Jubileos no dice cómo subían. Ponemos una cuesta por fuera, como la que Heródoto describe en la torre de Babilonia. Hasta arriba serían más de veinte kilómetros a pie.",
+          "sources": [
+            {
+              "name": "Jubileos 10, traducción de Charles, 1902",
+              "url": "https://archive.org/details/bookofjubileesor00char"
+            },
+            {
+              "name": "Heródoto, libro I",
+              "url": "https://www.gutenberg.org/ebooks/2707"
+            }
+          ],
+          "pins": [
+            [
+              -83,
+              -141,
+              74
+            ]
+          ],
+          "from": [
+            205,
+            12,
+            420
+          ]
+        },
+        {
+          "id": "nubes",
+          "name": "Por encima de las nubes",
+          "level": "relato",
+          "text": "El texto no habla de nubes. Las ponemos a unos 1.300 metros, porque las bajas suelen empezar por debajo de los 2.000. Casi media torre queda por encima.",
+          "sources": [
+            {
+              "name": "Met Office: nubes bajas",
+              "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/clouds/low-level-clouds"
+            },
+            {
+              "name": "Jubileos 10, traducción de Charles, 1902",
+              "url": "https://archive.org/details/bookofjubileesor00char"
+            }
+          ],
+          "pins": [
+            [
+              660,
+              -445,
+              1345
+            ]
+          ],
+          "from": [
+            214,
+            6,
+            2700
+          ]
+        },
+        {
+          "id": "obra",
+          "name": "Cuarenta y tres años de obra",
+          "level": "relato",
+          "text": "Eso tardaron, dice el texto: más de 56 metros por año. Cada franja de la torre es uno. Aun sin la base que le pusimos, pediría unos 900 millones de ladrillos; la torre real necesitó unos 39.",
+          "sources": [
+            {
+              "name": "Jubileos 10, traducción de Charles, 1902",
+              "url": "https://archive.org/details/bookofjubileesor00char"
+            },
+            {
+              "name": "Olof Pedersén: Babilonia, 2021",
+              "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
+            }
+          ],
+          "pins": [
+            [
+              170,
+              -230,
+              3
+            ]
+          ],
+          "from": [
+            170,
+            14,
+            320
+          ],
+          "main": true
+        },
+        {
+          "id": "betun",
+          "name": "Betún del mar y de las fuentes",
+          "level": "relato",
+          "text": "Aquí el texto sí da detalles: el asfalto salía del mar y de las fuentes de agua de la tierra de Sinar. Las balsas, las barcas y los calderos de la orilla los ponemos nosotros.",
+          "sources": [
+            {
+              "name": "Jubileos 10, traducción de Charles, 1902",
+              "url": "https://archive.org/details/bookofjubileesor00char"
+            }
+          ],
+          "pins": [
+            [
+              -92,
+              -164,
+              1
+            ]
+          ],
+          "from": [
+            215,
+            16,
+            110
+          ],
+          "main": true
+        },
+        {
+          "id": "cuadrillas",
+          "name": "La gente, a su tamaño",
+          "level": "relato",
+          "text": "Cada figura mide 1,70 metros: acércate al pie del muro para verlas. El texto no dice cuántos trabajaron. Ponemos cientos, y para una obra así harían falta muchísimos más.",
+          "sources": [
+            {
+              "name": "Jubileos 10, traducción de Charles, 1902",
+              "url": "https://archive.org/details/bookofjubileesor00char"
+            }
+          ],
+          "pins": [
+            [
+              128,
+              -92,
+              2
+            ]
+          ],
+          "from": [
+            126,
+            13,
+            88
+          ]
+        },
+        {
+          "id": "comparar-real",
+          "name": "La torre real",
+          "level": "posible",
+          "text": "No es del relato: está para comparar. Es la torre de Babilonia, la que existió, con los 91,5 metros que sugiere una estela. Harían falta más de veintiséis, una sobre otra, para igualar a esta.",
+          "sources": [
+            {
+              "name": "Estudio de la estela, 2024",
+              "url": "https://doi.org/10.1017/irq.2024.4"
+            }
+          ],
+          "pins": [
+            [
+              -620,
+              -400,
+              93
+            ]
+          ],
+          "from": [
+            214,
+            10,
+            520
+          ],
+          "main": true,
+          "compare": true
+        },
+        {
+          "id": "comparar-burj",
+          "name": "Burj Khalifa",
+          "level": "comprobado",
+          "text": "No es del relato: está para comparar. Con 828 metros, es el edificio más alto construido hasta hoy. La torre de Jubileos mediría casi tres veces más. La silueta está simplificada.",
+          "sources": [
+            {
+              "name": "Consejo de Edificios Altos: Burj Khalifa",
+              "url": "https://newsletter.ctbuh.org/eblast/BurjKhalifa/BurjKhalifaHeight.html"
+            }
+          ],
+          "pins": [
+            [
+              -560,
+              120,
+              700
+            ]
+          ],
+          "from": [
+            205,
+            6,
+            2000
+          ],
+          "main": true,
+          "compare": true
+        },
+        {
+          "id": "palmeras",
+          "name": "Palmeras y cañas",
+          "level": "posible",
+          "text": "El relato no las nombra, pero son propias de esta llanura: daban vigas, cuerdas, esteras y sombra. Dónde crece cada una lo elegimos nosotros.",
+          "sources": [
+            {
+              "name": "Heródoto, libro I",
+              "url": "https://www.gutenberg.org/ebooks/2707"
+            },
+            {
+              "name": "Olof Pedersén: Babilonia, 2021",
+              "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -272,
+              -160,
+              11
+            ]
+          ],
+          "from": [
+            246,
+            9,
+            150
+          ]
+        },
+        {
+          "id": "rio",
+          "name": "El río",
+          "level": "posible",
+          "text": "Jubileos habla del mar y de fuentes, no de un río. Ponemos el Éufrates por donde pasaba junto a la torre real, igual que en las otras versiones.",
+          "sources": [
+            {
+              "name": "Olof Pedersén: Babilonia, 2021",
+              "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
+            },
+            {
+              "name": "Planos de Babilonia, 2021",
+              "url": "https://doi.org/10.5281/zenodo.13380011"
+            }
+          ],
+          "pins": [
+            [
+              -215,
+              60,
+              -1.6
+            ]
+          ],
+          "from": [
+            215,
+            20,
+            700
+          ],
+          "backdrop": true
+        },
+        {
+          "id": "llanura",
+          "name": "La llanura de Sinar",
+          "level": "comprobado",
+          "text": "Aquí solo está medido el suelo: la llanura de Babilonia. El texto pone la torre entre Asur y Babilonia, en la tierra de Sinar. Usamos el mismo sitio en las tres versiones para poder compararlas.",
+          "sources": [
+            {
+              "name": "Olof Pedersén: Babilonia, 2021",
+              "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
+            },
+            {
+              "name": "Jubileos 10, traducción de Charles, 1902",
+              "url": "https://archive.org/details/bookofjubileesor00char"
+            }
+          ],
+          "pins": [
+            [
+              600,
+              -600,
+              1
+            ]
+          ],
+          "from": [
+            140,
+            24,
+            1200
+          ],
+          "backdrop": true
+        }
+      ]
     }
   }
 }

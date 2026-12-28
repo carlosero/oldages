@@ -64,15 +64,78 @@
           "text": "It is the only thing in this version that was measured: the plain of Babylon, almost flat and made of river mud. The text calls it Shinar, and that is why people think of Babylon."
         }
       }
+    },
+    "jubileos": {
+      "when": "Year 43 of the work, according to the story",
+      "intro": "The same plain, with the tower told of in the Book of Jubilees: 5,433 cubits and two palms, about 2,430 meters. Nearby, drawn in lines of light, the real tower and the Burj Khalifa.",
+      "missing": "The wind that knocks it down is not shown, and neither is the ruin, which they call Overthrow. The walls of 13 and 30 stadia that a Greek quotation adds are not here either: they do not fit in the model.",
+      "against": "The real tower was about 91 meters high at most. According to the engineer J. E. Gordon, a straight brick tower could reach 2.1 kilometers before crushing itself; a tapered one, more. But another calculation says that the ground of Babylon could not bear even one of 90.",
+      "pieces": {
+        "torre": {
+          "name": "5,433 cubits and two palms",
+          "text": "That is the height the text gives. With cubits of 45 centimeters it comes to about 2,430 meters; with the longest ones, 2,850. Of the translations we compared, only Charles’s gives the width: 203 bricks, or 67 meters.",
+          "against": "The real tower of Babylon was about 91 meters high at most."
+        },
+        "base": {
+          "name": "The widened base",
+          "text": "It is not in the text. A needle 67 meters wide would not stand up even in a tale, so we rest it on six terraces with buttresses, like the towers of Mesopotamia."
+        },
+        "subida": {
+          "name": "The way up",
+          "text": "Jubilees does not say how they climbed. We show a ramp around the outside, like the one Herodotus describes on the tower of Babylon. Reaching the top would mean walking more than twenty kilometers."
+        },
+        "nubes": {
+          "name": "Above the clouds",
+          "text": "The text does not speak of clouds. We set them at about 1,300 meters, because low clouds usually begin below 2,000. Almost half of the tower rises above them."
+        },
+        "obra": {
+          "name": "Forty-three years of work",
+          "text": "That is how long it took, says the text: more than 56 meters a year. Each band on the tower is one of them. Even without the base we gave it, it would need about 900 million bricks; the real tower took about 39."
+        },
+        "betun": {
+          "name": "Bitumen from the sea and the springs",
+          "text": "Here the text does give details: the asphalt came from the sea and from the springs of water in the land of Shinar. The pools, the boats and the cauldrons on the bank are our addition."
+        },
+        "cuadrillas": {
+          "name": "People at their real size",
+          "text": "Each figure is 1.70 meters tall: move in to the foot of the wall to see them. The text does not say how many worked. We show hundreds, and a job like this would take a great many more."
+        },
+        "comparar-real": {
+          "name": "The real tower",
+          "text": "It is not part of the story: it is here for comparison. This is the tower of Babylon, the one that existed, at the 91.5 meters suggested by a stele. It would take more than twenty-six, one on top of another, to match this one."
+        },
+        "comparar-burj": {
+          "name": "Burj Khalifa",
+          "text": "It is not part of the story: it is here for comparison. At 828 meters, it is the tallest building ever built. The tower of Jubilees would be almost three times as high. The outline is simplified."
+        },
+        "palmeras": {
+          "name": "Palms and reeds",
+          "text": "The story does not mention them, but they belong to this plain: they gave beams, rope, mats and shade. Where each one grows is our own choice."
+        },
+        "rio": {
+          "name": "The river",
+          "text": "Jubilees speaks of the sea and of springs, not of a river. We show the Euphrates where it flowed past the real tower, as in the other versions."
+        },
+        "llanura": {
+          "name": "The plain of Shinar",
+          "text": "Here only the ground was measured: the plain of Babylon. The text places the tower between Asshur and Babylon, in the land of Shinar. We use the same place in all three versions so that you can compare them."
+        }
+      }
     }
   },
   "sources": {
     "Bible Odyssey: la torre de Babel": "Bible Odyssey: the Tower of Babel",
+    "Consejo de Edificios Altos: Burj Khalifa": "Council on Tall Buildings: Burj Khalifa",
+    "Enciclopedia Judía: medidas": "Jewish Encyclopedia: weights and measures",
     "Estudio de la estela, 2024": "Study of the stele, 2024",
     "Génesis 11, Reina-Valera 1909": "Genesis 11, Reina-Valera Bible, 1909 (in Spanish)",
     "Heródoto, libro I": "Herodotus, Book I",
     "Inscripción de Nabopolasar": "Inscription of Nabopolassar",
+    "J. E. Gordon, citado en Wikipedia": "J. E. Gordon, quoted in Wikipedia",
+    "Juan Luis Montero Fenollós, 2010": "Juan Luis Montero Fenollós, 2010",
+    "Jubileos 10, traducción de Charles, 1902": "Jubilees 10, translated by Charles, 1902",
     "Leonard Woolley: la torre de Ur, 1924": "Leonard Woolley: the tower of Ur, 1924",
+    "Met Office: nubes bajas": "Met Office: low clouds",
     "Museo Marítimo de Cornualles: una guffa": "National Maritime Museum Cornwall: a guffa",
     "Museo de Pensilvania: la estela de Ur, 1927": "Penn Museum: the stele of Ur, 1927",
     "Olof Pedersén: Babilonia, 2021": "Olof Pedersén: Babylon, 2021",
