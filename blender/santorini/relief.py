@@ -167,10 +167,12 @@ def island():
     c, h = side["CENTER"], side["HALF"]
     k = (old.shape[0] - 1) / (2 * h)
     ancient = ndi.map_coordinates(ndi.gaussian_filter(old, R.STEP * k / 3), [(c[1] + h - R.Y) * k, (R.E - c[0] + h) * k], order=1, mode="nearest")
-    south = R.fill([*map(tuple, coast()), (615, 900), (-605, 900)])
-    around = (np.abs(R.E) < 600) & (R.Y > -420) & (R.Y < 200)
+    south = R.fill([*map(tuple, coast()), (615, 900), (-1000, 900), (-1000, -394)])  # con el cabo del oeste, que cierra la otra bahía
+    around = (R.E > -720) & (R.E < 600) & (R.Y > -394) & (R.Y < 200)
     drown = around & ~south & dry
     z = np.where(drown, np.minimum(z, -1.0 - 0.05 * np.maximum(-R.signed(south), 0)), z)
+    bank = ndi.distance_transform_edt(~drown) * R.STEP  # la costa de hoy baja en ladera hasta la de entonces
+    z = np.where(dry & ~drown & (bank < 260), np.minimum(z, 0.7 + bank * (0.24 + 0.0026 * bank) * (1 + 0.3 * R.noise(79, 150))), z)
     w = smoothstep(430, 235, np.hypot(R.E - c[0], R.Y - c[1]))
     z = z * (1 - w) + (ancient + P.DRIFT["deep"] * smoothstep(0.6, 3, ancient)) * w
     # Ahí el suelo lo pone una lámina más fina, la de la pómez: el relieve pasa por debajo, menos en el agua.

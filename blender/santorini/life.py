@@ -650,7 +650,7 @@ def breaker(length, high, seed):
     ends = np.clip(1 - u * u, 0, 1) ** 0.7 * np.clip(0.80 + 0.18 * ripple(34, 1) + 0.12 * ripple(14, 2), 0.3, 1.15)
     bow = -0.05 * length * u * u + 3.4 * ripple(46, 3) + 1.3 * ripple(16, 4)
     rows = [np.c_[x * (0.5 + 0.5 * k) + b, np.full(len(x), -v * length / 2), np.where(swell > 0, swell * high * k, swell * 0.8) - 1.0 * (1 - min(1, 3 * k))] for v, k, b in zip(u, ends, bow)]
-    tone = [[srgb(*(np.array((58, 76, 88)) + np.array((52, 56, 56)) * max(0, swell[q])))] * 1 for q in range(len(x) - 1)]
+    tone = [[srgb(*(np.array((98, 118, 106)) + np.array((40, 44, 40)) * max(0, swell[q])))] * 1 for q in range(len(x) - 1)]
     p.sheet(rows, [[t[0] for t in tone] for _ in range(n - 1)], flip=True)
 
     def face(e, v):
@@ -685,7 +685,7 @@ def breaker(length, high, seed):
 
 for _k, (_n, _s) in enumerate((("a", 26), ("b", 34), ("c", 42))):
     add(f"bloque-{_n}", lambda k=_k, s=_s: bomb(s, 61 + 10 * k), 0.0, {"TILT": ""})
-add("ola-a", lambda: breaker(340, 6.0, 1), 10.0)
-add("ola-b", lambda: breaker(250, 4.6, 2), 8.0)
+add("ola-a", lambda: breaker(340, 4.0, 1), 10.0)
+add("ola-b", lambda: breaker(250, 3.2, 2), 8.0)
 add("olivo-ceniza-a", lambda: leafy(11, 0.92, (158, 150, 138), (112, 102, 92), 1.6, 5, 9, 0.7), 5.4)
 add("olivo-ceniza-b", lambda: leafy(12, 0.78, (144, 136, 122), (104, 96, 88), 1.6, 5, 9, 0.7), 5.0)

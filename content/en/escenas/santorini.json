@@ -119,6 +119,73 @@
           "text": "Metal, pottery and other goods arrived this way. About a quarter of the copper in Crete’s bronzes came from Cyprus, and the archaeologist who directed the excavation believes Akrotiri helped to ship it."
         }
       }
+    },
+    "erupcion": {
+      "when": "Around 1600 BC, an early summer afternoon",
+      "intro": "The whole island at true scale, a few hours into the great eruption. The column rises about 30 kilometers, and the model is 22 across. Head for the south coast: that is where Akrotiri is.",
+      "missing": "The ending is not shown: later the middle of the island sank, forming today’s bay. The cloud spread far beyond the edge; here it is cut off.",
+      "pieces": {
+        "columna": {
+          "name": "The column",
+          "text": "Ash and pumice blasted upward at great speed. The layers it left suggest it reached between 28 and 36 kilometers high. At the top it opened like an umbrella, which we cut off at the edge here."
+        },
+        "oleadas": {
+          "name": "Scorching clouds",
+          "text": "When seawater reached the vent, clouds of ash and gas rushed out along the ground, at between 100 and 250 °C. Their layers spread in every direction and are up to twelve meters thick."
+        },
+        "bloques": {
+          "name": "Falling blocks",
+          "text": "Rocks shot out of the vent and landed far away. The layers from this phase still show the dents they made when they hit. Here they are larger than in reality, and there are fewer of them."
+        },
+        "pomez": {
+          "name": "Pumice rain",
+          "text": "It fell for hours, up to six meters deep in places, and the wind carried it mostly to the southeast. It brought down roofs in Akrotiri and buried an olive tree where it stood, which gave one of the dates."
+        },
+        "akrotiri": {
+          "name": "Akrotiri, empty",
+          "text": "No bodies have been found in the excavated part. An earlier earthquake had driven people out; some came back to clear and repair, and then they left too. What became of them all is unknown."
+        },
+        "ciudad": {
+          "name": "Houses not yet excavated",
+          "text": "Only a little over one hectare of the city has been excavated, out of about twenty. The rest still lies under the pumice that is falling here. These houses are a guess, as in the other model."
+        },
+        "therasia": {
+          "name": "A village in ruins",
+          "text": "It stood on the heights of what is now the island of Therasia. It had been abandoned for some time, perhaps since an earlier earthquake, when the ash covered it. Another olive tree burned by the eruption turned up there. We drew the houses ourselves."
+        },
+        "isla-queda": {
+          "name": "The island that remained",
+          "text": "This is today’s terrain, measured by satellite; only the slope below the village on Therasia has been smoothed. The highest peak, Profitis Ilias, is rock older than the volcano. The ash that fell afterward should be stripped away, but that cannot be done accurately."
+        },
+        "isla-perdida": {
+          "name": "The island that sank",
+          "text": "Part of today’s bay used to be land: an almost closed ring that sank at the end of the eruption. We follow the 2018 reconstruction. There are others, and we chose the height of the slopes."
+        },
+        "laguna": {
+          "name": "The lagoon",
+          "text": "Inside the ring, toward the north, there was shallow seawater. We know because the ash carries pieces of its floor with remains of sea life. Its exact outline is unknown."
+        },
+        "pre-kameni": {
+          "name": "The volcano’s islet",
+          "text": "A small volcano in the middle of the lagoon, about 2.4 cubic kilometers. It was worked out from the pieces of its rock found in the ash. Its shape follows the researchers; we chose its height."
+        },
+        "rayos": {
+          "name": "Lightning",
+          "text": "It left no trace, but it is common in columns like this one. In the 2022 Tonga eruption, which rose even higher, nearly 200,000 flashes were counted in a few hours. Here there are far fewer, to go easy on your eyes."
+        },
+        "olas": {
+          "name": "Waves",
+          "text": "The wave reached at least nine meters in eastern Crete. The big ones most likely came later, when huge masses of ash poured into the sea. These are a guess."
+        },
+        "huida": {
+          "name": "Fleeing boats",
+          "text": "Many people may have left by boat when they noticed the warnings, and the ash may have caught some of them at sea. Researchers who study the eruption have proposed it; there is no evidence yet."
+        },
+        "mar": {
+          "name": "The sea",
+          "text": "The seafloor is today’s, measured from ships. Around the island lie layers of ash and rock from this eruption, perhaps up to 80 meters thick. Almost all of them arrived after this moment."
+        }
+      }
     }
   },
   "sources": {
@@ -130,6 +197,19 @@
     "Theodorakopoulou y otros (2017): en busca del puerto": "Theodorakopoulou and others (2017): in search of the harbor",
     "Shaw (1990): puertos del Egeo": "Shaw (1990): harbors of the Aegean",
     "Shaw (1999): barcos y cobertizos en Creta": "Shaw (1999): ships and ship sheds in Crete",
-    "Asouti (2003): carbón y paisaje": "Asouti (2003): charcoal and landscape"
+    "Asouti (2003): carbón y paisaje": "Asouti (2003): charcoal and landscape",
+    "Druitt y otros (2019): la erupción y su impacto": "Druitt and others (2019): the eruption and its impact",
+    "EMODnet: fondo del mar": "EMODnet: seafloor",
+    "Evans y McCoy (2020): avisos y huida": "Evans and McCoy (2020): warnings and flight",
+    "Friedrich y otros (2006): el olivo enterrado": "Friedrich and others (2006): the buried olive tree",
+    "Guía geológica de Santorini (2019)": "Geological guide to Santorini (2019)",
+    "Karstens y otros (2023): volumen y fases": "Karstens and others (2023): volume and phases",
+    "Karátson y otros (2018): la isla antes de la erupción": "Karátson and others (2018): the island before the eruption",
+    "Manning (2022): fecha y abandono": "Manning (2022): date and abandonment",
+    "Myers y otros (2021): la columna": "Myers and others (2021): the column",
+    "Nomikou y otros (2016): la bahía y las olas": "Nomikou and others (2016): the bay and the waves",
+    "Pearson y otros (2023): el olivo de Therasia": "Pearson and others (2023): the olive tree of Therasia",
+    "Copernicus: relieve de la Tierra": "Copernicus: elevation of the Earth",
+    "Unión Geofísica Estadounidense: rayos en Tonga": "American Geophysical Union: lightning in Tonga"
   }
 }
