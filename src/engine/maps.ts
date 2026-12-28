@@ -7,6 +7,8 @@ export type TextureSet = Record<string, DataTexture>;
 
 const PARALLEL = 4;
 const KEEP = 48;
+/** Milisegundos que se espera antes de pedir otra vez un mapa que no llegó. Después se deja, hasta que vuelva la red. */
+const WAITS = [1000, 4000, 10000];
 
 /** Pide los mapas, los convierte en texturas y guarda los más recientes. */
 export class MapStore {
@@ -14,6 +16,8 @@ export class MapStore {
   private readonly loaded = new Map<string, TextureSet>();
   private readonly loading = new Map<number, string>();
   private readonly failures = new Map<string, number>();
+  private readonly resting = new Set<string>();
+  private readonly listeners = new AbortController();
   private readonly pinned = new Set<string>();
   private wanted: string[] = [];
   private background: string[] = [];
@@ -23,17 +27,37 @@ export class MapStore {
     private readonly base: string,
     private readonly version: string,
     private readonly onChange: (name: string) => void,
+    /** Un mapa falló todas las veces. */
+    private readonly onGiveUp: (error: unknown) => void,
   ) {
+    addEventListener(
+      'online',
+      () => {
+        this.failures.clear();
+        this.resting.clear();
+        this.pump();
+      },
+      { signal: this.listeners.signal },
+    );
     this.worker.onmessage = ({ data }: MessageEvent<{ id: number; pack?: Pack; error?: string }>) => {
       const name = this.loading.get(data.id);
       this.loading.delete(data.id);
       if (name && data.pack) {
         this.loaded.set(name, toTextures(data.pack));
+        this.failures.delete(name);
         this.evict();
         this.onChange(name);
       } else if (name) {
-        this.failures.set(name, (this.failures.get(name) ?? 0) + 1);
+        const failed = this.failures.get(name) ?? 0;
+        this.failures.set(name, failed + 1);
         console.warn(`No se pudo cargar el mapa ${name}`, data.error);
+        if (failed < WAITS.length) {
+          this.resting.add(name);
+          setTimeout(() => {
+            this.resting.delete(name);
+            if (!this.listeners.signal.aborted) this.pump();
+          }, WAITS[failed]);
+        } else this.onGiveUp(new Error(`No llegó el mapa ${name}`));
       }
       this.pump();
     };
@@ -75,6 +99,7 @@ export class MapStore {
   }
 
   dispose() {
+    this.listeners.abort();
     this.worker.terminate();
     for (const set of this.loaded.values()) disposeSet(set);
     this.loaded.clear();
@@ -82,7 +107,7 @@ export class MapStore {
 
   private pump() {
     const busy = new Set(this.loading.values());
-    const missing = (name: string) => !this.loaded.has(name) && !busy.has(name) && (this.failures.get(name) ?? 0) < 3;
+    const missing = (name: string) => !this.loaded.has(name) && !busy.has(name) && !this.resting.has(name) && (this.failures.get(name) ?? 0) <= WAITS.length;
     while (this.loading.size < PARALLEL) {
       let name = this.wanted.find(missing);
       if (!name) {

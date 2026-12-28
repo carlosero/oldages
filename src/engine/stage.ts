@@ -6,6 +6,7 @@ import { clipOf, limitsOf, type Limits } from './limits';
 import { Maquette, type Source, type Touch } from './maquette';
 import { ruleFor } from './ruler';
 import { BACKDROP, EXPOSURE, presenceOf } from './sky';
+import { Speed } from './speed';
 
 export type { Touch };
 
@@ -114,7 +115,7 @@ export class Stage {
   private last = 0;
   private drawn = 0;
   private time = 0;
-  private slowFrames = 0;
+  private readonly speed: Speed;
   private stale = true;
   private disposed = false;
 
@@ -124,6 +125,7 @@ export class Stage {
   ) {
     this.renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.speed = new Speed(this.renderer);
     this.renderer.setClearColor(BACKDROP);
     this.renderer.toneMapping = NeutralToneMapping;
     this.renderer.toneMappingExposure = EXPOSURE;
@@ -147,11 +149,13 @@ export class Stage {
     const { view, ground, nearest, tide, ...source } = show;
     const turn = ++this.turn;
     this.wanted = show;
+    // El control del mar se puede mover mientras carga: al terminar vale dónde esté entonces.
+    this.tideGoal = tide;
     let next: Maquette | null = null;
     try {
       next = await Maquette.load(this.renderer, source);
       if (turn !== this.turn || this.disposed) return next.dispose();
-      next.tide = this.tideGoal = tide;
+      next.tide = this.tideGoal;
       next.split = this.splitGoal;
       // Se prepara todo antes de enseñarla: mientras tanto se sigue viendo la anterior.
       await this.renderer.compileAsync(next.root, this.camera, this.scene);
@@ -497,7 +501,7 @@ export class Stage {
     if (busy || this.stale || now - this.drawn > 30) {
       if (alive) this.time += Math.min((now - (this.drawn || now)) / 1000, 0.1);
       this.draw();
-      this.watchSpeed(busy && this.last ? now - this.last : 0);
+      if (this.speed.watch(busy && this.last ? now - this.last : 0)) this.renderer.setSize(this.width, this.height, false);
       this.drawn = now;
       this.stale = false;
     }
@@ -613,16 +617,5 @@ export class Stage {
       return true;
     });
     spreadLabels(visible, this.width, this.insets, this.blocked);
-  }
-
-  /** Si el aparato no da abasto, baja la resolución antes que la fluidez. */
-  private watchSpeed(milliseconds: number) {
-    if (!milliseconds || milliseconds > 400) return;
-    this.slowFrames = milliseconds > 30 ? this.slowFrames + 1 : Math.max(0, this.slowFrames - 0.5);
-    const ratio = this.renderer.getPixelRatio();
-    if (this.slowFrames < 24 || ratio <= 0.8) return;
-    this.slowFrames = 0;
-    this.renderer.setPixelRatio(Math.max(0.8, ratio * 0.78));
-    this.renderer.setSize(this.width, this.height, false);
   }
 }

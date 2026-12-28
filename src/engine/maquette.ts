@@ -392,25 +392,28 @@ export class Maquette {
 
   /** Dónde va la marca de una pieza ahora, o nada si la pieza no existe todavía o está bajo el agua. */
   markerHeight(piece: string, height: number): number | null {
-    const { shown, afloat, buoy } = this.pieces.get(piece) ?? {};
+    const { shown, afloat, buoy, span } = this.pieces.get(piece) ?? {};
     if (shown && shown.value < 0.5) return null;
     if (!this.sea) return height;
-    if (afloat) return height + (this.shared.rise.value as number);
     const level = this.shared.level.value as number;
+    // La altura de lo que flota está escrita para la primera parada en la que sale.
+    if (afloat) return height + level - (span ? levelAt(this.sea, Math.ceil(span[0])) : this.resting);
     if (buoy) return Math.max(height, level);
     return this.drowns(height, level) ? null : height;
   }
 
   /** ¿Tapa el agua de sobra una marca a esa altura? */
   private drowns(height: number, level: number): boolean {
-    return height < level - this.extent.radius * 0.002;
+    return height < level - Math.min(this.extent.radius * 0.002, 1);
   }
 
   /** La parada del mar más cercana en la que esa pieza existe y su marca no está bajo el agua. */
   stopFor(id: string, height: number, now: number): number {
     const { sea } = this;
-    if (!sea) return now;
-    const { span, afloat, buoy } = this.piece(id);
+    // Al volver atrás a otra versión se pregunta por su pieza cuando todavía se ve la maqueta anterior, que no la tiene.
+    const piece = this.pieces.get(id);
+    if (!sea || !piece) return now;
+    const { span, afloat, buoy } = piece;
     return stopFor(sea, (at) => shownAt(span, at) === 1 && (afloat || buoy || !this.drowns(height, levelAt(sea, at))), now);
   }
 

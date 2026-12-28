@@ -16,6 +16,7 @@ import { spreadLabels, type Insets, type Placed as Label } from './labels';
 import { MapStore, type TextureSet } from './maps';
 import { deepName, iceName, momentAt, needsAt, NOW, type Manifest, type Moment, type Pair } from './moment';
 import { fragmentShader, vertexShader } from './shaders';
+import { Speed } from './speed';
 
 export type { Insets };
 
@@ -101,7 +102,7 @@ export class Globe {
   private mythTarget = 0;
   private frame = 0;
   private last = 0;
-  private slowFrames = 0;
+  private readonly speed: Speed;
   private dived = false;
   private disposed = false;
 
@@ -111,6 +112,7 @@ export class Globe {
   ) {
     this.renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.speed = new Speed(this.renderer);
 
     const empty = new DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1);
     empty.needsUpdate = true;
@@ -228,7 +230,13 @@ export class Globe {
       const manifest = await MapStore.manifest(base);
       if (this.disposed) return;
       this.manifest = manifest;
-      this.maps = new MapStore(base, manifest.version, () => this.applyMoment());
+      this.maps = new MapStore(
+        base,
+        manifest.version,
+        () => this.applyMoment(),
+        // Con algún mapa ya puesto se sigue viendo la Tierra, aunque sea la de otra fecha cercana.
+        (error) => this.uniform('ready') === 0 && this.options.onError(error),
+      );
       this.maps.pin('now/2k', 'now/4k', iceName(0));
       this.options.onManifest(manifest);
       this.applyMoment();
@@ -244,7 +252,9 @@ export class Globe {
         ...manifest.deep.filter((epoch) => epoch.age % 50 === 0 || epoch.age === 5).map((epoch) => deepName(epoch.age)),
       ]);
     } catch (error) {
+      if (this.disposed) return;
       this.options.onError(error);
+      addEventListener('online', () => void this.load(), { once: true, signal: this.listeners.signal });
     }
   }
 
@@ -370,7 +380,7 @@ export class Globe {
 
     this.draw();
     const busy = flying || sliding || dimming || turning;
-    this.watchSpeed(busy && this.last ? now - this.last : 0);
+    if (this.speed.watch(busy && this.last ? now - this.last : 0)) this.renderer.setSize(this.width, this.height, false);
     this.last = busy ? now : 0;
     if (busy) this.invalidate();
   };
@@ -456,16 +466,5 @@ export class Globe {
     });
 
     spreadLabels(visible, this.width, this.insets);
-  }
-
-  /** Si el aparato no da abasto, baja la resolución antes que la fluidez. */
-  private watchSpeed(milliseconds: number) {
-    if (!milliseconds || milliseconds > 400) return;
-    this.slowFrames = milliseconds > 30 ? this.slowFrames + 1 : Math.max(0, this.slowFrames - 0.5);
-    const ratio = this.renderer.getPixelRatio();
-    if (this.slowFrames < 24 || ratio <= 0.8) return;
-    this.slowFrames = 0;
-    this.renderer.setPixelRatio(Math.max(0.8, ratio * 0.78));
-    this.renderer.setSize(this.width, this.height, false);
   }
 }
