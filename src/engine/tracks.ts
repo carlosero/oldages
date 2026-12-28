@@ -28,14 +28,14 @@ export interface Spot {
   dz: number;
   /** Cuánto sube por metro avanzado. */
   slope: number;
-  /** De 0 a 1. Encoge cerca de las puntas para que nada aparezca ni desaparezca de golpe. */
-  grown: number;
+  /** De 0 a 1. Cerca de las puntas del recorrido se va borrando, para que nada aparezca ni desaparezca de golpe. */
+  shown: number;
   a: number[];
   b: number[];
 }
 
-/** Metros que tarda en crecer y encoger, si el recorrido es largo. */
-const EDGE = 9;
+/** Metros que tarda en aparecer y en irse, si el recorrido es largo. */
+const EDGE = 4;
 
 export class Track {
   readonly length: number;
@@ -77,7 +77,7 @@ export class Track {
     out.dz = dz * way;
     out.slope = ((q[1] - p[1]) / span) * way;
     const edge = Math.min(EDGE, length * 0.08);
-    out.grown = this.closed ? 1 : Math.min(1, s / edge, (length - s) / edge);
+    out.shown = this.closed ? 1 : Math.min(1, s / edge, (length - s) / edge);
     for (let k = 0; k < 3; k++) {
       out.a[k] = a[low][k] + (a[high][k] - a[low][k]) * t;
       out.b[k] = b[low][k] + (b[high][k] - b[low][k]) * t;
@@ -86,4 +86,4 @@ export class Track {
   }
 }
 
-export const emptySpot = (): Spot => ({ x: 0, y: 0, z: 0, dx: 1, dz: 0, slope: 0, grown: 1, a: [0, 0, 0], b: [0, 0, 0] });
+export const emptySpot = (): Spot => ({ x: 0, y: 0, z: 0, dx: 1, dz: 0, slope: 0, shown: 1, a: [0, 0, 0], b: [0, 0, 0] });

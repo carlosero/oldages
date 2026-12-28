@@ -139,20 +139,27 @@ export function paint(renderer: WebGLRenderer, scene: Scene, target: WebGLRender
 }
 
 /**
- * Para cada punto, lo que mira hacia arriba la cara más empinada que lo toca: 1 es suelo llano, 0 una pared y -1 un
- * techo. Se queda un poco corto adrede, para no corregir nunca una cara bien calculada.
+ * Para cada punto, lo que miran hacia arriba las caras que lo tocan: la más empinada y la media. 1 es suelo llano, 0 una
+ * pared y -1 un techo. La primera se queda un poco corta adrede, para no corregir nunca una cara bien calculada.
  */
-export function leastFlat({ geometry, matrixWorld }: Mesh): BufferAttribute {
+export function slopesOf({ geometry, matrixWorld }: Mesh): BufferAttribute {
   const position = geometry.getAttribute('position');
   const index = geometry.getIndex()!;
-  const least = new Float32Array(position.count).fill(1);
+  const slopes = new Float32Array(position.count * 2);
+  const faces = new Uint16Array(position.count);
+  for (let i = 0; i < position.count; i++) slopes[2 * i] = 1;
   const [a, b, c] = [new Vector3(), new Vector3(), new Vector3()];
   for (let i = 0; i < index.count; i += 3) {
     const corners = [index.getX(i), index.getX(i + 1), index.getX(i + 2)];
     [a, b, c].forEach((point, k) => point.fromBufferAttribute(position, corners[k]).applyMatrix4(matrixWorld));
     const { x, y, z } = b.sub(a).cross(c.sub(a));
-    const flat = y / (Math.hypot(x, y, z) || 1) - 0.02;
-    for (const corner of corners) least[corner] = Math.min(least[corner], flat);
+    const flat = y / (Math.hypot(x, y, z) || 1);
+    for (const corner of corners) {
+      slopes[2 * corner] = Math.min(slopes[2 * corner], flat - 0.02);
+      slopes[2 * corner + 1] += flat;
+      faces[corner]++;
+    }
   }
-  return new BufferAttribute(least, 1);
+  for (let i = 0; i < position.count; i++) slopes[2 * i + 1] /= faces[i] || 1;
+  return new BufferAttribute(slopes, 2);
 }

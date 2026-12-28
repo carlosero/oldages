@@ -251,7 +251,7 @@ export class Stage {
 
   flyTo(shot: Shot, duration?: number) {
     const from = this.whereAmI();
-    const to: Shot = { at: shot.at, from: [...shot.from] };
+    const to: Shot = { at: shot.at, from: [...this.clear(shot).from] };
     if (reducedMotion()) {
       this.flight = null;
       this.place(to);
@@ -267,6 +267,21 @@ export class Stage {
       duration: duration ?? 700 + 1100 * Math.min(1, way),
     };
     this.invalidate();
+  }
+
+  /** En un teléfono se mira desde más lejos, y algo puede quedar en medio: entonces se acerca hasta que deja de tapar. */
+  private clear(shot: Shot): Shot {
+    const [azimuth, height, distance] = shot.from;
+    const stretch = this.stretch();
+    const heights = this.maquette?.heights;
+    if (!heights || stretch < 1.05) return shot;
+    const at = new Vector3(...shot.at);
+    const way = new Vector3(Math.sin(radians(azimuth)) * Math.cos(radians(height)), Math.sin(radians(height)), -Math.cos(radians(azimuth)) * Math.cos(radians(height)));
+    const nearest = Math.max(distance * 0.8, this.controls.minDistance);
+    for (let far = distance * stretch; far >= nearest; far *= 0.93) {
+      if (!heights.hides(at, way.clone().multiplyScalar(far).add(at))) return { at: shot.at, from: [azimuth, height, far / stretch] };
+    }
+    return shot;
   }
 
   /**

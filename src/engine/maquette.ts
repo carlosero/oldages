@@ -28,7 +28,7 @@ import {
 } from 'three';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { drawBed, drawZones, leastFlat } from './bed';
+import { drawBed, drawZones, slopesOf } from './bed';
 import { drawClouds } from './clouds';
 import { complete, Emitters, emptyFires, type Emitter, type Uniforms } from './emitters';
 import { BEAM, buildGlow, type Beam, type Halo, type Ray } from './glow';
@@ -183,6 +183,9 @@ function averageOf(ground: Texture, reach: number): Color {
   }
   return sum.multiplyScalar(1 / count);
 }
+
+/** En un solo número van dos: lo propio de cada copia, en los decimales, y cuánto se ve, en los enteros, de 0 a 63. */
+const ownAndShown = (phase: number, shown: number) => (phase / (2 * Math.PI)) * 0.999 + Math.round(shown * 63);
 
 /** La maqueta de una versión: carga los modelos, les pone material y los mueve. */
 export class Maquette {
@@ -607,7 +610,7 @@ export class Maquette {
     tighten(mesh);
     if (stone.startsWith('ground')) {
       const green = this.pieces.get(this.extras.green?.piece ?? '');
-      mesh.geometry.setAttribute('least', leastFlat(mesh));
+      mesh.geometry.setAttribute('slopes', slopesOf(mesh));
       mesh.material = this.material(piece, soilVertex, groundFragment, { barren: { value: green?.supposed.value ?? 0 } }, land);
       this.place(mesh, piece);
     } else if (stone === 'edge') {
@@ -729,6 +732,7 @@ export class Maquette {
   private copyMaterial(kind: string, piece: string, moving: boolean, geometry: BufferGeometry) {
     const { TILT, ...defines } = motionOf(kind, moving, this.bulkOf(geometry), this.extras.motions);
     const floats = 'FLOAT' in defines;
+    if (moving) defines.MARCH = '1';
     this.piece(piece).afloat ||= floats;
     const shore = this.sea && defines.SHORE?.split(',').map(Number);
     const uniforms: Uniforms = {};
@@ -773,7 +777,7 @@ export class Maquette {
       }
       movers.forEach((mover, i) => {
         geometry.getAttribute('_LIGHT_A').setW(i, mover.tint / 1.6);
-        geometry.getAttribute('_LIGHT_B').setW(i, mover.phase / (2 * Math.PI));
+        geometry.getAttribute('_LIGHT_B').setW(i, ownAndShown(mover.phase, 1));
       });
       const { material, tilts, ways } = this.copyMaterial(kind, piece, true, geometry);
       const mesh = new InstancedMesh(geometry, material, movers.length);
@@ -799,9 +803,9 @@ export class Maquette {
     const top = this.extras.lightTop;
     for (let i = 0; i < movers.length; i++) {
       this.tracks[movers[i].path].at(movers[i], time, spot);
-      const { dx, dz, grown: g } = spot;
+      const { dx, dz } = spot;
       const up = tilts ? spot.slope : 0;
-      const long = g / Math.sqrt(1 + up * up);
+      const long = 1 / Math.sqrt(1 + up * up);
       // Se escribe derecho en la lista, que para cientos de copias por imagen se nota. Hacia delante…
       const at = i * 16;
       m[at] = dx * long;
@@ -812,13 +816,13 @@ export class Maquette {
       m[at + 5] = long;
       m[at + 6] = -dz * up * long;
       // …hacia la derecha, y el sitio. Lo demás ya está a cero desde el principio.
-      m[at + 8] = -dz * g;
-      m[at + 10] = dx * g;
+      m[at + 8] = -dz;
+      m[at + 10] = dx;
       m[at + 12] = spot.x;
       m[at + 13] = spot.y;
       m[at + 14] = spot.z;
       a.setXYZ(i, Math.sqrt(spot.a[0] / top), Math.sqrt(spot.a[1] / top), Math.sqrt(spot.a[2] / top));
-      b.setXYZ(i, Math.sqrt(spot.b[0] / top), Math.sqrt(spot.b[1] / top), Math.sqrt(spot.b[2] / top));
+      b.setXYZW(i, Math.sqrt(spot.b[0] / top), Math.sqrt(spot.b[1] / top), Math.sqrt(spot.b[2] / top), ownAndShown(movers[i].phase, spot.shown));
     }
     mesh.instanceMatrix.needsUpdate = a.needsUpdate = b.needsUpdate = true;
     mesh.boundingSphere = null;

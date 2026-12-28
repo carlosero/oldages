@@ -76,12 +76,23 @@ const FRAGMENT = /* glsl */ `
 
 /** Una pieza que no está en todo el recorrido del mar aparece y se va grano a grano, sin mezclarse con lo de detrás. */
 const APPEAR = /* glsl */ `
+  #if defined(SPAN) || defined(MARCH)
+    void sift(float shown) { if (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) >= shown) discard; }
+  #endif
   #ifdef SPAN
     uniform float shown;
-    void appear() { if (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) >= shown) discard; }
-  #else
-    void appear() {}
   #endif
+  #ifdef MARCH
+    varying float vShown; // quien camina hace lo mismo en las puntas de su recorrido
+  #endif
+  void appear() {
+    #ifdef SPAN
+      sift(shown);
+    #endif
+    #ifdef MARCH
+      sift(vShown);
+    #endif
+  }
 `;
 
 const OUTPUT = /* glsl */ `
@@ -182,15 +193,15 @@ export const groundVertex = /* glsl */ `
   }
 `;
 
-/** El terreno lleva además, en cada punto, lo inclinada que está la cara más empinada que lo toca. */
+/** El terreno lleva además, en cada punto, lo inclinadas que están las caras que lo tocan: la más empinada y la media. */
 export const soilVertex = /* glsl */ `
   ${VERTEX}
-  attribute float least;
-  varying float vLeast;
+  attribute vec2 slopes;
+  varying vec2 vSlopes;
   void main() {
     vec4 world = modelMatrix * vec4(position, 1.0);
     vAt = world.xyz;
-    vLeast = least;
+    vSlopes = slopes;
     gl_Position = projectionMatrix * viewMatrix * world;
   }
 `;
@@ -203,7 +214,7 @@ export const groundFragment = /* glsl */ `
   uniform float grain;  // tamaño del grano que se repite: crece con la maqueta
   uniform float barren; // 1 si las plantas son supuestas: al separar, el verde se vuelve suelo pelado
   uniform vec3 bare;
-  varying float vLeast;
+  varying vec2 vSlopes;
   #ifdef SEA
     uniform float level;
   #endif
@@ -224,7 +235,10 @@ export const groundFragment = /* glsl */ `
     // Con el margen, una pared a 45 grados justos no elige lado al azar en cada punto.
     vec2 wall = (abs(n.x) > abs(n.z) * 1.03 + 0.001 ? vAt.zy : vAt.xy) / (vec2(26.0, 17.0) * grain);
     // Firefox en un Mac mezcla a veces dos triángulos y ve una pared donde no la hay: nunca es más empinado que lo que tiene cerca.
-    base = mix(base, texture2D(rock, wall).rgb * 0.82, smoothstep(0.84, 0.62, max(n.y, vLeast)));
+    float flat_ = max(n.y, vSlopes.x);
+    // En un talud irregular decide la pendiente media: por caras sueltas, la roca saldría en dientes.
+    float cliff = max(smoothstep(0.84, 0.62, vSlopes.y) * smoothstep(0.98, 0.88, flat_), smoothstep(0.5, 0.3, flat_));
+    base = mix(base, texture2D(rock, wall).rgb * 0.82, cliff);
     #ifdef SEA
       // Una franja mojada sigue a la orilla, esté donde esté.
       base *= 1.0 - 0.45 * smoothstep(1.6 * grain, 0.0, vAt.y - level - 0.5 * grain * broad);
@@ -340,6 +354,9 @@ export const waterFragment = /* glsl */ `
 
     // El fondo se ve en la orilla y se pierde con la hondura.
     vec3 floor_ = texture2D(ground, at).rgb * 0.62;
+    // El agua muy clara también tiñe: sin esto, un metro de mar sobre la arena parece arena seca.
+    vec3 veil = shallow / max(shallow.r, max(shallow.g, shallow.b));
+    floor_ *= mix(vec3(1.0), veil, 0.7 * smoothstep(4.0, 12.0, clear) * (1.0 - exp(-depth / (0.07 * clear))));
     vec3 silt = mix(shallow, deep, smoothstep(0.6 * clear, 7.5 * clear, depth));
     vec3 body = mix(silt, floor_, exp(-depth / clear)) * light;
 
@@ -349,7 +366,8 @@ export const waterFragment = /* glsl */ `
     if (air > 0.0) above = mix(above, heaven(r), air);
     float spark = pow(max(dot(r, toSun), 0.0), mix(700.0, 60.0, smoothstep(radius / 6.0, radius * 2.0, far)));
     vec3 c = mix(body, above * mix(0.45, 1.0, lit), fresnel * 0.8);
-    c += glint * spark * lit * smoothstep(0.15 * clear, 1.2 * clear, depth);
+    float soon = min(clear, 4.0);
+    c += glint * spark * lit * smoothstep(0.15 * soon, 1.2 * soon, depth);
     #ifdef FOAM
       // Olas que llegan a la orilla en franjas y se deshacen.
       float grit = texture2D(waves, vAt.zx / (swell * 0.31) + time * 0.02).g * 0.65 + texture2D(waves, vAt.xz / (swell * 0.83)).r * 0.65;
@@ -399,6 +417,9 @@ export const copyVertex = /* glsl */ `
   attribute vec4 _LIGHT_B; // lo mismo sin lo supuesto y, en w, un número propio
   uniform float time, split, supposed, lightTop;
   varying vec3 vPaint, vLight, vRound;
+  #ifdef MARCH
+    varying float vShown;
+  #endif
   #ifdef SKIN
     varying vec3 vSkin; // el sitio de cada punto antes de que lo mueva el viento: así la imagen no resbala
   #endif
@@ -469,7 +490,10 @@ export const copyVertex = /* glsl */ `
   }
 
   void main() {
-    vec3 p = stir(position, _LIGHT_B.w);
+    #ifdef MARCH
+      vShown = floor(_LIGHT_B.w) / 63.0;
+    #endif
+    vec3 p = stir(position, fract(_LIGHT_B.w));
     #ifdef SEA
       vec3 foot = (modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
       #ifdef FLOAT

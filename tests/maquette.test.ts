@@ -3,7 +3,7 @@ import { BufferAttribute, BufferGeometry, Color, Mesh, Ray, Vector3, Vector4, ty
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { addFiles, buildScenes, readModel } from '../scripts/build-content.mjs';
 import { Ash } from '../src/engine/ash';
-import { leastFlat } from '../src/engine/bed';
+import { slopesOf } from '../src/engine/bed';
 import { complete, countOf, Emitters, placePuff, type Emitter, type Puff } from '../src/engine/emitters';
 import { cellsFor, Heights, insideRing } from '../src/engine/heights';
 import { spreadLabels, type Placed } from '../src/engine/labels';
@@ -127,7 +127,7 @@ describe('recorridos', () => {
   const at = (track: Track, start: number, speed: number, time: number, side = 0) => track.at({ start, side, speed }, time, emptySpot());
 
   it('avanza, sube y toma la luz de donde está', () => {
-    expect(at(east, 10, 2, 20, 3)).toMatchObject({ x: 50, y: 5, z: -3, dx: 1, dz: 0, slope: 0.1, grown: 1, a: [0.5, 0.5, 0.5] });
+    expect(at(east, 10, 2, 20, 3)).toMatchObject({ x: 50, y: 5, z: -3, dx: 1, dz: 0, slope: 0.1, shown: 1, a: [0.5, 0.5, 0.5] });
   });
 
   it('puede ir al revés y vuelve a empezar al llegar al final', () => {
@@ -136,14 +136,14 @@ describe('recorridos', () => {
   });
 
   it('encoge en las puntas, salvo si el recorrido es una vuelta', () => {
-    expect(at(east, 0, 0, 0).grown).toBe(0);
+    expect(at(east, 0, 0, 0).shown).toBe(0);
     const loop = new Track({ points: [[0, 0, 0], [30, 0, 0], [0, 0, 0]], a: [...light, light[0]], b: [...light, light[0]] });
-    expect(at(loop, 0, 0, 0).grown).toBe(1);
+    expect(at(loop, 0, 0, 0).shown).toBe(1);
   });
 
   it('en un recorrido corto encoge solo en las puntas', () => {
     const short = new Track({ points: [[0, 0, 0], [6, 0, 0]], a: light, b: light });
-    expect(at(short, 3, 0, 0).grown).toBe(1);
+    expect(at(short, 3, 0, 0).shown).toBe(1);
   });
 });
 
@@ -210,13 +210,15 @@ describe('alturas', () => {
     expect(holed.at(500, 0)).toBe(-Infinity);
   });
 
-  it('cada punto del terreno sabe lo empinada que es la peor cara que lo toca', () => {
+  it('cada punto del terreno sabe lo empinadas que son la peor cara que lo toca y la media', () => {
     const geometry = new BufferGeometry();
     // Un llano de dos triángulos y una pared que nace en su borde este.
     geometry.setAttribute('position', new BufferAttribute(new Float32Array([0, 0, 0, 4, 0, 0, 0, 0, -4, 4, 0, -4, 4, 9, 0]), 3));
     geometry.setIndex([0, 1, 2, 1, 3, 2, 1, 3, 4]);
-    const least = [...leastFlat(new Mesh(geometry)).array];
-    expect(least.map((flat) => Number(flat.toFixed(2)) + 0)).toEqual([0.98, -0.02, 0.98, -0.02, -0.02]);
+    const slopes = [...slopesOf(new Mesh(geometry)).array].map((flat) => Number(flat.toFixed(2)) + 0);
+    expect(slopes.filter((_, i) => i % 2 === 0)).toEqual([0.98, -0.02, 0.98, -0.02, -0.02]);
+    // La media deja pasar poco a poco del llano a la pared.
+    expect(slopes.filter((_, i) => i % 2 === 1)).toEqual([1, 0.67, 1, 0.5, 0]);
   });
 
   it('la cuadrícula es más fina en un disco pequeño', () => {
@@ -646,6 +648,12 @@ describe('nombres sobre el dibujo', () => {
     const only = mark(200);
     spreadLabels([only.placed], 600, insets, [[210, 80, 400, 120]]);
     expect(only.flags['data-flip']).toBe(true);
+  });
+
+  it('una pieza con varias marcas se nombra una vez', () => {
+    const [one, two, other] = [mark(500), mark(300), mark(100)];
+    spreadLabels([{ ...one.placed, piece: 'techos' }, { ...two.placed, piece: 'techos' }, { ...other.placed, piece: 'pozo' }], 900, insets);
+    expect([one, two, other].map(({ flags }) => flags['data-tight'])).toEqual([false, true, false]);
   });
 
   it('el que no cabe en ningún lado se guarda', () => {
