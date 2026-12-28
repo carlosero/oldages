@@ -181,14 +181,12 @@ def casonas(f):
 
 
 def plaza(f):
-    f.rect(-50, -70, 50, 70, "losa", (232, 220, 196))
-    for k in range(-6, 7):
-        for j in range(-8, 9):
-            if (k + j) % 2:
-                f.rect(k * 7 - 3.5, j * 7 - 3.5, k * 7 + 3.5, j * 7 + 3.5, "losa", (198, 122, 96) if j % 3 == 0 else (206, 190, 164))
-    f.circle(0, 4, 19, "losa", BLACK)
-    f.circle(0, 4, 16.5, "losa", (238, 228, 206))
-    f.circle(0, 4, 9, "agua", (66, 118, 128))
+    """Un solo color, algo más claro o más oscuro. La imagen da un punto cada 2,3 metros, y de color la mitad: el ajedrez de terracota se veía de cerca como manchas rojas."""
+    f.rect(-50, -70, 50, 70, "losa", (224, 209, 183))
+    f.rect(-36, -66, 36, 52, "losa", (232, 218, 192))
+    f.rect(-7, -66, 7, 52, "losa", (220, 205, 179))
+    f.circle(0, 4, 24, "losa", (214, 198, 172))
+    f.circle(0, 4, 18, "losa", (234, 220, 194))
 
 
 def estanque(f):

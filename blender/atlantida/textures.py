@@ -606,7 +606,7 @@ def platon():
     big, mid, small, grit = g.cloud(41, 700, 2.0), g.cloud(42, 160, 1.7), g.cloud(43, 30, 1.4), g.cloud(44, 6, 0.7)
     grains = {
         "tierra": pattern("dirt_aerial_03", 58, SIDE, 0.55), "hierba": pattern("forrest_ground_01", 38, SIDE, 0.8),
-        "losa": pattern("cobblestone_floor_04", 21, SIDE, 0.34) * pattern("stadium_limestone_gravel_floor", 47, SIDE, 0.5), "arena": pattern("gravelly_sand", 40, SIDE, 0.6),
+        "losa": pattern("cobblestone_floor_04", 21, SIDE, 0.13) * pattern("stadium_limestone_gravel_floor", 47, SIDE, 0.2), "arena": pattern("gravelly_sand", 40, SIDE, 0.6),
         "agua": np.ones((1, 1), np.float32), "seto": pattern("forrest_ground_01", 24, SIDE, 1.1, 1), "pasto": pattern("sparse_grass", 42, SIDE, 0.9),
     }
     c = np.zeros_like(tint)
