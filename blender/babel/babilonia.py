@@ -10,7 +10,7 @@ from math import cos, hypot, radians, sin
 import numpy as np
 import bmesh
 from mathutils import Vector
-from mathutils.geometry import tessellate_polygon
+from mathutils.geometry import delaunay_2d_cdt
 
 import calles as C
 import plan as P
@@ -48,14 +48,28 @@ def inset(ring, by):
     return p + m * (by / np.maximum((m * n).sum(1), 0.5))[:, None]
 
 
+def cover(rings):
+    """Triángulos del primer contorno sin los demás. Devuelve los puntos y las caras.
+
+    Los contornos calcados a veces se cruzan: así cada sitio lleva una sola cara, y no dos que parpadean.
+    """
+    rings = [ccw(r) for r in rings]
+    start = np.cumsum([0, *map(len, rings)])
+    loops = [list(range(a, b)) for a, b in zip(start, start[1:])]
+    v, _, f, _, _, of = delaunay_2d_cdt([Vector(q) for q in np.vstack(rings).tolist()], [], loops, 1, 1e-3)
+    p = np.array([tuple(q) for q in v])
+    faces = [tuple(q) for q, k in zip(f, of) if list(k) == [0] and abs(area(p[list(q)])) > 1e-4]
+    return p, [q if area(p[list(q)]) > 0 else q[::-1] for q in faces]
+
+
 def cap(part, rings, z, color, cell=52.0):
     """Tapa plana de un contorno con huecos. `color` es un tono o una función de (este, norte).
 
     Las grandes van a trozos: con un patio en medio, la tapa entera ocuparía en la imagen de luz el sitio del patio.
     """
-    p = np.vstack(rings)
-    faces = tessellate_polygon([[Vector((x, y, 0.0)) for x, y in r] for r in rings])
-    faces = [f if area(p[list(f)]) > 0 else f[::-1] for f in faces]
+    p, faces = cover(rings)
+    if not faces:
+        return
     box = np.ptp(p, axis=0)
     if box.max() < 1.6 * cell or sum(area(p[list(f)]) for f in faces) > 0.62 * box[0] * box[1]:
         colors = [color(*p[list(f)].mean(0)) for f in faces] if callable(color) else color
@@ -531,7 +545,9 @@ def buildings(yard):
     courts = [r for r in courts if not any(abs(abs(area(r)) - q) < 1.0 for q in (275, 205, 204, 190)) and abs(area(r)) > 60 and np.ptp(np.array(r), 0).min() > 7]
     courts = [r for r in courts if abs(area(r)) / float(np.linalg.norm(np.roll(np.array(r), -1, 0) - np.array(r), axis=1).sum()) > 2.0]
     gate = next(r for r in b["rooms"] if abs(abs(area(r)) - 275) < 1.5)
-    erect(yard, b["ring"], rooms, courts, C.COURT, 4.4, 10.8, low, high, roof, tone, ribs=(8.6, 3.5, 0.55, 13.0), foot=1.4, rows=(7.4,), thick=0.65, merlon="almena-revoque",
+    # Junto a la puerta grande el calco se mete en el grueso del muro y vuelve a salir: esa muesca no es de la obra.
+    ring = [q for q in b["ring"] if not (251.7 < q[0] < 258.4 and 60.8 < q[1] < 68.0)]
+    erect(yard, ring, rooms, courts, C.COURT, 4.4, 10.8, low, high, roof, tone, ribs=(8.6, 3.5, 0.55, 13.0), foot=1.4, rows=(7.4,), thick=0.65, merlon="almena-revoque",
           halls=[(inset(cw(gate), 3.0), 4.0)], least=9.0, slack=1.25)
 
     # --- Esagil ---
@@ -818,14 +834,14 @@ def terraces(yard):
     # De la calle de los leones, por el norte, hasta el río, y vuelta por el sur, donde el suelo baja hacia el palacio.
     line = ccw([(70, 1022), (62.5, 1051.6), (-190.0, 1051.6), (-191.6, 872), (-176.0, 756), (-150.5, 761.4), (112.2, 837.4), (101, 905), (80, 985)])
     facade(brick, line, [-6.0, 1.2, 8.0, 16.1], tone, shades=[0.62, 0.9, 1.0], ribs=(17.0, 8.0, 1.6, 40.0))
-    parapet(brick, line, 11.0, 16.1, 1.1, tone)
+    parapet(brick, line, 15.0, 16.1, 1.1, tone)  # solo hasta el paso: lo tapado sale negro y mancha lo que se ve
     # El paso junto al muro, que además tapa por dónde baja el terreno.
     cap(brick, [line, cw(inset(line, 7.0))], 15.03, lambda x, y: tone(x, y, 1.05))
     ring = [(-289.6, 860.6), (-192.0, 871.5), (-171, 700), (-164.0, 562.0), (-268.4, 558.4)]
     out = yard.part("baluarte", "ladrillo", "murallas", 0.3)
     facade(out, ccw(ring), [-6.0, 1.2, 5.0], tone, shades=[0.62, 0.92], ribs=(19.0, 8.0, 1.6, 40.0))
     facade(high, ccw(ring), [5.0, 9.8], tone, ribs=(19.0, 8.0, 1.6, 40.0))
-    parapet(high, ccw(ring), 3.6, 9.8, 1.2, tone)  # por dentro baja más que el suelo, que junto al muro cae un poco
+    parapet(high, ccw(ring), 8.0, 9.8, 1.2, tone)  # solo hasta el paso, como en la terraza
     cap(out, [ccw(ring), cw(inset(ccw(ring), 7.0))], 8.03, lambda x, y: tone(x, y, 1.05))
     # El muro que sujeta el suelo del palacio del lado del río.
     out.wall([(-166.0, 560.0), (-172.0, 700.0), (-177.0, 758.0)], 4.8, 9.4, 1.0, 0.0, tone(-170, 660, 0.94))
@@ -919,7 +935,7 @@ def streets(yard):
     part = yard.part("via", "losas", "via", 0.8)
     lime, breccia, brick = (1.12, 1.08, 1.0), (0.86, 0.62, 0.54), (0.72, 0.62, 0.52)
     n = 9  # hasta el sur del palacio, la calle ancha
-    strip(part, yard.relief, C.VIA[:n], C.VIA_Z[:n], [(-10.6, -5.1, brick), (-5.1, -3.3, breccia), (-3.3, 3.3, lime), (3.3, 5.1, breccia), (5.1, 10.6, brick)])
+    strip(part, yard.relief, C.VIA[:n], C.VIA_Z[:n], [(-10.6, -5.1, brick), (-5.1, -3.3, breccia), (-3.3, 3.3, lime), (3.3, 5.1, breccia), (5.1, 10.6, brick)], skirt=3.8)  # junto al palacio el terreno queda 3 m más abajo
     strip(part, yard.relief, C.VIA[n - 1:], C.VIA_Z[n - 1:], [(-5.3, -3.2, breccia), (-3.2, 3.2, lime), (3.2, 5.3, breccia)])
     strip(part, yard.relief, C.CROSS, C.CROSS_Z, [(-3.4, 3.4, (0.80, 0.64, 0.52))])
 

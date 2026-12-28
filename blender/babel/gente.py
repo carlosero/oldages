@@ -3,6 +3,7 @@
 from math import cos, hypot, pi, radians, sin
 
 import numpy as np
+from mathutils import Vector
 
 import life as own  # noqa: F401  (da de alta los modelos de Babel)
 import plan as P
@@ -316,12 +317,12 @@ def genesis(relief, spots, free, lots, height, mud):
     file(crowd, 14, "zanjas-b", ["man-cesto", "man-cesto-b"], "cuadrillas", 0.74, -0.7)
     file(crowd, 14, "agua", ["woman-agua"], "cuadrillas", 0.78, -0.7)
     file(crowd, 8, "agua", ["woman-anda", "man-crudo-walk"], "cuadrillas", -0.95, 0.9)
-    crowd.walkers(22, "ciudad", [*WALKERS, "man-cesto", "man-ladrillo-carry"], "cuadrillas", 0.9, (0.6, 2.0))
+    crowd.walkers(22, "ciudad", [*WALKERS, "man-cesto", "man-ladrillo-carry"], "cuadrillas", 0.9, (1.2, 2.2))  # los carros van por el medio de la calle
     crowd.walkers(14, "campamento", [*WALKERS, "woman-agua"], "cuadrillas", 0.9, (0.6, 2.0))
     for path, n in (("hornos", 3), ("ciudad", 2), ("orilla", 2)):
         size = length(crowd, path) * (0.6 if path == "hornos" else 1)
         for k in range(n):
-            crowd.move("cart-ladrillo", path, size * (k + rng.uniform(0.2, 0.6)) / n, -3.4, 0.62, "ladrillos", rng.uniform(0, 6))
+            crowd.move("cart-ladrillo", path, size * (k + rng.uniform(0.2, 0.6)) / n, 0.0 if path == "ciudad" else -3.4, 0.62, "ladrillos", rng.uniform(0, 6))
 
     # --- Lo alto de la torre ---
     top = lambda u, v: float(height(u, v))  # noqa: E731
@@ -430,9 +431,9 @@ def jubileos(relief, spots, free, mud, tower):
 
     # --- Recorridos: por el suelo hasta el pie de la cuesta y, desde ahí, tres vueltas a la torre ---
     for name in ("hornos", "betun"):
-        crowd.path(name, way[name], 5.0)
+        crowd.path(name, way[name], 5.0, lid=2.4)  # acaban al pie de la torre, no encima
     for name in ("eras", "eras-b", "zanjas", "zanjas-b", "agua", "orilla", "levante"):
-        crowd.path(name, way[name], 6.0)
+        crowd.path(name, way[name], 6.0, lid=2.4)
     crowd.air("cuesta", tower["ramp"], 9.0)
     file(crowd, 48, "hornos", LOADED, "cuadrillas", 0.72, -0.9)
     file(crowd, 26, "hornos", WALKERS, "cuadrillas", -0.95, 1.0)
@@ -522,7 +523,7 @@ def quarters(crowd, relief):
             roofs.append((x, y, z, high, wide, deep, turn))
         else:
             z = float(np.mean(around))
-            crowd.put(f"huerto-{rng.integers(3)}", x, y, turn + 90 * k, "palmeras", (side[0] / 15, side[1] / 15, rng.uniform(0.8, 1.15)), z, rng.uniform(0.86, 1.1))
+            crowd.put(f"huerto-{'' if hypot(x + 40, y + 60) < 640 else 'l'}{rng.integers(3)}", x, y, turn + 90 * k, "palmeras", (side[0] / 15, side[1] / 15, rng.uniform(0.8, 1.15)), z, rng.uniform(0.86, 1.1))
             plots.append((x, y, z, wide, deep, turn))
     return roofs, plots
 
@@ -564,17 +565,33 @@ def grove(crowd, relief, plots):
     crowd.grow(420, ["grass-a"], "palmeras", lambda x, y: out(x, y) > 1 and dry(x, y) and x < -160, 1.2, area=((-420, -420), (-150, 420)), cluster=0.8, reach=5, scale=(0.7, 1.6), sink=0.02)
 
 
+TREAD = {"terreno", "via", "rampa", "tablas", "andenes"}  # lo que se pisa
+
+
+def walk(crowd, name, points, step=6.0):
+    """Recorrido a pie: pisa la calzada, el puente o el terreno, aunque encima haya una puerta o un tejado."""
+    crowd.path(name, points, step)
+    for q in crowd.paths[name]:
+        z, found = crowd.sky, True
+        while found:
+            found, at, _, _, ob, _ = crowd.scene.ray_cast(crowd.graph, Vector((q[0] - P.CENTER[0], q[1] - P.CENTER[1], z)), Vector((0, 0, -1)))
+            if found and ob.name in TREAD:
+                q[2] = at.z
+                break
+            z = at.z - 0.01
+
+
 def feast(crowd, relief):
     """El cortejo del Año Nuevo por la Vía de las Procesiones, del Esagil hacia la puerta de Ishtar, y quien lo mira."""
     import calles as C
 
     rng = crowd.rng
-    crowd.path("cortejo", [(40, -186), (100, -170), (200, -150), (300, -131), (372, -118), (388, -86), *[q for q in C.VIA[::-1][1:-4]], (126, 850), (115, 900), (106, 945), (95, 999)], 8.0)
-    head, speed = 1010.0, 0.42  # por dónde va la cabeza, en metros de calle: a la altura de la torre
+    walk(crowd, "cortejo", [(40, -186), (100, -170), (200, -150), (300, -130), (380, -114.7), (389, -111.5), (392, -104), (388.6, -89), *C.VIA[::-1][1:]])
+    head, speed = 1018.0, 0.42  # por dónde va la cabeza, en metros de calle: a la altura de la torre
     row = lambda kinds, back, sides, piece="procesion": [crowd.move(rng.choice(kinds), "cortejo", head - back - rng.uniform(-0.2, 0.2), q + rng.normal(0, 0.08), speed, piece, rng.uniform(0, 6.28), rng.uniform(0.94, 1.06)) for q in sides]  # noqa: E731
     row(["man-insignia-0"], 0, (-1.1,)), row(["man-insignia-1"], 0, (1.1,))
     for k in range(3):
-        row(["man-lancero-0", "man-lancero-1"], 3.4 + 2.2 * k, (-2.6, -0.9, 0.9, 2.6))
+        row(["man-lancero-0", "man-lancero-1"], 3.4 + 2.2 * k, (-2.0, -0.7, 0.7, 2.0))  # el vano de la puerta mide 4,6 m
     for k in range(2):
         row(["man-tambor", "man-tambor-b"], 11.5 + 2.4 * k, (-1.8, 0.0, 1.8))
     for k in range(4):
@@ -583,15 +600,15 @@ def feast(crowd, relief):
     row(["man-insignia-0", "man-insignia-1"], 36.5, (-1.6, 1.6))
     row(["man-ciudad-0"], 38.5, (0,))  # el rey va detrás, a pie
     for k in range(4):
-        row(["man-lancero-0", "man-lancero-1"], 42 + 2.2 * k, (-2.4, 2.4))
+        row(["man-lancero-0", "man-lancero-1"], 42 + 2.2 * k, (-2.0, 2.0))
         row(["man-sacerdote-1", "woman-ciudad-1", "man-sacerdote-2"], 42.8 + 2.2 * k, (-0.8, 0.8))
     row(["man-andas"], 56, (0,))
     for k in range(7):
         row(["man-cesto", "woman-agua", "woman-agua-b", "man-cesto-b"], 62 + 2.6 * k, (-1.6, 0.0, 1.6))
     for k in range(5):
-        row(["cow"], 84 + 4.6 * k, (-1.2, 1.2))
+        row(["cow-toro-0", "cow-toro-1", "cow-toro-2", "cow-toro-3"], 84 + 4.6 * k, (-1.2, 1.2))
     for k in range(9):
-        row(CITIZENS, 110 + 2.4 * k + rng.uniform(0, 1.2), tuple(rng.uniform(-3, 3, 3)))
+        row(CITIZENS, 110 + 2.4 * k + rng.uniform(0, 1.2), tuple(rng.uniform(-1.9, 1.9, 3)))
     # Quien mira, a los dos lados.
     p = crowd.paths["cortejo"]
     run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p[:, :2], axis=0), axis=1))]
@@ -612,18 +629,20 @@ def town_life(crowd, relief, roofs, made):
 
     rng = crowd.rng
     for name, count in (("urash", 26), ("nueva", 16), ("levante", 14), ("suanna", 14), ("kadingirra", 14), ("ribera", 10), ("ribera-sur", 12), ("puente", 26), ("enlil", 12), ("shamash", 12), ("marduk", 8), ("zababa", 8)):
-        crowd.path(name, C.STREETS[name][0], 15.0)
-        crowd.walkers(count, name, [*CITIZENS, *CITIZENS, *PORTERS], "gente", 0.9, (0.6, 2.4))
-    crowd.path("travesia", C.CROSS, 9.0)
+        walk(crowd, name, C.STREETS[name][0])
+        crowd.walkers(count, name, [*CITIZENS, *CITIZENS, *PORTERS], "gente", 0.9, (0.4, 1.7) if name == "urash" else (0.6, 2.4))  # la calle de Urash pasa por un vano de 4,7 m
+    walk(crowd, "travesia", C.CROSS)
     crowd.walkers(26, "travesia", [*CITIZENS, *PORTERS], "gente", 0.9, (0.5, 2.8))
-    crowd.path("via-norte", C.VIA[3:-1], 10.0)
-    crowd.walkers(34, "via-norte", [*CITIZENS, *PORTERS], "gente", 0.92, (1.0, 4.2))
+    from puerta import AT
+
+    walk(crowd, "via-norte", [tuple(AT(0, -23.8)), *C.VIA[5:-1]])  # salen de la puerta de Ishtar y van por los lados, para no cruzarse con el cortejo
+    crowd.walkers(34, "via-norte", [*CITIZENS, *PORTERS], "gente", 0.92, (3.4, 4.7))
     a, b = np.array([-92.0, -195.3]), np.array([-252.0, -209.8])
     crowd.air("paso", [(*(a + (b - a) * t), 4.42) for t in np.linspace(0, 1, 12)], 12.0)
     crowd.walkers(20, "paso", [*CITIZENS, *PORTERS], "gente", 0.85, (0.4, 1.9))
     for path, n in (("puente", 5), ("urash", 5), ("nueva", 3), ("enlil", 3)):
         for k in range(n):
-            crowd.move("donkey", path, length(crowd, path) * (k + rng.uniform(0.1, 0.9)) / n, -2.6, 0.7, "gente", rng.uniform(0, 6))
+            crowd.move("donkey", path, length(crowd, path) * (k + rng.uniform(0.1, 0.9)) / n, -1.4 if path == "urash" else -2.6, 0.7, "gente", rng.uniform(0, 6))
     # Puestos en la calle ancha del sur del recinto y a la salida del puente.
     for k in range(26):
         t = k / 25
@@ -634,7 +653,7 @@ def town_life(crowd, relief, roofs, made):
                 crowd.put(rng.choice(IDLE), x + rng.uniform(-2.4, 2.4), y + rng.uniform(1.6, 3.2), None, "gente", top=float(relief.height(x, y)) + 1.0)
     # El recinto: sacerdotes que van y vienen de la puerta grande a la escalera, y guardias.
     foot, half = P.tower(0, -(P.BASE / 2 + P.STAIR["start"]) - 4), P.BASE / 2
-    crowd.path("atrio", [(322, 88), (240, 60), (150, -10), (92, -70), foot], 9.0)
+    walk(crowd, "atrio", [(322, 88), (240, 60), (150, -10), (92, -70), foot])
     file(crowd, 26, "atrio", ["man-sacerdote-0", "man-sacerdote-1", "man-sacerdote-2", "woman-agua-b", "man-cesto"], "gente", 0.6, -1.0)
     crowd.walkers(18, "atrio", ["man-sacerdote-1", "man-sacerdote-2", *CITIZENS[:3]], "gente", 0.7, (1.0, 3.2))
     top = P.FOOT + P.STEPS[0][1]

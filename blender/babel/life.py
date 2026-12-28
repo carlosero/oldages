@@ -61,10 +61,10 @@ def reed_bearer():
 
 
 def shoveller():
-    """Peón que cava con una azada."""
-    p = life.person("work", "kilt", 2, SKINS[0], DYES["crudo"], HAIR)
-    p.tube([(0.30, 0.08, 1.02), (0.86, 0.02, 0.10)], 0.022, 3, DARK_WOOD, caps=False)
-    p.box((0.90, 0.02, 0.02), (0.05, 0.22, 0.20), 0, 1, srgb(96, 84, 74))
+    """Peón que cava con una azada, de pie y echado hacia delante."""
+    p = life.person("push", "kilt", 2, SKINS[0], DYES["crudo"], HAIR)
+    p.tube([(0.56, 0, 1.45), (1.08, 0, 0.08)], 0.022, 3, DARK_WOOD, caps=False)
+    p.box((1.08, 0, -0.04), (0.05, 0.22, 0.20), 0, 1, srgb(96, 84, 74))
     return p
 
 
@@ -372,11 +372,50 @@ def baskets(seed=0):
     return p
 
 
+COATS = [((226, 216, 196), (196, 180, 154), (120, 104, 88)), ((150, 88, 54), (178, 122, 82), (96, 58, 40)), ((74, 58, 48), (104, 82, 64), (44, 36, 32)), ((168, 118, 78), (204, 168, 126), (112, 78, 54))]
+
+
+def bull(coat=0):
+    """Toro del cortejo, con giba, papada, morro y cuernos abiertos. `coat` es el pelaje."""
+    p, (back, belly, dark) = Part(), [np.array(srgb(*c)) for c in COATS[coat]]
+    n, turn = 10, np.arange(10) / 10 * 2 * pi + pi / 10
+
+    def body(rings, tones):
+        """Un cuerpo por anillos: (x, alto del centro, medio ancho, lo que sube, lo que baja). Más claro por debajo."""
+        grid = [[(x, w * cos(t), z + (up if sin(t) > 0 else down) * sin(t)) for t in turn] for x, z, w, up, down in rings]
+        table = [[tuple((a * (1 - k) + b * k) * (0.96 + 0.08 * ((i + j) % 2))) for j in range(n) for k in [min(1.0, max(0.0, 0.35 - 0.9 * sin(turn[j] + pi / n)))]] for i, (a, b) in enumerate(tones)]
+        p.sheet(grid, table, closed=True)
+        p.add(grid[0], [tuple(range(n))], tuple(tones[0][0]))
+        p.add(grid[-1], [tuple(reversed(range(n)))], tuple(tones[-1][0]))
+
+    trunk = [(-1.08, 1.10, 0.13, 0.16, 0.20), (-0.98, 1.06, 0.29, 0.27, 0.34), (-0.66, 1.03, 0.35, 0.32, 0.36), (-0.15, 0.99, 0.38, 0.32, 0.35), (0.32, 0.99, 0.36, 0.36, 0.35),
+             (0.62, 1.03, 0.32, 0.46, 0.38), (0.90, 1.10, 0.24, 0.36, 0.44), (1.16, 1.22, 0.17, 0.24, 0.38), (1.40, 1.36, 0.13, 0.13, 0.20)]
+    body(trunk, [(back, belly)] * 5 + [(back * 0.92, belly * 0.95)] * 4)
+    # La cabeza baja hacia delante.
+    a, d = vec(1.34, 0, 1.42), vec(0.84, 0, -0.54)
+    up = vec(0.54, 0, 0.84)
+    grid = [[a + d * s + up * h * sin(t) + vec(0, w * cos(t), 0) for t in np.arange(6) / 6 * 2 * pi + pi / 6] for s, w, h in ((-0.04, 0.12, 0.12), (0.16, 0.155, 0.15), (0.38, 0.105, 0.115), (0.52, 0.10, 0.09), (0.58, 0.07, 0.06))]
+    tones = [back, back * 0.96, belly * 0.95, dark]
+    p.sheet(grid, [[tuple(c)] * 6 for c in tones], closed=True)
+    p.add(grid[-1], [tuple(reversed(range(6)))], tuple(dark * 0.7))
+    for q in (-1, 1):
+        p.tube([a + vec(0.03, q * 0.10, 0.10), a + vec(0.05, q * 0.27, 0.16), a + vec(0.12, q * 0.33, 0.32), a + vec(0.19, q * 0.29, 0.44)], [0.045, 0.038, 0.024, 0.006], 5, srgb(206, 194, 166), caps=False)
+        p.add([a + vec(-0.02, q * 0.11, 0.05), a + vec(-0.10, q * 0.32, 0.04), a + vec(-0.05, q * 0.24, -0.08)], [(0, 1, 2), (2, 1, 0)], tuple(back * 0.8))
+        p.add([a + d * 0.22 + up * 0.075 + vec(0, q * 0.145, 0), a + d * 0.29 + up * 0.075 + vec(0, q * 0.132, 0), a + d * 0.25 + up * 0.03 + vec(0, q * 0.155, 0)], [(0, 1, 2), (2, 1, 0)], srgb(26, 20, 18))
+        for path, thick in (([(0.62, 0.19, 0.92), (0.70, 0.20, 0.62), (0.66, 0.185, 0.36), (0.68, 0.18, 0.07)], [0.155, 0.095, 0.062, 0.058]),
+                            ([(-0.72, 0.19, 1.00), (-0.70, 0.21, 0.72), (-0.90, 0.19, 0.44), (-0.82, 0.18, 0.07)], [0.215, 0.140, 0.070, 0.060])):
+            leg = [vec(x, q * y, z) for x, y, z in path]
+            p.tube(leg, thick, 6, tuple(back * 0.9), caps=False)
+            p.tube([leg[-1] + vec(0, 0, 0.02), vec(leg[-1][0] + 0.025, q * 0.18, 0.0)], [0.062, 0.078], 6, tuple(dark * 0.6), caps=False)
+    p.tube([(-1.06, 0, 1.22), (-1.17, 0, 1.02), (-1.15, 0, 0.66)], [0.045, 0.026, 0.020], 4, tuple(back * 0.9), caps=False)
+    p.tube([(-1.15, 0, 0.72), (-1.15, 0, 0.60), (-1.14, 0, 0.46)], [0.022, 0.055, 0.008], 4, tuple(dark * 0.8), caps=False)
+    return p
+
+
 def cart():
     """Carro de dos ruedas macizas tirado por un buey, cargado de ladrillos."""
     p = Part()
-    ox = life.beast(2.1, 1.45, 0.78, srgb(150, 104, 70), None, (0.40, 0.18), 0.42, horns=0.44)
-    p.join(ox, (1.9, 0, 0))
+    p.join(bull(3), (1.9, 0, 0))
     p.box((-0.9, 0, 0.72), (2.3, 1.25, 0.10), 0, 1, WOOD, bottom=True)
     p.tube([(-0.4, 0, 0.74), (2.4, 0, 1.18)], 0.05, 4, DARK_WOOD, caps=False)
     for y in (-0.76, 0.76):
@@ -412,6 +451,7 @@ def reeds(seed=0, high=3.4, blades=20):
 
 
 # --- Babilonia -----------------------------------------------------------------------------------------------
+DAUB = np.array((0.512, 0.356, 0.192))  # tono medio de la imagen del revoque
 PLOT = 15.0  # lado del solar con que se dibujan las casas y los huertos: al colocarlos se estiran al suyo
 GAP_DARK = (0.10, 0.075, 0.06)
 
@@ -541,25 +581,35 @@ def house(seed):
     return p
 
 
-def plot(seed):
-    """Huerto con tapias de barro, bancales y acequia."""
+def plot(seed, rows=2):
+    """Huerto con tapias de barro y bancales sembrados en hileras. `rows` son las hileras de cada bancal: una basta de lejos.
+
+    Lleva la imagen del revoque, como las casas: los verdes van divididos entre su tono medio.
+    """
     rng, p, half = np.random.default_rng(950 + seed), Part(), PLOT / 2
-    mud = tuple(np.array(srgb(176, 150, 116)) * rng.uniform(0.92, 1.05))
+    mud = np.array([(1.0, 0.95, 0.88), (0.94, 0.89, 0.82), (1.0, 0.97, 0.92)][seed % 3])
+    paint = lambda *c: np.array(srgb(*c)) / DAUB  # noqa: E731
     out, i = oblong(-half, -half, half, half), oblong(-half + 0.4, -half + 0.4, half - 0.4, half - 0.4)
     high = rng.uniform(1.3, 1.8)
-    ringed(p, out, -1.2, high, mud)
-    slab(p, [out, i[::-1]], high, tuple(np.array(mud) * 1.06))
-    ringed(p, i, -0.2, high, tuple(np.array(mud) * 0.9), True)
-    soil = srgb(112, 88, 62)
-    slab(p, [i], 0.06, soil)
-    greens = [srgb(96, 118, 56), srgb(116, 130, 66), srgb(78, 104, 52), srgb(138, 140, 78), srgb(120, 108, 62)]
+    ringed(p, out, -1.2, high, tuple(mud * 0.97))
+    slab(p, [out, i[::-1]], high, tuple(mud * 1.05))
+    ringed(p, i, -0.2, high, tuple(mud * 0.9), True)
+    slab(p, [i], 0.06, tuple(paint(122, 98, 70)))
+    greens = [(96, 118, 56), (116, 130, 66), (78, 104, 52), (150, 146, 82), (128, 118, 66)]
     n = 4 + seed % 3
     for k in range(n):
-        a, b = -half + 0.9 + (PLOT - 1.8) * k / n, -half + 0.9 + (PLOT - 1.8) * (k + 1) / n - 0.55
+        a, b = -half + 0.9 + (PLOT - 1.8) * k / n, -half + 0.9 + (PLOT - 1.8) * (k + 1) / n - 0.45
         cut = rng.uniform(-3, 3)
         for y0, y1 in ((-half + 0.9, cut - 0.3), (cut + 0.3, half - 0.9)):
-            c = np.array(greens[int(rng.integers(len(greens)))]) * rng.uniform(0.85, 1.12)
-            slab(p, [oblong(a, y0, b, y1)], rng.uniform(0.15, 0.4), tuple(c))
+            c, tall = paint(*greens[int(rng.integers(len(greens)))]) * rng.uniform(0.85, 1.15), rng.uniform(0.3, 0.75)
+            for r in range(rows):  # cada hilera, un lomo de hojas: una cara mira al sol y la otra no
+                x0, x1 = a + (b - a) * r / rows, a + (b - a) * (r + 1) / rows - 0.12
+                y = np.linspace(y0, y1, rows + 1)
+                ridge = [((x0 + x1) / 2 + rng.normal(0, 0.10), q, tall * rng.uniform(0.7, 1.2)) for q in y]
+                for j in range(rows):
+                    shade_ = rng.uniform(0.82, 1.18)
+                    p.add([(x0, y[j], 0.07), (x0, y[j + 1], 0.07), ridge[j + 1], ridge[j]], [(3, 2, 1, 0)], tuple(c * shade_))
+                    p.add([(x1, y[j], 0.07), (x1, y[j + 1], 0.07), ridge[j + 1], ridge[j]], [(0, 1, 2, 3)], tuple(c * shade_ * 1.06))
     return p
 
 
@@ -693,8 +743,10 @@ def city():
     for k in range(8):
         life.add(f"casa-l{k}", lambda k=k: far_house(k), 6.8, reach=5.0)
     life.SKINS["casa"] = ("revoque", 9.0)
-    for k in range(6):
+    for k in range(3):
         life.add(f"huerto-{k}", lambda k=k: plot(k), 2.4)
+        life.add(f"huerto-l{k}", lambda k=k: plot(k, 1), 2.4)
+    life.SKINS["huerto"] = ("revoque", 9.0)
     for k in range(4):
         life.add(f"palm-l{k}", lambda k=k: far_palm(k, 7.6 + 1.1 * k), 13.0)
     # Las almenas llevan la misma imagen que su muro, así que su color solo la matiza.
@@ -702,6 +754,8 @@ def city():
                                                ("ladrillo", "ladrillo", 8.0, (1.02, 0.96, 0.9), False), ("azul", "azul", 4.0, (1.0, 1.0, 1.0), True)):
         life.add(f"almena-{name}", lambda tone=tone, stepped=stepped: merlon(tone, stepped), 2.0)
         life.SKINS[f"almena-{name}"] = (stone, metres)
+    for k in range(len(COATS)):
+        life.add(f"cow-toro-{k}", lambda k=k: bull(k), 1.9)
     linen, white, wool = srgb(214, 202, 176), srgb(230, 224, 208), srgb(190, 158, 118)
     for k, (cloth, over) in enumerate(((linen, white), (DYES["rojo"], white), (wool, None), (DYES["azul"], linen), (DYES["ocre"], white), (DYES["pardo"], linen))):
         life.add(f"man-ciudad-{k}", lambda k=k, cloth=cloth, over=over: dressed("staff" if k % 2 == 0 else "walk", k, cloth, over), 2.1)

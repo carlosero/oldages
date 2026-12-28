@@ -19,7 +19,7 @@ from comun import images  # noqa: E402
 
 images.QUALITY |= {"vidriado": 84, "azul": 70, "cal": 62, "losas": 62}  # los animales tienen bordes finos
 
-TIGHT = {"real-ground-a": 35, "real-ground-b": 35, "real-works-a": 55, "real-works-b": 34, "real-ground": 50}  # calidad de cada una
+TIGHT = {"real-ground-a": 32, "real-ground-b": 35, "real-works-a": 48, "real-works-b": 34, "real-ground": 50}  # calidad de cada una
 SMALL = ("gravel", "rock")  # el detalle del suelo: en Babilonia, de 512 puntos
 
 save, fill = images.save, images.fill

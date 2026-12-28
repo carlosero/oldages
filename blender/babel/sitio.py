@@ -67,7 +67,7 @@ WAYS = {
     # Agua del río para amasar.
     "agua": [(-104, -196), (-60, -204), (-10, -210), (40, -204), (66, -198)],
     # A la ciudad y al campamento.
-    "ciudad": [(92, -58), (98, -26), (104, 10), (122, 48), (150, 74), (166, 128), (182, 186)],
+    "ciudad": [(92, -58), (98, -26), (106, 10), (134, 44), (176, 62), turn(P.NEW_TOWN["from"], 92, -7), turn(P.NEW_TOWN["from"], 92, 80), turn(P.NEW_TOWN["from"], 92, 216)],  # por la calle más ancha, entre los solares
     "campamento": [(384, 26), (336, 10), (290, 2), (236, -4), (168, -16), (100, -26)],
     "ganado": [(420, 70), (380, 120), (352, 190), (372, 262), (430, 300)],
     "ribera": [(-118, 40), (-134, 110), (-152, 200), (-172, 300), (-196, 420)],
@@ -133,7 +133,7 @@ def layout(version):
     """Dónde está cada cosa en cada relato: lo usan el suelo pintado, las obras y la gente."""
     if version == "genesis":
         roads = [WAYS[k] for k in ("hornos", "betun", "orilla", "vuelta", "eras", "ciudad", "campamento")]
-        trails = [WAYS[k] for k in ("eras-b", "zanjas", "zanjas-b", "agua", "ganado", "ribera")] + FAR + [smooth([(182, 186), (240, 250), (330, 330), (470, 420)])]
+        trails = [WAYS[k] for k in ("eras-b", "zanjas", "zanjas-b", "agua", "ganado", "ribera")] + FAR + [smooth([turn(P.NEW_TOWN["from"], 92, 216), (160, 330), (290, 380), (470, 420)])]
         nodes = [WEST_STAIR, STAIR, EAST_STAIR, (60, -84), P.tower(58, -20), LANE, (104, -26), (-12, -140), (190, -126), (84, -140), *P.POTS[:2], *[q[:2] for q in P.MUD], *P.STRAW, (150, -150), (30, -170), (60, -146), (128, -206)]
         return {"mud": P.MUD, "bitumen": P.BITUMEN, "pots": P.POTS, "straw": P.STRAW, "spent": P.SPENT, "short": shortcuts(5, nodes, 34), "tar": "betun", "base": P.BASE, "kilns": kilns(), "drying": P.DRYING, "ways": WAYS, "roads": roads, "trails": trails, "work": (84, -78, 250), "camp": P.CAMP, "town": True}
     roads = [J_WAYS[k] for k in ("hornos", "betun", "eras", "levante")]
