@@ -39,6 +39,21 @@ def speck(p, x, y, z, k=0, high=1.72):
     p.add([*c, (x, y, z + high)], [(0, 1, 3), (1, 2, 3), (2, 0, 3), (2, 1, 0)], [srgb(44, 34, 28)] * 2 + [SKIN[k % 3]] * 2)
 
 
+def folk(p, x, y, z, turn, k=0, high=1.72):
+    """Persona para verla a unos 30 metros: túnica con cintura y hombros, cabeza, brazos y pies, en 38 triángulos."""
+    c, s = cos(turn), sin(turn)
+    out = lambda q: [(x + (a * c - b * s) * high, y + (a * s + b * c) * high, z + h * high) for a, b, h in q]  # noqa: E731
+    ring = lambda a, b, h: [(a, 0, h), (0, b, h), (-a, 0, h), (0, -b, h)]  # noqa: E731
+    cloth, skin = CLOTH[k % len(CLOTH)], SKIN[k % 3]
+    rows = [*ring(0.085, 0.105, 0.07), *ring(0.058, 0.078, 0.56), *ring(0.062, 0.125, 0.79), *ring(0.028, 0.034, 0.86)]
+    p.add(out(rows), [(4 * r + i, 4 * r + (i + 1) % 4, 4 * r + 4 + (i + 1) % 4, 4 * r + 4 + i) for r in range(3) for i in range(4)], [tone(cloth, 0.84)] * 4 + [cloth] * 4 + [tone(cloth, 1.1)] * 4)
+    p.add(out([*ring(0.050, 0.046, 0.93), (0.008, 0, 0.862), (0, 0, 1.0)]), [(i, (i + 1) % 4, 5) for i in range(4)] + [((i + 1) % 4, i, 4) for i in range(4)], [srgb(44, 34, 28)] * 4 + [skin] * 4)
+    for side in (-1, 1):
+        way = (0.02, 0.13, -0.05)[(k + side) % 3]  # adónde lleva la mano
+        p.add(out([(-0.02, side * 0.115, 0.80), (0.03, side * 0.135, 0.77), (way + 0.02, side * 0.155, 0.48 + way), (way - 0.02, side * 0.135, 0.48 + way)]), [(0, 1, 2, 3)], skin)
+        p.add(out([(-0.02, side * 0.035, 0.09), (0.0, side * 0.065, 0.0), (0.10, side * 0.05, 0.0)]), [(0, 1, 2)], skin)
+
+
 def shell(p, length, half, gun, keel, rise, sections, bands, tail=2.6, s0=-1.0, s1=1.0):
     """Casco por secciones. `bands` son (parte del ancho, parte del alto, color de la franja que baja hasta ahí)."""
     rows, rim = [], []
@@ -248,6 +263,17 @@ def stall(kind=0):
     return p
 
 
+def gathering(count, spread, seed):
+    """Corro de gente que habla en un muelle, para verlo de cerca: cada cual mira al centro."""
+    p, rng, done = Part(), np.random.default_rng(seed), []
+    while len(done) < count:
+        x, y = rng.normal(0, spread, 2)
+        if all((x - a) ** 2 + (y - b) ** 2 > 0.8 for a, b in done):
+            done.append((x, y))
+            folk(p, x, y, 0, np.arctan2(-y, -x) + rng.normal(0, 0.5), int(rng.integers(40)), rng.uniform(1.55, 1.8))
+    return p
+
+
 def crowd_of(count, spread, seed):
     """Corro de gente vista de lejos."""
     p, rng, done = Part(), np.random.default_rng(seed), []
@@ -269,6 +295,7 @@ def register():
         life.add(f"ship-mercante-{name}", lambda k=k: merchant(k), 17.0)
         life.add(f"boat-menuda-{name}", lambda k=k: rowing(k), 3.0 if k != 1 else 7.0)
         life.add(f"gentio-{name}", lambda k=k: crowd_of(13, 2.6, 60 + k), 2.2)
+        life.add(f"corro-{name}", lambda k=k: gathering(9, 1.9, 90 + k), 2.2)
     life.add("pantalan", jetty, 7.4)
     for k, name in enumerate("abcd"):
         life.add(f"fardos-{name}", lambda k=k: goods(k), 2.0)

@@ -753,6 +753,7 @@ def harbour(crowd, rng):
                 crowd.put(rng.choice([*ships, "boat-menuda-a"]), sx * (c - 7.4), y + rng.uniform(-4, 4), 90 + rng.choice([0, 180]) + rng.uniform(-1.5, 1.5), "mercaderes", rng.uniform(0.84, 0.98), 0.0)
         for y in np.arange(-2545, -3020, -24.0):
             kind = rng.choice(["fardos-a", "fardos-b", "fardos-c", "fardos-d", "puesto-a", "puesto-b", "puesto-c", "puesto-d", "gentio-a", "gentio-b", "gentio-c"])
+            kind = kind.replace("gentio", "corro")  # este muelle se mira de cerca
             crowd.put(kind, sx * (c + rng.uniform(5, 9)), y + rng.uniform(-6, 6), 90 + 90 * sx + rng.uniform(-14, 14) + (90 if kind.startswith("puesto") else 0), "mercaderes", rng.uniform(0.95, 1.2), z)
             crowd.put(rng.choice(folk), sx * (c + rng.uniform(4, 26)), y + rng.uniform(-12, 12), None, "mercaderes", 1.0, z)
         for y in np.arange(-2600, -3000, -92.0):

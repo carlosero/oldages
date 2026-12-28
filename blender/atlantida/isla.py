@@ -5,7 +5,7 @@ Casi todo depende de la altura del mar: los pinos desaparecen cuando se les moja
 junto a la orilla, y las aves y las focas la siguen cuesta arriba. De eso se encarga el movimiento `SHORE`.
 """
 
-from math import cos, hypot, pi, radians, sin
+from math import atan2, cos, hypot, pi, radians, sin
 
 import numpy as np
 
@@ -19,7 +19,7 @@ DIP = 90.0 - P.STRIKE  # giro de lo que sigue las capas de roca
 DRY = {"SHORE": "-1000.0, 0.4"}  # está hasta que se le moja el pie
 STOPS = (-101.0, -96.0, -86.0, -75.0)
 STONE = srgb(162, 150, 130)
-PINE, JUNIPER, LENTISK, ROSEMARY = (104, 122, 62), (62, 84, 52), (86, 100, 52), (118, 124, 88)
+PINE, JUNIPER, LENTISK, ROSEMARY, OAK = (104, 122, 62), (62, 84, 52), (86, 100, 52), (118, 124, 88), (74, 88, 56)
 SILVER = srgb(176, 164, 146)
 
 
@@ -215,20 +215,59 @@ def umbrella(seed, high=10.0, fine=False):
         return p
     knee = np.array([bend[0] * 0.7 + rng.normal(0, 0.02 * high), bend[1] * 0.7, base])
     p.tube([(0, 0, -0.4), tuple(knee * [0.35, 0.35, 0.5]), tuple(knee)], [thick, 0.72 * thick, 0.55 * thick], 5, bark, caps=False)
-    lobes = 6
+    lobes = 8
     for k in range(lobes):
-        a = 2 * pi * k / lobes + rng.uniform(-0.3, 0.3)
-        out = 0.0 if k == 0 else r * rng.uniform(0.52, 0.66)
-        m = np.array([bend[0] + out * cos(a), bend[1] + out * sin(a), high * (0.90 if k == 0 else rng.uniform(0.80, 0.86))])
+        a = 2 * pi * k / (lobes - 1) + rng.uniform(-0.22, 0.22)
+        out = 0.0 if k == 0 else r * rng.uniform(0.50, 0.66)
+        m = np.array([bend[0] + out * cos(a), bend[1] + out * sin(a), high * (0.895 if k == 0 else rng.uniform(0.80, 0.86))])
         p.tube([tuple(knee), tuple((knee + m) / 2 + [0, 0, -0.03 * high]), tuple(m - [0, 0, 0.04 * high])], [0.45 * thick, 0.3 * thick, 0.16 * thick], 3, tone(bark, 0.8), caps=False)
-        size = np.array([r * 0.52, r * 0.52, high * 0.095]) * rng.uniform(0.88, 1.16)
-        n, t = 7, np.arange(7) / 7 * 2 * pi + rng.uniform(0, 1)
-        rows = [np.c_[m[0] + size[0] * w * np.cos(t) * rng.uniform(0.84, 1.16, n), m[1] + size[1] * w * np.sin(t) * rng.uniform(0.84, 1.16, n), m[2] + size[2] * (h + rng.uniform(-0.14, 0.14, n))] for w, h in ((0.62, -0.75), (1.0, -0.15), (0.70, 0.62))]
-        q = lambda i: (i + 1) % n  # noqa: B023, E731
-        faces = [(i, q(i), n + q(i), n + i) for i in range(n)] + [(n + i, n + q(i), 2 * n + q(i), 2 * n + i) for i in range(n)] + [(2 * n + i, 2 * n + q(i), 3 * n) for i in range(n)] + [tuple(range(n))[::-1]]
-        b = c * rng.uniform(0.86, 1.12)
-        p.add([*rows[0], *rows[1], *rows[2], tuple(m + [0, 0, size[2]])], faces, [tuple(b * 0.46 * rng.uniform(0.85, 1.1)) for _ in range(n)] + [tuple(b * rng.uniform(0.74, 1.04)) for _ in range(n)] + [tuple(b * rng.uniform(1.0, 1.26)) for _ in range(n)] + [tuple(b * 0.34)])
-        sprigs(p, rng, m, size, b, 13, r * 0.13, -0.35)
+        puff(p, rng, m, np.array([r * 0.47, r * 0.47, high * 0.10]) * rng.uniform(0.88, 1.14), c * rng.uniform(0.90, 1.10), 12, r * 0.10)
+    return p
+
+
+def puff(p, rng, m, size, color, leaves, leaf, n=9):
+    """Bulto de copa para verlo de cerca: 72 caras pequeñas y seguidas, que la página redondea, y hojas que asoman.
+
+    Las filas van por donde mira la superficie, y no por su altura: así entre dos caras vecinas nunca hay una arista.
+    """
+    t0, wave = rng.uniform(0, 1), rng.uniform(0, 2 * pi, 3)
+    rows = []
+    for k, look in enumerate((-54, -18, 18, 54)):
+        a = atan2(size[2] * sin(radians(look)), size[0] * cos(radians(look)))
+        t = t0 + (np.arange(n) + 0.5 * (k % 2)) / n * 2 * pi
+        wide = cos(a) * (1 + 0.08 * np.sin(2 * t + wave[0]) + 0.05 * np.sin(3 * t + wave[1]))
+        rows.append(np.c_[m[0] + size[0] * wide * np.cos(t), m[1] + size[1] * wide * np.sin(t), m[2] + size[2] * (sin(a) + 0.07 * np.sin(2 * t + wave[2]))])
+    q = lambda i: (i + 1) % n  # noqa: E731
+    under, top = 4 * n, 4 * n + 1
+    faces, colors = [(q(i), i, under) for i in range(n)], [0.44] * n
+    for k, dark in enumerate((0.56, 0.82, 1.03)):
+        for i in range(n):
+            a, b, c, d = k * n + i, k * n + q(i), (k + 1) * n + q(i), (k + 1) * n + i
+            # Cada fila va corrida medio lado sobre la de abajo: los triángulos salen parejos.
+            faces += [(a, b, d), (b, c, d)] if k % 2 == 0 else [(a, b, c), (a, c, d)]
+            colors += [dark, dark]
+    faces, colors = faces + [(3 * n + i, 3 * n + q(i), top) for i in range(n)], colors + [1.16] * n
+    p.add([*np.vstack(rows), tuple(m - [0, 0, size[2]]), tuple(m + [0, 0, size[2]])], faces, [tuple(np.array(color) * k * rng.uniform(0.95, 1.05)) for k in colors])
+    sprigs(p, rng, m, size, color, leaves, leaf, -0.45)
+
+
+def oak(seed, high=6.0):
+    """Encina: tronco corto y grueso, y copa redonda, cerrada y oscura que baja casi hasta el suelo."""
+    rng = np.random.default_rng(400 + seed)
+    p = Part()
+    c = np.array(srgb(*OAK)) * rng.uniform(0.9, 1.1)
+    r = high * rng.uniform(0.44, 0.52)
+    bark = srgb(104, 92, 80)
+    fork = np.array([rng.normal(0, 0.04) * high, rng.normal(0, 0.04) * high, high * 0.30])
+    p.tube([(0, 0, -0.4), tuple(fork * [0.4, 0.4, 0.5]), tuple(fork)], [0.052 * high, 0.040 * high, 0.036 * high], 6, bark, caps=False)
+    for k in range(9):
+        ring = 0 if k == 0 else 1 if k < 4 else 2  # uno arriba, tres a media altura y cinco abajo
+        a = rng.uniform(-0.25, 0.25) + (2 * pi * k / 3 if ring == 1 else 2 * pi * k / 5)
+        out = (0.0, 0.30, 0.56)[ring] * r * rng.uniform(0.9, 1.1)
+        m = np.array([fork[0] + out * cos(a), fork[1] + out * sin(a), high * (0.80, 0.68, 0.48)[ring] * rng.uniform(0.96, 1.04)])
+        if ring:
+            p.tube([tuple(fork - [0, 0, 0.04 * high]), tuple(m)], [0.020 * high, 0.008 * high], 3, tone(bark, 0.8), caps=False)
+        puff(p, rng, m, np.array([0.50 * r, 0.50 * r, 0.19 * high]) * rng.uniform(0.90, 1.12), c * rng.uniform(0.90, 1.10), 10, r * 0.085)
     return p
 
 
@@ -366,6 +405,7 @@ def register():
     for k in range(5):
         coat(f"pino-cerca-{k}", lambda k=k: umbrella(k, (9.0, 11.0, 8.0, 12.0, 10.0)[k], True), "hoja", 5.0, (9.0, 11.0, 8.0, 12.0, 10.0)[k] + 0.6, {"SWAY": "0.003", **DRY}, 1.0)
     for k in range(3):
+        coat(f"encina-{k}", lambda k=k: oak(k, (6.0, 7.2, 5.0)[k]), "hoja", 3.6, (6.0, 7.2, 5.0)[k] + 0.6, {"SWAY": "0.002", **DRY}, 1.0)
         coat(f"enebro-{k}", lambda k=k: juniper(k, (2.6, 3.6, 1.9)[k]), "hoja", 2.6, 4.0, DRY, 0.6)
         coat(f"enebro-cerca-{k}", lambda k=k: juniper(k, (2.4, 3.4, 1.8)[k], True), "hoja", 2.6, 4.0, {"SWAY": "0.004", **DRY}, 0.6)
         coat(f"mata-{k}", lambda k=k: bush(k, (LENTISK, ROSEMARY, (108, 112, 62))[k], (1.5, 1.0, 1.25)[k]), "hoja", 2.2, 1.5, DRY, 0.5)
@@ -428,6 +468,27 @@ def plants(crowd, land, rng):
     for area, count in ((((1080, 1240), (-520, -380)), 16), (((1300, 1440), (-470, -370)), 14), (((300, 620), (180, 420)), 26)):
         for x, y in sow(rng, count, wet, 6.0, area):
             put(f"seco-{rng.integers(4)}", x, y, "ahogados", rng.uniform(0.7, 1.15), False, 0.0)
+
+
+def oaks(crowd, land):
+    """Encinas entre los campamentos: de ahí salen las bellotas. Se plantan al final, donde los pinos dejan sitio."""
+    rng = np.random.default_rng(77)
+    # Lejos de los pinos, y un poco de los troncos secos, que salen al subir el mar.
+    trees, dead = (np.array([i["at"][:2] for i in crowd.items if i["kind"].startswith(names)]) for names in (("pino-", "enebro-"), ("seco-",)))
+    eye = np.array([1310.0, -290.0])
+
+    def ok(x, y):
+        good = ~camp(x, y, 6.5) & (land.at("z", x, y) > -97.4) & (land.at("rib", x, y) < 0.4) & (cape(x, y) < 95)
+        for cx, cy, *_ in P.CAMPS.values():  # sin tapar los campamentos desde la llegada
+            d = np.array([cx, cy]) - eye
+            t = np.clip(((x - eye[0]) * d[0] + (y - eye[1]) * d[1]) / (d @ d), 0, 1)
+            good &= np.hypot(x - eye[0] - t * d[0], y - eye[1] - t * d[1]) > 9 + 6 * t
+        for others, room in ((trees, 6.5), (dead, 3.0)):
+            good &= np.min(np.hypot(np.asarray(x)[:, None] - others[:, 0], np.asarray(y)[:, None] - others[:, 1]), axis=1) > room
+        return good
+
+    for k, (x, y) in enumerate(sow(rng, 30, ok, 8.0, ((1180, 1350), (-600, -425)), 80)):
+        crowd.put(f"encina-{k % 3}", x, y, None, "pinares", rng.uniform(0.75, 1.15), crowd.floor(x, y) - 0.08)
 
 
 def stones(crowd, land, rng):
@@ -493,6 +554,8 @@ def fill(crowd, version):
     plants(crowd, land, rng)
     stones(crowd, land, rng)
     animals(crowd, land, rng)
+    if version == "posible":
+        oaks(crowd, land)
     return land
 
 
@@ -530,23 +593,48 @@ def freighter():
 
 
 def wake():
-    """Estela: dos líneas claras que se abren y la franja batida de detrás."""
+    """Estela: agua batida tras la popa, crestas en uve y espuma en el costado, en manchas que se achican y se separan.
+
+    Cada mancha es del mismo color de punta a punta: lo que se deshace es el conjunto. Van a un palmo del agua, para que
+    desde lejos no se peleen con ella.
+    """
+    rng = np.random.default_rng(41)
     p = Part()
-    foam = srgb(196, 212, 214)
-    p.add([(-150, -10, 0.12), (-150, 10, 0.12), (-560, 16, 0.05), (-560, -16, 0.05)], [(0, 1, 2, 3)], tone(foam, 0.62))
-    for s in (-1, 1):
-        p.add([(146, s * 2, 0.14), (120, s * 20, 0.14), (-420, s * 118, 0.05), (-420, s * 126, 0.05)], [(0, 1, 2, 3)] if s > 0 else [(3, 2, 1, 0)], tone(foam, 0.7))
+    foam = np.array(srgb(222, 232, 232))
+
+    def patch(x, y, long, wide, turn, k):
+        n = 6
+        t = np.arange(n) / n * 2 * pi + rng.uniform(0, 1)
+        u, w = long / 2 * np.cos(t) * rng.uniform(0.6, 1.2, n), wide / 2 * np.sin(t) * rng.uniform(0.6, 1.2, n)
+        c, s = cos(turn), sin(turn)
+        p.add(np.c_[x + u * c - w * s, y + u * s + w * c, np.full(n, 0.30 + rng.uniform(0, 0.05))], [tuple(range(n))], tuple(foam * k))
+
+    for _ in range(620):  # la franja batida
+        d = rng.exponential(170.0)
+        if d < 700:
+            left = (1 - d / 700) ** 2
+            patch(-150 - d, rng.normal(0, 0.40) * (15 + 0.03 * d), rng.uniform(6, 16) * (0.16 + 0.84 * left), rng.uniform(1.2, 4.4) * (0.10 + 0.90 * left), rng.normal(0, 0.12), rng.uniform(0.55, 0.75) + 0.25 * left)
+    for side in (-1, 1):
+        for x in np.arange(128.0, -150.0, -7.0):  # pegada al casco
+            hull = 21.5 - max(0.0, x - 96) * 0.42
+            patch(x, side * (hull + rng.uniform(0.6, 2.6)), rng.uniform(6, 13), rng.uniform(0.9, 2.6), rng.normal(0, 0.05) - side * 0.06, rng.uniform(0.7, 0.95))
+        for d in np.arange(34.0, 700.0, 9.0):  # la uve de proa, a 19 grados del rumbo, hecha de crestas cortas
+            left = 1 - d / 700
+            if rng.uniform(0, 1) < 0.25 + 0.75 * left:
+                patch(146 - d, side * (4 + 0.345 * d + rng.normal(0, 0.012 * d)), rng.uniform(9, 22) * (0.3 + 0.7 * left), rng.uniform(0.9, 2.6) * (0.25 + 0.75 * left), -side * rng.uniform(0.42, 0.72), rng.uniform(0.6, 0.75) + 0.2 * left)
     return p
 
 
 def today(crowd):
-    """El mar de hoy: un carguero parado sobre la cima, para dar la escala, y otro que pasa de largo.
+    """El mar de hoy: un carguero sobre la cima, para dar la escala, y otro que pasa de largo, los dos en marcha.
 
-    Los dos van por un recorrido, también el que no se mueve: así no dejan su sombra en la isla, que está mucho más abajo."""
+    El primero no avanza, para que no se salga de su encuadre. También va por un recorrido: así no deja su sombra en la
+    isla, que está mucho más abajo."""
     life.add("carguero", freighter, 60.0, {}, 1.0)
     life.add("estela", wake, 1.0, {})
     crowd.air("carguero-parado", np.array([(700, -900, 0.0), (1040, -760, 0.0), (1380, -620, 0.0)]), 180, 60.0)
-    crowd.move("carguero", "carguero-parado", 368.0, 0.0, 0.0, "barco-de-hoy", 0.0, 1.0)
+    for kind in ("carguero", "estela"):
+        crowd.move(kind, "carguero-parado", 368.0, 0.0, 0.0, "barco-de-hoy", 0.0, 1.0)
     crowd.air("ruta-de-hoy", np.array([(-2400, -300, 0.0), (-1300, 500, 0.0), (-200, 1200, 0.0), (900, 1850, 0.0), (1500, 2150, 0.0)]), 180, 60.0)
     for kind in ("carguero", "estela"):
         crowd.move(kind, "ruta-de-hoy", 1500.0, 0.0, 7.0, "barco-de-hoy", 0.0, 1.0)

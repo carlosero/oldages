@@ -255,8 +255,8 @@
               "url": "https://en.wikipedia.org/wiki/Great_auk"
             }
           ],
-          "pins": [[1037.8, -866.5, -70.2], [1414.7, -813.3, -99.4]],
-          "from": [105, 9, 28],
+          "pins": [[1413.5, -816, -99.2], [1037.8, -866.5, -70.2]],
+          "from": [335, 9, 7],
           "main": true
         },
         {
@@ -686,8 +686,8 @@
               "url": "https://en.wikipedia.org/wiki/Great_auk"
             }
           ],
-          "pins": [[1037.8, -866.5, -70.2], [1414.7, -813.3, -99.4]],
-          "from": [105, 9, 28],
+          "pins": [[1413.5, -816, -99.2], [1037.8, -866.5, -70.2]],
+          "from": [335, 9, 7],
           "main": true
         },
         {
@@ -975,7 +975,7 @@
               "url": "https://www.perseus.tufts.edu/hopper/artifact?name=Athens,+Parthenon&object=building"
             }
           ],
-          "pins": [[-108, 176, 62]],
+          "pins": [[-108, 176, 67]],
           "from": [205, 14, 330],
           "compare": true
         },

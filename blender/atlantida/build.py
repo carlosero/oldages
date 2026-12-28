@@ -84,7 +84,7 @@ def platon():
 
 SEA = os.environ.get("ATL_SEA")  # solo para las fotos: a qué altura está el mar
 SPANS = {"campamento": (0, 0.45), "chozas": (0, 0.45), "bellotas": (0, 0.45), "memoria": (0, 0.45), "conchero": (0, 0.3), "pesca": (0, 1.6), "canoas": (0, 1.6),
-         "segundo-campamento": (0.55, 1.6), "gente": (0, 2.4), "ultimo-fuego": (1.7, 2.6), "partida": (1.8, 2.9), "barco-de-hoy": (4.7, 5)}
+         "segundo-campamento": (0.55, 1.6), "gente": (0, 2.4), "ultimo-fuego": (1.7, 2.6), "partida": (1.8, 2.7), "barco-de-hoy": (4.7, 5)}
 
 
 def tide(crowd):

@@ -63,7 +63,7 @@ WALLS = {  # radio del muro, altura del muro sobre su suelo, separación de las 
 }
 WALL_WIDE = 7.0
 TEMPLE = {"at": (0.0, 176.0), "long": STADION, "wide": STADION / 2, "cornice": 41.0, "top": 54.0}
-PARTHENON = {"at": (-108.0, 176.0), "long": 69.5, "wide": 30.9, "top": 13.7}
+PARTHENON = {"at": (-108.0, 176.0), "long": 69.5, "wide": 30.9, "top": 18.8}  # con 1,6 metros de gradas
 SHRINE = {"at": (0.0, 0.0), "side": 36.0}
 PALACE = {"at": (-206.0, 4.0), "size": (168.0, 132.0)}
 SPRINGS = {"cold": (188.0, 26.0), "hot": (236.0, 26.0)}

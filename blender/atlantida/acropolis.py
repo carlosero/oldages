@@ -1,6 +1,6 @@
 """La isla del centro: bancales, escalinata, templo de Poseidón con su estatua, santuario, palacio, fuentes y bosque."""
 
-from math import cos, degrees, pi, sin
+from math import cos, degrees, pi, sin, sqrt
 
 import numpy as np
 
@@ -488,7 +488,7 @@ def parthenon(w):
     q = P.PARTHENON
     (x, y), z = q["at"], P.TOP + 0.3
     l, d, top = q["long"] / 2, q["wide"] / 2, q["top"]
-    eave = 10.4
+    eave = 15.3  # con las gradas: columnas de 10,4 y, encima, 3,3 de dintel, friso y cornisa
     glow = (*srgb(150, 226, 255), 0.0)
     p = w("plain", "partenon")
     bar = lambda a, b, r=0.16: p.tube([a, b], r, 4, glow, caps=False)  # noqa: E731
@@ -503,6 +503,8 @@ def parthenon(w):
             bar(at(-1 + 2 * k / 7, t, 1.6), at(-1 + 2 * k / 7, t, eave))
     bar(at(0, -1, top), at(0, 1, top), 0.22)
     for s in (-1, 1):
+        for k in range(1, 8):  # los cabios, para que el tejado se vea como tejado
+            bar(at(s, -1 + k / 4, eave), at(0, -1 + k / 4, top))
         for k in range(1, 16):
             bar(at(s, -1 + 2 * k / 16, 1.6), at(s, -1 + 2 * k / 16, eave))
 
@@ -564,8 +566,11 @@ def pavement(w):
     tones = [(0.95, 0.92, 0.87), tone(RED_ROCK, 1.1), (1.0, 0.98, 0.94), (0.74, 0.70, 0.67), (1.0, 0.98, 0.94), tone(RED_ROCK, 1.1), (0.95, 0.92, 0.87)]
     out = frame((0.0, 0.0), P.ROAD)
     s = np.linspace(43, 300, 14)
-    mesh(f, [out(s, y, z) for y in lanes], [np.c_[s, np.full(14, y)] for y in lanes], tones, UP, 7)
-    sweep(f, arc(43, 0, 360, 9), 0.0, [(30, z), (32, z), (46, z), (48, z)], [30, 32, 46, 48], 1, [tone(BLACK_ROCK, 1.2), (1.0, 0.98, 0.94), tone(RED_ROCK, 1.1)], ["up"] * 3, group=8, wide=1.0)
+    # La avenida acaba en arco, tres centímetros por debajo del anillo: a la misma altura parpadearían.
+    starts = [np.r_[sqrt(46.5**2 - y * y), s[1:]] for y in lanes]
+    level = np.r_[z - 0.03, np.full(13, z)]
+    mesh(f, [out(a, y, level) for a, y in zip(starts, lanes)], [np.c_[a, np.full(14, y)] for a, y in zip(starts, lanes)], tones, UP, 7)
+    sweep(f, arc(43, 0, 360, 9), 39.0, [(-9, z), (-7, z), (7, z), (9, z)], [30, 32, 46, 48], 1, [tone(BLACK_ROCK, 1.2), (1.0, 0.98, 0.94), tone(RED_ROCK, 1.1)], ["up"] * 3, group=8, wide=1.0)
     x0, x1, y0, y1 = -46.0, 46.0, 33.0, 84.0
     x, y = np.linspace(x0, x1, 6), np.linspace(y0, y1, 4)
     mesh(f, [np.c_[x, np.full(6, b), np.full(6, z + 0.05)] for b in y], [np.c_[x, np.full(6, b)] for b in y], (1.0, 0.98, 0.94), UP, 99)

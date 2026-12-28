@@ -17,6 +17,7 @@ SKIN = [srgb(120, 80, 56), srgb(98, 64, 46), srgb(140, 96, 68), srgb(108, 72, 50
 HAIR = srgb(34, 26, 24)
 HIDES = [srgb(178, 146, 112), srgb(148, 114, 84), srgb(198, 172, 138), srgb(122, 94, 72), srgb(164, 130, 98)]
 WOOD, STRAW, DARK = srgb(120, 90, 64), srgb(176, 146, 92), srgb(38, 28, 24)
+CHILD = 0.68  # el tamaño de los niños, que usan las mismas figuras
 FISH = srgb(186, 182, 172)
 
 
@@ -251,6 +252,8 @@ def dugout(crew=2, load=0, seed=0):
     bark = srgb(116, 82, 58)
     p.sheet(outer, [[tone(bark, rng.uniform(0.82, 1.08)) for _ in range(n - 1)] for _ in range(sections - 1)])
     p.sheet(inner, tone(bark, 0.52), flip=True)
+    for end in (0, -1):  # la proa y la popa, cerradas
+        p.add(outer[end], [tuple(range(n)), tuple(range(n))[::-1]], tone(bark, 0.92))
     for side in (0, n - 1):  # el canto de la borda
         a, b = np.array([r[side] for r in outer]), np.array([r[side] for r in inner])
         p.sheet([a, b], tone(bark, 1.35), flip=side == 0)
@@ -266,6 +269,12 @@ def dugout(crew=2, load=0, seed=0):
     return p
 
 
+def tilted(part, rise):
+    """La misma pieza, con la proa más alta: `rise` son metros que sube por cada metro de largo."""
+    part.v = [v + np.c_[np.zeros((len(v), 2)), v[:, 0] * rise] for v in part.v]
+    return part
+
+
 def register():
     for dress, name in (("hide", "man"), ("tunic", "woman")):
         for k, pose in enumerate(("stand", "walk", "work", "carry", "staff")):
@@ -277,8 +286,8 @@ def register():
         life.add(f"sentado-{k}", lambda k=k: seated("tunic" if k % 2 else "hide", k), 1.7, {})
     life.add("child-isla-0", lambda: person("walk", "tunic", 6), 2.0)
     life.add("child-isla-1", lambda: person("walk", "tunic", 3), 2.0)
-    life.add("nino-sentado-0", lambda: person("sit", "tunic", 2), 1.7, {})
-    life.add("nino-sentado-1", lambda: person("sit", "tunic", 5), 1.7, {})
+    life.add("nino-sentado-0", lambda: seated("tunic", 2), 1.7, {})
+    life.add("nino-sentado-1", lambda: seated("tunic", 5), 1.7, {})
     for k in range(3):
         life.add(f"pescador-{k}", lambda k=k: spear("hide", k), 2.1, {"SHORE": "0.15, 0.95"})
         life.add(f"marisca-{k}", lambda k=k: gatherer(k + 1), 1.8, {"WORK": "", "SHORE": "-0.55, 0.3"})
@@ -290,7 +299,6 @@ def register():
     life.add("conchas", shells, 0.9, {})
     life.add("fardo", bundle, 0.9, {})
     life.add("hogar", hearth, 0.9, {})
-    life.add("canoa-varada", lambda: dugout(0, 0, 3), 0.9, {})
     for k in range(2):
         life.add(f"canoe-isla-{k}", lambda k=k: dugout(2 + k, 1 - k, 4 + 3 * k), 1.6)
         life.add(f"canoe-marcha-{k}", lambda k=k: dugout(3, 2, 8 + 3 * k), 1.6)
@@ -304,6 +312,12 @@ HUTS = {  # corrimiento desde el centro, tamaño y pieza
 OWNER = {"playa": "chozas", "ladera": "segundo-campamento", "alto": "ultimo-fuego"}
 
 
+def unseen(ob):
+    """Lo que llega cuando el mar ya ha subido no tapa el suelo al calcular la luz: su mancha negra se veía antes de que estuviera."""
+    for how in ("visible_shadow", "visible_diffuse", "visible_glossy", "visible_transmission"):
+        setattr(ob, how, False)
+
+
 def works(relief):
     """Chozas, paravientos y ceniza. Va antes que las copias, para que se apoyen encima."""
     for camp, huts in HUTS.items():
@@ -312,20 +326,23 @@ def works(relief):
             x, y = spot(camp, dx, dy)
             hut(skins, sticks, stones, (x, y, float(relief.height(x, y)) + 0.02), toward((dx, dy), (1.5, 5.0)) + 9 * (-1) ** k, 31 * k + len(camp), r, high)
         who = OWNER[camp]
-        to_object(wear(skins, "piel"), f"pieles-{camp}", "piel", who, density=6.0)
-        to_object(sticks, f"palos-{camp}", "plain", who, density=2.0)
-        to_object(wear(stones, "roca"), f"corros-{camp}", "roca", who, density=3.0)
+        made = [to_object(wear(skins, "piel"), f"pieles-{camp}", "piel", who, density=6.0),
+                to_object(sticks, f"palos-{camp}", "plain", who, density=2.0),
+                to_object(wear(stones, "roca"), f"corros-{camp}", "roca", who, density=3.0)]
+        if camp != "playa":
+            for ob in made:
+                unseen(ob)
     skins, sticks = Part(), Part()
     for dx, dy, turn, k in ((-5.5, -3.5, 40, 1), (4.5, -5.5, 95, 2)):
         x, y = spot("alto", dx, dy)
         shelter(skins, sticks, (x, y, float(relief.height(x, y))), turn, k)
-    to_object(wear(skins, "piel"), "pieles-alto", "piel", "ultimo-fuego", density=6.0)
-    to_object(sticks, "palos-alto", "plain", "ultimo-fuego", density=2.0)
+    unseen(to_object(wear(skins, "piel"), "pieles-alto", "piel", "ultimo-fuego", density=6.0))
+    unseen(to_object(sticks, "palos-alto", "plain", "ultimo-fuego", density=2.0))
     for camp, who, r in (("ladera", "segundo-campamento", 1.7), ("alto", "ultimo-fuego", 2.1)):
         ash = Part()
         x, y = spot(camp, 0, 0)
         pit(ash, (x, y, float(relief.height(x, y))), r, len(camp))
-        to_object(ash, f"ceniza-{camp}", "plain", who, density=2.0)
+        unseen(to_object(ash, f"ceniza-{camp}", "plain", who, density=2.0))
 
 
 def blaze(crowd, x, y, piece, size=0.9, glow=14.0, smoke=20.0, baked=0.0):
@@ -338,13 +355,13 @@ def blaze(crowd, x, y, piece, size=0.9, glow=14.0, smoke=20.0, baked=0.0):
         light.bulb((x, y, z + 1.15), baked, (1.0, 0.44, 0.14), 0.35, piece)
 
 
-def round_fire(crowd, x, y, piece, who, r=2.3, start=0.0, arc=360.0, scale=1.0, lift=0.0):
+def round_fire(crowd, x, y, piece, who, r=2.3, start=0.0, arc=360.0):
     """Gente en corro, mirando al fuego."""
     for k, kind in enumerate(who):
         a = radians(start + arc * k / max(1, len(who) - (arc < 360)))
         d = r * crowd.rng.uniform(0.92, 1.12)
         px, py = x + d * cos(a), y + d * sin(a)
-        crowd.put(kind, px, py, degrees(a) + 180 + crowd.rng.normal(0, 10), piece, scale, crowd.floor(px, py) + lift)
+        crowd.put(kind, px, py, degrees(a) + 180 + crowd.rng.normal(0, 10), piece, CHILD if "nino" in kind else 1.0, crowd.floor(px, py))
 
 
 def beach(crowd):
@@ -358,14 +375,14 @@ def beach(crowd):
     # Una historia junto al segundo fuego.
     blaze(crowd, *at(-9.5, 4.5), "memoria", 0.8, 11, 14, 380.0)
     crowd.put("man-isla-staff-0", *at(-11.3, 5.7), -35, "memoria")
-    round_fire(crowd, *at(-9.5, 4.5), "memoria", ["nino-sentado-0", "nino-sentado-1", "nino-sentado-0", "nino-sentado-1"], 1.95, -95, 150, 0.66, -0.10)
+    round_fire(crowd, *at(-9.5, 4.5), "memoria", ["nino-sentado-0", "nino-sentado-1", "nino-sentado-0", "nino-sentado-1"], 1.95, -95, 150)
     crowd.put("sentado-3", *at(-7.6, 6.4), 215, "memoria")
     # Bellotas al fuego.
     blaze(crowd, *at(8.0, 0.5), "bellotas", 0.6, 7, 10, 210.0)
     crowd.put("bellotas", *at(9.6, 2.1), 200, "bellotas", 1.1)
     crowd.put("woman-isla-work-0", *at(10.4, 0.9), 170, "bellotas")
     crowd.put("woman-isla-work-1", *at(8.6, 3.2), 250, "bellotas")
-    crowd.put("nino-sentado-1", *at(6.6, 1.7), -40, "bellotas", 0.7, crowd.floor(*at(6.6, 1.7)) - 0.1)
+    crowd.put("nino-sentado-1", *at(6.6, 1.7), -40, "bellotas", CHILD)
     # Enseres.
     for kind, dx, dy, turn in (("secadero-0", 16.8, 1.8, 74), ("secadero-1", 14.8, 6.2, 62), ("bastidor", -14.6, -1.4, 28), ("lena", -4.6, -6.4, 20), ("lena", 5.6, -7.4, -35), ("fardo", -10.8, -9.2, 50), ("fardo", 12.4, -8.8, 130)):
         crowd.put(kind, *at(dx, dy), turn, "campamento", rng.uniform(0.95, 1.1))
@@ -396,9 +413,14 @@ def shore(crowd, land):
             if deep is not None:
                 crowd.put(f"pescador-{k % 3}", x, deep, rng.uniform(40, 130), "pesca", z=crowd.floor(x, deep))
             crowd.put(f"marisca-{k % 3}", x + 4.0, line(x + 4.0, level + 0.1) or high, rng.uniform(0, 360), "pesca")
-    for dx, dy, turn in ((-19, 14.5, 66), (-16.5, 16.0, 78), (-13.2, 17.4, 84)):
+    for k, (dx, dy, turn) in enumerate(((-19, 14.5, 66), (-16.5, 16.0, 78), (-13.2, 17.4, 84))):
+        # Varadas: descansan en la arena con su misma cuesta. Derechas, la arena les asomaba por dentro.
         x, y = spot("playa", dx, dy)
-        crowd.put("canoa-varada", x, y, turn, "canoas", 1.0, crowd.floor(x, y) + 0.16)
+        c, s = cos(radians(turn)), sin(radians(turn))
+        ends = [crowd.floor(x + d * c, y + d * s) for d in (-2.6, 2.6)]
+        rise = (ends[1] - ends[0]) / 5.2
+        life.add(f"canoa-varada-{k}", lambda rise=rise: tilted(dugout(0, 0, 3), rise), 0.9, {})
+        crowd.put(f"canoa-varada-{k}", x, y, turn, "canoas", 1.0, max(crowd.floor(x, y), sum(ends) / 2) + 0.19)
     crowd.path("faena", [(1235, -372), (1262, -366), (1295, -362), (1330, -352), (1372, -338), (1430, -330)], 9.0, water=True)
     crowd.path("vuelta", [(1450, -300), (1390, -318), (1330, -334), (1285, -352), (1240, -356), (1200, -352)], 9.0, water=True)
     for k, (name, start) in enumerate((("faena", 38), ("faena", 150), ("vuelta", 120))):
@@ -412,7 +434,7 @@ def hillside(crowd):
     blaze(crowd, *at(0, 0), who, 1.1, 18, 24)
     round_fire(crowd, *at(0, 0), who, ["sentado-1", "sentado-2", "nino-sentado-0", "sentado-3"], 2.4, 160, 210)
     for kind, dx, dy, look in (("man-isla-stand-1", 2.4, 2.6, (0, 0)), ("woman-isla-stand-0", 5.5, 4.0, (6, 40)), ("man-isla-staff-0", -5.5, 5.5, (0, 40)), ("woman-isla-work-0", 6.6, -1.4, (5.4, -2.0)), ("child-isla-0", -3.2, 4.6, (8, 5))):
-        crowd.put(kind, *at(dx, dy), toward((dx, dy), look), who, 0.66 if "child" in kind else 1.0)
+        crowd.put(kind, *at(dx, dy), toward((dx, dy), look), who, CHILD if "child" in kind else 1.0)
     for kind, dx, dy, turn in (("secadero-0", 10.6, 4.6, 70), ("lena", -5.6, -4.4, 20), ("bellotas", 5.2, -2.4, 200), ("fardo", -9.4, 2.6, 60)):
         crowd.put(kind, *at(dx, dy), turn, who)
 
@@ -423,14 +445,14 @@ def summit(crowd):
     who = "ultimo-fuego"
     blaze(crowd, *at(0, 0), who, 1.7, 26, 40)
     for kind, dx, dy, look in (("man-isla-stand-0", 3.4, 1.4, (30, 60)), ("woman-isla-stand-1", 4.4, 0.4, (30, 60)), ("child-isla-1", 5.0, 1.1, (30, 60)), ("man-isla-staff-1", 6.4, 4.2, (40, 60)), ("sentado-3", -2.6, 0.6, (0, 0)), ("sentado-0", -1.6, -2.4, (0, 0)), ("woman-isla-stand-0", 1.2, 4.6, (20, 60)), ("man-isla-work-1", -0.4, 3.0, (0, 0))):
-        crowd.put(kind, *at(dx, dy), toward((dx, dy), look), who, 0.66 if "child" in kind else 1.0)
+        crowd.put(kind, *at(dx, dy), toward((dx, dy), look), who, CHILD if "child" in kind else 1.0)
     for kind, dx, dy, turn in (("lena", 4.2, -2.2, 60), ("fardo", 6.6, -0.6, 20), ("fardo", 7.4, 1.8, 75)):
         crowd.put(kind, *at(dx, dy), turn, who)
 
 
 def people(crowd):
     """Quienes suben y bajan por el sendero: están mientras quede cabo."""
-    top = [spot("ladera", 7, 9), spot("ladera", 10, -8), (1262, -512), (1257, -534), spot("alto", 9, 9), spot("alto", 9, -4)]
+    top = [spot("ladera", 9, 9), spot("ladera", 14.5, 1), spot("ladera", 14, -8), (1262, -512), (1257, -534), spot("alto", 9, 9), spot("alto", 9, -4)]
     crowd.path("sendero", top, 4.0)
     crowd.walkers(5, "sendero", ["man-isla-carry-0", "man-isla-walk-1", "man-isla-carry-1", "woman-isla-walk-0"], "gente", 0.75, (0.2, 0.8))
     for kind, dx, dy, look in (("man-isla-staff-0", 9.5, 7.5, (40, 60)), ("woman-isla-stand-1", 10.6, 6.6, (40, 60))):

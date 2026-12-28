@@ -63,6 +63,15 @@ def arbol(p, at, high, r, color, seed=0):
     return leafy(p, at, high, r, color, seed, 5, 6)
 
 
+def awning(p, x, y, half, deep, low, high, color):
+    """Toldo en cuesta, con sus cuatro postes. Cada poste es una tira en diagonal, que se ve por los cuatro lados."""
+    p.add([(x - half, y - deep, low), (x + half, y - deep, low), (x + half, y + deep, high), (x - half, y + deep, high)], [(0, 1, 2, 3)], color)
+    for side in (-1, 1):
+        for q, top in ((y - deep, low), (y + deep, high)):
+            a, d = x + side * half * 0.96, 0.07
+            p.add([(a - d, q - d, 0), (a + d, q + d, 0), (a + d, q + d, top), (a - d, q - d, top)], [(0, 1, 2, 3)], WOOD)
+
+
 def hedge(p, x0, y0, x1, y1, wide=2.4, high=1.7, color=HEDGE):
     """Seto recortado en marco: la cara de fuera, la de arriba y la de dentro."""
     loop = lambda d, z: [(x0 + d, y0 + d, z), (x1 - d, y0 + d, z), (x1 - d, y1 - d, z), (x0 + d, y1 - d, z)]  # noqa: E731
@@ -287,7 +296,7 @@ def plaza():
     for k in range(14):
         x, y = (-22 + 11 * (k % 5), (-42 if k < 5 else -30 if k < 10 else 34))
         c = CLOTH[rng.integers(5)]
-        p.add([(x - 2.4, y - 1.8, 2.3), (x + 2.4, y - 1.8, 2.3), (x + 2.4, y + 1.8, 3.2), (x - 2.4, y + 1.8, 3.2)], [(0, 1, 2, 3)], c)
+        awning(p, x, y, 2.4, 1.8, 2.3, 3.2, c)
         p.box((x, y, 0), (3.6, 2.2, 1.0), 0, 1, WOOD)
     return p
 
@@ -340,7 +349,7 @@ def mercado():
     for k in range(34):
         x, y = -42 + 10.5 * (k % 9) + rng.uniform(-1, 1), (-38, -22, 24, 40)[k // 9] + rng.uniform(-2, 2)
         c = CLOTH[rng.integers(5)]
-        p.add([(x - 3.4, y - 2.8, 2.6), (x + 3.4, y - 2.8, 2.6), (x + 3.4, y + 2.8, 4.0), (x - 3.4, y + 2.8, 4.0)], [(0, 1, 2, 3)], c)
+        awning(p, x, y, 3.4, 2.8, 2.6, 4.0, c)
         p.box((x, y, 0), (5, 3, 1.3), 0, 1, WOOD)
     return p
 
