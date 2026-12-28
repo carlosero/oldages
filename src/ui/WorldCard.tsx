@@ -3,6 +3,7 @@ import { t } from '../i18n';
 import { go, HOME, hrefTo, insideHref, MYTHS, neighbours } from '../lib/app';
 import { findNote, isActive, levelMeaning, momentOf, placeOf, type Spot, type Version, type World } from '../lib/content';
 import { formatAgo, formatCalendar, usesCalendar } from '../lib/time';
+import { Cross } from './Cross';
 import { Cube } from './Visits';
 import { LevelIcon, LevelName } from './LevelIcon';
 import { BlockView, NoteView, RichText, TableView } from './RichText';
@@ -56,9 +57,7 @@ export function WorldCard({ world, version, onPlace }: Props) {
           {world.title}
         </h1>
         <a className="close" href={home} aria-label={t.menu.close}>
-          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-            <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-          </svg>
+          <Cross />
         </a>
         {world.versions.length > 1 && (
           <nav className="versions" aria-label={t.card.versions}>

@@ -2,8 +2,10 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { t } from '../i18n';
 import { hrefTo, insideHref } from '../lib/app';
 import { canVisit, eras, levelMeaning, LEVELS, myths, worlds, type World } from '../lib/content';
+import { Cross } from './Cross';
 import { LevelIcon, LevelName } from './LevelIcon';
 import { Cover, Cube, visitable, VisitMark } from './Visits';
+import { HowTo } from './Welcome';
 
 const REPOSITORY = 'https://github.com/carlosero/oldages';
 
@@ -32,9 +34,7 @@ function Dialog({ title, wide, onClose, children }: { title: string; wide?: bool
         <header className="dialog-head">
           <h1 id="dialog-title">{title}</h1>
           <button type="button" className="close" onClick={onClose} aria-label={t.menu.close}>
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-              <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-            </svg>
+            <Cross />
           </button>
         </header>
         <div className="dialog-body">{children}</div>
@@ -116,6 +116,9 @@ export function WorldList({ onClose }: { onClose: () => void }) {
 export function About({ onClose }: { onClose: () => void }) {
   return (
     <Dialog title={t.about.title} onClose={onClose}>
+      <h2>{t.how.title}</h2>
+      <HowTo />
+
       <h2>{t.about.levels}</h2>
       <p>{t.about.levelsIntro}</p>
       <dl className="levels">

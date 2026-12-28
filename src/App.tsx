@@ -4,6 +4,7 @@ import { loadScenes, t } from './i18n';
 import { clock, HOME, hrefTo, MYTHS, route as routeStore, startRouter } from './lib/app';
 import { canVisit, myths } from './lib/content';
 import { useDerived, useStore } from './lib/store';
+import { isNew, rememberVisit } from './lib/visit';
 import { Cube, VisitMark } from './ui/Visits';
 import { About, Visits, WorldList } from './ui/Dialogs';
 import { GlobeView } from './ui/GlobeView';
@@ -13,6 +14,7 @@ import { LevelIcon } from './ui/LevelIcon';
 import { Reading } from './ui/Reading';
 import { SceneLost } from './ui/SceneLost';
 import { ActiveWorlds, Timeline } from './ui/Timeline';
+import { Welcome } from './ui/Welcome';
 import { WorldCard } from './ui/WorldCard';
 
 // La maqueta trae su propio motor y sus textos: solo se descargan al entrar en una.
@@ -46,10 +48,20 @@ export function App() {
   const arrive = useCallback(() => setArrived(true), []);
   const visited = useRef(false);
   visited.current ||= inside;
+  const [arrival] = useState(route);
+  const [welcome, setWelcome] = useState(isNew);
+  // Quien abre un mundo ya empezó, y la ficha necesita el sitio.
+  if (welcome && open && route !== arrival) setWelcome(false);
+  const start = useCallback(() => setWelcome(false), []);
+  const card = open || welcome;
   // Con una ficha abierta la línea de tiempo cede el ancho y se queda sin nombres.
-  const compact = narrow || open;
+  const compact = narrow || card;
 
   useEffect(startRouter, []);
+
+  useEffect(() => {
+    if (!welcome) rememberVisit();
+  }, [welcome]);
 
   useEffect(() => {
     document.title = world ? `${world.name} · ${t.title}` : t.title;
@@ -58,18 +70,20 @@ export function App() {
   const insets = useMemo<Insets>(() => {
     if (low) {
       const [left, right] = [notch('left'), notch('right')];
-      if (inside || open) return { top: inside ? 44 : 78, right: Math.min(424, windowWidth * 0.44) + Math.max(8, right), bottom: 8, left };
+      if (inside || card) return { top: inside ? 44 : 78, right: Math.min(424, windowWidth * 0.44) + Math.max(8, right), bottom: 8, left };
       return { top: 52, right, bottom: bandSize.height / 2, left: left + windowWidth * 0.36 };
     }
     if (inside) return phone ? { top: 56, right: 0, bottom: windowHeight * 0.44, left: 0 } : { top: 40, right: 440, bottom: 40, left: 0 };
+    // En un teléfono la bienvenida casi llena la pantalla: el globo espera ya en su sitio, asomado por encima.
     if (phone) return { top: 92, right: 0, bottom: open ? windowHeight * 0.58 : bandSize.height, left: 0 };
-    return { top: 20, right: open ? 440 : 0, bottom: open ? 40 : bandSize.height * (narrow ? 1 : 0.62), left: 0 };
-  }, [phone, low, narrow, open, inside, bandSize.height, windowHeight, windowWidth]);
+    return { top: 20, right: card ? 440 : 0, bottom: card ? 40 : bandSize.height * (narrow ? 1 : 0.62), left: 0 };
+  }, [phone, low, narrow, open, card, inside, bandSize.height, windowHeight, windowWidth]);
 
   const closeDialog = () => setDialog(null);
 
   return (
-    <main className={`app mode-${mode}${open ? ' has-card' : ''}${compact ? ' is-compact' : ''}${inside ? ' is-inside' : ''}`}>
+    <main className={`app mode-${mode}${card ? ' has-card' : ''}${compact ? ' is-compact' : ''}${inside ? ' is-inside' : ''}`}>
+      {welcome && <Welcome onStart={start} />}
       {!(inside && arrived) && <GlobeView insets={insets} globe={globe} here={visited.current} />}
       {inside && world && version && (
         <Suspense fallback={<p className="globe-status is-loading">{t.maquette.loading}</p>}>
@@ -111,7 +125,7 @@ export function App() {
         <LanguageLinks />
       </header>
 
-      {world && version && !inside && (
+      {world && version && !inside && !welcome && (
         <WorldCard world={world} version={version} onPlace={(place, zoom) => globe.current?.flyTo({ ...place, zoom })} />
       )}
 

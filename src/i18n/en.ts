@@ -28,13 +28,37 @@ export const en: Texts = {
   },
 
   modes: { eras: 'Dated ages', myths: 'Mythic times', label: 'What to explore' },
-  menu: { visit: 'Visit in 3D', worlds: 'The 25 worlds', about: 'How to read the globe', close: 'Close' },
+  menu: { visit: 'Visit in 3D', worlds: 'The 25 worlds', about: 'How it works', close: 'Close' },
 
   levels: {
     comprobado: 'Proven',
     posible: 'Possible',
     especulativo: 'Speculative',
     relato: 'Story',
+  },
+
+  welcome: {
+    title: 'Earth as it may have been',
+    what: 'Travel through 540 million years and see what the world may have been like. There are facts, possible ideas and myths, and you are always told which is which.',
+    levels: 'The sign on each name says how certain it is',
+    meaning: {
+      comprobado: 'there is evidence',
+      posible: 'it fits what we know',
+      especulativo: 'no evidence, but not impossible',
+      relato: 'a tale, not a fact',
+    },
+    start: 'Start',
+  },
+
+  how: {
+    title: 'How to use it',
+    turn: 'Turn and zoom in',
+    turnMouse: 'Drag to turn, and use the mouse wheel to zoom in.',
+    turnTouch: 'Drag with one finger and zoom in with two.',
+    travel: 'Travel in time',
+    travelNote: 'On the globe, move the line at the bottom and watch the continents, the ice and the sea change.',
+    enter: 'Go into the places',
+    enterNote: 'Select a name to find out what it is. If it has a cube, you can go in and see it in 3D.',
   },
 
   globe: {
@@ -100,7 +124,7 @@ export const en: Texts = {
   },
 
   about: {
-    title: 'How to read the globe',
+    title: 'How it works',
     levels: 'How certain each world is',
     levelsIntro: 'Every world, and every version of a world, carries one of these four levels.',
     map: 'Where the map comes from',

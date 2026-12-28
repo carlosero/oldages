@@ -23,6 +23,7 @@ Una página libre donde cualquiera puede ir a distintas épocas de la Tierra, ac
 | Peso de una maqueta | Hasta 5 MB por versión, para que abra rápido en un teléfono |
 | Compendio | Se publica entero, sin enlaces directos a la fuente de Alterwelt |
 | Idiomas | Español en `/` e inglés en `/en/`. El español manda: los demás solo cambian los textos. El compendio largo queda en español |
+| La primera visita | Una bienvenida corta dice qué es el sitio y cómo se usa. Va donde las fichas y no tapa el globo, para probarlo mientras se lee. Sale una sola vez; después está en «Cómo funciona» |
 | A qué idioma se llega | La primera vez, quien no tiene español en su navegador pasa al inglés. Después manda lo que elija, y `/en/` se respeta siempre |
 
 ## Por qué Three.js y Blender, y no uno solo

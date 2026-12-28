@@ -6,6 +6,7 @@ import { hrefTo, insideHref, swap } from '../lib/app';
 import { levelMeaning, LEVELS, type Level, type Version, type World } from '../lib/content';
 import { findScene, groundOf, toStage, type ScenePiece, type SceneVersion, type SeaStop, type Source } from '../lib/scenes';
 import { Arrow } from './Arrow';
+import { Cross } from './Cross';
 import { LOW, PHONE, useFontsReady, useMedia, useSize } from './hooks';
 import { LanguageLinks } from './LanguageLinks';
 import { LevelIcon, LevelName } from './LevelIcon';
@@ -214,9 +215,7 @@ export default function SceneView({ world, version, piece, insets: panels, onArr
           <p className="card-when">{act.when}</p>
           <h1 id="scene-title">{scene.title}</h1>
           <a className="close" href={hrefTo(world, version)} aria-label={t.maquette.back}>
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-              <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-            </svg>
+            <Cross />
           </a>
           <nav className="versions" aria-label={t.card.versions}>
             {world.versions

@@ -30,7 +30,7 @@ export const es = {
   },
 
   modes: { eras: 'Eras con fecha', myths: 'Tiempos míticos', label: 'Qué recorrer' },
-  menu: { visit: 'Visitar en 3D', worlds: 'Los 25 mundos', about: 'Cómo leer el globo', close: 'Cerrar' },
+  menu: { visit: 'Visitar en 3D', worlds: 'Los 25 mundos', about: 'Cómo funciona', close: 'Cerrar' },
 
   levels: {
     comprobado: 'Comprobado',
@@ -38,6 +38,32 @@ export const es = {
     especulativo: 'Especulativo',
     relato: 'Relato',
   } satisfies Record<Level, string>,
+
+  /** Lo primero que ve quien llega. */
+  welcome: {
+    title: 'Así pudo ser la Tierra',
+    what: 'Viaja por 540 millones de años y mira cómo pudo ser el mundo. Hay hechos, ideas posibles y mitos, y siempre se dice cuál es cuál.',
+    levels: 'La señal de cada nombre dice qué tan seguro es',
+    meaning: {
+      comprobado: 'hay pruebas',
+      posible: 'encaja con lo que se sabe',
+      especulativo: 'sin pruebas, pero no imposible',
+      relato: 'una historia, no un dato',
+    } satisfies Record<Level, string>,
+    start: 'Empezar',
+  },
+
+  /** Valen para el globo y para dentro de una maqueta. */
+  how: {
+    title: 'Cómo se usa',
+    turn: 'Gira y acércate',
+    turnMouse: 'Arrastra para girar y usa la rueda del ratón para acercarte.',
+    turnTouch: 'Arrastra con un dedo y acércate con dos.',
+    travel: 'Viaja en el tiempo',
+    travelNote: 'En el globo, mueve la línea de abajo y verás cambiar los continentes, el hielo y el mar.',
+    enter: 'Entra en los lugares',
+    enterNote: 'Toca un nombre para saber qué es. Si lleva un cubo, puedes entrar y verlo en 3D.',
+  },
 
   globe: {
     label: 'Globo terráqueo. Arrastra para girarlo y usa la rueda o dos dedos para acercarte.',
@@ -102,7 +128,7 @@ export const es = {
   },
 
   about: {
-    title: 'Cómo leer el globo',
+    title: 'Cómo funciona',
     levels: 'Qué tan seguro es cada mundo',
     levelsIntro: 'Cada mundo, y cada versión de un mundo, lleva uno de estos cuatro niveles.',
     map: 'De dónde sale el mapa',
