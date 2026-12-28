@@ -197,6 +197,11 @@ export class Stage {
     this.invalidate();
   }
 
+  /** La parada del mar más cercana en la que se ve esa pieza. */
+  stopFor(piece: string, height: number, now: number): number {
+    return this.maquette?.stopFor(piece, height, now) ?? now;
+  }
+
   /** Lleva el mar a esa parada, o entre dos, poco a poco. */
   setTide(position: number) {
     this.tideGoal = position;

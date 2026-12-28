@@ -79,7 +79,7 @@ Con `"fly": true` una versión siempre se mira desde su propia vista, aunque el 
 ]
 ```
 
-La página pone un control para recorrer las paradas y enseña al lado los metros de `level`, así que el cero tiene que significar algo: el mar de hoy, por ejemplo. La orilla, la profundidad y el corte del disco salen del terreno, a cualquier altura del agua. Por eso el terreno necesita su fondo hasta el borde del disco, y el modelo, una lámina de agua.
+La página pone un control para recorrer las paradas y enseña al lado los metros de `level`, así que el cero tiene que significar algo: el mar de hoy, por ejemplo. La orilla, la profundidad y el corte del disco salen del terreno, a cualquier altura del agua. Al elegir una pieza en la lista, el mar va solo a la parada más cercana en la que existe y no está bajo el agua. Por eso el terreno necesita su fondo hasta el borde del disco, y el modelo, una lámina de agua.
 
 ## Lo que viaja con el modelo
 

@@ -33,13 +33,6 @@ const lookOf = ({ level }: ScenePiece) => `is-${level ?? 'compare'}`;
 const shotOf = (act: SceneVersion): Shot => ({ at: toStage(act, act.view.at), from: act.view.from });
 const shotOfPiece = (act: SceneVersion, { pins, from }: ScenePiece): Shot => ({ at: toStage(act, pins[0]), from });
 
-/** La parada más cercana en la que existe esa pieza. */
-function tideFor({ span }: ScenePiece, tide: number): number {
-  if (!span) return tide;
-  const [from, to] = span;
-  return Math.min(Math.floor(to), Math.max(Math.ceil(from), tide));
-}
-
 /** La maqueta de un mundo: el dibujo, sus marcas, el botón que separa lo supuesto y la ficha. */
 export default function SceneView({ world, version, piece, insets, onArrive }: Props) {
   const scene = findScene(world.id)!;
@@ -139,10 +132,10 @@ export default function SceneView({ world, version, piece, insets, onArrive }: P
   const ready = status === 'ready';
   useEffect(() => {
     stage.current?.select(chosen?.id ?? null);
-    // La que se tocó en el dibujo ya está a la vista. A la elegida en la lista hay que ir.
+    // La que se tocó en el dibujo ya está a la vista. A la elegida en la lista hay que ir, y si el mar la tapa, apartarlo.
     if (chosen && ready && chosen.id !== touched.current) {
       stage.current?.flyTo(shotOfPiece(act, chosen));
-      setTide((now) => tideFor(chosen, now));
+      setTide((now) => stage.current?.stopFor(chosen.id, chosen.pins[0][2], now) ?? now);
     }
     touched.current = null;
   }, [act, chosen, ready]);

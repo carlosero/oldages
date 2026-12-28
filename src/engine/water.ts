@@ -82,6 +82,13 @@ export function levelAt(levels: number[], position: number): number {
   return levels.length < 2 ? levels[0] : levels[low] + (levels[low + 1] - levels[low]) * (at - low);
 }
 
+/** La parada más cercana en la que se cumple algo. Si ya se cumple ahora, o no lo hace en ninguna, la de ahora. */
+export function stopFor(levels: number[], fits: (position: number) => boolean, now: number): number {
+  if (fits(now)) return now;
+  const stops = levels.map((_, stop) => stop).filter(fits);
+  return stops.sort((a, b) => Math.abs(a - now) - Math.abs(b - now))[0] ?? now;
+}
+
 /** La altura del mar, para leerla: «−96 m», «+14 m», «0 m». Si entre paradas sube poco, con un decimal. */
 export function seaText(levels: number[], position: number, locale: string): string {
   const digits = Math.max(...levels) - Math.min(...levels) < 10 ? 1 : 0;

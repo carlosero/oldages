@@ -52,7 +52,7 @@ import {
 import { decimal, entryFor, motionOf, type Bulk, type Motion } from './motions';
 import { airOf, glareOf, Sky, type Air } from './sky';
 import { emptySpot, Track, type Mover, type TrackData } from './tracks';
-import { levelAt, rimOf, sheetOf, shownAt, WaterRim } from './water';
+import { levelAt, rimOf, sheetOf, shownAt, stopFor, WaterRim } from './water';
 
 export interface PieceLook {
   id: string;
@@ -394,7 +394,20 @@ export class Maquette {
     if (afloat) return height + (this.shared.rise.value as number);
     const level = this.shared.level.value as number;
     if (buoy) return Math.max(height, level);
-    return height < level - this.extent.radius * 0.002 ? null : height;
+    return this.drowns(height, level) ? null : height;
+  }
+
+  /** ¿Tapa el agua de sobra una marca a esa altura? */
+  private drowns(height: number, level: number): boolean {
+    return height < level - this.extent.radius * 0.002;
+  }
+
+  /** La parada del mar más cercana en la que esa pieza existe y su marca no está bajo el agua. */
+  stopFor(id: string, height: number, now: number): number {
+    const { sea } = this;
+    if (!sea) return now;
+    const { span, afloat, buoy } = this.piece(id);
+    return stopFor(sea, (at) => shownAt(span, at) === 1 && (afloat || buoy || !this.drowns(height, levelAt(sea, at))), now);
   }
 
   /** La pieza que toca ese rayo. Sin el fondo es unas diez veces más rápido: el terreno es lo que más cuesta. */

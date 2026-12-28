@@ -13,7 +13,7 @@ import { ruleFor } from '../src/engine/ruler';
 import { airOf, presenceOf } from '../src/engine/sky';
 import { emptySpot, Track } from '../src/engine/tracks';
 import { runOf, sideOf, Surge } from '../src/engine/surge';
-import { levelAt, rimOf, seaText, shownAt, WaterRim } from '../src/engine/water';
+import { levelAt, rimOf, seaText, shownAt, stopFor, WaterRim } from '../src/engine/water';
 import { findWorld, worlds } from '../src/lib/content';
 import { findScene, groundOf, toStage, type MaquetteScene, type SceneVersion } from '../src/lib/scenes';
 
@@ -435,6 +435,17 @@ describe('mar', () => {
     // Con pocos metros de por medio, uno a uno iría a saltos.
     expect([0, 0.5, 1].map((at) => seaText([0, 1.5], at, 'es'))).toEqual(['0 m', '+0,8 m', '+1,5 m']);
     expect(seaText([0, 1.5], 0.5, 'en')).toBe('+0.8 m');
+  });
+
+  it('al ir a una pieza, el mar se mueve lo justo para que se vea', () => {
+    const levels = [0, 14, 44, 112];
+    const above = (height: number) => (at: number) => levelAt(levels, at) <= height;
+    expect(stopFor(levels, above(104), 3)).toBe(2); // el templo, desde el final
+    expect(stopFor(levels, above(18), 3)).toBe(1);
+    expect(stopFor(levels, above(18), 0)).toBe(0); // ya se ve: no se mueve
+    expect(stopFor(levels, above(50), 1.4)).toBe(1.4);
+    expect(stopFor(levels, above(-5), 2)).toBe(2); // no se ve nunca
+    expect(stopFor(levels, (at) => shownAt([2.85, 3], at) === 1, 0)).toBe(3);
   });
 
   it('una pieza aparece y se va poco a poco', () => {
