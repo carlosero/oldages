@@ -41,6 +41,8 @@ export interface Show extends Source {
 export interface StageOptions {
   onReady: () => void;
   onError: (error: unknown) => void;
+  /** El navegador soltó la tarjeta gráfica. Si la devuelve, la maqueta se carga otra vez y avisa con `onReady`. */
+  onStop: () => void;
   /** Se tocó una pieza, o el vacío. */
   onTouch: (touch: Touch | null) => void;
 }
@@ -91,6 +93,8 @@ export class Stage {
   private limits: Limits = limitsOf({ radius: 1000, reach: 1000, low: 0, high: 0, ground: 0 });
   private ground = '';
   private turn = 0;
+  /** Lo último que se pidió: si se pierde la tarjeta gráfica, hay que cargarlo otra vez. */
+  private wanted: Show | null = null;
   private markers: Marker[] = [];
   private buttons: Element[] = [];
   private blocked: Box[] = [];
@@ -139,8 +143,10 @@ export class Stage {
   }
 
   /** Carga una versión. Si ocupa el mismo sitio que la anterior, la cámara se queda donde está para poder compararlas. */
-  async show({ view, ground, nearest, tide, ...source }: Show) {
+  async show(show: Show) {
+    const { view, ground, nearest, tide, ...source } = show;
     const turn = ++this.turn;
+    this.wanted = show;
     let next: Maquette | null = null;
     try {
       next = await Maquette.load(this.renderer, source);
@@ -317,7 +323,15 @@ export class Stage {
     canvas.addEventListener(
       'webglcontextlost',
       () => {
-        if (!this.disposed) this.options.onError(new Error('El navegador cerró el dibujo de la maqueta'));
+        if (!this.disposed) this.options.onStop();
+      },
+      { signal },
+    );
+    canvas.addEventListener(
+      'webglcontextrestored',
+      () => {
+        // Las imágenes ya no están en la memoria. La cámara y el mar se quedan donde estaban.
+        if (this.wanted && !this.disposed) void this.show({ ...this.wanted, tide: this.tideGoal });
       },
       { signal },
     );
@@ -554,7 +568,7 @@ export class Stage {
 
   /** La escala vale a la distancia de lo que se mira: más cerca o más lejos, las cosas se ven a otro tamaño. */
   private measure(distance: number) {
-    if (!this.ruler) return;
+    if (!this.ruler || !this.maquette) return;
     const { width, text } = ruleFor((2 * HALF_VIEW * distance) / this.height);
     const rule = `${Math.round(width)} ${text}`;
     if (rule === this.rule) return;

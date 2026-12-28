@@ -148,6 +148,8 @@ export class Globe {
     this.controls.addEventListener('start', () => (this.flight = null));
     this.controls.addEventListener('change', this.invalidate);
     if (canvas.parentElement) passGestures(canvas.parentElement, canvas, this.listeners.signal);
+    // Al recuperar la tarjeta gráfica queda en negro hasta que se dibuja otra vez.
+    canvas.addEventListener('webglcontextrestored', this.invalidate, { signal: this.listeners.signal });
 
     this.observer = new ResizeObserver(() => this.resize());
     this.observer.observe(canvas.parentElement ?? canvas);

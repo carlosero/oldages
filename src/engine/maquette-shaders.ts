@@ -221,7 +221,8 @@ export const groundFragment = /* glsl */ `
     float broad = texture2D(gravel, vAt.zx / (97.0 * grain)).r * 2.0;
     base *= mix(1.0, fine, 0.75 * near) * mix(1.0, broad, 0.45);
     // Vista desde arriba, la imagen se estira en las paredes: ahí se pone roca de lado.
-    vec2 wall = (abs(n.x) > abs(n.z) ? vAt.zy : vAt.xy) / (vec2(26.0, 17.0) * grain);
+    // Con el margen, una pared a 45 grados justos no elige lado al azar en cada punto.
+    vec2 wall = (abs(n.x) > abs(n.z) * 1.03 + 0.001 ? vAt.zy : vAt.xy) / (vec2(26.0, 17.0) * grain);
     // Firefox en un Mac mezcla a veces dos triángulos y ve una pared donde no la hay: nunca es más empinado que lo que tiene cerca.
     base = mix(base, texture2D(rock, wall).rgb * 0.82, smoothstep(0.84, 0.62, max(n.y, vLeast)));
     #ifdef SEA

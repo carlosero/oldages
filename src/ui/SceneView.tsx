@@ -5,7 +5,8 @@ import { siteUrl, t } from '../i18n';
 import { hrefTo, insideHref, swap } from '../lib/app';
 import { levelMeaning, LEVELS, type Level, type Version, type World } from '../lib/content';
 import { findScene, groundOf, toStage, type ScenePiece, type SceneVersion, type SeaStop, type Source } from '../lib/scenes';
-import { useFontsReady } from './hooks';
+import { Arrow } from './Arrow';
+import { PHONE, useFontsReady, useMedia, useSize } from './hooks';
 import { LanguageLinks } from './LanguageLinks';
 import { LevelIcon, LevelName } from './LevelIcon';
 import { SeaControl } from './SeaControl';
@@ -21,7 +22,7 @@ interface Props {
   onArrive: () => void;
 }
 
-type Status = 'loading' | 'ready' | 'failed' | 'offline';
+type Status = 'loading' | 'ready' | 'failed' | 'offline' | 'stopped';
 
 const COLORS: Record<Level, string> = { comprobado: '#8fd0b5', posible: '#e3b45c', especulativo: '#b7c0cc', relato: '#ee7d62' };
 /** Lo que solo está para comparar no lleva ninguno de los cuatro. */
@@ -34,12 +35,13 @@ const shotOf = (act: SceneVersion): Shot => ({ at: toStage(act, act.view.at), fr
 const shotOfPiece = (act: SceneVersion, { pins, from }: ScenePiece): Shot => ({ at: toStage(act, pins[0]), from });
 
 /** La maqueta de un mundo: el dibujo, sus marcas, el botón que separa lo supuesto y la ficha. */
-export default function SceneView({ world, version, piece, insets, onArrive }: Props) {
+export default function SceneView({ world, version, piece, insets: panels, onArrive }: Props) {
   const scene = findScene(world.id)!;
   const act = scene.versions[version.id];
   const holder = useRef<HTMLDivElement>(null);
   const pinBox = useRef<HTMLDivElement>(null);
   const controls = useRef<HTMLDivElement>(null);
+  const seaBox = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage>(null);
   const [status, setStatus] = useState<Status>('loading');
   const [split, setSplit] = useState(false);
@@ -52,6 +54,10 @@ export default function SceneView({ world, version, piece, insets, onArrive }: P
   }
   const ruler = useRef<HTMLParagraphElement>(null);
   const fontsReady = useFontsReady();
+  // En un teléfono el mando del mar cruza toda la pantalla: lo que se mira va por encima.
+  const phone = useMedia(PHONE);
+  const { height: seaHeight } = useSize(seaBox);
+  const insets = useMemo(() => (phone ? { ...panels, bottom: panels.bottom + seaHeight } : panels), [panels, phone, seaHeight]);
   const chosen = act.pieces.find(({ id }) => id === piece) ?? null;
 
   const select = (id: string | null) => swap(insideHref(world, version, id));
@@ -81,13 +87,17 @@ export default function SceneView({ world, version, piece, insets, onArrive }: P
         onError: (error) => {
           console.error(error);
           setStatus('offline');
+          // El globo de detrás no dejaría leer el aviso.
+          latest.current.onArrive();
         },
+        onStop: () => setStatus('stopped'),
         onTouch: (at) => latest.current.touch(at),
       });
     } catch (error) {
       console.error(error);
       canvas.remove();
       setStatus('failed');
+      latest.current.onArrive();
       return;
     }
     stage.current = engine;
@@ -190,8 +200,8 @@ export default function SceneView({ world, version, piece, insets, onArrive }: P
           {t.maquette.back}
         </a>
         <LanguageLinks />
-        <div className="tools">
-          {act.sea && <SeaControl stops={act.sea.stops} at={tide} onChange={setTide} />}
+        <div className="tools" hidden={status === 'failed' || status === 'offline'}>
+          <div ref={seaBox}>{act.sea && <SeaControl stops={act.sea.stops} at={tide} onChange={setTide} />}</div>
           <SplitSwitch levels={act.pieces} on={split} onChange={setSplit}>
             {/* La escala solo vale para quien ve el dibujo. */}
             <p className="scale" ref={ruler} aria-hidden="true" />
@@ -390,9 +400,3 @@ function Sources({ sources }: { sources: Source[] }) {
     </span>
   ));
 }
-
-const Arrow = () => (
-  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-    <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);

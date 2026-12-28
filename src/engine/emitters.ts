@@ -400,12 +400,13 @@ export class Emitters {
   }
 
   /** Color y presencia de un emisor según se separe, se elija o no exista en ese momento. */
-  private look({ color, amount, piece, state: { supposed, tint, picked, shown } }: Full) {
+  private look({ kind, color, amount, piece, state: { supposed, tint, picked, shown } }: Full) {
     const split = this.shared.split.value as number;
     const apart = split * supposed.value;
     this.color.set(color).lerp(tint.value, Math.max(0.8 * apart, 0.5 * picked.value));
-    // Lo que no es de ninguna pieza casi se quita al separar, para que no estorbe.
-    return { color: this.color, seen: shown.value * (piece ? 1 - 0.45 * apart : 1 - 0.75 * split) * amount };
+    // Lo que no es de ninguna pieza casi se quita al separar, para que no estorbe. Y el fuego, para que no destaque.
+    const less = !piece ? 0.75 * split : (kind === 'fire' ? 0.8 : 0.45) * apart;
+    return { color: this.color, seen: shown.value * (1 - less) * amount };
   }
 
   /** La pieza de la nube que tapa lo que hay a esos metros en ese rayo, si alguna lo tapa ahora. */
@@ -439,7 +440,9 @@ export class Emitters {
       const flicker = 1 + 0.12 * sin(time * 7.3 + own * 40) + 0.08 * sin(time * 13.1 + own * 71);
       const fade = limit === Infinity ? 1 : clamp((limit - fire.away) / (limit * 0.2), 0, 1);
       places[i].set(x, y, z, emitter.light);
-      glows[i].set(emitter.color).multiplyScalar(2.2 * emitter.amount * flicker * fade * emitter.state.shown.value);
+      const { supposed, shown } = emitter.state;
+      const apart = (this.shared.split.value as number) * supposed.value;
+      glows[i].set(emitter.color).multiplyScalar(2.2 * emitter.amount * flicker * fade * shown.value * (1 - 0.8 * apart));
     }
   }
 

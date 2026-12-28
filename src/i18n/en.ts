@@ -83,6 +83,8 @@ export const en: Texts = {
     loading: 'Building the model',
     failed: 'This browser could not draw the model, which needs WebGL 2. You can still read the texts.',
     offline: 'The model could not be loaded. Check your connection and reload the page.',
+    stopped: 'The browser stopped the drawing. If it does not come back by itself, reload the page.',
+    reload: 'Reload',
     split: 'Fade the unproven',
     solid: 'solid',
     glass: 'see-through',

@@ -7,15 +7,25 @@ import { useDerived, useStore } from './lib/store';
 import { Cube, VisitMark } from './ui/Visits';
 import { About, Visits, WorldList } from './ui/Dialogs';
 import { GlobeView } from './ui/GlobeView';
-import { COMPACT, PHONE, useMedia, useSize, useWindowHeight } from './ui/hooks';
+import { COMPACT, LOW, PHONE, useMedia, useSize, useWindowSide } from './ui/hooks';
 import { LanguageLinks } from './ui/LanguageLinks';
 import { LevelIcon } from './ui/LevelIcon';
 import { Reading } from './ui/Reading';
+import { SceneLost } from './ui/SceneLost';
 import { ActiveWorlds, Timeline } from './ui/Timeline';
 import { WorldCard } from './ui/WorldCard';
 
 // La maqueta trae su propio motor y sus textos: solo se descargan al entrar en una.
-const SceneView = lazy(() => Promise.all([import('./ui/SceneView'), loadScenes()]).then(([view]) => view));
+const SceneView = lazy(async () => {
+  try {
+    const [view] = await Promise.all([import('./ui/SceneView'), loadScenes()]);
+    return view;
+  } catch (error) {
+    // Sin esto, React quita la página entera y queda en negro.
+    console.error(error);
+    return { default: SceneLost };
+  }
+});
 
 export function App() {
   const route = useStore(routeStore);
@@ -25,7 +35,9 @@ export function App() {
   const narrow = useMedia(COMPACT);
   const phone = useMedia(PHONE);
   const bandSize = useSize(band);
-  const windowHeight = useWindowHeight();
+  const low = useMedia(LOW);
+  const windowHeight = useWindowSide('innerHeight');
+  const windowWidth = useWindowSide('innerWidth');
   const { world, version, mode, inside, piece } = route;
   const open = world !== null;
   // El globo sigue a la vista mientras carga la maqueta, y después suelta la memoria.
@@ -44,10 +56,11 @@ export function App() {
   }, [world]);
 
   const insets = useMemo<Insets>(() => {
+    if (inside && low) return { top: 44, right: windowWidth * 0.44 + 8, bottom: 8, left: 0 };
     if (inside) return phone ? { top: 56, right: 0, bottom: windowHeight * 0.44, left: 0 } : { top: 40, right: 440, bottom: 40, left: 0 };
     if (phone) return { top: 92, right: 0, bottom: open ? windowHeight * 0.58 : bandSize.height, left: 0 };
     return { top: 20, right: open ? 440 : 0, bottom: open ? 40 : bandSize.height * (narrow ? 1 : 0.62), left: 0 };
-  }, [phone, narrow, open, inside, bandSize.height, windowHeight]);
+  }, [phone, low, narrow, open, inside, bandSize.height, windowHeight, windowWidth]);
 
   const closeDialog = () => setDialog(null);
 

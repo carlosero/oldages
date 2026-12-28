@@ -85,6 +85,8 @@ export const es = {
     loading: 'Levantando la maqueta',
     failed: 'Este navegador no pudo dibujar la maqueta, que necesita WebGL 2. Los textos sí funcionan.',
     offline: 'No se pudo cargar la maqueta. Revisa la conexión y vuelve a cargar la página.',
+    stopped: 'El navegador cerró el dibujo. Si no vuelve solo, vuelve a cargar la página.',
+    reload: 'Volver a cargar',
     split: 'Separar lo supuesto',
     solid: 'sólido',
     glass: 'translúcido',

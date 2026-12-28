@@ -34,14 +34,14 @@ export function useMedia(query: string): boolean {
   );
 }
 
-/** Alto de la ventana. Cambia, por ejemplo, al girar el teléfono. */
-export function useWindowHeight(): number {
+/** Ancho o alto de la ventana. Cambia, por ejemplo, al girar el teléfono. */
+export function useWindowSide(side: 'innerWidth' | 'innerHeight'): number {
   return useSyncExternalStore(
     (listener) => {
       addEventListener('resize', listener);
       return () => removeEventListener('resize', listener);
     },
-    () => innerHeight,
+    () => window[side],
   );
 }
 
@@ -60,3 +60,5 @@ export function useFontsReady(): boolean {
 
 export const COMPACT = '(max-width: 1099px)';
 export const PHONE = '(max-width: 759px)';
+/** Un teléfono pequeño acostado, o una ventana con mucho zoom: dentro de una maqueta, la ficha va a un lado. */
+export const LOW = '(max-width: 759px) and (max-height: 480px)';
