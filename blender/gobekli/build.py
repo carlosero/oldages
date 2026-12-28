@@ -21,7 +21,7 @@ import houses  # noqa: E402
 import plan as P  # noqa: E402
 import scatter  # noqa: E402
 import works  # noqa: E402
-from comun import bake, run  # noqa: E402
+from comun import bake, ground, run  # noqa: E402
 from comun.ground import Relief, terrain  # noqa: E402
 from comun.scatter import Crowd  # noqa: E402
 
@@ -46,6 +46,8 @@ VIEWS = {
     "casas": (200, 30, 26, (-145.5, 58.5, 3.4)),
     "aldea": (160, 26, 40, (-16, 6, 3.5)),
     "fiera": (128, 10, 2.5, (11.75, -2.87, 1.95)),
+    "fiera-sur": (150, 6, 2.2, (11.95, -2.87, 1.9)),
+    "peldaños": (200, 40, 7, (22.0, -23.0, 0.4)),
     "u": (186, 14, 6.5, (18.4, -18.2, 3.0)),
     "losa": (187, 30, 4.4, (18.45, -16.3, 1.9)),
     "plaza": (200, 20, 34, (8, -33, 0.5)),
@@ -61,13 +63,48 @@ VIEWS = {
 }
 
 
+def along(ring, step):
+    """Un contorno con las esquinas redondeadas y un punto cada `step` metros."""
+
+    def even(q, gap):
+        far = np.r_[0, np.cumsum(np.hypot(*(np.roll(q, -1, 0) - q).T))]
+        t = np.linspace(0, far[-1], int(far[-1] / gap), endpoint=False)
+        return np.c_[np.interp(t, far, np.r_[q[:, 0], q[0, 0]]), np.interp(t, far, np.r_[q[:, 1], q[0, 1]])]
+
+    q = even(np.asarray(ring, float), 9.0)
+    for _ in range(3):
+        q = np.stack([q * 0.75 + np.roll(q, -1, 0) * 0.25, q * 0.25 + np.roll(q, -1, 0) * 0.75], 1).reshape(-1, 2)
+    return even(q, step)
+
+
+def seam(relief, ring, near=0.62):
+    """Hace que la malla del suelo siga un contorno: si no, el suelo supuesto acaba en dientes de sierra al separarlo.
+
+    Se mete delante de `open_hole`, que es quien vuelve a unir los puntos del terreno. Sin nada a menos de media
+    distancia entre dos puntos del contorno, siempre quedan unidos.
+    """
+    plain = ground.open_hole
+
+    def both(v, points, sides, gap=2.0):
+        far = np.full(len(v), 1e9)
+        for k in range(0, len(ring), 64):
+            p, q = ring[k:k + 64], np.roll(ring, -1, 0)[k:k + 64]
+            t = np.clip(((v[:, None, :2] - p) * (q - p)).sum(2) / ((q - p) ** 2).sum(1), 0, 1)
+            far = np.minimum(far, np.linalg.norm(v[:, None, :2] - p - t[..., None] * (q - p), axis=2).min(1))
+        return plain(np.vstack([np.c_[ring, relief.height(ring[:, 0], ring[:, 1])], v[far > near]]), points, sides, gap)
+
+    return both
+
+
 def want(name):
     return not ONLY or name in ONLY
 
 
 def evidencia():
     relief = Relief("evidencia")
-    terrain("evidencia", "meseta", hole=works.pit_hole(), parts={"loma": P.DATA["loma_supuesta"]})
+    loma = along(P.DATA["loma_supuesta"], 1.2)
+    ground.open_hole = seam(relief, loma)
+    terrain("evidencia", "meseta", hole=works.pit_hole(), parts={"loma": loma})
     for name, build in {"d": works.enclosure_d, "c": works.enclosure_c, "entrada": works.entrance, "b": works.enclosure_b, "h": works.enclosure_h, "e": works.enclosure_e, "pozo": works.pit, "cantera": works.quarry}.items():
         if want(name):
             build(relief)

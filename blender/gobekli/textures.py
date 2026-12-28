@@ -228,27 +228,77 @@ def ground(version):
 
 
 def edge(version):
-    """Corte del borde: un dedo de tierra y, debajo, bancos de caliza con sus grietas y vetas de arcilla."""
-    r = T.Rim(version)
+    """Corte del borde: un dedo de tierra con cascajo y, debajo, bancos de caliza de grueso desigual, gastados como un barranco.
+
+    Nada de juntas a plomo ni a distancias iguales: con ellas la roca parece una pared de sillares. Los bancos
+    duros sobresalen, los blandos se hunden y las grietas van torcidas, a trozos y sin pasar de un banco a otro.
+    """
+    r = T.Rim(version, 4096, 512)
     rng = np.random.default_rng(12)
-    dip = r.z + 1.1 * r.big + 0.10 * r.fine
-    c = mix(paint(rgb(196, 180, 150), r.shape), rgb(168, 150, 122), 0.5 + 0.5 * r.fine)
-    level, k = P.EDGE_TOP + 2.0, 0
-    x = np.arange(r.w)[None, :]
-    while level > P.FLOOR - 2:
-        thick = rng.uniform(0.7, 2.1)
-        band = (dip <= level) & (dip > level - thick)
-        c = np.where(band[..., None], c * rng.uniform(0.84, 1.10), c)
-        # Grietas de arriba abajo, cada una en su banco.
-        cuts = np.sort(rng.integers(0, r.w, int(r.w / rng.uniform(14, 34))))
-        far = np.abs((x[0][:, None] - cuts[None, :])).min(1)[None, :]
-        c = np.where((band & (far < 1))[..., None], c * 0.72, c)
-        c *= (1 - 0.40 * np.exp(-(((dip - level) / 0.16) ** 2)))[..., None]
-        level, k = level - thick, k + 1
-    soil = mix(paint(rgb(140, 108, 78), r.shape), rgb(116, 88, 62), 0.5 + 0.5 * r.fine)
-    deep = 0.45 + 0.35 * r.big + 0.8 * np.clip(T.cloud(53, r.w, 60, 1.5)[:r.h] - 0.75, 0, 1) * 3
-    c = mix(soil, c, smoothstep(deep - 0.10, deep + 0.12, r.depth))
+    tall = (P.EDGE_TOP - P.FLOOR) / r.h  # metros por fila; por columna es un cuarto de metro
+    slow, mid = T.cloud(54, r.w, 1100, 2.2)[: r.h], T.cloud(55, r.w, 160, 1.9)[: r.h]
+    # La misma ondulación para toda la columna: los bancos suben y bajan juntos, y cada vez se parecen menos.
+    sway = 1.5 * slow[r.h // 2][None, :] + 0.35 * mid[r.h // 2][None, :]
+    level = r.z + sway + 0.16 * mid + 0.05 * r.fine
+    tones = [rgb(208, 190, 156), rgb(194, 172, 136), rgb(182, 164, 134), rgb(200, 176, 134), rgb(192, 178, 150)]
+    c, high = np.zeros((*r.shape, 3), np.float32), np.zeros(r.shape, np.float32)
+    shuts = np.broadcast_to(smoothstep(-0.15, 0.55, T.cloud(65, r.w, 190, 1.6)[7][None, :]), r.shape)
+    top, k, last = P.EDGE_TOP + 4.0, 0, tones[0]
+    while top > P.FLOOR - 4:
+        soft = k % 2 == 1
+        thick = rng.uniform(0.12, 0.45) if soft else float(np.clip(rng.lognormal(0.35, 0.62), 0.45, 4.6))
+        t = (top - level) / thick
+        band = (t >= 0) & (t < 1)
+        tone = mix(tones[rng.integers(len(tones))], tones[rng.integers(len(tones))], float(rng.random())) * rng.uniform(0.92, 1.06)
+        if soft:
+            tone = mix(tone, rgb(150, 118, 82), rng.uniform(0.25, 0.7)) * 0.86
+        c[band] = tone
+        # Un banco duro es una panza de cantos redondeados; uno blando, una ranura.
+        belly = 1 - np.abs(2 * t - 1) ** rng.uniform(5, 12)
+        high = np.where(band, rng.uniform(0.05, 0.16) * t if soft else 0.42 + rng.uniform(0.15, 0.55) * belly, high)
+        if soft:  # la ranura se cierra a trozos, cada una por su lado
+            shut = np.roll(shuts, int(rng.integers(0, r.w)), 1)
+            high = np.where(band, high + (0.55 - high) * shut, high)
+            c = np.where(band[..., None], mix(c, last, 0.8 * shut), c)
+        last = tone
+        top, k = top - thick, k + 1
+    hard = smoothstep(0.30, 0.50, high)
+    # Lo que se ha ido cayendo: entrantes anchos, desconchones y grano.
+    chip = T.cloud(56, r.w, 70, 1.5)[: r.h]
+    high = high + 0.42 * slow + 0.34 * mid * hard + 0.20 * chip * hard + 0.07 * r.fine
+    # Grietas: líneas donde un ruido pasa por cero, estirado de arriba abajo, y solo en algunos sitios.
+    steep = ndi.zoom(T.cloud(57, 1024, 26, 1.7)[: 1024 // 8, :], (r.h / (1024 // 8), r.w / 1024), order=1)[: r.h, : r.w]
+    crack = smoothstep(0.055, 0.0, np.abs(steep + 0.10 * r.fine)) * hard * smoothstep(0.10, 0.55, T.cloud(58, r.w, 210, 1.8)[: r.h] + 0.25 * chip)
+    high -= 0.5 * crack
+    c *= (0.90 + 0.16 * T.cloud(59, r.w, 120, 1.8)[: r.h] + 0.10 * chip)[..., None]
+    # Chorreras de óxido y de arcilla que bajan de las ranuras, y algún banco gris de liquen.
+    drip = ndi.uniform_filter1d(1 - hard, int(3.2 / tall), axis=0, origin=int(1.5 / tall)) * smoothstep(-0.1, 0.7, T.cloud(60, r.w, 34, 1.2)[r.h // 3][None, :] + 0.5 * mid)
+    c = mix(c, rgb(150, 112, 74), 0.55 * np.clip(drip, 0, 1))
+    c = mix(c, rgb(150, 142, 122), 0.28 * smoothstep(0.35, 0.95, T.cloud(61, r.w, 260, 1.7)[: r.h]))
+    grain = np.tile(flat(grey(load("rock_surface", 1024)), 40), (1, 4))[: r.h, : r.w]
+    grit = np.tile(flat(grey(load("rock_boulder_dry", 1024)), 60), (1, 4))[300 : 300 + r.h, : r.w]
+    c *= (0.30 + 0.38 * grain + 0.32 * grit)[..., None]
+
+    # Tierra: fina en casi todo, con bolsas que bajan por las grietas, y cascajo suelto donde toca la roca.
+    pocket = np.clip(T.cloud(62, r.w, 150, 1.5)[r.h // 2] - 0.35, 0, 1) + 0.7 * np.clip(T.cloud(63, r.w, 46, 1.3)[r.h // 2] - 0.55, 0, 1)
+    deep = 0.35 + 0.22 * r.big + 2.6 * pocket[None, :] + 0.10 * r.fine
+    soil = mix(paint(rgb(142, 108, 76), r.shape), rgb(112, 84, 58), 0.5 + 0.5 * r.fine) * (0.75 + 0.25 * grit)[..., None]
+    rubble = smoothstep(0.42, 0.62, T.cloud(64, r.w, 9, 1.0)[: r.h] + 0.35 * r.fine)
+    loose = smoothstep(deep - 0.5, deep + 0.4, r.depth) * smoothstep(deep + 1.9, deep + 0.5, r.depth)
+    c = mix(c, soil, 0.75 * loose * (1 - rubble))
+    high = high * (1 - 0.7 * loose) + 0.35 * loose * rubble
+    earth = smoothstep(deep + 0.10, deep - 0.10, r.depth)
+    c = mix(c, mix(soil, c, 0.75 * rubble * smoothstep(0.1, 0.5, r.depth)), earth)
+    high = high * (1 - earth) + (0.55 + 0.20 * rubble) * earth
+
+    # El relieve, pintado: canto de arriba claro, panza en sombra, y las ranuras y grietas oscuras.
+    lean = np.gradient(ndi.gaussian_filter(high, (0.8, 0.8)), tall, axis=0)  # hacia abajo
+    side = np.gradient(ndi.gaussian_filter(high, (0.8, 0.8)), 2 * np.pi * P.RADIUS / r.w, axis=1)
+    c *= (1 + 0.13 * np.clip(lean, -1.6, 1.2) + 0.13 * np.clip(side, -1.2, 1.2))[..., None]
+    for size, much in ((3, 0.38), (9, 0.42), (26, 0.40)):
+        c *= (1 - much * np.clip(ndi.gaussian_filter(high, (size, size * 0.7)) - high, 0, 0.9))[..., None]
     c *= (1 - 0.35 * smoothstep(4, 40, r.depth))[..., None]
+    c *= 0.60 / max(float(grey(c[r.depth > 1]).mean()) / 0.86, 1e-3)
     T.save(np.clip(c, 0, 1).astype(np.float32), "edge")
 
 

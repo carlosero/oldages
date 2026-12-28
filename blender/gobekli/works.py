@@ -386,6 +386,8 @@ def entrance(relief):
         y0, y1 = -25.0 + 3.8 * i / n, -25.0 + 3.8 * (i + 1) / n + 0.10
         z = low + (high - low) * (i + 1) / n
         x0, x1 = 21.25 + rng.uniform(-0.06, 0.06), 22.85 + 0.035 * i + rng.uniform(-0.06, 0.06)
+        if i > n - 3:  # arriba el muro se cierra: más largos, asomarían por el otro lado
+            x1 = min(x1, 22.3)
         x = np.linspace(x0, x1, 5)
         worn = 0.035 * np.exp(-(((x - (x0 + x1) / 2) / 0.45) ** 2))
         front, back = np.c_[x, y0 + rng.uniform(-0.02, 0.02, 5), z - worn], np.c_[x, np.full(5, y1), z - worn * 0.3]

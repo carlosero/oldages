@@ -62,19 +62,32 @@ class Clay:
         self.d = self.d + much * (W.ripple(x, y, z, seed) + 0.5 * W.ripple(2.3 * x, 2.3 * y, 2.3 * z, seed + 1)).reshape(self.d.shape).astype(np.float32)
         return self
 
+    def hidden(self, v, reach):
+        """Cuánta piedra rodea a cada punto de la piel, de 0 (sobresale) a 1 (en el fondo de un hueco): sirve para oscurecer lo tallado."""
+        k = max(1, int(round(reach / self.step)))
+        full = np.clip(0.5 - self.d / self.step, 0, 1).astype(np.float64)
+        for axis in range(3):
+            run = np.cumsum(np.pad(full, [(k + 1, k) if a == axis else (0, 0) for a in range(3)], mode="edge"), axis=axis)
+            run = np.moveaxis(run, axis, 0)
+            full = np.moveaxis((run[2 * k + 1:] - run[: -2 * k - 1]) / (2 * k + 1), 0, axis)
+        i = np.clip(np.round((np.asarray(v) - self.low) / self.step).astype(int), 0, np.array(full.shape) - 1)
+        return full[tuple(i.T)]
+
     def skin(self, detail=0.1):
         grid = openvdb.FloatGrid(background=3.0)
         grid.copyFromArray(np.clip(self.d / self.step, -3, 3))
         points, triangles, quads = grid.convertToPolygons(isovalue=0.0, adaptivity=detail)
         v = np.asarray(points, float) * self.step + self.low
         out, n = [], np.array(self.d.shape) - 2
-        for f in list(triangles) + list(quads):
-            q = v[[int(i) for i in f]]
-            normal = np.cross(q[1] - q[0], q[2] - q[0])
-            i = np.clip(np.round((q.mean(0) - self.low) / self.step).astype(int), 1, n)
-            slope = [self.d[tuple(i + e)] - self.d[tuple(i - e)] for e in np.eye(3, dtype=int)]
-            f = tuple(int(i) for i in f)
-            out.append(f if normal @ slope > 0 else f[::-1])
+        for some in (triangles, quads):
+            faces, right = [tuple(int(i) for i in f) for f in some], 0
+            for f in faces:
+                q = v[list(f)]
+                i = np.clip(np.round((q.mean(0) - self.low) / self.step).astype(int), 1, n)
+                slope = [self.d[tuple(i + e)] - self.d[tuple(i - e)] for e in np.eye(3, dtype=int)]
+                right += np.cross(q[1] - q[0], q[2] - q[0]) @ slope > 0
+            # Todas salen del mismo lado: decide la mayoría. Una a una, en los huecos estrechos se girarían unas pocas y quedarían agujeros.
+            out += faces if 2 * right > len(faces) else [f[::-1] for f in faces]
         return v, out
 
 
@@ -146,29 +159,37 @@ def put(mesh, v, f, place, target, tone=STONE, seed=0, shade=None):
         mesh.add(q[used], back.reshape(-1, 3), flat / P.TILES["caliza"] + shift, flat, grain[used])
 
 
-def predator(c, length=1.0, open_mouth=True, tail=((0.20, 0, 0.14), (0.06, 0.01, 0.13), (-0.10, 0.03, 0.10), (-0.20, 0.0, 0.07))):
-    """Fiera agazapada: el eje 0 va de la cola al hocico, el 1 a los lados y el 2 hacia el lomo. Mide un metro de cuerpo."""
+def predator(c, length=1.0, open_mouth=True, tail=((0.20, 0, 0.14), (0.06, 0.01, 0.13), (-0.10, 0.03, 0.10), (-0.20, 0.0, 0.07)), head=1.0, bite=0.0):
+    """Fiera agazapada: el eje 0 va de la cola al hocico, el 1 a los lados y el 2 hacia el lomo. Mide un metro de cuerpo.
+
+    `head` agranda la cabeza, con sus dientes, ojos y orejas, a partir de la nuca, y `bite` abre más la boca.
+    """
     k = length
-    at = lambda *q: np.array(q) * k  # noqa: E731
+    nape = np.array([0.80, 0, 0.185])
+    whole, at = k, lambda *q: np.array(q) * k  # noqa: E731
     c.join(c.bone(at(0.26, 0, 0.135), at(0.70, 0, 0.150), 0.088 * k, 0.098 * k), 0.01)
     c.join(c.ball(at(0.25, 0, 0.130), at(0.115, 0.115, 0.105)), 0.05 * k)
     c.join(c.ball(at(0.70, 0, 0.150), at(0.115, 0.122, 0.112)), 0.05 * k)
     c.join(c.bone(at(0.74, 0, 0.175), at(0.88, 0, 0.200), 0.082 * k, 0.076 * k), 0.05 * k)
-    c.join(c.ball(at(0.90, 0, 0.205), at(0.092, 0.092, 0.078)), 0.03 * k)
+    k = whole * head  # de aquí a los ojos, todo crece desde la nuca
+    size, at = (lambda *q: np.array(q) * k), (lambda *q: (nape + (np.array(q) - nape) * head) * whole)
+    c.join(c.ball(at(0.90, 0, 0.205), size(0.092, 0.092, 0.078)), 0.03 * k)
     c.join(c.bone(at(0.93, 0, 0.212), at(1.045, 0, 0.202), 0.050 * k, 0.041 * k), 0.03 * k)  # hocico
-    c.join(c.ball(at(1.075, 0, 0.222), at(0.020, 0.024, 0.016)), 0.012 * k)
-    c.join(c.bone(at(0.90, 0, 0.140), at(1.015, 0, 0.098 if open_mouth else 0.140), 0.046 * k, 0.030 * k), 0.025 * k)  # quijada
+    c.join(c.ball(at(1.075, 0, 0.222), size(0.020, 0.024, 0.016)), 0.012 * k)
+    c.join(c.bone(at(0.90, 0, 0.140), at(1.015, 0, 0.098 - 0.034 * bite if open_mouth else 0.140), 0.046 * k, 0.030 * k), 0.025 * k)  # quijada
     if open_mouth:
-        c.cut(c.bone(at(0.945, 0, 0.158), at(1.12, 0, 0.140), 0.020 * k, 0.034 * k), 0.012 * k)
+        c.cut(c.bone(at(0.945 - 0.02 * bite, 0, 0.158), at(1.12, 0, 0.140 - 0.014 * bite), 0.020 * k, (0.034 + 0.014 * bite) * k), 0.012 * k)
         for s in (-1, 1):  # dientes
             for x, r in ((1.045, 0.0105), (1.012, 0.007), (0.985, 0.007), (0.960, 0.006)):
-                c.join(c.bone(at(x, s * 0.027, 0.186), at(x + 0.004, s * 0.026, 0.186 - (0.040 if r > 0.01 else 0.022)), r * k, 0.003 * k), 0.004 * k)
+                c.join(c.bone(at(x, s * 0.027, 0.186), at(x + 0.004, s * 0.026, 0.186 - (0.040 if r > 0.01 else 0.022) * (1 + 0.5 * bite)), r * k, 0.003 * k), 0.004 * k)
             for x, r in ((1.004, 0.0095), (0.975, 0.0065), (0.950, 0.006)):
-                c.join(c.bone(at(x, s * 0.021, 0.112), at(x + 0.006, s * 0.021, 0.112 + (0.036 if r > 0.009 else 0.020)), r * k, 0.003 * k), 0.004 * k)
+                c.join(c.bone(at(x, s * 0.021, 0.112 - 0.030 * bite), at(x + 0.006, s * 0.021, 0.112 - 0.030 * bite + (0.036 if r > 0.009 else 0.020) * (1 + 0.5 * bite)), r * k, 0.003 * k), 0.004 * k)
     for s in (-1, 1):
-        c.join(c.ball(at(0.845, s * 0.072, 0.262), at(0.022, 0.026, 0.030)), 0.014 * k)  # orejas
-        c.cut(c.ball(at(0.957, s * 0.058, 0.243), at(0.020, 0.018, 0.013)), 0.008 * k)  # ojos
-        c.join(c.ball(at(0.955, s * 0.050, 0.238), at(0.012, 0.012, 0.010)), 0.004 * k)
+        c.join(c.ball(at(0.845, s * 0.072, 0.262), size(0.022, 0.026, 0.030)), 0.014 * k)  # orejas
+        c.cut(c.ball(at(0.957, s * 0.058, 0.243), size(0.020, 0.018, 0.013)), 0.008 * k)  # ojos
+        c.join(c.ball(at(0.955, s * 0.050, 0.238), size(0.012, 0.012, 0.010)), 0.004 * k)
+    k, at = whole, lambda *q: np.array(q) * whole  # noqa: E731
+    for s in (-1, 1):
         # Pata de delante: hombro, codo atrás y zarpa adelantada. La de atrás, encogida.
         c.join(c.bones([at(0.71, s * 0.095, 0.140), at(0.655, s * 0.135, 0.070), at(0.80, s * 0.140, 0.026)], np.array([0.056, 0.042, 0.033]) * k), 0.02 * k)
         c.join(c.ball(at(0.822, s * 0.140, 0.026), at(0.045, 0.036, 0.028)), 0.015 * k)
@@ -186,9 +207,9 @@ def predator(c, length=1.0, open_mouth=True, tail=((0.20, 0, 0.14), (0.06, 0.01,
 def fiera(mesh):
     """La del pilar 27: baja por el canto que mira al centro del recinto."""
     f = slabs.frame("P27-fuste-este")
-    c = predator(Clay((-0.26, -0.22, -0.03), (1.13, 0.22, 0.34), 0.0100))
+    c = predator(Clay((-0.26, -0.22, -0.03), (1.22, 0.22, 0.38), 0.0085), head=1.28, bite=1.0)
     c.d = np.maximum(c.d, -(c.p[..., 2] + 0.02))
-    v, faces = c.skin(0.13)
+    v, faces = c.skin(0.11)
     top = P.PILLARS["P27"]["base"] + 1.72
 
     def place(q):
@@ -197,7 +218,12 @@ def fiera(mesh):
         p = np.c_[p[:, 0] + f["shift"], p[:, 1], top - q[:, 0]]
         return slabs.world("P27", p)
 
-    put(mesh, v, faces, place, 3800, seed=27, shade=lambda q: np.clip(0.74 + q[:, 2] * 1.6, 0.72, 1.12))
+    # El lomo claro y lo hondo oscuro (boca, ojos, entre las patas): el canto mira al este y a esta hora le toca la sombra.
+    def shade(q):
+        deep = np.clip((c.hidden(q, 0.030) - 0.50) / 0.22, -0.6, 1)
+        return np.clip((0.80 + q[:, 2] * 1.35) * (1 - 0.62 * np.clip(deep, 0, 1) - 0.16 * np.clip(deep, -1, 0)), 0.30, 1.22)
+
+    put(mesh, v, faces, place, 5200, seed=27, shade=shade)
 
 
 def gate(mesh, relief):
