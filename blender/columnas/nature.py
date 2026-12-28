@@ -230,6 +230,10 @@ def animals(crowd, relief):
         crowd.air(name, [(a, b, level + 0.0004) for a, b in ring], step=0.02, above=0.01)
         for q in range(3 if k < 2 else 2):
             crowd.move("camaron", name, 0.045 * q + 0.01 * k, 0.0, 0.009 * (1 + 0.15 * q), "camarones", phase=q * 2.1 + k)
+    # Dos que no se van de donde se mira: dan vueltas de un centímetro.
+    crowd.air("camarones-cerca", [(a, b, level + 0.0004) for a, b in loop(x, y, 0.0062, 0.0034, 25, 40)], step=0.02, above=0.01)
+    for q in range(2):
+        crowd.move("camaron", "camarones-cerca", 0.0155 * q, 0.0, 0.0030, "camarones", phase=2.1 * q)
 
 
 def air(crowd):

@@ -50,10 +50,10 @@ def limb(part, points, n, sides, color, shape=lambda s, t: 0.0, square=2.0, fron
         extra = shape(i / (n - 1), t)
         rings.append(row[:3] + np.outer(c * (row[4] + extra), ahead) + np.outer(s * (row[3] + extra), side))
     table = color if callable(color) else (lambda u, a: color)
-    part.sheet(rings, [[table((i + 0.5) / (n - 1), a) for a in t] for i in range(n - 1)], closed=True, flip=True)
+    part.sheet(rings, [[table((i + 0.5) / (n - 1), a) for a in t] for i in range(n - 1)], closed=True)  # hacia fuera: una cara del revés recibe la luz de dentro y sale negra
     if caps:
         for ring, k in ((rings[0], 1), (rings[-1], -1)):
-            part.add(np.vstack([ring, ring.mean(0)[None]]), [(j, (j + 1) % sides, sides)[::k] for j in range(sides)], table(0.0 if k > 0 else 1.0, 0.0))
+            part.add(np.vstack([ring, ring.mean(0)[None]]), [(j, (j + 1) % sides, sides)[::-k] for j in range(sides)], table(0.0 if k > 0 else 1.0, 0.0))
     return part
 
 
@@ -69,7 +69,7 @@ def figure():
     # Piernas: una carga el peso y la otra va un paso atrás.
     for side, hip, knee, ankle in ((1, (0.0, 0.092), (0.028, 0.100), (-0.012, 0.106)), (-1, (0.0, -0.092), (0.010, -0.125), (-0.150, -0.150))):
         crease = folds(3 + side, 0.0042, 7)
-        limb(p, [(*hip, 0.90, 0.088, 0.100), (hip[0] + 0.004, hip[1], 0.80, 0.088, 0.096), (0.6 * knee[0] + 0.4 * hip[0], 0.6 * knee[1] + 0.4 * hip[1], 0.64, 0.076, 0.082), (*knee, 0.48, 0.064, 0.070),
+        limb(p, [(*hip, 0.90, 0.066, 0.080), (hip[0] + 0.004, hip[1] * 0.97, 0.80, 0.076, 0.088), (0.6 * knee[0] + 0.4 * hip[0], 0.6 * knee[1] + 0.4 * hip[1], 0.64, 0.076, 0.082), (*knee, 0.48, 0.064, 0.070),
                  (0.55 * knee[0] + 0.45 * ankle[0], 0.55 * knee[1] + 0.45 * ankle[1], 0.33, 0.063, 0.070), (*ankle, 0.17, 0.060, 0.069), (*ankle, 0.085, 0.068, 0.078)], 34, 20,
              lambda u, a: tuple(np.array(PANTS) * (0.86 + 0.22 * ss(0.8, -0.8, np.cos(a)))), lambda s, t, f=crease: f(s, t) * (0.4 + 1.2 * ss(0.45, 1.0, s) + 0.8 * np.exp(-(((s - 0.52) / 0.08) ** 2))))
         x, y = ankle
@@ -104,7 +104,8 @@ def figure():
     y = y * (1 - 0.22 * chin)
     x = x + 0.020 * np.exp(-((y / 0.012) ** 2) - ((z + 0.012) / 0.020) ** 2) * (np.cos(a) > 0) - 0.007 * np.exp(-(((np.abs(y) - 0.030) / 0.016) ** 2) - ((z - 0.014) / 0.012) ** 2) * (np.cos(a) > 0)
     back = lambda i, j: HAIR if np.cos(a[i, j]) < 0.05 - 0.4 * (z[i, j] < -0.05) and z[i, j] > -0.085 else SKIN  # noqa: E731
-    head.sheet(np.dstack([x, y, z]), [[back(i, j) for j in range(n)] for i in range(m - 1)], closed=True)
+    kept = int(np.searchsorted(z[:, 0], 0.030)) + 1  # lo que tapa el gorro no se hace: al aligerar la figura, el pelo lo atravesaba
+    head.sheet(np.dstack([x, y, z])[:kept], [[back(i, j) for j in range(n)] for i in range(kept - 1)], closed=True)
     for s in (-1, 1):
         head.blob((-0.006, s * 0.076, -0.004), (0.016, 0.007, 0.027), 0.02, 1, SKIN, 5, 8)
     limb(head, [(0.002, 0, 0.012, 0.083, 0.104), (-0.002, 0, 0.034, 0.085, 0.106), (-0.008, 0, 0.070, 0.079, 0.098), (-0.016, 0, 0.104, 0.058, 0.074), (-0.022, 0, 0.126, 0.028, 0.036), (-0.024, 0, 0.133, 0.006, 0.008)], 22, 26,
@@ -114,14 +115,14 @@ def figure():
     head.v = [np.c_[v[:, 0] * c + v[:, 2] * s, v[:, 1], -v[:, 0] * s + v[:, 2] * c] for v in map(np.asarray, head.v)]
     p.join(head, (-0.026, 0, 1.618))
     # Mochila con tapa, bolsillo, bolsas a los lados y correas.
-    limb(p, [(-0.205, 0, 0.94, 0.128, 0.066), (-0.212, 0, 0.965, 0.146, 0.082), (-0.216, 0, 1.10, 0.150, 0.088), (-0.212, 0, 1.28, 0.146, 0.084), (-0.204, 0, 1.385, 0.136, 0.076), (-0.200, 0, 1.40, 0.120, 0.062)], 26, 28, PACK, folds(21, 0.0035, 6), square=4.0)
-    limb(p, [(-0.205, 0, 1.385, 0.142, 0.084), (-0.205, 0, 1.415, 0.146, 0.090), (-0.200, 0, 1.45, 0.132, 0.078), (-0.196, 0, 1.468, 0.090, 0.048)], 12, 28, PACK2, square=3.6)
+    limb(p, [(-0.205, 0, 0.94, 0.128, 0.066), (-0.212, 0, 0.965, 0.146, 0.082), (-0.216, 0, 1.10, 0.150, 0.088), (-0.212, 0, 1.28, 0.146, 0.084), (-0.206, 0, 1.355, 0.138, 0.078), (-0.204, 0, 1.380, 0.112, 0.056)], 26, 28, PACK, folds(21, 0.0035, 6), square=4.0)
+    limb(p, [(-0.205, 0, 1.368, 0.148, 0.090), (-0.205, 0, 1.41, 0.152, 0.094), (-0.200, 0, 1.45, 0.136, 0.080), (-0.196, 0, 1.470, 0.092, 0.050)], 12, 28, PACK2, square=3.6)
     limb(p, [(-0.300, 0, 0.985, 0.090, 0.018), (-0.308, 0, 1.01, 0.104, 0.030), (-0.308, 0, 1.15, 0.104, 0.030), (-0.300, 0, 1.19, 0.088, 0.018)], 14, 22, PACK2, folds(22, 0.002, 4), square=3.8)
     for s in (-1, 1):
         limb(p, [(-0.215, s * 0.150, 0.975, 0.020, 0.045), (-0.215, s * 0.166, 1.00, 0.030, 0.055), (-0.215, s * 0.166, 1.12, 0.030, 0.055), (-0.215, s * 0.156, 1.145, 0.020, 0.046)], 12, 16, PACK2, square=3.0)
         over = [(-0.150, s * 0.085, 1.385), (-0.085, s * 0.098, 1.445), (-0.010, s * 0.106, 1.436), (0.075, s * 0.108, 1.375), (0.132, s * 0.112, 1.285), (0.146, s * 0.126, 1.18), (0.110, s * 0.160, 1.075), (0.010, s * 0.196, 1.02), (-0.120, s * 0.150, 0.99)]
         limb(p, [(*q, 0.024, 0.009) for q in over], 40, 8, STRAP, square=3.0, front=(1, 0, 0.01))
-        limb(p, [(-0.292 + 0.0, s * 0.070, 0.965, 0.008, 0.007), (-0.316, s * 0.070, 1.08, 0.008, 0.012), (-0.306, s * 0.070, 1.33, 0.008, 0.007), (-0.288, s * 0.070, 1.42, 0.008, 0.007)], 14, 6, STRAP)
+        limb(p, [(-0.292 + 0.0, s * 0.070, 0.965, 0.008, 0.007), (-0.344, s * 0.070, 1.03, 0.008, 0.007), (-0.344, s * 0.070, 1.15, 0.008, 0.007), (-0.308, s * 0.070, 1.24, 0.008, 0.007), (-0.306, s * 0.070, 1.41, 0.008, 0.007), (-0.284, s * 0.070, 1.462, 0.008, 0.007), (-0.235, s * 0.070, 1.478, 0.008, 0.006)], 22, 6, STRAP)
     limb(p, [(-0.215, -0.166, 1.10, 0.034, 0.034), (-0.215, -0.166, 1.20, 0.034, 0.034), (-0.215, -0.166, 1.235, 0.020, 0.020), (-0.215, -0.166, 1.26, 0.020, 0.020)], 14, 14, lambda u, a: srgb(176, 186, 190) if u < 0.8 else SOLE)  # botella
     return p
 

@@ -209,8 +209,11 @@ def clump(name, seed, stems, spread, wide=1.35):
     return p
 
 
-def stand(name, seed, stems, spread, wide=1.6):
-    """Trozo de mata para verlo de lejos: cada tallo son dos triángulos, el largo y su rama, más gruesos en la punta."""
+def stand(name, seed, stems, spread, wide=1.5):
+    """Trozo de mata para verlo de lejos: cada tallo son tres triángulos.
+
+    Dos son el tallo, romo y algo más fino arriba, para que no parezca hierba; el otro, su rama o su cápsula.
+    """
     rng, s, p = np.random.default_rng(seed), SPECIES[name], Part()
     wide *= 0.8 if name == "aglao" else 1.0
     for _ in range(stems):
@@ -226,12 +229,18 @@ def stand(name, seed, stems, spread, wide=1.6):
         open_ = np.tan(radians(rng.uniform(*s["angle"])) / 2) * side
         u = rng.uniform(0.42, 0.62)
         fork = foot + way * s["tall"] * size * u
+        half = side * s["thick"] * wide * 0.5
+        cap = rng.random() < 0.34 * s["pods"]
         for q, start in ((-1, foot), (1, fork)):
             tip = fork + (open_ * q + way) * s["tall"] * size * rng.uniform(0.30, 0.50)
-            cap = rng.random() < 0.30 * s["pods"]
-            half = side * s["thick"] * wide * (0.70 if cap else 0.50)
-            c = tone(rng, s["cap"]) if cap and q > 0 else fade(low, top, 0.45 if q < 0 else 1.0)
-            p.add([start, tip + half, tip - half], [(0, 1, 2)], tuple(np.array(c) * light))
+            if q < 0:
+                end = tip
+                p.add([start - half, start + half, tip + half * 0.62, tip - half * 0.62], [(0, 1, 2, 3)], tuple(np.array(fade(low, top, 0.5)) * light))
+            elif cap:  # la cápsula, ancha por el medio de su altura, en la punta del tallo
+                long, fat = s["pod"][0] * 1.9, side * s["pod"][1] * 1.3
+                p.add([end - unit(way) * long * 0.35, end + fat + UP * long * 0.35, end - fat * 0.5 + UP * long * 0.75], [(0, 1, 2)], tuple(np.array(tone(rng, s["cap"])) * light))
+            else:
+                p.add([start - half * 0.9, start + half * 0.9, tip], [(0, 1, 2)], tuple(np.array(fade(low, top, 1.0)) * light))
     return p
 
 
@@ -318,7 +327,7 @@ def sprouts(seed, stems, spread, colors):
             top = foot + out * h * rng.uniform(0.05, 0.55) + UP * h
             c = rng.uniform(0, tau)
             side = vec(cos(c), sin(c), 0) * rng.uniform(0.0010, 0.0018) * big
-            p.add([foot - side * 0.6, foot + side * 0.6, top + side, top - side], [(0, 1, 2, 3)], tone(rng, base, 0.22))
+            p.add([foot - side, foot + side, top + side * 0.5, top - side * 0.5], [(0, 1, 2, 3)], tone(rng, base, 0.22))
     return p
 
 
@@ -591,7 +600,7 @@ def enrol():
         life.PROBE[name], life.MOTIONS[name] = SPECIES[name]["tall"] * 1.35, sway
         for k in range(3):
             life.add(f"{name}-mata-{k}", lambda name=name, k=k, stems=stems, spread=spread: clump(name, 10 + k, stems, spread), reach=0.12)
-            life.add(f"{name}-lejos-{k}", lambda name=name, k=k, spread=spread: stand(name, 70 + k, 60, spread * 1.65), reach=0.12)
+            life.add(f"{name}-lejos-{k}", lambda name=name, k=k, spread=spread: stand(name, 70 + k, 40, spread * 1.6), reach=0.12)
     life.PROBE["astero"], life.MOTIONS["astero"] = 0.46, sway
     for k in range(2):
         life.add(f"astero-cerca-{k}", lambda k=k: scaly(50 + k, 3, 0.050), reach=0.05)
@@ -608,7 +617,7 @@ def enrol():
     # Matas que el agua caliente ya bañó de sílice.
     for k in range(2):
         def white(k=k):
-            p = stand("rhynia", 95 + k, 38, 0.13, 2.0)
+            p = stand("rhynia", 95 + k, 26, 0.12, 1.8)
             rng = np.random.default_rng(k)
             p.c = [tone(rng, srgb(214, 204, 186), 0.12, 0.02) for _ in p.c]
             return p
