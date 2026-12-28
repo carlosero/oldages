@@ -53,7 +53,7 @@
           "id": "isla",
           "name": "La isla",
           "level": "posible",
-          "text": "Con el mar tan bajo, lo alto del banco era una isla de 6 kilómetros cuadrados. Sale de cruzar el fondo de hoy, como si no se hubiera movido, con la curva mundial del mar. En esta costa pudo hundirse mil años antes, o más.",
+          "text": "Con el mar tan bajo, lo alto del banco era una isla de 6 kilómetros cuadrados. Sale de cruzar el fondo de hoy con la curva mundial del mar. En esta costa las fechas pudieron ser mil años anteriores, o más.",
           "sources": [
             {
               "name": "Collina-Girard, 2002",
@@ -505,7 +505,7 @@
           "pins": [[1345, -428, -84.6]],
           "from": [25, 8, 62],
           "main": true,
-          "span": [1.8, 2.9]
+          "span": [1.8, 2.7]
         },
         {
           "id": "memoria",
@@ -533,7 +533,7 @@
           "id": "isla",
           "name": "La isla",
           "level": "posible",
-          "text": "Con el mar tan bajo, lo alto del banco era una isla de 6 kilómetros cuadrados. Sale de cruzar el fondo de hoy, como si no se hubiera movido, con la curva mundial del mar. En esta costa pudo hundirse mil años antes, o más.",
+          "text": "Con el mar tan bajo, lo alto del banco era una isla de 6 kilómetros cuadrados. Sale de cruzar el fondo de hoy con la curva mundial del mar. En esta costa las fechas pudieron ser mil años anteriores, o más.",
           "sources": [
             {
               "name": "Collina-Girard, 2002",
@@ -1242,7 +1242,7 @@
           ],
           "pins": [[-690, 1195, 14]],
           "from": [150, 12, 190],
-          "span": [0, 0.9]
+          "span": [0, 0.7]
         },
         {
           "id": "mercaderes",
@@ -1290,7 +1290,7 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D115a"
             }
           ],
-          "pins": [[450, -796, 12]],
+          "pins": [[450, -796, 16]],
           "from": [352, 13, 130],
           "main": true
         },
