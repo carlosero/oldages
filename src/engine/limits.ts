@@ -27,15 +27,18 @@ export interface Limits {
 }
 
 /** Los límites salen del tamaño de la maqueta y de la pieza que se mira desde más cerca. */
-export function limitsOf({ radius, high, ground }: Extent, nearest = Infinity): Limits {
+export function limitsOf({ radius, low, high, ground }: Extent, nearest = Infinity): Limits {
   const tall = Math.max(0, high - ground);
+  // También se mira lo que asoma en el corte o cuelga por debajo del disco.
+  const foot = Math.min(low, ground);
+  const rise = Math.max(0, high - foot);
   const closest = Math.min(radius * 0.058, nearest * 0.6);
   return {
     closest,
     gap: closest * 0.1,
     whole: Math.max(radius, tall * 0.75) * 1.12,
-    middle: ground + tall / 2,
-    roam: Math.hypot(radius, tall / 2),
+    middle: foot + rise / 2,
+    roam: Math.hypot(radius, rise / 2),
     pace: Math.max(radius, tall) * 0.75,
     climb: tall > radius * 0.7,
   };

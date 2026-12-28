@@ -234,6 +234,70 @@ describe('alturas', () => {
     expect(at.reach({ x: 0, y: 70, z: 300 })).toBeGreaterThan(60);
     expect(at.reach({ x: 90, y: 1000, z: 0 })).toBeLessThanOrEqual(10);
   });
+
+  /** Disco de 500 metros con una pared de verdad de 100 y, encima, una copa supuesta de 300 a 400. */
+  const stacked = (apart = false) => {
+    const made = new Heights(520, 100, 500);
+    made.apart = apart;
+    for (let x = -500; x <= 500; x += 5) for (let z = -500; z <= 500; z += 5) made.add(x, 0, z);
+    made.startWork();
+    for (let x = -100; x <= 100; x += 5) for (let z = -100; z <= 100; z += 5) for (const y of [0, 100]) made.addWork(x, y, z);
+    made.startWork(true);
+    for (let x = -300; x <= 300; x += 5) for (let z = -300; z <= 300; z += 5) for (const y of [300, 400]) made.addWork(x, y, z);
+    made.fill();
+    return made;
+  };
+
+  it('la cámara cabe entre dos obras que están una encima de otra', () => {
+    const at = stacked();
+    expect(at.blocks({ x: 0, y: 200, z: 0 }, 5)).toBe(false);
+    expect(at.blocks({ x: 0, y: 50, z: 0 }, 5)).toBe(true);
+    expect(at.blocks({ x: 0, y: 350, z: 0 }, 5)).toBe(true);
+    expect(at.escape({ x: 0, y: 90, z: 0 }, { x: 0, y: 100, z: 300 }, 5)).toMatchObject({ y: 105 });
+    expect(at.hides({ x: 0, y: 110, z: 0 }, { x: 900, y: 200, z: 0 })).toBe(false);
+    expect(at.reach({ x: 0, y: 200, z: 0 })).toBe(100);
+  });
+
+  it('siempre encuentra un sitio libre, y desde él ya no se mueve', () => {
+    const at = stacked();
+    for (let y = -20; y < 430; y += 7.3) {
+      const eye = { x: 3.7, y, z: -1.9 };
+      const out = at.escape(eye, { x: 0, y: 250, z: 480 }, 3.3) ?? eye;
+      expect(Object.values(out).every(Number.isFinite), `${y}`).toBe(true);
+      expect(at.blocks(out, 3.3), `${y}`).toBe(false);
+    }
+  });
+
+  it('al separar, lo supuesto deja de tapar y de frenar', () => {
+    const at = stacked();
+    const [mark, eye] = [{ x: 0, y: 110, z: 0 }, { x: 200, y: 900, z: 0 }];
+    expect(at.hides(mark, eye)).toBe(true);
+    at.apart = true;
+    expect(at.hides(mark, eye)).toBe(false);
+    expect(at.blocks({ x: 0, y: 350, z: 0 }, 5)).toBe(false);
+    expect(at.at(0, 0)).toBe(100);
+    at.apart = false;
+    expect(at.hides(mark, eye)).toBe(true);
+    expect(at.at(0, 0)).toBe(400);
+  });
+
+  it('da igual separar antes o después de montarla', () => {
+    const [before, after] = [stacked(true), stacked()];
+    after.apart = true;
+    for (const y of [50, 200, 350]) expect(before.blocks({ x: 0, y, z: 0 }, 5)).toBe(after.blocks({ x: 0, y, z: 0 }, 5));
+    expect(before.reach({ x: 0, y: 350, z: 0 })).toBe(after.reach({ x: 0, y: 350, z: 0 }));
+    expect(after.reach({ x: 0, y: 350, z: 0 })).toBeGreaterThan(stacked().reach({ x: 0, y: 350, z: 0 }));
+  });
+
+  it('una marca en el corte, bajo el suelo, se ve desde fuera y no desde el otro lado', () => {
+    const at = stacked();
+    expect(at.hides({ x: 497, y: -40, z: 0 }, { x: 1500, y: 60, z: 0 })).toBe(false);
+    expect(at.hides({ x: 497, y: -40, z: 0 }, { x: -1500, y: 60, z: 0 })).toBe(true);
+    // Lo que cuelga por debajo del disco se ve desde cualquier lado.
+    at.foot = -100;
+    expect(at.hides({ x: 200, y: -300, z: 0 }, { x: 1500, y: -100, z: 0 })).toBe(false);
+    expect(at.hides({ x: 200, y: -90, z: 0 }, { x: 1500, y: -60, z: 0 })).toBe(true);
+  });
 });
 
 describe('límites de la cámara', () => {

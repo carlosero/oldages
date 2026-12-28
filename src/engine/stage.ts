@@ -49,6 +49,8 @@ interface Flight {
   to: Shot;
   start: number;
   duration: number;
+  /** Sale de dentro de algo que acaba de volverse sólido: en el camino lo atraviesa. */
+  leaving?: boolean;
 }
 
 type Marker = StageMarker & Label;
@@ -210,7 +212,20 @@ export class Stage {
 
   setSplit(on: boolean) {
     this.splitGoal = on ? 1 : 0;
+    if (!on) this.leave();
     this.invalidate();
+  }
+
+  /** Con lo supuesto separado se puede entrar en ello. Al volver a juntarlo se sale poco a poco, no de un salto. */
+  private leave() {
+    const heights = this.maquette?.heights;
+    if (!heights || this.splitGoal === this.maquette!.split) return;
+    heights.apart = false;
+    const { position } = this.camera;
+    const free = heights.escape(position, this.controls.target, this.limits.gap);
+    if (!free || position.distanceTo(this.point.copy(free)) < this.limits.gap * 4) return;
+    this.flyTo(this.whereAmI(this.point), 900);
+    if (this.flight) this.flight.leaving = true;
   }
 
   select(piece: string | null) {
@@ -380,9 +395,10 @@ export class Stage {
     this.controls.maxDistance = (this.limits.whole * height) / (HALF_VIEW * Math.min(w, h));
   }
 
-  private whereAmI(): Shot {
+  /** El encuadre desde donde está la cámara, o desde otro punto. */
+  private whereAmI(eye = this.camera.position): Shot {
     const { target } = this.controls;
-    const { x, y, z } = this.point.copy(this.camera.position).sub(target);
+    const { x, y, z } = this.point.copy(eye).sub(target);
     const distance = Math.hypot(x, y, z);
     return {
       at: [target.x, target.y, target.z],
@@ -414,7 +430,7 @@ export class Stage {
   private keepOut() {
     const { position } = this.camera;
     const { target } = this.controls;
-    const free = this.maquette?.heights.escape(position, target, this.limits.gap);
+    const free = this.flight?.leaving ? null : this.maquette?.heights.escape(position, target, this.limits.gap);
     if (!free) return;
     position.copy(free);
     this.camera.lookAt(target);

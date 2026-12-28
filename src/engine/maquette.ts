@@ -209,7 +209,7 @@ export class Maquette {
     private readonly sea: number[] | undefined,
   ) {
     const { mood, stage } = extras;
-    this.heights = new Heights(stage.half);
+    this.heights = new Heights(stage.half, 160, stage.radius);
     this.extent = { radius: stage.radius, reach: stage.radius, low: Infinity, high: -Infinity, ground: 0 };
     const flat = Math.cos(radians(mood.height));
     const toSun = new Vector3(
@@ -287,9 +287,10 @@ export class Maquette {
     return maquette;
   }
 
-  /** De 0 a 1: cuánto se separa lo supuesto. */
+  /** De 0 a 1: cuánto se separa lo supuesto. Cuando ya es más vidrio que piedra, ni tapa ni frena. */
   set split(value: number) {
     this.shared.split.value = value;
+    this.heights.apart = value > 0.5;
     this.showVeils();
   }
 
@@ -538,9 +539,11 @@ export class Maquette {
       const { name } = mesh.material as { name: string };
       const box = new Box3().setFromObject(mesh);
       this.stretch(0, box.min.y, box.max.y);
-      if (name === 'edge') this.shared.foot.value = box.min.y;
-      if (name === 'edge' || this.piece((mesh.userData as { piece: string }).piece).span) continue;
+      if (name === 'edge') this.shared.foot.value = heights.foot = box.min.y;
+      const { span, supposed } = this.piece((mesh.userData as { piece: string }).piece);
+      if (name === 'edge' || span) continue;
       const soil = name.startsWith('ground');
+      if (!soil) heights.startWork(supposed.value > 0);
       const position = mesh.geometry.getAttribute('position');
       const index = mesh.geometry.getIndex()!;
       // Una pared entera pueden ser dos triángulos: se mira también por dentro de cada uno.
