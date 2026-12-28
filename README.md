@@ -13,9 +13,16 @@ Cada mundo dice qué tan seguro es lo que cuenta:
 | **Especulativo** | No hay rastro, y tampoco es imposible en principio |
 | **Relato** | Viene de un mito, un texto o una visión. Vale como historia, no como dato |
 
-En Giza se puede bajar hasta una maqueta 3D de la Gran Pirámide a medio construir. Se gira, se acerca y, al tocar una pieza, dice qué es, qué tan seguro es y de dónde sale. Un botón deja sólido lo comprobado y translúcido lo supuesto.
+## Bajar a verlos
 
-Algunos mundos tienen varias versiones. En Giza, por ejemplo, puedes cambiar entre lo medido y el relato de Alterwelt, que siempre aparece junto a lo que tiene en contra.
+Algunos mundos tienen una maqueta 3D hecha para este proyecto. Se gira, se acerca y, al tocar una pieza, dice qué es, qué tan seguro es y de dónde sale. Un botón deja sólido lo comprobado y vuelve translúcido lo supuesto.
+
+| Maqueta | Qué se ve |
+| --- | --- |
+| [Giza en plena construcción](https://carlosero.github.io/oldages/#/E10/maqueta) | La Gran Pirámide a medio subir, según lo medido y según el relato de Alterwelt |
+| [La torre de Babel](https://carlosero.github.io/oldages/#/M04/maqueta) | La obra que cuenta el Génesis |
+
+Cuando hay varias versiones de un lugar se cambia de una a otra sin moverse del sitio. Las que son un relato siempre muestran lo que tienen en contra.
 
 ## Ponerlo en marcha
 
@@ -29,7 +36,7 @@ npm install
 npm run dev
 ```
 
-Los mapas y la maqueta ya vienen en `public/`, así que no hay que descargar nada más.
+Los mapas y las maquetas ya vienen en `public/`, así que no hay que descargar nada más.
 
 ## Cómo está hecho
 
@@ -43,7 +50,7 @@ Los mapas y la maqueta ya vienen en `public/`, así que no hay que descargar nad
 | `src/engine/` | El globo y las maquetas, dibujados con Three.js |
 | `src/ui/` | La línea de tiempo, las fichas y los menús, en React |
 | `pipeline/` | Los programas de Python que convierten los datos científicos en mapas ligeros |
-| `blender/` | Los programas que levantan la maqueta de Giza en Blender y calculan su luz |
+| `blender/` | Los programas que levantan las maquetas en Blender y calculan su luz |
 | `docs/decisiones.md` | Qué se decidió, por qué y qué sigue |
 
 Para corregir un texto basta con editar `content/compendio.md`, y `content/en/fichas.md` en inglés. Si una ficha y su ubicación dejan de coincidir, `npm run content` se detiene y dice cuál es.
@@ -56,11 +63,12 @@ Para añadir otro idioma, copia `content/en/`, `src/i18n/en.ts`, `src/i18n/packs
 - **Hace 5 a 540 millones de años:** relieve de [PaleoDEM](https://zenodo.org/records/5460860), de Christopher Scotese y Nicky Wright.
 - **Últimos 80.000 años:** hielo y nivel del mar de [PaleoMIST 1.0](https://doi.pangaea.de/10.1594/PANGAEA.905800), de Evan Gowan y colegas.
 - **Relieve de hoy:** [ETOPO 2022](https://www.ncei.noaa.gov/products/etopo-global-relief-model), de NOAA.
-- **Meseta de Giza:** radar SRTM, en [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/).
+
+Los datos de cada maqueta están en [CREDITS.md](CREDITS.md).
 
 Los colores son aproximados. El proyecto calcula dónde habría selva, desierto o mar congelado a partir del relieve y la latitud. Entre hace 80.000 años y hace 5 millones no hay datos de hielo ni de mar en estas fuentes: el globo muestra la costa de hoy y lo avisa.
 
-Para rehacer los mapas desde los datos originales, mira [pipeline/README.md](pipeline/README.md). Para la maqueta, [blender/README.md](blender/README.md).
+Para rehacer los mapas desde los datos originales, mira [pipeline/README.md](pipeline/README.md). Para las maquetas, [blender/README.md](blender/README.md); y para añadir una nueva, [docs/maquetas.md](docs/maquetas.md).
 
 ## Colaborar
 
@@ -78,4 +86,4 @@ El código es libre bajo la licencia [MIT](LICENSE). Los textos, mapas y maqueta
 
 ---
 
-**In English.** Visit it in English at [carlosero.github.io/oldages/en](https://carlosero.github.io/oldages/en/). An interactive globe to travel to other ages of the Earth: moving continents, ice sheets and sea level from published data, plus 25 worlds, each labeled as proven, possible, speculative or a story, and a 3D model of Giza under construction. The English texts live in `content/en/` and `src/i18n/en.ts`; the long compendium with all the sources, `content/compendio.md`, is in Spanish only. Code is MIT; content, maps and models are CC BY 4.0.
+**In English.** Visit it in English at [carlosero.github.io/oldages/en](https://carlosero.github.io/oldages/en/). An interactive globe to travel to other ages of the Earth: moving continents, ice sheets and sea level from published data, plus 25 worlds, each labeled as proven, possible, speculative or a story, and 3D models you can walk around, starting with Giza under construction. The English texts live in `content/en/` and `src/i18n/en.ts`; the long compendium with all the sources, `content/compendio.md`, is in Spanish only. Code is MIT; content, maps and models are CC BY 4.0.
