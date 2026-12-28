@@ -23,6 +23,12 @@
 
   --edge: 24px;
   --card-width: 424px;
+  /* Con el teléfono acostado, la muesca de la cámara queda a un lado. */
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --left: max(var(--edge), var(--safe-left));
+  --right: max(var(--edge), var(--safe-right));
+  --card-edge: max(16px, var(--safe-right));
 }
 
 .is-comprobado { --level: var(--comprobado); }
@@ -103,7 +109,7 @@ h1, h2, h4 { font-weight: 500; line-height: 1.2; text-wrap: balance; }
   position: absolute;
   z-index: 2;
   top: calc(22px + env(safe-area-inset-top));
-  left: var(--edge);
+  left: var(--left);
   display: grid;
   justify-items: start;
   gap: 12px;
@@ -229,7 +235,7 @@ h1, h2, h4 { font-weight: 500; line-height: 1.2; text-wrap: balance; }
   position: absolute;
   z-index: 2;
   inset: auto 0 0;
-  padding: 0 var(--edge) calc(10px + env(safe-area-inset-bottom));
+  padding: 0 var(--right) calc(10px + env(safe-area-inset-bottom)) var(--left);
   background: linear-gradient(transparent, rgb(7 10 12 / 0.72) 38%, var(--ink) 88%);
   pointer-events: none;
 }
@@ -361,7 +367,7 @@ h1, h2, h4 { font-weight: 500; line-height: 1.2; text-wrap: balance; }
 .card {
   position: absolute;
   top: 16px;
-  right: 16px;
+  right: var(--card-edge);
   bottom: 16px;
   width: var(--card-width);
   display: flex;
@@ -503,7 +509,7 @@ th:last-child, td:last-child { padding-right: 0; min-width: 9em; }
   position: absolute;
   z-index: 2;
   top: calc(18px + env(safe-area-inset-top));
-  left: calc(var(--edge) - 8px);
+  left: max(var(--edge) - 8px, var(--safe-left));
   padding: 6px 15px 7px 9px;
   font-weight: 500;
   line-height: 1.4;
@@ -517,19 +523,19 @@ th:last-child, td:last-child { padding-right: 0; min-width: 9em; }
   position: absolute;
   z-index: 2;
   top: calc(22px + env(safe-area-inset-top));
-  right: calc(var(--card-width) + 32px);
+  right: calc(var(--card-width) + var(--card-edge) + 16px);
 }
 
 .tools {
   position: absolute;
   z-index: 2;
-  left: var(--edge);
+  left: var(--left);
   bottom: calc(22px + env(safe-area-inset-bottom));
   display: grid;
   justify-items: start;
   gap: 12px;
   /* Nunca llega a la ficha, que tapa el lado derecho. */
-  max-width: calc(100vw - var(--card-width) - 2 * var(--edge) - 16px);
+  max-width: calc(100vw - var(--left) - var(--card-width) - var(--card-edge) - var(--edge));
 }
 .tools[hidden] { display: none; }
 .split { display: grid; grid-template-columns: auto 1fr; align-items: center; justify-items: start; gap: 8px 22px; }
@@ -553,7 +559,7 @@ th:last-child, td:last-child { padding-right: 0; min-width: 9em; }
 }
 .scale:empty { visibility: hidden; }
 
-.sea { width: min(420px, 100vw - var(--card-width) - 2 * var(--edge) - 16px); padding: 10px 18px 12px; background: rgb(17 23 26 / 0.92); border: 1px solid var(--line); border-radius: 18px; }
+.sea { width: min(420px, 100vw - var(--left) - var(--card-width) - var(--card-edge) - var(--edge)); padding: 10px 18px 12px; background: rgb(17 23 26 / 0.92); border: 1px solid var(--line); border-radius: 18px; }
 .sea p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; font-size: 1rem; color: var(--paper-soft); }
 .sea strong { font-weight: 700; color: var(--paper); }
 .sea-level { font-weight: 500; font-variant-numeric: lining-nums tabular-nums; color: var(--paper); }
@@ -647,7 +653,7 @@ dialog::backdrop { background: rgb(4 6 7 / 0.72); }
 .visit-key { display: inline-flex; align-items: center; gap: 7px; }
 .world-name .cube { margin-left: 3px; vertical-align: -1.5px; }
 
-dialog.is-wide { width: min(1060px, calc(100vw - 32px)); }
+dialog.is-wide { width: min(1060px, calc(100vw - 2 * max(16px, var(--safe-left), var(--safe-right)))); }
 .visits-intro { max-width: 62ch; color: var(--paper-soft); }
 .visits { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 26px 20px; margin-top: 18px; }
 .visits a { display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; align-items: baseline; text-decoration: none; }
@@ -699,15 +705,15 @@ dialog.is-wide { width: min(1060px, calc(100vw - 32px)); }
 /* La escala no cabe entre el botón y la ficha. */
 @media (min-width: 47.5em) and (max-width: 53.75em) { .split { grid-template-columns: auto; } }
 @media (min-width: 47.5em) {
-  .has-card .band { right: calc(var(--card-width) + 16px); }
+  .has-card .band { right: calc(var(--card-width) + var(--card-edge)); }
   .has-card .band .chips { margin-right: 0; padding-right: 0; }
 }
 
-@media (max-width: 68.6875em) {
-  .chips { margin-inline: calc(var(--edge) * -1); padding-inline: var(--edge); margin-top: 10px; min-height: 38px; }
+@media (max-width: 68.6875em), (max-height: 33.75em) and (min-aspect-ratio: 4/3) {
+  .chips { margin: 10px calc(var(--right) * -1) 0 calc(var(--left) * -1); padding: 0 var(--right) 0 var(--left); min-height: 38px; }
 }
 
-/* Ventanas bajas y teléfonos acostados: debajo de las eras ya está la fecha, así que el resto va al lado. */
+/* Ventanas algo bajas: debajo de las eras ya está la fecha, así que el resto va al lado. */
 @media (min-width: 47.5em) and (max-height: 40em) {
   .masthead { grid-template-columns: auto auto; gap: 4px 14px; }
   .modes { gap: 14px; }
@@ -715,28 +721,21 @@ dialog.is-wide { width: min(1060px, calc(100vw - 32px)); }
   .menu button { padding: 1px 0; color: var(--paper); text-shadow: 0 0 5px #000, 0 0 10px #000; }
   .languages { grid-column: 2; grid-row: 2; align-self: center; }
 }
-@media (min-width: 47.5em) and (max-height: 30em) { .reading-date { font-size: 1.875rem; } }
 
 /* ---------- Teléfono ---------- */
 
-@media (max-width: 47.4375em) {
+/* Sea derecho o acostado. */
+@media (max-width: 47.4375em), (max-height: 33.75em) and (min-aspect-ratio: 4/3) {
   :root { --edge: 16px; }
   .masthead {
     top: calc(12px + env(safe-area-inset-top));
-    right: 6px;
+    right: max(6px, var(--safe-right));
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 0 12px;
   }
-  .app::before {
-    inset: 0 0 auto;
-    width: auto;
-    height: 150px;
-    background: linear-gradient(rgb(7 10 12 / 0.86), rgb(7 10 12 / 0.55) 55%, transparent);
-  }
   .wordmark { font-size: 1.375rem; max-width: none; white-space: nowrap; }
   .modes { grid-row: 2; gap: 18px; white-space: nowrap; }
-  .visit { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin-top: 12px; }
   .has-card .visit { display: none; }
   .menu { grid-column: 2; grid-row: 1; display: flex; gap: 0; }
   .menu button { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; color: var(--paper); }
@@ -747,6 +746,36 @@ dialog.is-wide { width: min(1060px, calc(100vw - 32px)); }
   .reading-date { font-size: 1.875rem; }
   .reading-ago { font-size: 1rem; margin-left: 10px; }
   .reading-note { font-size: 1rem; line-height: 1.35; min-height: 2.7em; }
+
+  .card-head { padding: 14px 56px 0 16px; }
+  .card h1 { font-size: 1.5625rem; padding-bottom: 12px; }
+  .card-body { padding: 14px 16px calc(20px + env(safe-area-inset-bottom)); }
+  .close { top: 8px; right: 6px; }
+  .versions { overflow-x: auto; flex-wrap: nowrap; margin-right: -56px; padding-right: 16px; scrollbar-width: none; white-space: nowrap; }
+  .has-card .band { visibility: hidden; }
+
+  .way-back { top: calc(6px + env(safe-area-inset-top)); }
+  .is-inside .languages { top: calc(10px + env(safe-area-inset-top)); right: 6px; }
+  .maquette-card .card-head { padding-top: 10px; }
+  .maquette-card .card-when { display: none; }
+  .maquette-card h1 { font-size: 1.3125rem; padding: 0 0 4px; }
+  .maquette-card .close { top: 2px; }
+  .tools { left: 10px; right: 10px; max-width: none; justify-items: stretch; gap: 8px; }
+  .split { gap: 4px 12px; }
+  .scale { justify-self: end; margin-right: 6px; }
+  .sea { width: auto; padding: 6px 14px 4px; }
+  .split button { min-height: 44px; font-size: 1.0625rem; }
+  .split-key { font-size: 0.875rem; }
+}
+
+@media (max-width: 47.4375em) {
+  .app::before {
+    inset: 0 0 auto;
+    width: auto;
+    height: 150px;
+    background: linear-gradient(rgb(7 10 12 / 0.86), rgb(7 10 12 / 0.55) 55%, transparent);
+  }
+  .visit { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin-top: 12px; }
 
   .card {
     top: auto;
@@ -759,27 +788,9 @@ dialog.is-wide { width: min(1060px, calc(100vw - 32px)); }
     border-radius: 14px 14px 0 0;
     animation-name: rise;
   }
-  .card-head { padding: 14px 56px 0 16px; }
-  .card h1 { font-size: 1.5625rem; padding-bottom: 12px; }
-  .card-body { padding: 14px 16px calc(20px + env(safe-area-inset-bottom)); }
-  .close { top: 8px; right: 6px; }
-  .versions { overflow-x: auto; flex-wrap: nowrap; margin-right: -56px; padding-right: 16px; scrollbar-width: none; white-space: nowrap; }
-  .has-card .band { visibility: hidden; }
-
-  .way-back { top: calc(6px + env(safe-area-inset-top)); }
-  .is-inside .languages { top: calc(10px + env(safe-area-inset-top)); right: 6px; }
   .maquette-status { top: 27dvh; }
   .maquette-card { height: 42dvh; }
-  .maquette-card .card-head { padding-top: 10px; }
-  .maquette-card .card-when { display: none; }
-  .maquette-card h1 { font-size: 1.3125rem; padding: 0 0 4px; }
-  .maquette-card .close { top: 2px; }
-  .tools { left: 10px; right: 10px; max-width: none; bottom: calc(42dvh + 10px); justify-items: stretch; gap: 8px; }
-  .split { gap: 4px 12px; }
-  .scale { justify-self: end; margin-right: 6px; }
-  .sea { width: auto; padding: 6px 14px 4px; }
-  .split button { min-height: 44px; font-size: 1.0625rem; }
-  .split-key { font-size: 0.875rem; }
+  .tools { bottom: calc(42dvh + 10px); }
 
   dialog { width: 100vw; max-width: none; max-height: calc(100dvh - 24px); margin: auto 0 0; border-radius: 14px 14px 0 0; border-width: 1px 0 0; }
   .dialog-head { padding: 16px 56px 12px 16px; }
@@ -790,16 +801,34 @@ dialog.is-wide { width: min(1060px, calc(100vw - 32px)); }
   .world-when { grid-column: 2; }
   .levels div { grid-template-columns: 1fr; gap: 0; }
 }
-/* Un teléfono pequeño acostado, o mucho zoom: dentro de una maqueta la ficha va a un lado y deja ver el dibujo. */
-@media (max-width: 47.4375em) and (max-height: 30em) and (orientation: landscape) {
-  .is-inside { --card-width: 44vw; }
-  .maquette-card { top: 8px; right: 8px; bottom: 8px; left: auto; width: var(--card-width); height: auto; border-width: 1px; border-radius: 10px; }
-  .maquette-status { top: 38%; left: 27vw; max-width: 44vw; }
-  .is-inside .languages { right: calc(var(--card-width) + 14px); }
-  .tools { right: calc(var(--card-width) + 16px); bottom: calc(8px + env(safe-area-inset-bottom)); }
-  .way-back { left: 8px; }
+
+/* Un teléfono acostado, una ventana baja o mucho zoom: casi no hay alto. El botón de visitar sube junto al nombre,
+   el globo va al lado de la fecha y la ficha, a la derecha. */
+@media (max-height: 33.75em) and (min-aspect-ratio: 4/3) {
+  :root { --card-width: min(424px, 44vw); --card-edge: max(8px, var(--safe-right)); }
+  /* La sombra va detrás de la fecha; con una ficha, solo detrás del nombre. */
+  .app:not(.has-card)::before { inset: 0 auto 0 0; width: min(440px, 45vw); height: auto; background: linear-gradient(90deg, rgb(7 10 12 / 0.86), rgb(7 10 12 / 0.58) 50%, transparent); }
+  .has-card::before { inset: 0 0 auto; width: auto; height: 110px; background: linear-gradient(rgb(7 10 12 / 0.86), rgb(7 10 12 / 0.55) 55%, transparent); }
+  .masthead { top: calc(6px + env(safe-area-inset-top)); grid-template-columns: auto 1fr auto; gap: 0 16px; }
+  .has-card .masthead { right: calc(var(--card-width) + var(--card-edge) + 6px); }
+  .has-card .menu { display: none; }
+  .visit { grid-column: 2; grid-row: 1; justify-self: start; height: 38px; margin: 0; }
+  .menu, .languages { grid-column: 3; }
+  .chips { margin-top: 6px; }
+  .chips.myths { flex-wrap: nowrap; margin-block: 8px; }
+  .timeline { margin-top: 4px; }
+  .band { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+
+  .card { inset: 8px var(--card-edge) 8px auto; width: var(--card-width); height: auto; border-width: 1px; border-radius: 10px; animation-name: arrive; }
+  .maquette-status { top: 38%; left: calc((100vw - var(--card-width)) / 2); max-width: calc(100vw - var(--card-width) - 48px); }
+  .way-back { left: max(8px, var(--safe-left)); }
+  .is-inside .languages { right: calc(var(--card-width) + var(--card-edge) + 6px); }
+  .tools { left: max(10px, var(--safe-left)); right: calc(var(--card-width) + var(--card-edge) + 8px); bottom: calc(8px + env(safe-area-inset-bottom)); }
 }
-@media (max-width: 38.75em) and (max-height: 30em) { .scale { display: none; } }
+@media (max-width: 38.75em) and (max-height: 30em) {
+  .scale { display: none; }
+  .has-card .languages { display: none; }
+}
 /* En los más angostos, el título y el botón de idioma no caben a su tamaño normal. */
 @media (max-width: 21.5625em) {
   .wordmark { font-size: 1.1875rem; }

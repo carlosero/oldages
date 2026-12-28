@@ -6,7 +6,7 @@ import { hrefTo, insideHref, swap } from '../lib/app';
 import { levelMeaning, LEVELS, type Level, type Version, type World } from '../lib/content';
 import { findScene, groundOf, toStage, type ScenePiece, type SceneVersion, type SeaStop, type Source } from '../lib/scenes';
 import { Arrow } from './Arrow';
-import { PHONE, useFontsReady, useMedia, useSize } from './hooks';
+import { LOW, PHONE, useFontsReady, useMedia, useSize } from './hooks';
 import { LanguageLinks } from './LanguageLinks';
 import { LevelIcon, LevelName } from './LevelIcon';
 import { SeaControl } from './SeaControl';
@@ -54,10 +54,10 @@ export default function SceneView({ world, version, piece, insets: panels, onArr
   }
   const ruler = useRef<HTMLParagraphElement>(null);
   const fontsReady = useFontsReady();
-  // En un teléfono los mandos cruzan toda la pantalla: lo que se mira va por encima.
-  const phone = useMedia(PHONE);
+  // En un teléfono los mandos cruzan todo lo que deja la ficha: lo que se mira va por encima.
+  const [phone, low] = [useMedia(PHONE), useMedia(LOW)];
   const { height: toolsHeight } = useSize(tools);
-  const insets = useMemo(() => (phone ? { ...panels, bottom: panels.bottom + toolsHeight } : panels), [panels, phone, toolsHeight]);
+  const insets = useMemo(() => (phone || low ? { ...panels, bottom: panels.bottom + toolsHeight } : panels), [panels, phone, low, toolsHeight]);
   const chosen = act.pieces.find(({ id }) => id === piece) ?? null;
 
   const select = (id: string | null) => swap(insideHref(world, version, id));

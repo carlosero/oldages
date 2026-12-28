@@ -7,7 +7,7 @@ import { useDerived, useStore } from './lib/store';
 import { Cube, VisitMark } from './ui/Visits';
 import { About, Visits, WorldList } from './ui/Dialogs';
 import { GlobeView } from './ui/GlobeView';
-import { COMPACT, LOW, PHONE, useMedia, useSize, useWindowSide } from './ui/hooks';
+import { COMPACT, LOW, notch, PHONE, useMedia, useSize, useWindowSide } from './ui/hooks';
 import { LanguageLinks } from './ui/LanguageLinks';
 import { LevelIcon } from './ui/LevelIcon';
 import { Reading } from './ui/Reading';
@@ -32,10 +32,10 @@ export function App() {
   const globe = useRef<Globe>(null);
   const band = useRef<HTMLElement>(null);
   const [dialog, setDialog] = useState<'visits' | 'worlds' | 'about' | null>(null);
-  const narrow = useMedia(COMPACT);
+  const low = useMedia(LOW);
+  const narrow = useMedia(COMPACT) || low;
   const phone = useMedia(PHONE);
   const bandSize = useSize(band);
-  const low = useMedia(LOW);
   const windowHeight = useWindowSide('innerHeight');
   const windowWidth = useWindowSide('innerWidth');
   const { world, version, mode, inside, piece } = route;
@@ -56,7 +56,11 @@ export function App() {
   }, [world]);
 
   const insets = useMemo<Insets>(() => {
-    if (inside && low) return { top: 44, right: windowWidth * 0.44 + 8, bottom: 8, left: 0 };
+    if (low) {
+      const [left, right] = [notch('left'), notch('right')];
+      if (inside || open) return { top: inside ? 44 : 78, right: Math.min(424, windowWidth * 0.44) + Math.max(8, right), bottom: 8, left };
+      return { top: 52, right, bottom: bandSize.height / 2, left: left + windowWidth * 0.36 };
+    }
     if (inside) return phone ? { top: 56, right: 0, bottom: windowHeight * 0.44, left: 0 } : { top: 40, right: 440, bottom: 40, left: 0 };
     if (phone) return { top: 92, right: 0, bottom: open ? windowHeight * 0.58 : bandSize.height, left: 0 };
     return { top: 20, right: open ? 440 : 0, bottom: open ? 40 : bandSize.height * (narrow ? 1 : 0.62), left: 0 };

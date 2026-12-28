@@ -60,5 +60,8 @@ export function useFontsReady(): boolean {
 
 export const COMPACT = '(max-width: 68.6875em)';
 export const PHONE = '(max-width: 47.4375em)';
-/** Un teléfono pequeño acostado, o una ventana con mucho zoom: dentro de una maqueta, la ficha va a un lado. */
-export const LOW = '(max-width: 47.4375em) and (max-height: 30em) and (orientation: landscape)';
+/** Un teléfono acostado, o una ventana baja: la ficha va a la derecha y el globo, al lado de la fecha. */
+export const LOW = '(max-height: 33.75em) and (min-aspect-ratio: 4/3)';
+
+/** Lo que tapa la muesca de la cámara a ese lado, con el teléfono acostado. */
+export const notch = (side: 'left' | 'right') => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(`--safe-${side}`)) || 0;
