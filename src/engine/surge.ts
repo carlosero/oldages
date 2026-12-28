@@ -53,7 +53,7 @@ const vertex = /* glsl */ `
     vec2 at = foot.xz + way * (r + h * (1.1 * (big.r - 0.55) + 0.3 * (small.r - 0.5)));
     // Pasa por encima de los cortados y se pega al mar: el suelo que sigue es uno alisado.
     vec2 uv = at / side + 0.5;
-    float ground = max(max(texture2D(bed, uv).r, textureLod(bed, uv, blur).r) + bedBase, level);
+    float ground = max(max(texture2D(bed, uv).g, textureLod(bed, uv, blur).g) + bedBase, level);
     vAt = vec3(at.x, ground + h * (0.5 + 0.95 * big.r * mix(0.85, 1.15, small.r)), at.y);
     vWear = max(run.w, 1.0 - smoothstep(0.0, tall * 6.0, behind));
     gl_Position = projectionMatrix * viewMatrix * vec4(vAt, 1.0);
@@ -90,7 +90,7 @@ const fragment = /* glsl */ `
     c = mix(c, tint * (0.12 + 1.1 * grey_), 0.45 * picked);
 
     // Se deshilacha en los bordes y contra el suelo, y al final se deshace a jirones.
-    float over = (vAt.y - max(texture2D(bed, vAt.xz / side + 0.5).r + bedBase, level)) / tall;
+    float over = (vAt.y - max(texture2D(bed, vAt.xz / side + 0.5).g + bedBase, level)) / tall;
     float rim = abs(dot(up, v));
     float left = (hollow - 0.45) * 0.9 + dense - vWear * (dense + 0.55);
     float alpha = smoothstep(0.0, 0.22, left) * smoothstep(0.0, 0.10, over + (hollow - 0.5) * 0.08) * smoothstep(0.02, 0.28, rim + (hollow - 0.5) * 0.5) * shown;

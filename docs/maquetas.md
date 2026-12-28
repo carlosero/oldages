@@ -87,7 +87,7 @@ Lo escribe Blender en `data/<lugar>/<versión>-raw.json` y `scripts/pack-scene.m
 
 ```jsonc
 {
-  "stage": { "side": 2432, "half": 1216, "radius": 1200 },
+  "stage": { "side": 2432, "half": 1216, "radius": 1200, "cover": ["selva"] },
   "mood": {
     "azimuth": 226, "height": 47,             // de dónde viene el sol, para lo que se mueve
     "sun": [0.99, 0.89, 0.73], "sky": [0.15, 0.2, 0.3], "spark": [9, 7.6, 5.6],
@@ -103,6 +103,7 @@ Lo escribe Blender en `data/<lugar>/<versión>-raw.json` y `scripts/pack-scene.m
 }
 ```
 
+- **`stage.cover`**: piezas que tapan el suelo casi por completo, como las copas de una selva. La niebla, la espuma y el humo se apoyan en ellas y no en el terreno que esconden debajo. Se escribe solo si hace falta.
 - **`zones`**: trozos del agua que al tocarse son otra pieza. Hasta tres.
 - **`green`**: a qué pieza pertenece el verde pintado en el suelo. Si es supuesta, al separar se vuelve de color `bare`.
 - **`motions`**: gente, animales, barcos, aves y plantas ya se mueven según empieza su nombre (`man`, `cow`, `boat`, `bird`, `tree`…). Aquí se cambia o se añade: `WALK` y `TROT` (dos y cuatro patas), `CRAWL` (muchas), `WORK`, `FLOAT`, `ROW`, `FLAP`, `SWAY`, `HOVER` y `TILT`. `{}` lo deja quieto. Con cualquiera se puede poner `PACE`, el ritmo: 1 es lo normal, y un gigante que trabaja a 0.3 parece de verdad enorme. La tabla de abajo dice qué número lleva cada uno.

@@ -491,7 +491,7 @@ export class Maquette {
     const { spots, mood, stage } = this.extras;
     // Una selva cerrada esconde el terreno: la niebla y la espuma se deshacen en ella.
     const covers = solid.filter((mesh) => stage.cover?.includes((mesh.userData as { piece: string }).piece));
-    const bed = drawBed(renderer, [...soils, ...covers], stage.side, this.shared.bedBase.value as number);
+    const bed = drawBed(renderer, [...soils, ...covers], this.sea ? [] : waters, stage.side, this.shared.bedBase.value as number);
     this.drawings.push(bed);
     this.shared.bed.value = bed.texture;
     if (this.zones.length) {

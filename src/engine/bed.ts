@@ -6,9 +6,10 @@ import {
   DoubleSide,
   HalfFloatType,
   LinearMipmapLinearFilter,
+  MaxEquation,
   Mesh,
   OneFactor,
-  RedFormat,
+  RGFormat,
   Scene,
   ShaderMaterial,
   Shape,
@@ -38,7 +39,14 @@ const soilVertex = /* glsl */ `
 const soilFragment = /* glsl */ `
   uniform float base;
   varying float vUp;
-  void main() { gl_FragColor = vec4(vUp - base, 0.0, 0.0, 1.0); }
+  void main() { gl_FragColor = vec4(vUp - base, vUp - base, 0.0, 1.0); }
+`;
+
+/** El agua solo cuenta en el segundo número, y solo donde está más alta que el suelo. */
+const pondFragment = /* glsl */ `
+  uniform float base;
+  varying float vUp;
+  void main() { gl_FragColor = vec4(-6.0e4, vUp - base, 0.0, 1.0); }
 `;
 
 const zoneVertex = /* glsl */ `
@@ -61,11 +69,12 @@ function still(mesh: Mesh, order: number): Mesh {
 }
 
 /**
- * Imagen con la altura del terreno visto desde arriba, contada desde `base`. Con ella el agua sabe qué
- * fondo tiene debajo a cualquier altura, y la niebla se deshace al tocar el suelo.
+ * Imagen con dos alturas del terreno visto desde arriba, contadas desde `base`: en rojo, el fondo, para que el
+ * agua sepa qué tiene debajo a cualquier nivel; en verde, lo que se ve, con las pozas y ríos quietos (`ponds`)
+ * por encima, para que la niebla se deshaga al tocarlos.
  */
-export function drawBed(renderer: WebGLRenderer, soils: Mesh[], side: number, base: number): WebGLRenderTarget {
-  const target = new WebGLRenderTarget(SIZE, SIZE, { type: HalfFloatType, format: RedFormat, samples: 4, ...SMALLER });
+export function drawBed(renderer: WebGLRenderer, soils: Mesh[], ponds: Mesh[], side: number, base: number): WebGLRenderTarget {
+  const target = new WebGLRenderTarget(SIZE, SIZE, { type: HalfFloatType, format: RGFormat, samples: 4, ...SMALLER });
   const scene = new Scene();
   let [low, high] = [Infinity, -Infinity];
   for (const { geometry, matrixWorld } of soils) {
@@ -82,6 +91,13 @@ export function drawBed(renderer: WebGLRenderer, soils: Mesh[], side: number, ba
       copy.matrixWorld.copy(soil.matrixWorld);
       scene.add(still(copy, order));
     }
+  }
+  const uniforms = { side: { value: side }, grow: { value: 1 }, low: { value: low }, tall: { value: 1 }, base: { value: base } };
+  const highest = { blending: CustomBlending, blendEquation: MaxEquation, blendSrc: OneFactor, blendDst: OneFactor, depthTest: false } as const;
+  for (const pond of ponds) {
+    const copy = new Mesh(pond.geometry, new ShaderMaterial({ vertexShader: soilVertex, fragmentShader: pondFragment, uniforms, side: DoubleSide, ...highest }));
+    copy.matrixWorld.copy(pond.matrixWorld);
+    scene.add(still(copy, 2));
   }
   paint(renderer, scene, target);
   for (const child of scene.children) ((child as Mesh).material as ShaderMaterial).dispose();

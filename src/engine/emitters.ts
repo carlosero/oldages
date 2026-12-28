@@ -240,7 +240,7 @@ const puffFragment = /* glsl */ `
 
   void main() {
     // El humo y el resplandor se deshacen al llegar al suelo o al agua, en vez de cortarse.
-    float above = (vAt.y - max(texture2D(bed, vAt.xz / side + 0.5).r + bedBase, level)) / vSoft;
+    float above = (vAt.y - max(texture2D(bed, vAt.xz / side + 0.5).g + bedBase, level)) / vSoft;
     if (vPose.z > 1.5) {
       float d = min(length(vUv) * 2.0, 1.0);
       gl_FragColor = vec4(vPaint.rgb * (pow(1.0 - d, 2.4) * 0.55 + pow(1.0 - d, 9.0) * 0.9) * smoothstep(-0.05, 0.4, above) * vPaint.a * clearness(vAt), 0.0);
