@@ -132,10 +132,11 @@ export function GlobeView({ insets, globe, here }: Props) {
       element: elements[at],
       label: elements[at].querySelector<HTMLElement>('.pin-label'),
       main: pin.main ?? false,
-      dive: pin.inside ? () => go(pin.inside!) : undefined,
+      // Si ya se está entrando, el globo llega al tope él solo: volver a entrar perdería la pieza elegida.
+      dive: pin.inside && !route.inside ? () => go(pin.inside!) : undefined,
     }));
     globe.current?.setMarkers(markers);
-  }, [globe, pins, status, fontsReady]);
+  }, [globe, pins, route.inside, status, fontsReady]);
 
   return (
     <div className="globe" ref={holder}>
