@@ -504,7 +504,7 @@ def cliff(w):
     """El corte del disco como roca de verdad: la piedra de tres colores en bancos torcidos, partidos por fallas y grietas,
     con unos bloques más salidos que otros."""
     rng = np.random.default_rng(65)
-    part, R, foot, land = w("rock", "piedra", "-corte"), P.RADIUS, P.FLOOR, P.LAND["costa"]
+    part, R, foot, land = w("rock", "anillos", "-corte"), P.RADIUS, P.FLOOR, P.LAND["costa"]
     beds = [  # techo de cada banco, color y cuánto pueden salir sus bloques
         (land - 1.2, (0.98, 0.93, 0.85), 4.0), (-7.0, (0.84, 0.78, 0.70), 2.2), (-14.0, srgb(180, 118, 98), 3.4), (-26.0, srgb(150, 102, 88), 2.4), (-37.0, srgb(112, 112, 122), 5.0),
         (-56.0, (0.86, 0.80, 0.73), 4.0), (-76.0, srgb(166, 112, 96), 3.0), (-98.0, srgb(112, 112, 122), 4.0),
@@ -568,7 +568,7 @@ def cliff(w):
         cap = surface((a + b) / 2)
         u = radians(a) * R, radians(b) * R
         quad([spot(a, 0.02, cap + 0.02), spot(b, 0.02, cap + 0.02), spot(b, 1.3, cap - 1.5), spot(a, 1.3, cap - 1.5)], [(u[0], 0), (u[1], 0), (u[1], 2), (u[0], 2)], srgb(146, 118, 88), rng.uniform(0.85, 1.05))
-    w.density["piedra", "-corte"] = 0.16
+    w.density["anillos", "-corte"] = 0.16
 
 
 def build(w):
