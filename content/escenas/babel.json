@@ -1,0 +1,444 @@
+{
+  "world": "M04",
+  "title": "La torre de Babel",
+  "center": [
+    0,
+    0
+  ],
+  "radius": 1100,
+  "versions": {
+    "genesis": {
+      "file": "genesis",
+      "when": "Después del diluvio, según el Génesis",
+      "intro": "La llanura de Sinar, con la torre a medio subir. El relato son nueve versículos y no da medidas, así que la obra sigue lo que se sabe de las torres de Mesopotamia. Está en el sitio de la torre real.",
+      "missing": "No se ve a Dios bajar a mirar la obra ni confundirse las lenguas. Tampoco salen Nimrod ni una torre que se cae: este capítulo no los nombra.",
+      "against": {
+        "text": "Muchos especialistas creen que el relato se inspira en la torre real de Babilonia, y que se escribió tarde, hacia el siglo VI a.C. o después. No hay restos que lo confirmen tal como se cuenta.",
+        "sources": [
+          {
+            "name": "Bible Odyssey: la torre de Babel",
+            "url": "https://www.bibleodyssey.org/articles/the-tower-of-babel/"
+          },
+          {
+            "name": "Olof Pedersén: Babilonia, 2021",
+            "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
+          }
+        ]
+      },
+      "view": {
+        "at": [
+          28,
+          -30,
+          27
+        ],
+        "from": [
+          117,
+          -4,
+          188
+        ]
+      },
+      "pieces": [
+        {
+          "id": "torre",
+          "name": "La torre, a medio subir",
+          "level": "relato",
+          "text": "El texto solo dice que su cúspide debía llegar al cielo. No da forma ni medidas. La hacemos en terrazas, como las de Mesopotamia, y con la base de la torre real: 91,5 metros de lado.",
+          "sources": [
+            {
+              "name": "Génesis 11, Reina-Valera 1909",
+              "url": "https://ebible.org/spaRV1909/GEN11.htm"
+            },
+            {
+              "name": "Estudio de la estela, 2024",
+              "url": "https://doi.org/10.1017/irq.2024.4"
+            }
+          ],
+          "pins": [
+            [
+              41,
+              -25,
+              47
+            ]
+          ],
+          "from": [
+            160,
+            10,
+            300
+          ],
+          "main": true
+        },
+        {
+          "id": "ladrillos",
+          "name": "Ladrillo en lugar de piedra",
+          "level": "relato",
+          "text": "«Hagamos ladrillo y cozámoslo con fuego», se dicen. En esta llanura no hay piedra. El barro con paja va en moldes de madera y se seca al sol; solo el ladrillo de fuera pasa por el horno.",
+          "sources": [
+            {
+              "name": "Génesis 11, Reina-Valera 1909",
+              "url": "https://ebible.org/spaRV1909/GEN11.htm"
+            },
+            {
+              "name": "Olof Pedersén: Babilonia, 2021",
+              "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
+            },
+            {
+              "name": "Robert Koldewey, el excavador, 1914",
+              "url": "https://archive.org/details/bub_gb_NTmFAAAAIAAJ"
+            }
+          ],
+          "pins": [
+            [
+              120,
+              -150,
+              1
+            ]
+          ],
+          "from": [
+            150,
+            18,
+            120
+          ],
+          "main": true
+        },
+        {
+          "id": "hornos",
+          "name": "Hornos de ladrillo",
+          "level": "relato",
+          "text": "El texto dice que lo cocían, no cómo. Ponemos pilas de ladrillo con túneles para el fuego, cubiertas de barro, que se deshacían al acabar. En Babilonia, Koldewey no encontró ningún horno.",
+          "sources": [
+            {
+              "name": "Génesis 11, Reina-Valera 1909",
+              "url": "https://ebible.org/spaRV1909/GEN11.htm"
+            },
+            {
+              "name": "Olof Pedersén: Babilonia, 2021",
+              "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
+            },
+            {
+              "name": "Robert Koldewey, el excavador, 1914",
+              "url": "https://archive.org/details/bub_gb_NTmFAAAAIAAJ"
+            }
+          ],
+          "pins": [
+            [
+              158,
+              -66,
+              5
+            ]
+          ],
+          "from": [
+            140,
+            12,
+            110
+          ],
+          "main": true
+        },
+        {
+          "id": "betun",
+          "name": "Betún en lugar de mezcla",
+          "level": "relato",
+          "text": "Que pegaban los ladrillos con betún sí lo dice el texto. El de Babilonia venía de Hit, unos 200 kilómetros río arriba, y se usaba caliente. Las fosas y los calderos los ponemos nosotros.",
+          "sources": [
+            {
+              "name": "Génesis 11, Reina-Valera 1909",
+              "url": "https://ebible.org/spaRV1909/GEN11.htm"
+            },
+            {
+              "name": "Olof Pedersén: Babilonia, 2021",
+              "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
+            },
+            {
+              "name": "Heródoto, libro I",
+              "url": "https://www.gutenberg.org/ebooks/2707"
+            }
+          ],
+          "pins": [
+            [
+              -72,
+              -98,
+              1
+            ]
+          ],
+          "from": [
+            200,
+            16,
+            80
+          ],
+          "main": true
+        },
+        {
+          "id": "esteras",
+          "name": "Esteras de caña",
+          "level": "relato",
+          "text": "El relato no las nombra. Las ponemos porque así se construía en Babilonia: entre los ladrillos quedó la huella de esteras de caña, cada cinco a trece hiladas.",
+          "sources": [
+            {
+              "name": "Robert Koldewey, el excavador, 1914",
+              "url": "https://archive.org/details/bub_gb_NTmFAAAAIAAJ"
+            },
+            {
+              "name": "Leonard Woolley: la torre de Ur, 1924",
+              "url": "https://www.penn.museum/sites/journal/1235/"
+            }
+          ],
+          "pins": [
+            [
+              -22,
+              -14,
+              54
+            ]
+          ],
+          "from": [
+            225,
+            24,
+            45
+          ]
+        },
+        {
+          "id": "subida",
+          "name": "Escaleras y cestos",
+          "level": "relato",
+          "text": "El relato no dice cómo subían. Ponemos escaleras de ladrillo, como las de la torre real, y peones con cestos por escalas de mano, como en una estela rota de Ur. No hay grúas.",
+          "sources": [
+            {
+              "name": "Museo de Pensilvania: la estela de Ur, 1927",
+              "url": "https://www.penn.museum/sites/journal/8955/"
+            },
+            {
+              "name": "Estudio de la estela, 2024",
+              "url": "https://doi.org/10.1017/irq.2024.4"
+            }
+          ],
+          "pins": [
+            [
+              22,
+              -72,
+              14
+            ]
+          ],
+          "from": [
+            185,
+            16,
+            150
+          ]
+        },
+        {
+          "id": "cuadrillas",
+          "name": "Una sola lengua",
+          "level": "relato",
+          "text": "«Una lengua y unas mismas palabras»: por eso pueden trabajar juntos. El texto no dice cuántos eran ni cómo vestían. Ponemos cientos, en filas que llevan ladrillos, cestos y agua.",
+          "sources": [
+            {
+              "name": "Génesis 11, Reina-Valera 1909",
+              "url": "https://ebible.org/spaRV1909/GEN11.htm"
+            }
+          ],
+          "pins": [
+            [
+              50,
+              -105,
+              2
+            ]
+          ],
+          "from": [
+            170,
+            10,
+            70
+          ],
+          "main": true
+        },
+        {
+          "id": "ciudad",
+          "name": "La ciudad que dejaron",
+          "level": "relato",
+          "text": "El texto habla de una ciudad y una torre, y lo que dejan de construir es la ciudad. No la describe. Ponemos los primeros muros, con casas de patio como las de Babilonia.",
+          "sources": [
+            {
+              "name": "Génesis 11, Reina-Valera 1909",
+              "url": "https://ebible.org/spaRV1909/GEN11.htm"
+            },
+            {
+              "name": "Olof Pedersén: Babilonia, 2021",
+              "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
+            }
+          ],
+          "pins": [
+            [
+              190,
+              130,
+              3
+            ]
+          ],
+          "from": [
+            120,
+            24,
+            280
+          ],
+          "main": true
+        },
+        {
+          "id": "barro",
+          "name": "Zanjas de barro",
+          "level": "relato",
+          "text": "Cada ladrillo sale de esta llanura. Heródoto cuenta que en Babilonia usaban la tierra del mismo foso que iban cavando. El Génesis no habla de zanjas: estas las ponemos nosotros.",
+          "sources": [
+            {
+              "name": "Heródoto, libro I",
+              "url": "https://www.gutenberg.org/ebooks/2707"
+            }
+          ],
+          "pins": [
+            [
+              70,
+              -330,
+              -1
+            ]
+          ],
+          "from": [
+            160,
+            24,
+            230
+          ]
+        },
+        {
+          "id": "barcas",
+          "name": "Barcas con betún y caña",
+          "level": "relato",
+          "text": "El Génesis no nombra barcos. Los ponemos porque un rey de Babilonia escribió que el betún le llegaba por el río. Son redondas, de ramas y pez, como las guffas tradicionales de Irak.",
+          "sources": [
+            {
+              "name": "Inscripción de Nabopolasar",
+              "url": "https://oracc.museum.upenn.edu/ribo/babylon7/Q005365/html"
+            },
+            {
+              "name": "Museo Marítimo de Cornualles: una guffa",
+              "url": "https://nmmc.co.uk/object/boats/iraqi-guffa-bc53/"
+            }
+          ],
+          "pins": [
+            [
+              -165,
+              -120,
+              0
+            ]
+          ],
+          "from": [
+            230,
+            12,
+            90
+          ]
+        },
+        {
+          "id": "campamento",
+          "name": "Los que vinieron de oriente",
+          "level": "relato",
+          "text": "El texto dice que llegaron de oriente, hallaron esta vega y se quedaron. Les ponemos tiendas, fuegos y rebaños a ese lado de la obra. Nada de eso está escrito.",
+          "sources": [
+            {
+              "name": "Génesis 11, Reina-Valera 1909",
+              "url": "https://ebible.org/spaRV1909/GEN11.htm"
+            }
+          ],
+          "pins": [
+            [
+              372,
+              44,
+              2
+            ]
+          ],
+          "from": [
+            110,
+            16,
+            120
+          ]
+        },
+        {
+          "id": "palmeras",
+          "name": "Palmeras y cañas",
+          "level": "posible",
+          "text": "El relato no las nombra, pero son propias de esta llanura: daban vigas, cuerdas, esteras y sombra. Dónde crece cada una lo elegimos nosotros.",
+          "sources": [
+            {
+              "name": "Heródoto, libro I",
+              "url": "https://www.gutenberg.org/ebooks/2707"
+            },
+            {
+              "name": "Olof Pedersén: Babilonia, 2021",
+              "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -262,
+              -215,
+              11
+            ]
+          ],
+          "from": [
+            248,
+            9,
+            150
+          ]
+        },
+        {
+          "id": "rio",
+          "name": "El río",
+          "level": "posible",
+          "text": "El Génesis no nombra ningún río aquí. Ponemos el Éufrates por donde pasaba junto a la torre real, porque sin agua no hay barro ni ladrillos.",
+          "sources": [
+            {
+              "name": "Olof Pedersén: Babilonia, 2021",
+              "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
+            },
+            {
+              "name": "Planos de Babilonia, 2021",
+              "url": "https://doi.org/10.5281/zenodo.13380011"
+            }
+          ],
+          "pins": [
+            [
+              -210,
+              60,
+              -1.6
+            ]
+          ],
+          "from": [
+            215,
+            20,
+            600
+          ],
+          "backdrop": true
+        },
+        {
+          "id": "llanura",
+          "name": "La llanura de Sinar",
+          "level": "comprobado",
+          "text": "Es lo único medido de esta versión: la llanura de Babilonia, casi plana y hecha de barro del río. El texto la llama Shinar, y por eso se piensa en Babilonia.",
+          "sources": [
+            {
+              "name": "Olof Pedersén: Babilonia, 2021",
+              "url": "https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf"
+            },
+            {
+              "name": "Bible Odyssey: la torre de Babel",
+              "url": "https://www.bibleodyssey.org/articles/the-tower-of-babel/"
+            }
+          ],
+          "pins": [
+            [
+              600,
+              -600,
+              1
+            ]
+          ],
+          "from": [
+            140,
+            24,
+            900
+          ],
+          "backdrop": true
+        }
+      ]
+    }
+  }
+}

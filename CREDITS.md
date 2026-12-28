@@ -39,9 +39,22 @@ NOAA National Centers for Environmental Information (2022). *ETOPO 2022 15 Arc-S
 
 **Cambios:** se quitaron la ciudad y las pirámides de hoy, y se puso la llanura a la altura que tenía hace 4.500 años.
 
+### Planos de Babilonia
+
+Pedersén, O. (2021). *Babylon Maps*. [Zenodo](https://doi.org/10.5281/zenodo.13380011). Licencia CC BY 4.0.
+
+**Cambios:** se calcaron y se simplificaron. De ahí salen el sitio y la base de la torre y el cauce del Éufrates.
+
 ## Materiales
 
-El suelo y la piedra de la maqueta de Giza salen de seis fotos de [Poly Haven](https://polyhaven.com/license), de uso libre (CC0): Coast Sand 01, Gravelly Sand, Dirt Aerial 03, Marble Cliff 04, Rock Boulder Dry y Sandstone Cracks. Son de Rob Tuytel, Dario Barresi, Amal Kumar, Dimitrios Savva y Rico Cilliers.
+El suelo, la piedra y el barro de las maquetas salen de fotos de [Poly Haven](https://polyhaven.com/license), de uso libre (CC0):
+
+| Maqueta | Fotos |
+| --- | --- |
+| Giza | Coast Sand 01, Gravelly Sand, Dirt Aerial 03, Marble Cliff 04, Rock Boulder Dry y Sandstone Cracks |
+| La torre de Babel | Clay Plaster, Clay Floor 001, Mud Cracked Dry 03, Dry Mud Field 001, Rough Plaster Broken, White Rough Plaster, Yellow Brick y Reed Roof 03 |
+
+Son de Rob Tuytel, Dario Barresi, Amal Kumar, Dimitrios Savva y Rico Cilliers.
 
 **Cambios:** se mezclaron, se cambiaron de color y se les pintaron encima juntas y bloques.
 

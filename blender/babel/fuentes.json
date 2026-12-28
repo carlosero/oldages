@@ -1,0 +1,122 @@
+{
+  "babel-planos": {
+    "title": "Babylon Maps: planos del centro, Merkes, el Palacio Sur, la puerta de Ishtar y la ciudad entera",
+    "authors": "Olof Pedersén, 2021",
+    "covers": "Planta de lo excavado en Babilonia, con cuadrícula UTM 38N. Se calca y se simplifica",
+    "license": "CC BY 4.0",
+    "page": "https://doi.org/10.5281/zenodo.13380011",
+    "files": [
+      {
+        "to": "babel/planos/Babylon020_IshtarGate_2.28.pdf",
+        "url": "https://zenodo.org/api/records/13380012/files/Babylon020_IshtarGate_2.28.pdf/content",
+        "bytes": 5604808,
+        "md5": "c6c27016a421234b8ad8cc1c62fe5269"
+      },
+      {
+        "to": "babel/planos/Babylon050_Merkes_6.9.pdf",
+        "url": "https://zenodo.org/api/records/13380012/files/Babylon050_Merkes_6.9.pdf/content",
+        "bytes": 5763651,
+        "md5": "729974e785bb306b1a5f397a96594e93"
+      },
+      {
+        "to": "babel/planos/Babylon100_Centre_6.2.pdf",
+        "url": "https://zenodo.org/api/records/13380012/files/Babylon100_Centre_6.2.pdf/content",
+        "bytes": 6381017,
+        "md5": "7d017905598067e19f05647555c19b8b"
+      },
+      {
+        "to": "babel/planos/Babylon100_Centre_6.2a.pdf",
+        "url": "https://zenodo.org/api/records/13380012/files/Babylon100_Centre_6.2a.pdf/content",
+        "bytes": 5905546,
+        "md5": "dac44b332e667b6a198d44b9237ed835"
+      },
+      {
+        "to": "babel/planos/Babylon100_Palace_3.45.pdf",
+        "url": "https://zenodo.org/api/records/13380012/files/Babylon100_Palace_3.45.pdf/content",
+        "bytes": 5673131,
+        "md5": "5c6a4e78a18b318441a573c1ceac45ce"
+      },
+      {
+        "to": "babel/planos/Babylon200_East_2.2.pdf",
+        "url": "https://zenodo.org/api/records/13380012/files/Babylon200_East_2.2.pdf/content",
+        "bytes": 5419511,
+        "md5": "e6c399ce1d290ecace64c9f029957b03"
+      },
+      {
+        "to": "babel/planos/Babylon500_Areas_2.1.pdf",
+        "url": "https://zenodo.org/api/records/13380012/files/Babylon500_Areas_2.1.pdf/content",
+        "bytes": 3765077,
+        "md5": "4941eb7377d8283b10cb30242cbaebae"
+      },
+      {
+        "to": "babel/planos/Babylon500_no_text_1.png",
+        "url": "https://zenodo.org/api/records/13380012/files/Babylon500_no_text_1.png/content",
+        "bytes": 2423261,
+        "md5": "813421bb6438e42d0d2899eddcba3895"
+      },
+      {
+        "to": "babel/planos/Babylon500_no_text_2.png",
+        "url": "https://zenodo.org/api/records/13380012/files/Babylon500_no_text_2.png/content",
+        "bytes": 4697435,
+        "md5": "f5457d2afd00cd1e60945101e212bfdb"
+      }
+    ]
+  },
+  "babel-materiales": {
+    "title": "Ocho materiales de Poly Haven: barro, adobe, cal, ladrillo y caña",
+    "authors": "Poly Haven (Amal Kumar, Dario Barresi, Dimitrios Savva, Rico Cilliers, Rob Tuytel)",
+    "covers": "Color del suelo, los muros y los techos en las maquetas de Babel",
+    "license": "CC0",
+    "page": "https://polyhaven.com/license",
+    "files": [
+      {
+        "to": "babel/materiales/clay_plaster_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_plaster/clay_plaster_diff_2k.jpg",
+        "bytes": 1621557,
+        "md5": "8e16660ba21ffad2e5fb93282b28015b"
+      },
+      {
+        "to": "babel/materiales/clay_floor_001_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_floor_001/clay_floor_001_diff_2k.jpg",
+        "bytes": 486125,
+        "md5": "d13c43c7e33ca1b774ff4ab003c2daa3"
+      },
+      {
+        "to": "babel/materiales/mud_cracked_dry_03_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mud_cracked_dry_03/mud_cracked_dry_03_diff_2k.jpg",
+        "bytes": 3910412,
+        "md5": "a9c41ff82bf62c58a91b6820d4439165"
+      },
+      {
+        "to": "babel/materiales/rough_plaster_broken_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_plaster_broken/rough_plaster_broken_diff_2k.jpg",
+        "bytes": 2753565,
+        "md5": "d5e44b86d138a9fc1356b0057421230f"
+      },
+      {
+        "to": "babel/materiales/white_rough_plaster_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_rough_plaster/white_rough_plaster_diff_2k.jpg",
+        "bytes": 2828405,
+        "md5": "e58c989d3b5452588a31b1d249d4e7e9"
+      },
+      {
+        "to": "babel/materiales/yellow_brick_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/yellow_brick/yellow_brick_diff_2k.jpg",
+        "bytes": 4509927,
+        "md5": "dc5dc6b837290f1844bbf0e4be3d714d"
+      },
+      {
+        "to": "babel/materiales/reed_roof_03_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/reed_roof_03/reed_roof_03_diff_2k.jpg",
+        "bytes": 2542280,
+        "md5": "1deda79ec4f475df0c0bd9035007ff73"
+      },
+      {
+        "to": "babel/materiales/dry_mud_field_001_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dry_mud_field_001/dry_mud_field_001_diff_2k.jpg",
+        "bytes": 1375586,
+        "md5": "e24815195475758e9a7f83c01d64031f"
+      }
+    ]
+  }
+}

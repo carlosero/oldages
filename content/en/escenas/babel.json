@@ -1,0 +1,82 @@
+{
+  "title": "The Tower of Babel",
+  "versions": {
+    "genesis": {
+      "when": "After the Flood, according to Genesis",
+      "intro": "The plain of Shinar, with the tower half built. The story takes up only nine verses and gives no measurements, so the work follows what is known about the towers of Mesopotamia. It stands where the real tower stood.",
+      "missing": "God coming down to see the work is not shown, and neither are the languages being confused. There is no Nimrod and no falling tower either: this chapter does not mention them.",
+      "against": "Many specialists think the story was inspired by the real tower of Babylon, and that it was written late, around the 6th century BC or after. No remains confirm it as it is told.",
+      "pieces": {
+        "torre": {
+          "name": "The tower, half built",
+          "text": "The text only says that its top was meant to reach the sky. It gives no shape and no measurements. We built it in terraces, like those of Mesopotamia, and with the base of the real tower: 91.5 meters on each side."
+        },
+        "ladrillos": {
+          "name": "Brick instead of stone",
+          "text": "“Let us make brick and bake it with fire,” they say to one another. There is no stone on this plain. Mud mixed with straw goes into wooden molds and dries in the sun; only the bricks for the outside go through the kiln."
+        },
+        "hornos": {
+          "name": "Brick kilns",
+          "text": "The text says that they baked the brick, not how. We show stacks of brick with tunnels for the fire, coated in mud, which were taken apart once the baking was done. In Babylon, Koldewey did not find a single kiln."
+        },
+        "betun": {
+          "name": "Bitumen instead of mortar",
+          "text": "That they joined the bricks with bitumen is indeed in the text. Babylon’s came from Hit, about 200 kilometers upriver, and was used hot. The pits and the cauldrons are our addition."
+        },
+        "esteras": {
+          "name": "Reed mats",
+          "text": "The story does not mention them. They are here because this is how people built in Babylon: between the bricks there are still imprints of reed mats, every five to thirteen courses."
+        },
+        "subida": {
+          "name": "Stairways and baskets",
+          "text": "The story does not say how they climbed. We show brick stairways, like those of the real tower, and laborers carrying baskets up ladders, as on a broken stele from Ur. There are no cranes."
+        },
+        "cuadrillas": {
+          "name": "One language",
+          "text": "“One language and the same words”: that is why they can work together. The text does not say how many they were or how they dressed. We show hundreds, in lines that carry bricks, baskets and water."
+        },
+        "ciudad": {
+          "name": "The city they gave up",
+          "text": "The text speaks of a city and a tower, and what they stop building is the city. It does not describe it. We show the first walls, with courtyard houses like those of Babylon."
+        },
+        "barro": {
+          "name": "Clay pits",
+          "text": "Every brick comes out of this plain. Herodotus says that in Babylon they used the earth from the very moat they were digging. Genesis does not mention pits: these are our addition."
+        },
+        "barcas": {
+          "name": "Boats with bitumen and reeds",
+          "text": "Genesis mentions no boats. They are here because a king of Babylon wrote that his bitumen came to him by river. They are round, made of branches and pitch, like the traditional guffas of Iraq."
+        },
+        "campamento": {
+          "name": "Those who came from the east",
+          "text": "The text says that they came from the east, found this plain and stayed. We give them tents, fires and flocks on that side of the site. None of that is written."
+        },
+        "palmeras": {
+          "name": "Palms and reeds",
+          "text": "The story does not mention them, but they belong to this plain: they gave beams, rope, mats and shade. Where each one grows is our own choice."
+        },
+        "rio": {
+          "name": "The river",
+          "text": "Genesis names no river here. We show the Euphrates where it flowed past the real tower, because without water there is no mud and there are no bricks."
+        },
+        "llanura": {
+          "name": "The plain of Shinar",
+          "text": "It is the only thing in this version that was measured: the plain of Babylon, almost flat and made of river mud. The text calls it Shinar, and that is why people think of Babylon."
+        }
+      }
+    }
+  },
+  "sources": {
+    "Bible Odyssey: la torre de Babel": "Bible Odyssey: the Tower of Babel",
+    "Estudio de la estela, 2024": "Study of the stele, 2024",
+    "Génesis 11, Reina-Valera 1909": "Genesis 11, Reina-Valera Bible, 1909 (in Spanish)",
+    "Heródoto, libro I": "Herodotus, Book I",
+    "Inscripción de Nabopolasar": "Inscription of Nabopolassar",
+    "Leonard Woolley: la torre de Ur, 1924": "Leonard Woolley: the tower of Ur, 1924",
+    "Museo Marítimo de Cornualles: una guffa": "National Maritime Museum Cornwall: a guffa",
+    "Museo de Pensilvania: la estela de Ur, 1927": "Penn Museum: the stele of Ur, 1927",
+    "Olof Pedersén: Babilonia, 2021": "Olof Pedersén: Babylon, 2021",
+    "Planos de Babilonia, 2021": "Maps of Babylon, 2021",
+    "Robert Koldewey, el excavador, 1914": "Robert Koldewey, the excavator, 1914"
+  }
+}

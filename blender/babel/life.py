@@ -1,0 +1,445 @@
+"""Modelos que solo hay en Babel: barcas redondas, hornos, pilas de ladrillo, escalas de mano, tiendas y su gente.
+
+Al importarlo quedan dados de alta en el taller (`comun/life.py`). Todos miran hacia +X.
+"""
+
+from math import cos, pi, radians, sin
+
+import numpy as np
+
+from comun import life
+from comun.life import DARK_WOOD, REED, WOOD, limb, vec
+from comun.shapes import Part, srgb
+
+PITCH = srgb(46, 40, 37)  # betún
+RAW = srgb(188, 166, 132)  # ladrillo secándose
+WET = srgb(120, 94, 68)  # recién salido del molde
+FIRED = srgb(190, 138, 98)
+SKINS = [srgb(164, 114, 80), srgb(140, 94, 64), srgb(184, 134, 96)]
+DYES = {"rojo": srgb(150, 84, 66), "ocre": srgb(192, 152, 98), "crudo": srgb(222, 212, 190), "azul": srgb(92, 102, 124), "pardo": srgb(128, 98, 74)}
+HAIR = srgb(30, 25, 23)
+
+
+def tint(color, k):
+    return tuple(np.array(color[:3]) * k)
+
+
+# --- Gente de los relatos -------------------------------------------------------------------------------
+def crew():
+    """Ropa de lana teñida, sin tomarla de ninguna época: el texto no dice cómo vestían."""
+    for name, dye in (("rojo", "rojo"), ("ocre", "ocre"), ("crudo", "crudo")):
+        life.folk(f"man-{name}", ["walk", "work"], "tunic", SKINS, cloth=DYES[dye], hair=HAIR)
+    life.folk("man-ladrillo", ["carry"], "tunic", SKINS[1], cloth=DYES["pardo"], hair=HAIR, load="bricks")
+    life.add("man-ladrillo-b", lambda: life.person("carry", "kilt", 0, SKINS[0], DYES["crudo"], HAIR, "bricks"), 2.7)
+    life.add("man-cesto", lambda: life.person("carry", "tunic", 1, SKINS[2], DYES["ocre"], HAIR, "basket"), 2.7)
+    life.add("man-cesto-b", lambda: life.person("carry", "kilt", 1, SKINS[1], DYES["rojo"], HAIR, "basket"), 2.7)
+    life.add("man-cana", lambda: reed_bearer(), 2.7)
+    life.add("man-capataz", lambda: life.person("staff", "robe", 2, SKINS[2], DYES["azul"], HAIR), 2.1)
+    life.add("man-peon", lambda: life.person("work", "kilt", 1, SKINS[1], DYES["pardo"], HAIR), 2.1, {"WORK": ""})
+    life.add("man-pala", shoveller, 2.1, {"WORK": ""})
+    life.add("man-quieto", lambda: life.person("stand", "tunic", 0, SKINS[0], DYES["azul"], HAIR), 2.1)
+    life.add("man-quieto-b", lambda: life.person("stand", "robe", 1, SKINS[1], DYES["crudo"], HAIR), 2.1)
+    life.add("man-quieto-c", lambda: life.person("stand", "kilt", 2, SKINS[2], DYES["rojo"], HAIR), 2.1)
+    life.add("man-sentado", lambda: life.person("sit", "robe", 1, SKINS[1], DYES["pardo"], HAIR), 1.6)
+    life.add("woman-agua", lambda: life.person("carry", "gown", 0, SKINS[0], DYES["azul"], HAIR, "jar"), 2.7)
+    life.add("woman-agua-b", lambda: life.person("carry", "gown", 1, SKINS[2], DYES["crudo"], HAIR, "jar"), 2.7)
+    life.add("woman-agua-c", lambda: life.person("carry", "gown", 2, SKINS[1], DYES["ocre"], HAIR, "jar"), 2.7)
+    life.add("woman-anda", lambda: life.person("walk", "gown", 2, SKINS[2], DYES["rojo"], HAIR), 2.2)
+    life.add("woman-sentada", lambda: life.person("sit", "gown", 0, SKINS[2], DYES["ocre"], HAIR), 1.6)
+
+
+def reed_bearer():
+    """Peón con un haz de cañas al hombro."""
+    p = life.person("walk", "tunic", 2, SKINS[1], DYES["pardo"], HAIR)
+    for k, y in enumerate((-0.05, 0.06, 0.0)):
+        z = 0.07 * (k == 2)
+        p.tube([(-1.5, 0.24 + y, 1.28 + z), (0.1, 0.24 + y, 1.52 + z), (1.7, 0.24 + y, 1.72 + z)], [0.09, 0.075, 0.04], 4, tint(REED, 0.9 + 0.1 * k))
+    return p
+
+
+def shoveller():
+    """Peón que cava con una azada."""
+    p = life.person("work", "kilt", 2, SKINS[0], DYES["crudo"], HAIR)
+    p.tube([(0.30, 0.08, 1.02), (0.86, 0.02, 0.10)], 0.022, 3, DARK_WOOD, caps=False)
+    p.box((0.90, 0.02, 0.02), (0.05, 0.22, 0.20), 0, 1, srgb(96, 84, 74))
+    return p
+
+
+# --- Barcas -----------------------------------------------------------------------------------------------
+def guffa(radius=2.2, cargo="betun", crew=2, dress="tunic", cloth=("rojo", "crudo"), skin=SKINS):
+    """Barca redonda de costillas de sauce y pez, como las que siguieron navegando en Irak hasta hace poco."""
+    p, n = Part(), 14
+    out = [(radius * 0.52, -0.42), (radius * 0.84, -0.22), (radius * 1.0, 0.18), (radius * 1.02, 0.55), (radius * 0.94, 0.86)]
+    t = np.arange(n) / n * 2 * pi
+    ring = lambda r, z: [(r * cos(a), r * sin(a), z) for a in t]  # noqa: E731
+    p.sheet([ring(r, z) for r, z in out], [[tint(PITCH, 0.9 + 0.25 * ((j + i) % 2)) for j in range(n)] for i in range(len(out) - 1)], closed=True)
+    rim = [(radius * 0.94, 0.86), (radius * 0.97, 0.96), (radius * 0.87, 0.95), (radius * 0.86, 0.82)]
+    p.sheet([ring(r, z) for r, z in rim], srgb(150, 118, 78), closed=True)
+    inner = [(radius * 0.86, 0.82), (radius * 0.92, 0.45), (radius * 0.76, -0.02)]
+    p.sheet([ring(r, z) for r, z in inner], [[tint(srgb(132, 104, 70), 0.8 + 0.4 * (j % 2)) for j in range(n)] for _ in range(2)], closed=True)
+    p.add(ring(radius * 0.76, -0.02), [tuple(range(n))], srgb(104, 82, 58))
+    if cargo == "betun":
+        for k in range(5):
+            a = 2.4 * k
+            p.blob((0.62 * cos(a) - 0.2, 0.62 * sin(a), 0.28), (0.46, 0.42, 0.36), 0.22, k, tint(PITCH, 0.8 + 0.12 * k), 3, 6)
+    elif cargo == "cana":
+        for k in range(5):
+            y = -0.8 + 0.4 * k
+            p.tube([(-radius * 1.25, y, 0.72 + 0.12 * (k % 2)), (radius * 1.2, y * 0.9, 0.84 + 0.14 * (k % 2))], [0.20, 0.14], 5, tint(REED, 0.85 + 0.08 * k))
+    elif cargo == "tinajas":
+        for k in range(6):
+            a = 1.05 * k
+            p.lathe([(0.10, 0), (0.25, 0.32), (0.19, 0.66), (0.08, 0.80)], (0.75 * cos(a), 0.75 * sin(a), 0.0), 6, tint(srgb(176, 116, 80), 0.88 + 0.05 * k))
+    for k in range(crew):
+        x = radius * (0.56 if k == 0 else -0.56)
+        who = life.person("work" if k == 0 else "stand", dress, k, skin[k % len(skin)], DYES[cloth[k % len(cloth)]] if isinstance(cloth[0], str) else cloth[k % len(cloth)], HAIR)
+        p.join(who, (x, 0.15 * (-1) ** k, 0.02), 180 * k)
+        grip = vec(x + 0.35 * (-1) ** k, 0.05, 1.15)
+        tip = vec(x + 1.45 * (-1) ** k, 0.5 * (-1) ** k, -0.45)
+        p.tube([grip, tip], 0.03, 3, WOOD, caps=False)
+        p.box(tip - vec(0, 0, 0.1), (0.05, 0.26, 0.5), 0, 1, WOOD)
+    return p
+
+
+def reed_boat():
+    """Barco largo cargado de haces de caña."""
+    p = life.boat(11.0, 2.9, 0.9, 0.5, 0, None, 2, srgb(112, 88, 62), "tunic", SKINS[1], DYES["ocre"])
+    for k in range(9):
+        y, z = (-0.9 + 0.45 * (k % 5), 0.42 + 0.34 * (k // 5))
+        p.tube([(-3.1, y, z), (2.9, y + 0.05, z + 0.06)], [0.25, 0.21], 5, tint(REED, 0.80 + 0.05 * ((k * 3) % 7)))
+    for x in (-1.6, 1.4):
+        p.tube([(x, -1.25, 0.35), (x, -0.8, 1.05), (x, 0.8, 1.05), (x, 1.25, 0.35)], 0.05, 3, tint(DARK_WOOD, 0.9), caps=False)
+    return p
+
+
+# --- La obra -------------------------------------------------------------------------------------------------
+def ladder(high=10.2, wide=0.62, lean=0.24):
+    """Escala de mano: dos palos y sus travesaños. El pie está en el origen y se apoya hacia +X."""
+    p = Part()
+    n = int(high / 0.42)
+    for y in (-wide / 2, wide / 2):
+        limb(p, vec(0, y, -0.05), vec(high * lean, y * 0.9, high), 0.065, 0.05, WOOD, 4)
+    for k in range(1, n):
+        z = high * k / n
+        x = z * lean
+        p.add([(x - 0.03, -wide / 2, z), (x + 0.03, -wide / 2, z), (x + 0.03, wide / 2, z), (x - 0.03, wide / 2, z)], [(0, 1, 2, 3)], tint(WOOD, 1.1))
+        p.add([(x - 0.03, -wide / 2, z - 0.05), (x - 0.03, wide / 2, z - 0.05), (x - 0.03, wide / 2, z), (x - 0.03, -wide / 2, z)], [(3, 2, 1, 0), (0, 1, 2, 3)], tint(WOOD, 0.8))
+    return p
+
+
+def stack(tone, seed=0, size=(1.7, 1.0), layers=9, course=0.115):
+    """Pila de ladrillos por hiladas, con los de arriba a medio poner."""
+    rng, p = np.random.default_rng(seed), Part()
+    w, d = size
+    for k in range(layers):
+        z, k0 = k * course, tone if k % 2 else tint(tone, 0.9)
+        if k >= layers - 2:
+            w0 = w * rng.uniform(0.45, 0.8)
+            p.box((-(w - w0) / 2, 0, z), (w0, d, course * 0.94), 0, 1, tint(k0, rng.uniform(0.92, 1.08)))
+        else:
+            p.box((rng.normal(0, 0.012), rng.normal(0, 0.012), z), (w, d, course * 0.94), 0, 1, tint(k0, rng.uniform(0.9, 1.08)), top=k >= layers - 3)
+    # Juntas de canto, para que se lean los ladrillos sueltos.
+    for s in np.arange(-w / 2 + 0.33, w / 2 - 0.1, 0.33):
+        for y in (-d / 2 - 0.008, d / 2 + 0.008):
+            p.box((s, y, 0.0), (0.025, 0.012, course * (layers - 2)), 0, 1, tint(tone, 0.5), top=False)
+    return p
+
+
+def reeds_pile(seed=0):
+    """Montón de haces de caña atados."""
+    rng, p = np.random.default_rng(seed), Part()
+    for k in range(9):
+        row = 0 if k < 4 else 1 if k < 7 else 2
+        y = (k - [1.5, 5.0, 7.5][row]) * 0.52
+        z = 0.22 + row * 0.40
+        a = rng.normal(0, 0.10)
+        p.tube([(-1.9, y - a, z), (1.9 + rng.uniform(0, 0.5), y + a, z + 0.04)], [0.27, 0.19], 5, tint(REED, rng.uniform(0.78, 1.1)))
+    return p
+
+
+def brush(seed=0):
+    """Montón de leña menuda para los hornos: ramas cruzadas sobre un bulto de broza."""
+    rng, p = np.random.default_rng(seed), Part()
+    n = 11
+    rings = [(1.75, 0.0), (1.55, 0.34), (1.12, 0.72), (0.55, 1.0), (0.06, 1.08)]
+    g = [[((r * w) * cos(a), 0.74 * (r * w) * sin(a), z * h) for a, w, h in ((2 * pi * j / n, 1 + 0.14 * rng.normal(), 1 + 0.10 * rng.normal()) for j in range(n))] for r, z in rings]
+    p.sheet(g, [[tint(srgb(112, 88, 62), rng.uniform(0.55, 1.15)) for _ in range(n)] for _ in range(4)], closed=True)
+    for _ in range(46):
+        a, r = rng.uniform(0, 2 * pi), 1.7 * rng.uniform(0, 1) ** 0.6
+        z = float(np.interp(r, [0, 0.55, 1.12, 1.55, 1.75], [1.12, 1.02, 0.76, 0.40, 0.12]))
+        way, long = rng.uniform(0, 2 * pi), rng.uniform(0.5, 1.15)
+        q, d = vec(r * cos(a), 0.74 * r * sin(a), z), vec(cos(way), sin(way), rng.uniform(-0.22, 0.12)) * long
+        side = vec(-sin(way), cos(way), 0) * rng.uniform(0.03, 0.055)
+        c = tint(srgb(126, 98, 68), rng.uniform(0.6, 1.35))
+        p.add([q - d - side, q + d - side * 0.4, q + d + side * 0.4, q - d + side], [(0, 1, 2, 3)], c)
+        p.add([q - d - [0, 0, 0.05], q - d + [0, 0, 0.05], q + d + [0, 0, 0.02], q + d - [0, 0, 0.02]], [(0, 1, 2, 3), (3, 2, 1, 0)], tint(c, 0.8))
+    return p
+
+
+def mats():
+    """Rollos de estera y alguna extendida."""
+    p = Part()
+    for k, (y, z) in enumerate(((-0.42, 0.21), (0.0, 0.21), (0.42, 0.21), (-0.21, 0.56), (0.21, 0.56))):
+        p.tube([(-1.0, y, z), (1.0, y, z)], 0.205, 7, tint(srgb(206, 182, 130), 0.88 + 0.05 * k))
+    return p
+
+
+def cauldron():
+    """Caldero de betún sobre piedras, con su fuego."""
+    p = Part()
+    for k in range(3):
+        a = 2 * pi * k / 3 + 0.4
+        p.blob((0.62 * cos(a), 0.62 * sin(a), 0.16), 0.24, 0.2, k, srgb(126, 98, 74), 3, 6)
+    p.lathe([(0.34, 0.34), (0.70, 0.52), (0.84, 0.86), (0.80, 1.12), (0.86, 1.18)], (0, 0, 0), 10, srgb(74, 62, 54))
+    p.add([(0.79 * cos(a), 0.79 * sin(a), 1.10) for a in np.arange(10) / 10 * 2 * pi], [tuple(range(10))], srgb(22, 19, 18))
+    p.lathe([(0.46, 0.02), (0.30, 0.16), (0.04, 0.26)], (0, 0, 0), 7, (*srgb(255, 120, 44), 0.2))
+    p.tube([(0.3, 0.1, 1.02), (1.05, 0.5, 2.0)], 0.035, 3, WOOD, caps=False)
+    return p
+
+
+def fresh(seed=0):
+    """Paño de ladrillos recién moldeados, tumbados sobre arena."""
+    rng, p = np.random.default_rng(seed), Part()
+    for i in range(7):
+        for j in range(4):
+            t = tint(WET, 1.0 + 0.10 * i + rng.uniform(-0.04, 0.04))
+            p.box((-1.35 + 0.45 * i + rng.normal(0, 0.012), -0.68 + 0.45 * j, 0), (0.34, 0.34, 0.10), rng.normal(0, 2), 1, t)
+    return p
+
+
+def shade(seed=0):
+    """Sombrajo de cañas sobre cuatro palos."""
+    p = Part()
+    for x, y in ((-2, -1.5), (2, -1.5), (2, 1.5), (-2, 1.5)):
+        limb(p, vec(x, y, 0), vec(x * 0.98, y * 0.98, 2.25), 0.07, 0.055, DARK_WOOD, 4)
+    n = 8
+    for k in range(n):
+        y0, y1 = -1.9 + 3.8 * k / n, -1.9 + 3.8 * (k + 1) / n
+        z = 2.30 + 0.05 * (k % 2)
+        t = tint(REED, 0.82 + 0.10 * ((k * 5 + seed) % 4))
+        p.add([(-2.5, y0, z), (2.5, y0, z + 0.03), (2.5, y1, z + 0.02), (-2.5, y1, z)], [(0, 1, 2, 3)], t)
+        p.add([(-2.5, y0, z - 0.03), (2.5, y0, z), (2.5, y1, z - 0.01), (-2.5, y1, z - 0.03)], [(3, 2, 1, 0)], tint(t, 0.6))
+    return p
+
+
+def cloth(p, g, tones, under=0.55, gap=0.06):
+    """Una tela con su revés. Las dos caras se parten por la misma diagonal: si no, el revés asoma donde la tela cuelga."""
+    g = np.asarray(g, float)
+    for i in range(len(g) - 1):
+        for j in range(g.shape[1] - 1):
+            q = np.array([g[i, j], g[i, j + 1], g[i + 1, j + 1], g[i + 1, j]])
+            p.add(q, [(0, 1, 2), (0, 2, 3)], tones[i][j])
+            p.add(q - [0, 0, gap], [(2, 1, 0), (3, 2, 0)], tint(tones[i][j], under))
+
+
+def tent(seed=0, tone=(74, 62, 54), size=(7.4, 4.4, 2.35)):
+    """Tienda de pelo de cabra: paños anchos sobre tres filas de palos, abierta por el lado largo (+X)."""
+    rng, p = np.random.default_rng(seed), Part()
+    long, deep, high = size
+    xs = np.array([-0.54, -0.47, -0.24, 0.02, 0.27, 0.50]) * deep
+    zs = np.array([0.03, 0.56, 0.86, 1.0, 0.92, 0.80]) * high
+    ys = np.linspace(-long / 2, long / 2, 7)  # palos en 0, 2, 4 y 6; entre ellos el paño cuelga
+    g = np.empty((len(xs), len(ys), 3))
+    for i, (x, z) in enumerate(zip(xs, zs)):
+        for j, y in enumerate(ys):
+            sag = 0.0 if i == 0 else (0.10 if j % 2 else -0.05) * high * (0.6 if i == 1 else 1.0)
+            ends = 0.90 if j in (0, 6) and i > 0 else 1.0
+            g[i, j] = (x + 0.05 * rng.normal(), y * (1.03 if i == 0 else 1.0), max(z * ends - sag + 0.02 * rng.normal(), 0.02))
+    bands = [1.0, 0.74, 1.28, 0.80, 1.12]  # cada paño salió de un telar distinto
+    tones = [[tint(srgb(*tone), 1.12 * bands[i] * rng.uniform(0.95, 1.05)) for _ in range(6)] for i in range(5)]
+    cloth(p, g, tones)
+    for j, k in ((0, -1), (6, 1)):  # los lados cortos bajan hasta el suelo
+        rim = g[:, j]
+        foot = np.array([(q[0], q[1] + 0.32 * k * (i > 0), 0.0) for i, q in enumerate(rim)])
+        p.sheet([foot, rim], tint(srgb(*tone), 0.95), flip=k > 0)
+        p.sheet([foot - [0, 0.05 * k, 0], rim - [0, 0.05 * k, 0.03]], tint(srgb(*tone), 0.55), flip=k < 0)
+    for j in (0, 2, 4, 6):  # palos de delante y vientos
+        x, y, z = g[5, j]
+        p.tube([(x - 0.05, y, 0.0), (x - 0.03, y, z + 0.10)], 0.045, 4, DARK_WOOD, caps=False)
+        p.tube([(x, y, z), (x + 1.9, y * 1.12, 0.0)], 0.018, 3, life.ROPE, caps=False)
+        x, y, z = g[1, j]
+        p.tube([(x, y, z), (x - 1.5, y * 1.12, 0.0)], 0.018, 3, life.ROPE, caps=False)
+    red = [srgb(134, 62, 48), srgb(168, 128, 78), srgb(96, 72, 92)][seed % 3]
+    p.box((0.05 * deep, -0.16 * long, 0.03), (0.66 * deep, 0.44 * long, 0.03), 0, 1, red)  # alfombra
+    p.box((-0.30 * deep, 0.26 * long, 0.22), (0.7, 1.5, 0.44), 6, 1, srgb(150, 118, 82))  # sacos
+    p.box((-0.27 * deep, 0.22 * long, 0.56), (0.6, 0.8, 0.26), -14, 1, srgb(178, 150, 108))
+    return p
+
+
+def hut():
+    """Choza de cañas curvadas, como las que aún se hacen en las marismas del sur de Irak."""
+    p = Part()
+    t = np.linspace(0, pi, 8)
+    xs = (-2.8, -1.4, 0.0, 1.4, 2.8)
+    g = [[(x, 1.75 * cos(a), 2.55 * sin(a) ** 0.85) for a in t] for x in xs]
+    straw = srgb(186, 160, 122)
+    p.sheet(g, [[tint(straw, (0.80 if (i + j) % 2 else 0.95) * (0.82 if j in (0, 6) else 1.0)) for j in range(7)] for i in range(4)], flip=True)
+    for x in xs:
+        p.tube([(x, 1.80 * cos(a), 2.62 * sin(a) ** 0.85) for a in t], 0.11, 4, tint(straw, 0.72), caps=False)
+    for a in (0.62, 1.24, 1.9, 2.52):  # varas a lo largo, que sujetan las esteras
+        p.tube([(-2.85, 1.79 * cos(a), 2.60 * sin(a) ** 0.85), (2.85, 1.79 * cos(a), 2.60 * sin(a) ** 0.85)], 0.045, 3, tint(straw, 0.62), caps=False)
+    back = [(-2.7, 1.75 * cos(a), 2.5 * sin(a) ** 0.85) for a in t]
+    p.add(back, [tuple(range(8)), tuple(reversed(range(8)))], tint(straw, 0.72))
+    front = [(2.6, 1.75 * cos(a), 2.5 * sin(a) ** 0.85) for a in t]
+    p.add(front, [tuple(range(8)), tuple(reversed(range(8)))], tint(straw, 0.60))
+    for y in np.linspace(-1.35, 1.35, 7):  # el frente, de haces de caña de pie
+        p.tube([(2.64, y, 0.0), (2.64, y, 2.45 * (1 - (y / 1.78) ** 2) ** 0.5)], 0.05, 3, tint(straw, 0.78), caps=False)
+    p.box((2.66, 0, 0), (0.06, 0.95, 1.65), 0, 1, srgb(34, 28, 24))
+    return p
+
+
+def straw(seed=0):
+    """Montón de paja para mezclar con el barro: aplastado, con las puntas sueltas al pie."""
+    rng, p = np.random.default_rng(seed), Part()
+    n, bumps = 15, rng.uniform(0, 6.28, 4)
+    rings = [(2.75, 0.01), (2.05, 0.16), (1.72, 0.66), (1.28, 1.12), (0.72, 1.48), (0.24, 1.66)]
+    g = np.empty((len(rings), n, 3))
+    for i, (r, z) in enumerate(rings):
+        for j in range(n):
+            a = 2 * pi * j / n
+            w = 1 + 0.09 * sin(2 * a + bumps[0]) + 0.05 * sin(5 * a + bumps[1] + i) + 0.03 * rng.normal()
+            w *= rng.uniform(0.86, 1.16) if i == 0 else 1.0
+            g[i, j] = (r * w * cos(a), r * w * sin(a), z * (1 + 0.05 * sin(3 * a + bumps[2])))
+    shades = [[tint(srgb(184, 154, 94), (0.72, 0.86, 0.92, 0.96, 1.0)[i] * rng.uniform(0.90, 1.05)) for _ in range(n)] for i in range(len(rings) - 1)]
+    p.sheet(g, shades, closed=True)
+    p.add([*g[-1], (0, 0, 1.72)], [(j, (j + 1) % n, n) for j in range(n)], srgb(188, 160, 100))
+    # Gavillas sueltas por encima: tapan las caras lisas y dejan el borde deshilachado.
+    rr, zz = np.array([0.0, 0.24, 0.72, 1.28, 1.72, 2.05, 2.75, 3.3]), np.array([1.74, 1.67, 1.50, 1.14, 0.68, 0.19, 0.03, 0.02])
+    for _ in range(170):
+        a, r = rng.uniform(0, 2 * pi), 2.9 * rng.uniform(0.02, 1) ** 0.62
+        long, way = rng.uniform(0.35, 0.85), a + rng.normal(0, 0.75)
+        far = min(r + long * max(cos(way - a), 0.1), 3.3)
+        q = vec(r * cos(a), r * sin(a), float(np.interp(r, rr, zz)) + 0.05)
+        tip = vec(q[0] + long * cos(way), q[1] + long * sin(way), float(np.interp(far, rr, zz)) + 0.07)
+        side = vec(-sin(way), cos(way), 0) * rng.uniform(0.03, 0.085)
+        p.add([q - side, tip, q + side], [(0, 1, 2)], tint(srgb(218, 188, 122), rng.uniform(0.62, 1.16)))
+    return p
+
+
+def splash(seed, tone, size=1.0, rim=None, drops=6, flat=0.72):
+    """Mancha plana en el suelo: betún derramado, un charco, ceniza o barro, con sus salpicaduras."""
+    rng, p = np.random.default_rng(seed), Part()
+    n = 16
+    t = np.arange(n) / n * 2 * pi
+    a, b = rng.uniform(0, 6.28, 2)
+    w = 1 + 0.24 * np.sin(2 * t + a) + 0.13 * np.sin(3 * t + b) + 0.07 * rng.normal(size=n)
+    ring = lambda k, z: np.c_[size * k * w * np.cos(t), size * flat * k * w * np.sin(t), np.full(n, z)]  # noqa: E731
+    if rim:
+        q = 1.32 + 0.12 * rng.normal(size=n)
+        p.sheet([ring(q, 0.012), ring(0.98, 0.030)], rim, closed=True)
+    p.add(ring(1.0, 0.034), [tuple(range(n))], tone)
+    for _ in range(drops):
+        r, h = size * rng.uniform(0.05, 0.16), rng.uniform(0, 6.28)
+        c, far = vec(cos(h), flat * sin(h), 0), size * rng.uniform(1.25, 1.9)
+        p.add([c * far + vec(r * cos(k), r * 0.8 * sin(k), 0.03) for k in np.arange(6) / 6 * 2 * pi], [tuple(range(6))], tone)
+    return p
+
+
+def strewn(seed=0, count=46, reach=1.7):
+    """Paja caída por el suelo."""
+    rng, p = np.random.default_rng(seed), Part()
+    for _ in range(count):
+        a, r, way = rng.uniform(0, 2 * pi), reach * rng.uniform(0, 1) ** 0.7, rng.uniform(0, pi)
+        q, d = vec(r * cos(a), r * sin(a), 0.03), vec(cos(way), sin(way), 0) * rng.uniform(0.12, 0.34)
+        side = vec(-sin(way), cos(way), 0) * 0.022
+        p.add([q - d - side, q + d - side, q + d + side, q - d + side], [(0, 1, 2, 3)], tint(srgb(220, 192, 126), rng.uniform(0.75, 1.1)))
+    return p
+
+
+def rubble(seed=0, count=13, reach=1.5):
+    """Ladrillos rotos y enteros caídos por el suelo."""
+    rng, p = np.random.default_rng(seed), Part()
+    for _ in range(count):
+        a, r = rng.uniform(0, 2 * pi), reach * rng.uniform(0, 1) ** 0.7
+        whole = rng.random() < 0.3
+        w, d = (0.33, 0.33) if whole else (rng.uniform(0.10, 0.24), rng.uniform(0.09, 0.2))
+        p.box((r * cos(a), r * sin(a), 0.045), (w, d, 0.09), rng.uniform(0, 90), 1, tint(FIRED if rng.random() < 0.8 else RAW, rng.uniform(0.72, 1.1)))
+    return p
+
+
+def baskets(seed=0):
+    """Cestos vacíos, metidos unos en otros o tirados."""
+    rng, p = np.random.default_rng(seed), Part()
+    for k in range(5):
+        x, y = rng.uniform(-0.8, 0.8, 2)
+        c = tint(srgb(178, 142, 88), rng.uniform(0.75, 1.1))
+        for j in range(1 + (k == 0) * 2):
+            z = 0.13 * j
+            p.lathe([(0.20, z), (0.30, z + 0.30), (0.26, z + 0.30), (0.17, z + 0.06)], (x, y, 0), 7, c)
+    return p
+
+
+def cart():
+    """Carro de dos ruedas macizas tirado por un buey, cargado de ladrillos."""
+    p = Part()
+    ox = life.beast(2.1, 1.45, 0.78, srgb(150, 104, 70), None, (0.40, 0.18), 0.42, horns=0.44)
+    p.join(ox, (1.9, 0, 0))
+    p.box((-0.9, 0, 0.72), (2.3, 1.25, 0.10), 0, 1, WOOD, bottom=True)
+    p.tube([(-0.4, 0, 0.74), (2.4, 0, 1.18)], 0.05, 4, DARK_WOOD, caps=False)
+    for y in (-0.76, 0.76):
+        for s, f in ((-1, 1), (1, -1)):
+            q = [(-0.9 + 0.62 * cos(a), y + 0.05 * s, 0.62 + 0.62 * sin(a)) for a in np.arange(12) / 12 * 2 * pi]
+            p.add(q, [tuple(range(12)) if f < 0 else tuple(reversed(range(12)))], tint(DARK_WOOD, 1.15))
+        a = np.arange(13) / 12 * 2 * pi
+        p.sheet([[(-0.9 + 0.62 * cos(b), y + e, 0.62 + 0.62 * sin(b)) for b in a] for e in (-0.05, 0.05)], tint(DARK_WOOD, 0.8))
+    for k in range(4):
+        p.box((-0.9 + 0.03 * (k % 2), 0, 0.82 + 0.12 * k), (2.0 - 0.18 * k, 1.05 - 0.1 * k, 0.11), 0, 1, tint(FIRED, 0.88 + 0.08 * (k % 3)))
+    return p
+
+
+# --- Plantas -----------------------------------------------------------------------------------------------------
+def reeds(seed=0, high=3.4, blades=20):
+    """Mata de cañas del río, con sus penachos."""
+    rng, p = np.random.default_rng(seed), Part()
+    for k in range(blades):
+        a, r = rng.uniform(0, 2 * pi), rng.uniform(0.1, 1.15)
+        foot = vec(r * cos(a), r * sin(a), -0.5)
+        lean = vec(rng.normal(0.12, 0.16), rng.normal(0, 0.16), 0) * high
+        tip = foot * vec(1.15, 1.15, 0) + lean + vec(0, 0, high * rng.uniform(0.7, 1.05))
+        side = vec(-sin(a * 3), cos(a * 3), 0) * rng.uniform(0.075, 0.13)
+        tone = np.array(srgb(112, 126, 62)) * rng.uniform(0.75, 1.25)
+        p.add([foot - side, foot + side, tip], [(0, 1, 2)], tuple(tone))
+        if k % 3 == 0:
+            p.add([tip - vec(0, 0, 0.55) - side * 1.5, tip - vec(0, 0, 0.55) + side * 1.5, tip + vec(0.12, 0, 0.12)], [(0, 1, 2)], tint(srgb(178, 156, 112), rng.uniform(0.85, 1.1)))
+        else:
+            mid = foot * 0.45 + tip * 0.55
+            out = mid + vec(cos(a * 5), sin(a * 5), 0) * 0.55 + vec(0, 0, -0.15)
+            p.add([mid - side * 0.7, mid + side * 0.7, out], [(0, 1, 2)], tuple(tone * 1.12))
+    return p
+
+
+def register():
+    crew()
+    life.add("boat-guffa", lambda: guffa(2.2, "betun"), 2.6)
+    life.add("boat-guffa-b", lambda: guffa(1.9, "cana", cloth=("ocre", "pardo")), 2.6)
+    life.add("boat-guffa-c", lambda: guffa(2.0, "tinajas", cloth=("azul", "crudo")), 2.6)
+    life.add("boat-cana", reed_boat, 3.2)
+    life.add("escala", lambda: ladder(10.4), 11.0)
+    life.add("escala-corta", lambda: ladder(4.6), 5.0)
+    life.add("pila-cocida", lambda: stack(FIRED, 1), 1.4)
+    life.add("pila-cruda", lambda: stack(RAW, 2, (2.4, 0.9), 8), 1.4)
+    life.add("canas", reeds_pile, 1.6)
+    life.add("broza", brush, 1.9)
+    life.add("esteras", mats, 1.1)
+    life.add("caldero", cauldron, 2.0)
+    life.add("frescos", fresh, 0.5)
+    life.add("choza", hut, 3.0)
+    life.add("paja", straw, 2.2)
+    for k, name in enumerate("abc"):
+        life.add(f"mancha-{name}", lambda k=k: splash(20 + k, (0.022, 0.017, 0.014), 1.0, drops=7), 0.4)
+        life.add(f"charco-{name}", lambda k=k: splash(30 + k, srgb(122, 128, 130), 1.0, srgb(98, 74, 52), 0, 0.62), 0.4)
+    life.add("ceniza", lambda: splash(41, srgb(150, 138, 122), 1.1, None, 9), 0.4)
+    life.add("paja-suelta", strewn, 0.4)
+    life.add("cascotes", lambda: rubble(1), 0.5)
+    life.add("cascotes-b", lambda: rubble(2, 9, 0.9), 0.5)
+    life.add("cestos", baskets, 0.8)
+    life.add("sombrajo", shade, 2.9)
+    life.add("tienda-a", lambda: tent(1, (112, 86, 68)), 3.0)
+    life.add("tienda-b", lambda: tent(2, (158, 122, 88), (6.0, 4.0, 2.2)), 2.8)
+    life.add("tienda-c", lambda: tent(3, (196, 170, 136), (8.6, 4.8, 2.6)), 3.2)
+    life.add("cart-ladrillo", cart, 2.4)
+    life.add("reed-a", lambda: reeds(1), 3.6)
+    life.add("reed-b", lambda: reeds(2, 2.6, 16), 2.9)
+
+
+register()
