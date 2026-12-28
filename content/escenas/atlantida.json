@@ -1,0 +1,2011 @@
+{
+  "world": "E07",
+  "title": "La Atlántida y la costa que se hunde",
+  "center": [
+    0,
+    0
+  ],
+  "radius": 2700,
+  "versions": {
+    "evidencia": {
+      "file": "evidencia",
+      "when": "Hace unos 14.600 años, y hasta hoy",
+      "intro": "El banco Majuán, en la boca del estrecho de Gibraltar. El relieve está medido desde barcos y va a escala real. Mueve el control: el mar sube, la isla se parte, queda en una roca y desaparece.",
+      "missing": "En este banco nadie ha hallado restos de gente, así que aquí no sale nadie. España y Marruecos quedan fuera del disco, a unos 14 y 9 kilómetros de la isla.",
+      "view": {
+        "at": [
+          -60,
+          -60,
+          -125
+        ],
+        "from": [
+          128,
+          21,
+          5100
+        ]
+      },
+      "sea": {
+        "start": 0,
+        "stops": [
+          {
+            "label": "Hace unos 14.600 años",
+            "level": -101,
+            "note": "El mar está unos 100 metros más bajo que hoy. La isla mide 4,7 kilómetros de largo y su punto más alto asoma casi 30 metros."
+          },
+          {
+            "label": "Hace unos 14.300 años",
+            "level": -96,
+            "note": "Con 5 metros más, el agua corta el paso bajo del sur: ya son dos islas. El mar sube unos 4 centímetros por año."
+          },
+          {
+            "label": "Hace unos 14.000 años",
+            "level": -86,
+            "note": "En unos seis siglos se ha ido más de la mitad de la tierra. Quedan tres islas, y la mayor mide 3 kilómetros."
+          },
+          {
+            "label": "Hace unos 13.300 años",
+            "level": -75,
+            "note": "Solo asoma una roca de unos 400 metros. La fecha es aproximada: en esta costa el mar pudo ir hasta 20 metros por delante de la media del planeta."
+          },
+          {
+            "label": "Hace unos 11.600 años, la fecha de Platón",
+            "level": -61,
+            "note": "Platón pone aquí la guerra con la Atlántida. Según el mapa europeo ya no asoma nada. Si la cima estuviera a 56 metros, como dicen textos más antiguos, quedaría un peñasco."
+          },
+          {
+            "label": "Hoy",
+            "level": 0,
+            "note": "La cima del banco está a unos 71 metros bajo el agua. Por el Estrecho pasan más de 100.000 barcos al año."
+          }
+        ]
+      },
+      "pieces": [
+        {
+          "id": "isla",
+          "name": "La isla",
+          "level": "posible",
+          "text": "Con el mar tan bajo, lo alto del banco era una isla de 6 kilómetros cuadrados. Sale de cruzar el fondo de hoy con la curva del mar. La orilla exacta de cada siglo no se conoce.",
+          "sources": [
+            {
+              "name": "Collina-Girard, 2002",
+              "url": "https://journals.openedition.org/pm/248"
+            },
+            {
+              "name": "EMODnet: mapa del fondo del mar, 2024",
+              "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
+            },
+            {
+              "name": "Lambeck y otros, 2014",
+              "url": "https://doi.org/10.1073/pnas.1411762111"
+            }
+          ],
+          "pins": [
+            [
+              -700,
+              -300,
+              -78
+            ]
+          ],
+          "from": [
+            128,
+            22,
+            2200
+          ],
+          "main": true,
+          "unseen": true
+        },
+        {
+          "id": "banco",
+          "name": "El banco Majuán",
+          "level": "comprobado",
+          "text": "Es un monte submarino de roca en capas, alargado de noreste a suroeste. Su forma sale de sondeos hechos desde barcos, con una altura cada 100 metros más o menos. Al borde del disco el fondo baja hasta 250 metros.",
+          "sources": [
+            {
+              "name": "EMODnet: mapa del fondo del mar, 2024",
+              "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
+            },
+            {
+              "name": "Instituto Español de Oceanografía: sondeos",
+              "url": "https://sextant.ifremer.fr/record/SDN_CPRD_353_291711"
+            },
+            {
+              "name": "Collina-Girard, 2002",
+              "url": "https://journals.openedition.org/pm/248"
+            }
+          ],
+          "pins": [
+            [
+              1500,
+              -1500,
+              -101
+            ]
+          ],
+          "from": [
+            140,
+            9,
+            3000
+          ],
+          "backdrop": true,
+          "buoy": true
+        },
+        {
+          "id": "mar",
+          "name": "El mar que sube",
+          "level": "comprobado",
+          "text": "Al derretirse los hielos, el mar subió unos 130 metros en todo el planeta. Hace unos 14.500 años dio un tirón: entre 14 y 20 metros en cinco siglos o menos. Aquí el agua es más clara que la real.",
+          "sources": [
+            {
+              "name": "Lambeck y otros, 2014",
+              "url": "https://doi.org/10.1073/pnas.1411762111"
+            },
+            {
+              "name": "Deschamps y otros, 2012",
+              "url": "https://doi.org/10.1038/nature10902"
+            }
+          ],
+          "pins": [
+            [
+              900,
+              -150,
+              -101
+            ]
+          ],
+          "from": [
+            120,
+            16,
+            1500
+          ],
+          "main": true,
+          "backdrop": true
+        },
+        {
+          "id": "atlantida",
+          "name": "¿Fue esto la Atlántida?",
+          "level": "especulativo",
+          "text": "Lo propuso en 2001 el geólogo francés Jacques Collina-Girard: una isla real ante las Columnas de Hércules, hundida hace unos 11.300 años y recordada hasta Platón. Le daba una cima a 56 metros de hondo.",
+          "against": "El mapa europeo pone la cima a 71 metros: se habría hundido más de mil años antes. La isla era pequeña, y el filólogo Heinz-Günther Nesselrath ve más probable que Platón inventara la historia.",
+          "sources": [
+            {
+              "name": "Collina-Girard, 2002",
+              "url": "https://journals.openedition.org/pm/248"
+            }
+          ],
+          "againstSources": [
+            {
+              "name": "EMODnet: mapa del fondo del mar, 2024",
+              "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
+            },
+            {
+              "name": "Reseña de Heinz-Günther Nesselrath, 2009",
+              "url": "https://bmcr.brynmawr.edu/2009/2009.09.64/"
+            }
+          ],
+          "pins": [
+            [
+              -1170,
+              -600,
+              -76
+            ]
+          ],
+          "from": [
+            125,
+            16,
+            1500
+          ],
+          "main": true,
+          "unseen": true,
+          "buoy": true
+        },
+        {
+          "id": "paso",
+          "name": "El paso que se corta",
+          "level": "posible",
+          "text": "Una lengua baja une la isla con la roca del sureste. Es lo primero que se traga el mar: con 3 metros de subida quedan separadas. Al ritmo de entonces son unos 75 años.",
+          "sources": [
+            {
+              "name": "EMODnet: mapa del fondo del mar, 2024",
+              "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
+            },
+            {
+              "name": "Lambeck y otros, 2014",
+              "url": "https://doi.org/10.1073/pnas.1411762111"
+            }
+          ],
+          "pins": [
+            [
+              125,
+              -810,
+              -97
+            ]
+          ],
+          "from": [
+            165,
+            22,
+            700
+          ],
+          "main": true,
+          "span": [
+            0,
+            0.7
+          ],
+          "unseen": true
+        },
+        {
+          "id": "ultima-roca",
+          "name": "La última roca",
+          "level": "posible",
+          "text": "Es el punto más alto del banco. Según la curva mundial, el mar la cubrió hace unos 13.000 años; aquí pudo ser antes. En la fecha que da Platón llevaba más de mil años bajo el agua.",
+          "sources": [
+            {
+              "name": "EMODnet: mapa del fondo del mar, 2024",
+              "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
+            },
+            {
+              "name": "Lambeck y otros, 2014",
+              "url": "https://doi.org/10.1073/pnas.1411762111"
+            },
+            {
+              "name": "Delgado y otros, 2012",
+              "url": "https://doi.org/10.1016/j.quascirev.2011.12.002"
+            }
+          ],
+          "pins": [
+            [
+              1040,
+              -845,
+              -71
+            ]
+          ],
+          "from": [
+            95,
+            14,
+            800
+          ],
+          "main": true,
+          "buoy": true
+        },
+        {
+          "id": "orilla",
+          "name": "Playas, dunas y escalones",
+          "level": "posible",
+          "text": "El mapa del fondo no distingue nada menor de unos 100 metros. Las playas, las dunas y los escalones de roca los ponemos nosotros, para que la isla se vea a la escala de una persona.",
+          "sources": [
+            {
+              "name": "EMODnet: mapa del fondo del mar, 2024",
+              "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
+            }
+          ],
+          "pins": [
+            [
+              1222,
+              -406,
+              -99
+            ]
+          ],
+          "from": [
+            345,
+            12,
+            75
+          ]
+        },
+        {
+          "id": "pinares",
+          "name": "Pinos, enebros y matorral",
+          "level": "posible",
+          "text": "En las cuevas de Gibraltar hay carbón y polen de pino piñonero, enebro, lentisco y acebuche de la Edad de Hielo. Que crecieran también en esta isla es una suposición: no conocemos muestras de aquí.",
+          "sources": [
+            {
+              "name": "Carrión y otros, 2018",
+              "url": "https://doi.org/10.1016/j.revpalbo.2018.09.007"
+            }
+          ],
+          "pins": [
+            [
+              1306,
+              -474,
+              -86
+            ]
+          ],
+          "from": [
+            40,
+            10,
+            95
+          ]
+        },
+        {
+          "id": "ahogados",
+          "name": "Pinos ahogados",
+          "level": "posible",
+          "text": "En una vida de 50 años el mar subió unos 2 metros y la orilla avanzó unos 40 tierra adentro. Es un cálculo nuestro, con la pendiente de esta isla. Los troncos secos marcan hasta dónde llegaba el bosque.",
+          "sources": [
+            {
+              "name": "Lambeck y otros, 2014",
+              "url": "https://doi.org/10.1073/pnas.1411762111"
+            },
+            {
+              "name": "EMODnet: mapa del fondo del mar, 2024",
+              "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
+            }
+          ],
+          "pins": [
+            [
+              1172,
+              -452,
+              -98
+            ]
+          ],
+          "from": [
+            330,
+            10,
+            50
+          ]
+        },
+        {
+          "id": "aves",
+          "name": "Alcas gigantes y alcatraces",
+          "level": "posible",
+          "text": "En la cueva de Nerja, en Málaga, hay huesos de las dos aves, de esta misma época. El alca gigante no volaba, medía unos 75 centímetros y se extinguió en el siglo XIX. Que pararan en esta isla lo suponemos.",
+          "sources": [
+            {
+              "name": "Álvarez-Fernández y otros, 2023",
+              "url": "https://doi.org/10.4000/paleo.7713"
+            },
+            {
+              "name": "Wikipedia: alca gigante",
+              "url": "https://en.wikipedia.org/wiki/Great_auk"
+            }
+          ],
+          "pins": [
+            [
+              1037.8,
+              -866.5,
+              -70.2
+            ],
+            [
+              1414.7,
+              -813.3,
+              -99.4
+            ]
+          ],
+          "from": [
+            105,
+            9,
+            28
+          ],
+          "main": true
+        },
+        {
+          "id": "focas",
+          "name": "Focas monje",
+          "level": "posible",
+          "text": "En la cueva de Nerja hay un resto de foca monje en cada una de dos salas: vivía en esta costa. Las ponemos en la cala más tranquila; el sitio lo elegimos nosotros.",
+          "sources": [
+            {
+              "name": "Álvarez-Fernández y otros, 2023",
+              "url": "https://doi.org/10.4000/paleo.7713"
+            }
+          ],
+          "pins": [
+            [
+              943,
+              636,
+              -99.6
+            ]
+          ],
+          "from": [
+            150,
+            12,
+            40
+          ]
+        },
+        {
+          "id": "barco-de-hoy",
+          "name": "Un barco de hoy",
+          "level": "comprobado",
+          "text": "Este carguero mide 300 metros y sirve de escala. Por el Estrecho pasan entre 110.000 y 120.000 barcos al año. Bajo el casco quedan más de 50 metros de agua hasta la cima del banco.",
+          "sources": [
+            {
+              "name": "Espada y otros, 2025",
+              "url": "https://doi.org/10.3390/jmse13112156"
+            }
+          ],
+          "pins": [
+            [
+              1040,
+              -760,
+              34
+            ]
+          ],
+          "from": [
+            150,
+            9,
+            620
+          ],
+          "main": true,
+          "span": [
+            4.7,
+            5
+          ]
+        }
+      ]
+    },
+    "posible": {
+      "file": "posible",
+      "fly": true,
+      "when": "Hace unos 14.600 años",
+      "intro": "La misma isla, al atardecer, con la gente que pudo vivir en ella: cazadores y pescadores, sin tecnología avanzada. El mar sube, el campamento se muda y al final hay que irse.",
+      "missing": "En el banco no se ha hallado ningún resto de gente: todo el campamento es una suposición. No salen ciervos ni caballos, porque en esa época la isla no estuvo unida a tierra firme.",
+      "view": {
+        "at": [
+          1246,
+          -466,
+          -89.5
+        ],
+        "from": [
+          20,
+          9,
+          190
+        ]
+      },
+      "sea": {
+        "start": 0,
+        "stops": [
+          {
+            "label": "Hace unos 14.600 años",
+            "level": -101,
+            "note": "Un grupo acampa en la playa, al pie del cabo. Hay orilla para mariscar y pinos para el fuego."
+          },
+          {
+            "label": "Hace unos 14.300 años",
+            "level": -96,
+            "note": "El primer campamento está bajo el agua y la isla se ha partido en dos. El fuego se enciende ahora más arriba."
+          },
+          {
+            "label": "Hace unos 14.000 años",
+            "level": -86,
+            "note": "Queda menos de la mitad de la tierra. El último fuego arde ladera arriba y las canoas ya están en el agua."
+          },
+          {
+            "label": "Hace unos 13.300 años",
+            "level": -75,
+            "note": "Solo asoma una roca. Sirve a las aves y a las focas, no a la gente."
+          },
+          {
+            "label": "Hace unos 11.600 años, la fecha de Platón",
+            "level": -61,
+            "note": "No queda nada a la vista. Si alguien recordaba la isla, la historia ya tenía más de mil años."
+          }
+        ]
+      },
+      "pieces": [
+        {
+          "id": "campamento",
+          "name": "Campamento de la playa",
+          "level": "posible",
+          "text": "A los dos lados del Estrecho vivía gente, y muy probablemente también en los llanos que hoy cubre el mar. En esta isla no se ha hallado nada: el lugar, las seis chozas y sus vecinos los ponemos nosotros.",
+          "sources": [
+            {
+              "name": "Weniger y otros, 2019",
+              "url": "https://doi.org/10.1371/journal.pone.0225049"
+            },
+            {
+              "name": "Collina-Girard, 2002",
+              "url": "https://journals.openedition.org/pm/248"
+            }
+          ],
+          "pins": [
+            [
+              1262,
+              -427,
+              -96.5
+            ]
+          ],
+          "from": [
+            14,
+            11,
+            62
+          ],
+          "main": true,
+          "span": [
+            0,
+            0.45
+          ]
+        },
+        {
+          "id": "chozas",
+          "name": "Chozas de palos y pieles",
+          "level": "posible",
+          "text": "En la cueva de La Garma, en Cantabria, se conserva el suelo de una choza de hace más de 17.000 años: un anillo de piedras de 5 metros cuadrados. Los palos y las pieles los añadimos nosotros.",
+          "sources": [
+            {
+              "name": "Portero y otros, 2026",
+              "url": "https://doi.org/10.1371/journal.pone.0362403"
+            }
+          ],
+          "pins": [
+            [
+              1254.5,
+              -439.5,
+              -95.6
+            ]
+          ],
+          "from": [
+            22,
+            9,
+            24
+          ],
+          "span": [
+            0,
+            0.45
+          ]
+        },
+        {
+          "id": "gente",
+          "name": "¿Quiénes serían?",
+          "level": "posible",
+          "text": "No se sabe. Los hacemos de la orilla de África porque queda más cerca: 9 kilómetros, contra 14 de la de España. Allí muchos adultos llevaban quitados los dientes de arriba de delante.",
+          "against": "Su ADN no muestra mezcla con la gente de enfrente hasta hace unos 7.500 años: no parece que cruzar el Estrecho fuera lo normal.",
+          "sources": [
+            {
+              "name": "Barton y otros, 2008",
+              "url": "https://doi.org/10.1017/S0959774308000255"
+            }
+          ],
+          "againstSources": [
+            {
+              "name": "Simões y otros, 2023",
+              "url": "https://doi.org/10.1038/s41586-023-06166-6"
+            }
+          ],
+          "pins": [
+            [
+              1250.5,
+              -551,
+              -80
+            ]
+          ],
+          "from": [
+            20,
+            10,
+            17
+          ],
+          "main": true,
+          "span": [
+            0,
+            2.4
+          ]
+        },
+        {
+          "id": "bellotas",
+          "name": "Bellotas y piñones",
+          "level": "posible",
+          "text": "En la cueva de Taforalt, en Marruecos, se recogían bellotas y piñones de forma organizada hace entre 15.000 y 13.700 años. Aquí los tuestan junto al fuego.",
+          "sources": [
+            {
+              "name": "Humphrey y otros, 2014",
+              "url": "https://doi.org/10.1073/pnas.1318176111"
+            }
+          ],
+          "pins": [
+            [
+              1271.2,
+              -425.4,
+              -97
+            ]
+          ],
+          "from": [
+            350,
+            14,
+            13
+          ],
+          "span": [
+            0,
+            0.45
+          ]
+        },
+        {
+          "id": "conchero",
+          "name": "Montón de conchas",
+          "level": "posible",
+          "text": "Almejas, mejillones y lapas eran comida corriente en las cuevas de la costa de Málaga, y sus conchas se amontonaban con carbón y huesos. Este montón los imita.",
+          "sources": [
+            {
+              "name": "Álvarez-Fernández y otros, 2023",
+              "url": "https://doi.org/10.4000/paleo.7713"
+            }
+          ],
+          "pins": [
+            [
+              1281.5,
+              -417.5,
+              -97.6
+            ]
+          ],
+          "from": [
+            10,
+            14,
+            17
+          ],
+          "span": [
+            0,
+            0.3
+          ]
+        },
+        {
+          "id": "pesca",
+          "name": "Pesca y marisqueo",
+          "level": "posible",
+          "text": "En Nerja, buena parte del pescado de esta época son doradas y parientes suyos, que se acercan a la orilla. Aquí pescan a pie, con lanza, y recogen marisco en la orilla: la manera la elegimos nosotros.",
+          "sources": [
+            {
+              "name": "Álvarez-Fernández y otros, 2023",
+              "url": "https://doi.org/10.4000/paleo.7713"
+            }
+          ],
+          "pins": [
+            [
+              1254,
+              -401,
+              -99
+            ]
+          ],
+          "from": [
+            355,
+            9,
+            42
+          ],
+          "span": [
+            0,
+            1.6
+          ]
+        },
+        {
+          "id": "canoas",
+          "name": "Canoas",
+          "level": "especulativo",
+          "text": "Llegar a la isla pedía cruzar unos 9 kilómetros de mar. En el Estrecho no se ha hallado ningún barco tan antiguo; a Chipre sí llegó gente hace entre 14.300 y 13.200 años. La forma de estas la inventamos.",
+          "sources": [
+            {
+              "name": "Bradshaw y otros, 2024",
+              "url": "https://doi.org/10.1073/pnas.2318293121"
+            }
+          ],
+          "pins": [
+            [
+              1246,
+              -411,
+              -97.4
+            ]
+          ],
+          "from": [
+            340,
+            11,
+            30
+          ],
+          "main": true,
+          "span": [
+            0,
+            1.6
+          ]
+        },
+        {
+          "id": "segundo-campamento",
+          "name": "Campamento de la ladera",
+          "level": "posible",
+          "text": "Con 5 metros más de mar, la primera playa está bajo el agua. El fuego se enciende 8 metros más arriba, en la ladera, a 55 metros del sitio anterior. Han pasado unos 300 años: son otras personas.",
+          "sources": [
+            {
+              "name": "Lambeck y otros, 2014",
+              "url": "https://doi.org/10.1073/pnas.1411762111"
+            },
+            {
+              "name": "EMODnet: mapa del fondo del mar, 2024",
+              "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
+            }
+          ],
+          "pins": [
+            [
+              1256,
+              -482,
+              -88
+            ]
+          ],
+          "from": [
+            14,
+            12,
+            52
+          ],
+          "main": true,
+          "span": [
+            0.55,
+            1.6
+          ]
+        },
+        {
+          "id": "ultimo-fuego",
+          "name": "El último fuego",
+          "level": "posible",
+          "text": "Arde ladera arriba, a 4 metros sobre el agua. El peñón que queda aquí mide unos 800 metros y da leña y marisco para pocos. Si alguien llegó hasta aquí, tuvo que irse por mar.",
+          "sources": [
+            {
+              "name": "EMODnet: mapa del fondo del mar, 2024",
+              "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
+            },
+            {
+              "name": "Weniger y otros, 2019",
+              "url": "https://doi.org/10.1371/journal.pone.0225049"
+            }
+          ],
+          "pins": [
+            [
+              1240,
+              -558,
+              -79.4
+            ]
+          ],
+          "from": [
+            20,
+            11,
+            46
+          ],
+          "main": true,
+          "span": [
+            1.7,
+            2.6
+          ]
+        },
+        {
+          "id": "partida",
+          "name": "La marcha",
+          "level": "especulativo",
+          "text": "Cuatro canoas salen hacia la costa de África con lo que cabe: pieles, brasas y niños. No hay rastro de un viaje así. Es lo que imaginamos si alguien vivió aquí hasta el final.",
+          "sources": [
+            {
+              "name": "Bradshaw y otros, 2024",
+              "url": "https://doi.org/10.1073/pnas.2318293121"
+            }
+          ],
+          "pins": [
+            [
+              1345,
+              -428,
+              -84.6
+            ]
+          ],
+          "from": [
+            25,
+            8,
+            62
+          ],
+          "main": true,
+          "span": [
+            1.8,
+            2.9
+          ]
+        },
+        {
+          "id": "memoria",
+          "name": "Una historia de boca en boca",
+          "level": "especulativo",
+          "text": "Un estudio reúne historias de costas hundidas de 21 lugares de Australia, contadas durante más de 7.000 años. Quizá un recuerdo pueda durar tanto. De esta isla a Platón tendría que aguantar más de 10.000.",
+          "against": "En Platón la historia no llega de boca en boca, sino en escritos egipcios de los que no hay rastro. Lo más probable, según el filólogo Heinz-Günther Nesselrath, es que la inventara.",
+          "sources": [
+            {
+              "name": "Nunn y Reid, 2015",
+              "url": "https://doi.org/10.1080/00049182.2015.1077539"
+            }
+          ],
+          "againstSources": [
+            {
+              "name": "Reseña de Heinz-Günther Nesselrath, 2009",
+              "url": "https://bmcr.brynmawr.edu/2009/2009.09.64/"
+            }
+          ],
+          "pins": [
+            [
+              1250.7,
+              -421.3,
+              -96.2
+            ]
+          ],
+          "from": [
+            60,
+            10,
+            13
+          ],
+          "span": [
+            0,
+            0.45
+          ]
+        },
+        {
+          "id": "isla",
+          "name": "La isla",
+          "level": "posible",
+          "text": "Con el mar tan bajo, lo alto del banco era una isla de 6 kilómetros cuadrados. Sale de cruzar el fondo de hoy con la curva del mar. La orilla exacta de cada siglo no se conoce.",
+          "sources": [
+            {
+              "name": "Collina-Girard, 2002",
+              "url": "https://journals.openedition.org/pm/248"
+            },
+            {
+              "name": "EMODnet: mapa del fondo del mar, 2024",
+              "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
+            },
+            {
+              "name": "Lambeck y otros, 2014",
+              "url": "https://doi.org/10.1073/pnas.1411762111"
+            }
+          ],
+          "pins": [
+            [
+              -700,
+              -300,
+              -78
+            ]
+          ],
+          "from": [
+            128,
+            22,
+            2200
+          ],
+          "main": true,
+          "unseen": true
+        },
+        {
+          "id": "banco",
+          "name": "El banco Majuán",
+          "level": "comprobado",
+          "text": "Es un monte submarino de roca en capas, alargado de noreste a suroeste. Su forma sale de sondeos hechos desde barcos, con una altura cada 100 metros más o menos. Al borde del disco el fondo baja hasta 250 metros.",
+          "sources": [
+            {
+              "name": "EMODnet: mapa del fondo del mar, 2024",
+              "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
+            },
+            {
+              "name": "Instituto Español de Oceanografía: sondeos",
+              "url": "https://sextant.ifremer.fr/record/SDN_CPRD_353_291711"
+            },
+            {
+              "name": "Collina-Girard, 2002",
+              "url": "https://journals.openedition.org/pm/248"
+            }
+          ],
+          "pins": [
+            [
+              1500,
+              -1500,
+              -101
+            ]
+          ],
+          "from": [
+            140,
+            9,
+            3000
+          ],
+          "backdrop": true,
+          "buoy": true
+        },
+        {
+          "id": "mar",
+          "name": "El mar que sube",
+          "level": "comprobado",
+          "text": "Al derretirse los hielos, el mar subió unos 130 metros en todo el planeta. Hace unos 14.500 años dio un tirón: entre 14 y 20 metros en cinco siglos o menos. Aquí el agua es más clara que la real.",
+          "sources": [
+            {
+              "name": "Lambeck y otros, 2014",
+              "url": "https://doi.org/10.1073/pnas.1411762111"
+            },
+            {
+              "name": "Deschamps y otros, 2012",
+              "url": "https://doi.org/10.1038/nature10902"
+            }
+          ],
+          "pins": [
+            [
+              900,
+              -150,
+              -101
+            ]
+          ],
+          "from": [
+            120,
+            16,
+            1500
+          ],
+          "main": true,
+          "backdrop": true
+        },
+        {
+          "id": "ultima-roca",
+          "name": "La última roca",
+          "level": "posible",
+          "text": "Es el punto más alto del banco. Según la curva mundial, el mar la cubrió hace unos 13.000 años; aquí pudo ser antes. En la fecha que da Platón llevaba más de mil años bajo el agua.",
+          "sources": [
+            {
+              "name": "EMODnet: mapa del fondo del mar, 2024",
+              "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
+            },
+            {
+              "name": "Lambeck y otros, 2014",
+              "url": "https://doi.org/10.1073/pnas.1411762111"
+            },
+            {
+              "name": "Delgado y otros, 2012",
+              "url": "https://doi.org/10.1016/j.quascirev.2011.12.002"
+            }
+          ],
+          "pins": [
+            [
+              1040,
+              -845,
+              -71
+            ]
+          ],
+          "from": [
+            95,
+            14,
+            800
+          ],
+          "main": true,
+          "buoy": true
+        },
+        {
+          "id": "orilla",
+          "name": "Playas, dunas y escalones",
+          "level": "posible",
+          "text": "El mapa del fondo no distingue nada menor de unos 100 metros. Las playas, las dunas y los escalones de roca los ponemos nosotros, para que la isla se vea a la escala de una persona.",
+          "sources": [
+            {
+              "name": "EMODnet: mapa del fondo del mar, 2024",
+              "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
+            }
+          ],
+          "pins": [
+            [
+              1222,
+              -406,
+              -99
+            ]
+          ],
+          "from": [
+            345,
+            12,
+            75
+          ]
+        },
+        {
+          "id": "pinares",
+          "name": "Pinos, enebros y matorral",
+          "level": "posible",
+          "text": "En las cuevas de Gibraltar hay carbón y polen de pino piñonero, enebro, lentisco y acebuche de la Edad de Hielo. Que crecieran también en esta isla es una suposición: no conocemos muestras de aquí.",
+          "sources": [
+            {
+              "name": "Carrión y otros, 2018",
+              "url": "https://doi.org/10.1016/j.revpalbo.2018.09.007"
+            }
+          ],
+          "pins": [
+            [
+              1306,
+              -474,
+              -86
+            ]
+          ],
+          "from": [
+            40,
+            10,
+            95
+          ]
+        },
+        {
+          "id": "ahogados",
+          "name": "Pinos ahogados",
+          "level": "posible",
+          "text": "En una vida de 50 años el mar subió unos 2 metros y la orilla avanzó unos 40 tierra adentro. Es un cálculo nuestro, con la pendiente de esta isla. Los troncos secos marcan hasta dónde llegaba el bosque.",
+          "sources": [
+            {
+              "name": "Lambeck y otros, 2014",
+              "url": "https://doi.org/10.1073/pnas.1411762111"
+            },
+            {
+              "name": "EMODnet: mapa del fondo del mar, 2024",
+              "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
+            }
+          ],
+          "pins": [
+            [
+              1172,
+              -452,
+              -98
+            ]
+          ],
+          "from": [
+            330,
+            10,
+            50
+          ]
+        },
+        {
+          "id": "aves",
+          "name": "Alcas gigantes y alcatraces",
+          "level": "posible",
+          "text": "En la cueva de Nerja, en Málaga, hay huesos de las dos aves, de esta misma época. El alca gigante no volaba, medía unos 75 centímetros y se extinguió en el siglo XIX. Que pararan en esta isla lo suponemos.",
+          "sources": [
+            {
+              "name": "Álvarez-Fernández y otros, 2023",
+              "url": "https://doi.org/10.4000/paleo.7713"
+            },
+            {
+              "name": "Wikipedia: alca gigante",
+              "url": "https://en.wikipedia.org/wiki/Great_auk"
+            }
+          ],
+          "pins": [
+            [
+              1037.8,
+              -866.5,
+              -70.2
+            ],
+            [
+              1414.7,
+              -813.3,
+              -99.4
+            ]
+          ],
+          "from": [
+            105,
+            9,
+            28
+          ],
+          "main": true
+        },
+        {
+          "id": "focas",
+          "name": "Focas monje",
+          "level": "posible",
+          "text": "En la cueva de Nerja hay un resto de foca monje en cada una de dos salas: vivía en esta costa. Las ponemos en la cala más tranquila; el sitio lo elegimos nosotros.",
+          "sources": [
+            {
+              "name": "Álvarez-Fernández y otros, 2023",
+              "url": "https://doi.org/10.4000/paleo.7713"
+            }
+          ],
+          "pins": [
+            [
+              943,
+              636,
+              -99.6
+            ]
+          ],
+          "from": [
+            150,
+            12,
+            40
+          ]
+        }
+      ]
+    },
+    "platon": {
+      "center": [
+        0,
+        0
+      ],
+      "radius": 3000,
+      "file": "platon",
+      "when": "Hacia 9600 a.C., según Platón",
+      "intro": "La capital de la Atlántida con las medidas que da Platón en el Critias: cinco kilómetros de lado a lado. Lo que él no dice, lo elegimos nosotros. Mueve el control y se hunde en un día y una noche.",
+      "missing": "No caben el muro de fuera, a 9 kilómetros de los anillos, ni la boca del canal, ni la llanura con su gran zanja, ni las montañas.",
+      "against": {
+        "text": "La Atlántida solo aparece en Platón y en quienes lo citan, y no se ha hallado ningún resto. Hace 11.600 años no se conocían el bronce, los carros de caballos ni los trirremes. El fondo del Atlántico es corteza de océano, no un continente hundido.",
+        "sources": [
+          {
+            "name": "Wikipedia: Atlántida",
+            "url": "https://en.wikipedia.org/wiki/Atlantis"
+          },
+          {
+            "name": "Reseña de Heinz-Günther Nesselrath, 2009",
+            "url": "https://bmcr.brynmawr.edu/2009/2009.09.64/"
+          },
+          {
+            "name": "Radivojević y otros, 2013",
+            "url": "https://doi.org/10.1017/S0003598X0004984X"
+          },
+          {
+            "name": "Librado y otros, 2021",
+            "url": "https://doi.org/10.1038/s41586-021-04018-9"
+          },
+          {
+            "name": "Müller y otros, 2008",
+            "url": "https://doi.org/10.1029/2007GC001743"
+          }
+        ]
+      },
+      "view": {
+        "at": [
+          0,
+          -870,
+          0
+        ],
+        "from": [
+          167,
+          19.5,
+          4350
+        ]
+      },
+      "sea": {
+        "start": 0,
+        "stops": [
+          {
+            "label": "La ciudad en pie",
+            "level": 0,
+            "note": "Así la describe el Critias, con los puertos llenos de barcos y ruido de día y de noche."
+          },
+          {
+            "label": "Entra el mar",
+            "level": 14,
+            "note": "Hubo terremotos e inundaciones enormes, dice el Timeo. El agua tapa los anillos. Cuánto subía cada hora no se cuenta: lo elegimos nosotros."
+          },
+          {
+            "label": "Queda la colina",
+            "level": 44,
+            "note": "Solo queda fuera lo alto de la colina, con el templo, el palacio y el bosque sagrado, y las puntas de las torres."
+          },
+          {
+            "label": "Un día y una noche después",
+            "level": 112,
+            "note": "La isla desapareció bajo el mar y dejó un barro que no dejaba pasar los barcos. En la otra maqueta, el mar de verdad tarda unos 3.000 años en subir 40 metros."
+          }
+        ]
+      },
+      "pieces": [
+        {
+          "id": "anillos",
+          "name": "Anillos de tierra y de mar",
+          "level": "relato",
+          "text": "Poseidón cercó la colina con dos anillos de tierra y tres de mar, redondos como hechos en un torno. De fuera adentro miden 3, 3, 2, 2 y 1 estadios. Un estadio son unos 185 metros.",
+          "sources": [
+            {
+              "name": "Platón, Critias 113d",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D113d"
+            },
+            {
+              "name": "Platón, Critias 115e",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D115e"
+            },
+            {
+              "name": "Shcheglov, 2018: el estadio",
+              "url": "https://doi.org/10.1515/klio-2018-0005"
+            }
+          ],
+          "pins": [
+            [
+              1299,
+              -750,
+              14
+            ]
+          ],
+          "from": [
+            160,
+            40,
+            3400
+          ],
+          "main": true,
+          "buoy": true
+        },
+        {
+          "id": "mar",
+          "name": "El mar entre los anillos",
+          "level": "relato",
+          "text": "Entra por el canal y da tres vueltas a la isla. El anillo de fuera, de 555 metros, es el puerto mayor. Su hondura la ponemos nosotros: 20 metros. Según el Timeo, todo se hundió en un día y una noche.",
+          "sources": [
+            {
+              "name": "Platón, Critias 115e",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D115e"
+            },
+            {
+              "name": "Platón, Critias 117e",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117e"
+            },
+            {
+              "name": "Platón, Timeo 25d",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DTim.%3Asection%3D25d"
+            }
+          ],
+          "pins": [
+            [
+              -759,
+              -2086,
+              0
+            ]
+          ],
+          "from": [
+            200,
+            18,
+            900
+          ],
+          "backdrop": true
+        },
+        {
+          "id": "colina",
+          "name": "La colina de Clito",
+          "level": "relato",
+          "text": "Era una montaña baja por todos lados. Allí vivía Clito, con la que Poseidón tuvo diez hijos, los primeros reyes; él la cercó de agua para protegerla. Su altura no está en el texto: le damos 45 metros.",
+          "sources": [
+            {
+              "name": "Platón, Critias 113c",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D113c"
+            },
+            {
+              "name": "Platón, Critias 113d",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D113d"
+            },
+            {
+              "name": "Platón, Critias 113e",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D113e"
+            }
+          ],
+          "pins": [
+            [
+              300,
+              -180,
+              30
+            ]
+          ],
+          "from": [
+            150,
+            20,
+            900
+          ]
+        },
+        {
+          "id": "puentes",
+          "name": "Puentes con torres",
+          "level": "relato",
+          "text": "Cruzan los tres mares y hacen el camino al palacio. Miden un pletro de ancho, unos 31 metros, con torres y puertas. El más largo salva 555 metros. Los arcos, y el paso por encima de la pista, son cosa nuestra.",
+          "sources": [
+            {
+              "name": "Platón, Critias 115c",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D115c"
+            },
+            {
+              "name": "Platón, Critias 116a",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116a"
+            }
+          ],
+          "pins": [
+            [
+              1427,
+              -1701,
+              18
+            ]
+          ],
+          "from": [
+            165,
+            16,
+            620
+          ]
+        },
+        {
+          "id": "pasos",
+          "name": "Pasos cubiertos",
+          "level": "relato",
+          "text": "Junto a los puentes abrieron un canal que atraviesa cada anillo de tierra, con sitio para un solo trirreme y techo encima. Las orillas eran altas: los barcos pasan por debajo de la gente.",
+          "sources": [
+            {
+              "name": "Platón, Critias 115e",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D115e"
+            }
+          ],
+          "pins": [
+            [
+              1191,
+              -1536,
+              8
+            ]
+          ],
+          "from": [
+            150,
+            8,
+            170
+          ]
+        },
+        {
+          "id": "canal",
+          "name": "Canal al océano",
+          "level": "relato",
+          "text": "Va del mar al anillo de fuera: 92 metros de ancho, 31 de hondo y 9 kilómetros de largo. En el borde del disco se ve su corte. El resto queda fuera.",
+          "sources": [
+            {
+              "name": "Platón, Critias 115d",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D115d"
+            }
+          ],
+          "pins": [
+            [
+              0,
+              -2720,
+              0
+            ]
+          ],
+          "from": [
+            185,
+            14,
+            640
+          ],
+          "main": true
+        },
+        {
+          "id": "muro-bronce",
+          "name": "Muro de bronce",
+          "level": "relato",
+          "text": "El muro del anillo de fuera iba cubierto de bronce, como si fuera una capa de pintura. Da una vuelta de 12 kilómetros. Su altura no se dice: aquí tiene 24 metros. Las torres y los escudos también son nuestros.",
+          "against": "El bronce más antiguo que se conoce es de hacia 4500 a.C., unos 5.000 años después de la fecha de Platón.",
+          "sources": [
+            {
+              "name": "Platón, Critias 116b",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116b"
+            }
+          ],
+          "againstSources": [
+            {
+              "name": "Radivojević y otros, 2013",
+              "url": "https://doi.org/10.1017/S0003598X0004984X"
+            }
+          ],
+          "pins": [
+            [
+              270,
+              -1919,
+              30
+            ]
+          ],
+          "from": [
+            178,
+            7,
+            420
+          ]
+        },
+        {
+          "id": "muro-estano",
+          "name": "Muro de estaño",
+          "level": "relato",
+          "text": "El muro del anillo de dentro estaba bañado en estaño, un metal gris claro. Da una vuelta de 6 kilómetros. Su altura tampoco se dice.",
+          "sources": [
+            {
+              "name": "Platón, Critias 116b",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116b"
+            }
+          ],
+          "pins": [
+            [
+              129,
+              -1005,
+              30
+            ]
+          ],
+          "from": [
+            176,
+            9,
+            400
+          ]
+        },
+        {
+          "id": "muro-oricalco",
+          "name": "Muro de oricalco",
+          "level": "relato",
+          "text": "El muro de la ciudadela tenía «destellos de fuego». Platón cuenta que en su época el oricalco ya era solo un nombre. Qué metal era no se sabe: le damos un rojo dorado.",
+          "against": "Frente a Gela, en Sicilia, se hallaron lingotes de cobre y cinc en un barco hundido hacia 500 a.C. Algunos estudiosos los llaman oricalco.",
+          "sources": [
+            {
+              "name": "Platón, Critias 116c",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116c"
+            },
+            {
+              "name": "Platón, Critias 114e",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D114e"
+            }
+          ],
+          "againstSources": [
+            {
+              "name": "Caponetti y otros, 2017",
+              "url": "https://doi.org/10.5281/zenodo.581716"
+            }
+          ],
+          "pins": [
+            [
+              32,
+              -456,
+              34
+            ]
+          ],
+          "from": [
+            178,
+            11,
+            420
+          ],
+          "main": true
+        },
+        {
+          "id": "templo",
+          "name": "Templo de Poseidón",
+          "level": "relato",
+          "text": "Mide un estadio de largo y medio de ancho: 185 por 92 metros, casi el triple que el Partenón por cada lado. Era de plata con remates de oro y tenía «algo de bárbaro». La altura la ponemos nosotros: 54 metros.",
+          "sources": [
+            {
+              "name": "Platón, Critias 116d",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116d"
+            },
+            {
+              "name": "Perseus, Universidad Tufts: el Partenón",
+              "url": "https://www.perseus.tufts.edu/hopper/artifact?name=Athens,+Parthenon&object=building"
+            }
+          ],
+          "pins": [
+            [
+              0,
+              176,
+              104
+            ]
+          ],
+          "from": [
+            165,
+            14,
+            520
+          ],
+          "main": true
+        },
+        {
+          "id": "partenon",
+          "name": "Para comparar: el Partenón",
+          "level": "comprobado",
+          "text": "Es el templo más famoso de la Atenas de Platón, a la misma escala: 69,5 metros de largo y casi 14 de alto. No estaba en la Atlántida. Lo ponemos para que se note el tamaño del otro.",
+          "sources": [
+            {
+              "name": "Perseus, Universidad Tufts: el Partenón",
+              "url": "https://www.perseus.tufts.edu/hopper/artifact?name=Athens,+Parthenon&object=building"
+            }
+          ],
+          "pins": [
+            [
+              -108,
+              176,
+              62
+            ]
+          ],
+          "from": [
+            205,
+            14,
+            330
+          ],
+          "compare": true
+        },
+        {
+          "id": "estatua",
+          "name": "El dios y las nereidas",
+          "level": "relato",
+          "text": "Un Poseidón de oro guía un carro con seis caballos alados y toca el techo con la cabeza. Lo rodean cien nereidas montadas en delfines. Abrimos una puerta enorme para verlo desde fuera: eso es nuestro.",
+          "sources": [
+            {
+              "name": "Platón, Critias 116d",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116d"
+            },
+            {
+              "name": "Platón, Critias 116e",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116e"
+            }
+          ],
+          "pins": [
+            [
+              0,
+              84,
+              62
+            ]
+          ],
+          "from": [
+            178,
+            9.6,
+            119
+          ]
+        },
+        {
+          "id": "santuario",
+          "name": "Santuario de Clito",
+          "level": "relato",
+          "text": "En el centro de todo había un santuario de Clito y Poseidón, cercado con un muro de oro, donde nadie podía entrar. Allí empezó la familia de los diez reyes.",
+          "sources": [
+            {
+              "name": "Platón, Critias 116c",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116c"
+            }
+          ],
+          "pins": [
+            [
+              0,
+              0,
+              58
+            ]
+          ],
+          "from": [
+            150,
+            22,
+            160
+          ]
+        },
+        {
+          "id": "estatuas",
+          "name": "Reyes y reinas de oro",
+          "level": "relato",
+          "text": "Alrededor del templo, estatuas de oro de los descendientes de los diez reyes y de sus esposas, y ofrendas llegadas de otras ciudades. Cuántas eran no se dice: ponemos cuarenta.",
+          "sources": [
+            {
+              "name": "Platón, Critias 116e",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116e"
+            }
+          ],
+          "pins": [
+            [
+              -68,
+              118,
+              63
+            ]
+          ],
+          "from": [
+            200,
+            9,
+            74
+          ]
+        },
+        {
+          "id": "columna",
+          "name": "Columna de las leyes y toros",
+          "level": "relato",
+          "text": "Las leyes estaban grabadas en una columna de oricalco, y los diez reyes se reunían allí cada cinco o seis años. En el recinto había toros sueltos, que atrapaban con palos y lazos, sin armas de hierro.",
+          "sources": [
+            {
+              "name": "Platón, Critias 119c",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D119c"
+            },
+            {
+              "name": "Platón, Critias 119d",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D119d"
+            },
+            {
+              "name": "Platón, Critias 119e",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D119e"
+            }
+          ],
+          "pins": [
+            [
+              -58,
+              52,
+              62
+            ]
+          ],
+          "from": [
+            150,
+            12,
+            64
+          ],
+          "span": [
+            0,
+            2.3
+          ]
+        },
+        {
+          "id": "palacio",
+          "name": "Palacio de los reyes",
+          "level": "relato",
+          "text": "Cada rey lo hacía más grande y más bello que el anterior, hasta que asombraba verlo. Cómo era no se cuenta. Estos patios y torres son invención nuestra, con la piedra de tres colores del texto.",
+          "sources": [
+            {
+              "name": "Platón, Critias 115c",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D115c"
+            },
+            {
+              "name": "Platón, Critias 115d",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D115d"
+            },
+            {
+              "name": "Platón, Critias 116b",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116b"
+            }
+          ],
+          "pins": [
+            [
+              -206,
+              4,
+              97
+            ]
+          ],
+          "from": [
+            205,
+            17,
+            330
+          ]
+        },
+        {
+          "id": "fuentes",
+          "name": "Fuente fría y fuente caliente",
+          "level": "relato",
+          "text": "Las hizo brotar Poseidón. Alrededor había árboles, estanques al aire libre y baños bajo techo para el invierno: unos para los reyes, otros para la gente, para las mujeres y para los caballos.",
+          "sources": [
+            {
+              "name": "Platón, Critias 113e",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D113e"
+            },
+            {
+              "name": "Platón, Critias 117a",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117a"
+            },
+            {
+              "name": "Platón, Critias 117b",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117b"
+            }
+          ],
+          "pins": [
+            [
+              212,
+              26,
+              50
+            ]
+          ],
+          "from": [
+            130,
+            18,
+            190
+          ],
+          "span": [
+            0,
+            2.3
+          ]
+        },
+        {
+          "id": "bosque",
+          "name": "Bosque sagrado",
+          "level": "relato",
+          "text": "El bosque de Poseidón tenía toda clase de árboles, de una altura y una belleza fuera de lo normal, y se regaba con el agua de las fuentes. Aquí llegan a 45 metros.",
+          "sources": [
+            {
+              "name": "Platón, Critias 117b",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117b"
+            }
+          ],
+          "pins": [
+            [
+              170,
+              165,
+              92
+            ]
+          ],
+          "from": [
+            110,
+            16,
+            380
+          ]
+        },
+        {
+          "id": "hipodromo",
+          "name": "Hipódromo",
+          "level": "relato",
+          "text": "Una pista de un estadio de ancho daba la vuelta entera por el centro del anillo grande: más de 10 kilómetros. Era para carreras de caballos. Los carros los sacamos de la lista de su ejército.",
+          "against": "Los caballos domésticos y los carros se extendieron hacia 2000 a.C., miles de años después.",
+          "sources": [
+            {
+              "name": "Platón, Critias 117c",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117c"
+            },
+            {
+              "name": "Platón, Critias 119a",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D119a"
+            }
+          ],
+          "againstSources": [
+            {
+              "name": "Librado y otros, 2021",
+              "url": "https://doi.org/10.1038/s41586-021-04018-9"
+            }
+          ],
+          "pins": [
+            [
+              431,
+              -1608,
+              13
+            ]
+          ],
+          "from": [
+            170,
+            14,
+            420
+          ],
+          "main": true
+        },
+        {
+          "id": "guardia",
+          "name": "Casas de la guardia",
+          "level": "relato",
+          "text": "Había cuarteles a los dos lados de la pista. Los guardias de más confianza vivían en el anillo pequeño, y los mejores, en la ciudadela, junto a los reyes.",
+          "sources": [
+            {
+              "name": "Platón, Critias 117c",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117c"
+            },
+            {
+              "name": "Platón, Critias 117d",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117d"
+            }
+          ],
+          "pins": [
+            [
+              -128,
+              -1838,
+              20
+            ]
+          ],
+          "from": [
+            185,
+            16,
+            260
+          ]
+        },
+        {
+          "id": "jardines",
+          "name": "Templos, jardines y gimnasios",
+          "level": "relato",
+          "text": "En los dos anillos había muchos templos, muchos jardines y campos de ejercicio, unos para hombres y otros para caballos. Cuáles y dónde lo decidimos nosotros.",
+          "sources": [
+            {
+              "name": "Platón, Critias 117c",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117c"
+            }
+          ],
+          "pins": [
+            [
+              27,
+              -741,
+              32
+            ]
+          ],
+          "from": [
+            190,
+            20,
+            380
+          ]
+        },
+        {
+          "id": "cocheras",
+          "name": "Cocheras en la roca",
+          "level": "relato",
+          "text": "Al sacar la piedra dejaron muelles dobles, hundidos en la roca y con la propia roca por techo. Dentro caben los barcos de guerra.",
+          "against": "Recuerdan a la Atenas de Platón: su puerto de Zea llegó a tener 196 cocheras para trirremes, algunas dobles.",
+          "sources": [
+            {
+              "name": "Platón, Critias 116b",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116b"
+            },
+            {
+              "name": "Platón, Critias 117d",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117d"
+            }
+          ],
+          "againstSources": [
+            {
+              "name": "Bjørn Lovén, 2011: las cocheras de Zea",
+              "url": "https://tidsskrift.dk/MoDIA/article/view/122900"
+            }
+          ],
+          "pins": [
+            [
+              -503,
+              -1876,
+              8
+            ]
+          ],
+          "from": [
+            195,
+            7,
+            170
+          ]
+        },
+        {
+          "id": "trirremes",
+          "name": "Trirremes",
+          "level": "relato",
+          "text": "Los astilleros estaban llenos de trirremes, y la flota tenía 1.200 barcos. Cada uno lleva 170 remeros. Seguimos las medidas de Olympias, una réplica moderna de 37 metros.",
+          "against": "Según Tucídides, los trirremes griegos empezaron en Corinto hacia 700 a.C.",
+          "sources": [
+            {
+              "name": "Platón, Critias 117d",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117d"
+            },
+            {
+              "name": "Platón, Critias 119b",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D119b"
+            },
+            {
+              "name": "Revista Animus, Universidad de Chicago: Olympias",
+              "url": "https://voices.uchicago.edu/animus/2025/04/21/the-theseus-complex-a-retrospective-on-the-design-build-and-1990-sea-trials-of-the-olympias"
+            },
+            {
+              "name": "Trireme Trust: el trirreme Olympias",
+              "url": "https://eodg.atm.ox.ac.uk/user/dudhia/rowing/trireme/ttintro.html"
+            }
+          ],
+          "againstSources": [
+            {
+              "name": "Tucídides, libro 1, capítulo 13",
+              "url": "https://www.gutenberg.org/ebooks/7142"
+            }
+          ],
+          "pins": [
+            [
+              1051,
+              -1663,
+              9
+            ]
+          ],
+          "from": [
+            163,
+            11,
+            100
+          ],
+          "main": true,
+          "span": [
+            0,
+            1.4
+          ]
+        },
+        {
+          "id": "piedra",
+          "name": "Piedra de tres colores",
+          "level": "relato",
+          "text": "La sacaban de debajo de la isla y de los anillos: una blanca, otra negra y otra roja. Unos edificios eran de un solo color y otros las mezclaban para alegrar la vista.",
+          "sources": [
+            {
+              "name": "Platón, Critias 116a",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116a"
+            },
+            {
+              "name": "Platón, Critias 116b",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116b"
+            }
+          ],
+          "pins": [
+            [
+              -690,
+              1195,
+              14
+            ]
+          ],
+          "from": [
+            150,
+            12,
+            190
+          ]
+        },
+        {
+          "id": "mercaderes",
+          "name": "Puerto grande y mercaderes",
+          "level": "relato",
+          "text": "El canal y el puerto mayor estaban llenos de barcos y mercaderes llegados de todas partes, con voces, ruido y golpes de día y de noche.",
+          "sources": [
+            {
+              "name": "Platón, Critias 117e",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117e"
+            }
+          ],
+          "pins": [
+            [
+              361,
+              -2413,
+              9
+            ]
+          ],
+          "from": [
+            190,
+            14,
+            330
+          ],
+          "main": true,
+          "span": [
+            0,
+            1.4
+          ]
+        },
+        {
+          "id": "casas",
+          "name": "Casas muy juntas",
+          "level": "relato",
+          "text": "Alrededor de los puertos, y hasta un muro a 9 kilómetros, todo estaba lleno de casas apretadas. Platón no dice cómo eran: las hacemos de uno a cuatro pisos, con piedra, cal y teja.",
+          "sources": [
+            {
+              "name": "Platón, Critias 117e",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117e"
+            }
+          ],
+          "pins": [
+            [
+              -900,
+              -2560,
+              18
+            ]
+          ],
+          "from": [
+            200,
+            18,
+            480
+          ],
+          "backdrop": true
+        },
+        {
+          "id": "elefantes",
+          "name": "Elefantes",
+          "level": "relato",
+          "text": "En la isla había muchísimos, porque sobraba comida hasta para el animal más grande y más comilón. Platón no los pone en la ciudad: los traemos nosotros para que se vean.",
+          "sources": [
+            {
+              "name": "Platón, Critias 114e",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D114e"
+            },
+            {
+              "name": "Platón, Critias 115a",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D115a"
+            }
+          ],
+          "pins": [
+            [
+              450,
+              -796,
+              12
+            ]
+          ],
+          "from": [
+            352,
+            13,
+            130
+          ],
+          "main": true
+        },
+        {
+          "id": "barro",
+          "name": "El barro del final",
+          "level": "relato",
+          "text": "Después del hundimiento, dice el Timeo, por aquel mar ya no se podía pasar: lo impedía un barro a poca hondura que dejó la isla. Que conserve la forma de los anillos es idea nuestra.",
+          "against": "También Aristóteles escribió que el mar de fuera del Estrecho era poco hondo por el barro. No es así: el Atlántico tiene de media 3.646 metros de hondo.",
+          "sources": [
+            {
+              "name": "Platón, Timeo 25d",
+              "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DTim.%3Asection%3D25d"
+            }
+          ],
+          "againstSources": [
+            {
+              "name": "Aristóteles, Meteorológicos, libro 2, capítulo 1",
+              "url": "https://classics.mit.edu/Aristotle/meteorology.2.ii.html"
+            },
+            {
+              "name": "Wikipedia: océano Atlántico",
+              "url": "https://en.wikipedia.org/wiki/Atlantic_Ocean"
+            }
+          ],
+          "pins": [
+            [
+              0,
+              -1665,
+              114
+            ]
+          ],
+          "from": [
+            172,
+            10,
+            760
+          ],
+          "span": [
+            2.85,
+            3
+          ]
+        }
+      ]
+    }
+  }
+}

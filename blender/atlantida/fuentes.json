@@ -1,0 +1,251 @@
+{
+  "atlantida-relieve": {
+    "title": "EMODnet Digital Bathymetry (DTM 2024)",
+    "authors": "EMODnet Bathymetry Consortium (2024)",
+    "covers": "Fondo y costa del estrecho de Gibraltar, 35,60 a 36,20 N y 6,45 a 5,25 O, un punto cada 115 metros",
+    "license": "CC BY 4.0",
+    "page": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1",
+    "files": [
+      {
+        "to": "atlantida/emodnet/spartel-mean.tif",
+        "url": "https://ows.emodnet-bathymetry.eu/wcs?service=WCS&version=2.0.1&request=GetCoverage&CoverageId=emodnet__mean&format=image/tiff&subset=Lat(35.60,36.20)&subset=Long(-6.45,-5.25)",
+        "bytes": 6291888,
+        "md5": "2e3fa09440d809ea50e0e16031b82ea0"
+      }
+    ]
+  },
+  "atlantida-ciudad": {
+    "title": "Materiales de Poly Haven para la ciudad de Platón",
+    "authors": "Poly Haven (Rob Tuytel, Amal Kumar, Dimitrios Savva, Rico Cilliers, James Ray Cock, Jenelle van Heerden, Dario Barresi, Charlotte Baglioni)",
+    "covers": "Color de piedras, tejas, maderas y suelos",
+    "license": "CC0",
+    "page": "https://polyhaven.com/license",
+    "files": [
+      {
+        "to": "atlantida/materiales/white_sandstone_blocks_02_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_sandstone_blocks_02/white_sandstone_blocks_02_diff_2k.jpg",
+        "bytes": 3780151,
+        "md5": "141a8964984195586d2d6fac4ee34fef"
+      },
+      {
+        "to": "atlantida/materiales/red_sandstone_wall_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_sandstone_wall/red_sandstone_wall_diff_2k.jpg",
+        "bytes": 2605614,
+        "md5": "c539842e60660414213fa7299fbfaebd"
+      },
+      {
+        "to": "atlantida/materiales/stone_brick_wall_001_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stone_brick_wall_001/stone_brick_wall_001_diff_2k.jpg",
+        "bytes": 1066112,
+        "md5": "d0ae8ede03545ce2e7d25e10ec02e789"
+      },
+      {
+        "to": "atlantida/materiales/large_sandstone_blocks_01_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/large_sandstone_blocks_01/large_sandstone_blocks_01_diff_2k.jpg",
+        "bytes": 2417935,
+        "md5": "5bdfbfa1dad71d6b7cfead899e28f801"
+      },
+      {
+        "to": "atlantida/materiales/marble_01_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_diff_2k.jpg",
+        "bytes": 1269188,
+        "md5": "4eeefea16242cecb3b429ac0c8f88740"
+      },
+      {
+        "to": "atlantida/materiales/roof_09_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_09/roof_09_diff_2k.jpg",
+        "bytes": 2059711,
+        "md5": "2a6c442ba9675851adf0bab8fad7c55c"
+      },
+      {
+        "to": "atlantida/materiales/clay_roof_tiles_02_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_diff_2k.jpg",
+        "bytes": 3459427,
+        "md5": "0a1350644116c58a19908b22f569bf8e"
+      },
+      {
+        "to": "atlantida/materiales/plastered_stone_wall_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_stone_wall/plastered_stone_wall_diff_2k.jpg",
+        "bytes": 2877659,
+        "md5": "3a7eacd687ab3bf02c72f82c4441224a"
+      },
+      {
+        "to": "atlantida/materiales/quarry_wall_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/quarry_wall/quarry_wall_diff_2k.jpg",
+        "bytes": 4036486,
+        "md5": "2aab5b9ae6853f1689921138901ea3f5"
+      },
+      {
+        "to": "atlantida/materiales/marble_cliff_02_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_cliff_02/marble_cliff_02_diff_2k.jpg",
+        "bytes": 4445553,
+        "md5": "d29fb37cc69b8e63e216f0d308048c6f"
+      },
+      {
+        "to": "atlantida/materiales/cliff_side_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cliff_side/cliff_side_diff_2k.jpg",
+        "bytes": 3387348,
+        "md5": "6d129836144e271b30071281241e237d"
+      },
+      {
+        "to": "atlantida/materiales/stadium_limestone_gravel_floor_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stadium_limestone_gravel_floor/stadium_limestone_gravel_floor_diff_2k.jpg",
+        "bytes": 3640011,
+        "md5": "88d90fa831bf0ad67d6077c1dc626ce7"
+      },
+      {
+        "to": "atlantida/materiales/forrest_ground_01_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forrest_ground_01/forrest_ground_01_diff_2k.jpg",
+        "bytes": 3077552,
+        "md5": "18fa30c294be21805159ca6e73a5e5fa"
+      },
+      {
+        "to": "atlantida/materiales/cobblestone_floor_04_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_04/cobblestone_floor_04_diff_2k.jpg",
+        "bytes": 2261344,
+        "md5": "6fd3d5dbaca10c763d813f1b9d532f1b"
+      },
+      {
+        "to": "atlantida/materiales/wood_planks_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wood_planks/wood_planks_diff_2k.jpg",
+        "bytes": 2387732,
+        "md5": "29f2d08d585433fb54034a0e8fa79adc"
+      },
+      {
+        "to": "atlantida/materiales/old_planks_02_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_planks_02/old_planks_02_diff_2k.jpg",
+        "bytes": 1430659,
+        "md5": "62c91ee8701e53a2d81fc070404f3adc"
+      },
+      {
+        "to": "atlantida/materiales/dark_rock_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dark_rock/dark_rock_diff_2k.jpg",
+        "bytes": 2159653,
+        "md5": "980167324d1d407197227619a80cfb71"
+      },
+      {
+        "to": "atlantida/materiales/red_sandstone_tiles_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_sandstone_tiles/red_sandstone_tiles_diff_2k.jpg",
+        "bytes": 2358594,
+        "md5": "92e9e63da87edd24d16cb0edd651af12"
+      },
+      {
+        "to": "atlantida/materiales/withered_grass_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/withered_grass/withered_grass_diff_2k.jpg",
+        "bytes": 4632786,
+        "md5": "503d5c7262c46351e5b0acdcc90dd30b"
+      }
+    ]
+  },
+  "atlantida-isla": {
+    "title": "Materiales de Poly Haven para la isla",
+    "authors": "Poly Haven (Rob Tuytel, Dario Barresi, eye-candy.xyz, Rico Cilliers, Amal Kumar, Dimitrios Savva)",
+    "covers": "Color de arenas, rocas, cortezas y pieles",
+    "license": "CC0",
+    "page": "https://polyhaven.com/license",
+    "files": [
+      {
+        "to": "atlantida/materiales/aerial_beach_01_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_beach_01/aerial_beach_01_diff_2k.jpg",
+        "bytes": 457152,
+        "md5": "b06496ad69bc0587e03e9cbcf9a80d76"
+      },
+      {
+        "to": "atlantida/materiales/coast_sand_01_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/coast_sand_01/coast_sand_01_diff_2k.jpg",
+        "bytes": 3552676,
+        "md5": "bde59bb3bcdd8d4e9d6fcadc19f038fa"
+      },
+      {
+        "to": "atlantida/materiales/coast_sand_05_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/coast_sand_05/coast_sand_05_diff_2k.jpg",
+        "bytes": 3348013,
+        "md5": "0e556ba9630c3da3d88386dd90ece028"
+      },
+      {
+        "to": "atlantida/materiales/damp_sand_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/damp_sand/damp_sand_diff_2k.jpg",
+        "bytes": 3944799,
+        "md5": "26f2e5edf4411da9f8c25baff39ad05d"
+      },
+      {
+        "to": "atlantida/materiales/coast_sand_rocks_02_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/coast_sand_rocks_02/coast_sand_rocks_02_diff_2k.jpg",
+        "bytes": 2905160,
+        "md5": "5c6d2fe8e40a733b078212cd6286bcb3"
+      },
+      {
+        "to": "atlantida/materiales/aerial_rocks_02_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_rocks_02/aerial_rocks_02_diff_2k.jpg",
+        "bytes": 2914545,
+        "md5": "f493fa9b31911f8a30ecd1d41cbc6f3d"
+      },
+      {
+        "to": "atlantida/materiales/coast_land_rocks_01_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/coast_land_rocks_01/coast_land_rocks_01_diff_2k.jpg",
+        "bytes": 3567190,
+        "md5": "2a403a10fc0b12830881f5f9cc0279d1"
+      },
+      {
+        "to": "atlantida/materiales/aerial_grass_rock_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_grass_rock/aerial_grass_rock_diff_2k.jpg",
+        "bytes": 2624635,
+        "md5": "024018554c0002620127749d1f585f3d"
+      },
+      {
+        "to": "atlantida/materiales/forrest_sand_01_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forrest_sand_01/forrest_sand_01_diff_2k.jpg",
+        "bytes": 3567177,
+        "md5": "0c7faad9e6890c284e74cc9e3d71a9dc"
+      },
+      {
+        "to": "atlantida/materiales/sparse_grass_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_diff_2k.jpg",
+        "bytes": 3733797,
+        "md5": "b181e9c61bae87c1bb9b14eecd767d65"
+      },
+      {
+        "to": "atlantida/materiales/low_tide_rocks_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/low_tide_rocks/low_tide_rocks_diff_2k.jpg",
+        "bytes": 4495241,
+        "md5": "ce6c0bfcd799ce6ec884d90413c990d3"
+      },
+      {
+        "to": "atlantida/materiales/shell_floor_01_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/shell_floor_01/shell_floor_01_diff_2k.jpg",
+        "bytes": 2951451,
+        "md5": "8335daa3e5582d8c6edf11602cdeb29c"
+      },
+      {
+        "to": "atlantida/materiales/seaside_rock_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaside_rock/seaside_rock_diff_2k.jpg",
+        "bytes": 3883057,
+        "md5": "f70bd6084c9b634daaea40b0cee34c20"
+      },
+      {
+        "to": "atlantida/materiales/rock_face_03_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_diff_2k.jpg",
+        "bytes": 3814362,
+        "md5": "657add9e8a8dffaeed19bdfc58078b59"
+      },
+      {
+        "to": "atlantida/materiales/pine_bark_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/pine_bark/pine_bark_diff_2k.jpg",
+        "bytes": 3167561,
+        "md5": "d10980446d36a65a73081cf61bc84992"
+      },
+      {
+        "to": "atlantida/materiales/brown_leather_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_albedo_2k.jpg",
+        "bytes": 2137518,
+        "md5": "1bd381c43817743a2affdd1ce2d193c7"
+      },
+      {
+        "to": "atlantida/materiales/reed_roof_03_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/reed_roof_03/reed_roof_03_diff_2k.jpg",
+        "bytes": 2542280,
+        "md5": "1deda79ec4f475df0c0bd9035007ff73"
+      }
+    ]
+  }
+}

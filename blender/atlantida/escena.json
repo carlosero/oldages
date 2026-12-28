@@ -1,0 +1,256 @@
+{
+ "versions": {
+  "evidencia": {
+   "pieces": [
+    {
+     "id": "isla",
+     "level": "posible"
+    },
+    {
+     "id": "banco",
+     "level": "comprobado"
+    },
+    {
+     "id": "mar",
+     "level": "comprobado"
+    },
+    {
+     "id": "atlantida",
+     "level": "especulativo"
+    },
+    {
+     "id": "paso",
+     "level": "posible"
+    },
+    {
+     "id": "ultima-roca",
+     "level": "posible"
+    },
+    {
+     "id": "orilla",
+     "level": "posible"
+    },
+    {
+     "id": "pinares",
+     "level": "posible"
+    },
+    {
+     "id": "ahogados",
+     "level": "posible"
+    },
+    {
+     "id": "aves",
+     "level": "posible"
+    },
+    {
+     "id": "focas",
+     "level": "posible"
+    },
+    {
+     "id": "barco-de-hoy",
+     "level": "comprobado"
+    }
+   ]
+  },
+  "posible": {
+   "pieces": [
+    {
+     "id": "campamento",
+     "level": "posible"
+    },
+    {
+     "id": "chozas",
+     "level": "posible"
+    },
+    {
+     "id": "gente",
+     "level": "posible"
+    },
+    {
+     "id": "bellotas",
+     "level": "posible"
+    },
+    {
+     "id": "conchero",
+     "level": "posible"
+    },
+    {
+     "id": "pesca",
+     "level": "posible"
+    },
+    {
+     "id": "canoas",
+     "level": "especulativo"
+    },
+    {
+     "id": "segundo-campamento",
+     "level": "posible"
+    },
+    {
+     "id": "ultimo-fuego",
+     "level": "posible"
+    },
+    {
+     "id": "partida",
+     "level": "especulativo"
+    },
+    {
+     "id": "memoria",
+     "level": "especulativo"
+    },
+    {
+     "id": "isla",
+     "level": "posible"
+    },
+    {
+     "id": "banco",
+     "level": "comprobado"
+    },
+    {
+     "id": "mar",
+     "level": "comprobado"
+    },
+    {
+     "id": "ultima-roca",
+     "level": "posible"
+    },
+    {
+     "id": "orilla",
+     "level": "posible"
+    },
+    {
+     "id": "pinares",
+     "level": "posible"
+    },
+    {
+     "id": "ahogados",
+     "level": "posible"
+    },
+    {
+     "id": "aves",
+     "level": "posible"
+    },
+    {
+     "id": "focas",
+     "level": "posible"
+    }
+   ]
+  },
+  "platon": {
+   "pieces": [
+    {
+     "id": "anillos",
+     "level": "relato"
+    },
+    {
+     "id": "mar",
+     "level": "relato"
+    },
+    {
+     "id": "colina",
+     "level": "relato"
+    },
+    {
+     "id": "puentes",
+     "level": "relato"
+    },
+    {
+     "id": "pasos",
+     "level": "relato"
+    },
+    {
+     "id": "canal",
+     "level": "relato"
+    },
+    {
+     "id": "muro-bronce",
+     "level": "relato"
+    },
+    {
+     "id": "muro-estano",
+     "level": "relato"
+    },
+    {
+     "id": "muro-oricalco",
+     "level": "relato"
+    },
+    {
+     "id": "templo",
+     "level": "relato"
+    },
+    {
+     "id": "partenon",
+     "level": "comprobado"
+    },
+    {
+     "id": "estatua",
+     "level": "relato"
+    },
+    {
+     "id": "santuario",
+     "level": "relato"
+    },
+    {
+     "id": "estatuas",
+     "level": "relato"
+    },
+    {
+     "id": "columna",
+     "level": "relato"
+    },
+    {
+     "id": "palacio",
+     "level": "relato"
+    },
+    {
+     "id": "fuentes",
+     "level": "relato"
+    },
+    {
+     "id": "bosque",
+     "level": "relato"
+    },
+    {
+     "id": "hipodromo",
+     "level": "relato"
+    },
+    {
+     "id": "guardia",
+     "level": "relato"
+    },
+    {
+     "id": "jardines",
+     "level": "relato"
+    },
+    {
+     "id": "cocheras",
+     "level": "relato"
+    },
+    {
+     "id": "trirremes",
+     "level": "relato"
+    },
+    {
+     "id": "piedra",
+     "level": "relato"
+    },
+    {
+     "id": "mercaderes",
+     "level": "relato"
+    },
+    {
+     "id": "casas",
+     "level": "relato"
+    },
+    {
+     "id": "elefantes",
+     "level": "relato"
+    },
+    {
+     "id": "barro",
+     "level": "relato"
+    }
+   ]
+  }
+ }
+}

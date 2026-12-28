@@ -1,0 +1,398 @@
+{
+  "title": "Atlantis and the drowning coast",
+  "versions": {
+    "evidencia": {
+      "when": "From about 14,600 years ago to today",
+      "intro": "Majuán Bank, at the mouth of the Strait of Gibraltar. The relief was measured from ships and is at true scale. Move the control: the sea rises, the island splits, shrinks to a rock and disappears.",
+      "missing": "Nobody has found human remains on this bank, so no one appears here. Spain and Morocco lie outside the disk, about 14 and 9 kilometers from the island.",
+      "sea": [
+        {
+          "label": "About 14,600 years ago",
+          "note": "The sea is some 100 meters lower than today. The island is 4.7 kilometers long and its highest point stands almost 30 meters above the water."
+        },
+        {
+          "label": "About 14,300 years ago",
+          "note": "With 5 more meters, the water cuts the low pass in the south: now there are two islands. The sea is rising about 4 centimeters a year."
+        },
+        {
+          "label": "About 14,000 years ago",
+          "note": "In some six centuries more than half of the land has gone. Three islands are left, and the largest is 3 kilometers long."
+        },
+        {
+          "label": "About 13,300 years ago",
+          "note": "Only a rock some 400 meters long still shows. The date is approximate: on this coast the sea may have run up to 20 meters ahead of the global average."
+        },
+        {
+          "label": "About 11,600 years ago, Plato’s date",
+          "note": "This is when Plato sets the war with Atlantis. According to the European map, nothing shows anymore. If the summit were 56 meters deep, as older texts say, a crag would remain."
+        },
+        {
+          "label": "Today",
+          "note": "The top of the bank lies about 71 meters underwater. More than 100,000 ships a year pass through the Strait."
+        }
+      ],
+      "pieces": {
+        "isla": {
+          "name": "The island",
+          "text": "With the sea this low, the top of the bank was an island of 6 square kilometers. We get it by crossing today’s sea floor with the sea-level curve. The exact shoreline of each century is not known."
+        },
+        "banco": {
+          "name": "Majuán Bank",
+          "text": "An underwater mountain of layered rock, stretched from northeast to southwest. Its shape comes from soundings made from ships, with one depth every 100 meters or so. At the edge of the disk the sea floor drops to 250 meters."
+        },
+        "mar": {
+          "name": "The rising sea",
+          "text": "As the ice melted, the sea rose about 130 meters all over the planet. Around 14,500 years ago it jumped: between 14 and 20 meters in five centuries or less. The water here is clearer than the real thing."
+        },
+        "atlantida": {
+          "name": "Was this Atlantis?",
+          "text": "The French geologist Jacques Collina-Girard proposed it in 2001: a real island before the Pillars of Hercules, sunk about 11,300 years ago and remembered down to Plato. He put its summit 56 meters deep.",
+          "against": "The European map puts the summit at 71 meters: it would have sunk more than a thousand years earlier. The island was small, and the classicist Heinz-Günther Nesselrath thinks it likelier that Plato made the story up."
+        },
+        "paso": {
+          "name": "The pass that is cut",
+          "text": "A low neck of land joins the island to the southeastern rock. It is the first thing the sea swallows: once it rises 3 meters, they are apart. At the pace of that time, that takes about 75 years."
+        },
+        "ultima-roca": {
+          "name": "The last rock",
+          "text": "This is the highest point of the bank. Going by the global curve, the sea covered it about 13,000 years ago; here it may have been earlier. By the date Plato gives, it had been underwater for more than a thousand years."
+        },
+        "orilla": {
+          "name": "Beaches, dunes and ledges",
+          "text": "The map of the sea floor shows nothing smaller than about 100 meters. The beaches, the dunes and the rock ledges are our own, so that the island can be seen at human scale."
+        },
+        "pinares": {
+          "name": "Pines, junipers and scrub",
+          "text": "Caves in Gibraltar hold charcoal and pollen of stone pine, juniper, mastic and wild olive from the Ice Age. That they also grew on this island is a guess: we know of no samples from here."
+        },
+        "ahogados": {
+          "name": "Drowned pines",
+          "text": "In a 50-year lifetime the sea rose about 2 meters and the shore moved some 40 inland. That is our own estimate, from the slope of this island. The dead trunks show how far the woods once reached."
+        },
+        "aves": {
+          "name": "Great auks and gannets",
+          "text": "Bones of both birds, from this same period, were found in Nerja Cave, in Málaga. The great auk could not fly, stood about 75 centimeters tall and died out in the 19th century. That they stopped on this island is our guess."
+        },
+        "focas": {
+          "name": "Monk seals",
+          "text": "Two chambers of Nerja Cave hold one monk seal bone each: the animal lived on this coast. We put them in the calmest cove; the spot is our choice."
+        },
+        "barco-de-hoy": {
+          "name": "A ship of today",
+          "text": "This cargo ship is 300 meters long and gives the scale. Between 110,000 and 120,000 ships a year pass through the Strait. Below its hull there are still more than 50 meters of water down to the top of the bank."
+        }
+      }
+    },
+    "posible": {
+      "when": "About 14,600 years ago",
+      "intro": "The same island at sunset, with the people who may have lived on it: hunters and fishers, with no advanced technology. The sea rises, the camp moves and in the end they have to leave.",
+      "missing": "No human remains have been found on the bank: the whole camp is a guess. There are no deer or horses, because at that time the island was not joined to the mainland.",
+      "sea": [
+        {
+          "label": "About 14,600 years ago",
+          "note": "A group camps on the beach, at the foot of the cape. There is a shore for gathering shellfish and there are pines for the fire."
+        },
+        {
+          "label": "About 14,300 years ago",
+          "note": "The first camp is underwater and the island has split in two. The fire now burns farther up the slope."
+        },
+        {
+          "label": "About 14,000 years ago",
+          "note": "Less than half of the land is left. The last fire burns up the slope and the canoes are already in the water."
+        },
+        {
+          "label": "About 13,300 years ago",
+          "note": "Only a rock still shows. It is good for birds and seals, not for people."
+        },
+        {
+          "label": "About 11,600 years ago, Plato’s date",
+          "note": "There is nothing left to see. If anyone remembered the island, the story was already more than a thousand years old."
+        }
+      ],
+      "pieces": {
+        "campamento": {
+          "name": "Camp on the beach",
+          "text": "People lived on both sides of the Strait, and very likely on the plains that the sea now covers too. Nothing has been found on this island: the place, the six huts and the people in them are our own."
+        },
+        "chozas": {
+          "name": "Huts of poles and hides",
+          "text": "La Garma cave, in Cantabria, preserves the floor of a hut more than 17,000 years old: a ring of stones enclosing 5 square meters. We added the poles and the hides."
+        },
+        "gente": {
+          "name": "Who would they be?",
+          "text": "It is not known. We made them people of the African shore because it is closer: 9 kilometers, against 14 to the Spanish side. Many adults there had their upper front teeth removed.",
+          "against": "Their DNA shows no mixing with the people across the water until about 7,500 years ago: crossing the Strait does not seem to have been common."
+        },
+        "bellotas": {
+          "name": "Acorns and pine nuts",
+          "text": "At Taforalt cave, in Morocco, acorns and pine nuts were gathered in an organized way between 15,000 and 13,700 years ago. Here they are being toasted by the fire."
+        },
+        "conchero": {
+          "name": "Shell heap",
+          "text": "Clams, mussels and limpets were everyday food in the caves of the Málaga coast, and their shells piled up with charcoal and bones. This heap copies them."
+        },
+        "pesca": {
+          "name": "Fishing and shellfish",
+          "text": "At Nerja, much of the fish from this period is sea bream and its relatives, which come close to shore. Here they fish on foot, with spears, and gather shellfish at the water’s edge: the method is our choice."
+        },
+        "canoas": {
+          "name": "Canoes",
+          "text": "Reaching the island meant crossing about 9 kilometers of sea. No boat this old has been found in the Strait; people did reach Cyprus between 14,300 and 13,200 years ago. We invented the shape of these."
+        },
+        "segundo-campamento": {
+          "name": "Camp on the slope",
+          "text": "With 5 more meters of sea, the first beach is underwater. The fire is lit 8 meters higher, on the slope, 55 meters from the earlier spot. Some 300 years have passed: these are other people."
+        },
+        "ultimo-fuego": {
+          "name": "The last fire",
+          "text": "It burns up the slope, 4 meters above the water. The crag that is left here is about 800 meters across and gives firewood and shellfish for only a few. Anyone who got this far had to leave by sea."
+        },
+        "partida": {
+          "name": "Leaving",
+          "text": "Four canoes set out for the coast of Africa with whatever fits: hides, embers and children. There is no trace of any such journey. It is what we imagine if anyone lived here to the end."
+        },
+        "memoria": {
+          "name": "A story passed on by word of mouth",
+          "text": "One study gathers stories of drowned coasts from 21 places in Australia, told for more than 7,000 years. Perhaps a memory can last that long. From this island to Plato it would have to survive more than 10,000.",
+          "against": "In Plato the story does not travel by word of mouth but in Egyptian writings, of which there is no trace. The likeliest answer, according to the classicist Heinz-Günther Nesselrath, is that he made it up."
+        },
+        "isla": {
+          "name": "The island",
+          "text": "With the sea this low, the top of the bank was an island of 6 square kilometers. We get it by crossing today’s sea floor with the sea-level curve. The exact shoreline of each century is not known."
+        },
+        "banco": {
+          "name": "Majuán Bank",
+          "text": "An underwater mountain of layered rock, stretched from northeast to southwest. Its shape comes from soundings made from ships, with one depth every 100 meters or so. At the edge of the disk the sea floor drops to 250 meters."
+        },
+        "mar": {
+          "name": "The rising sea",
+          "text": "As the ice melted, the sea rose about 130 meters all over the planet. Around 14,500 years ago it jumped: between 14 and 20 meters in five centuries or less. The water here is clearer than the real thing."
+        },
+        "ultima-roca": {
+          "name": "The last rock",
+          "text": "This is the highest point of the bank. Going by the global curve, the sea covered it about 13,000 years ago; here it may have been earlier. By the date Plato gives, it had been underwater for more than a thousand years."
+        },
+        "orilla": {
+          "name": "Beaches, dunes and ledges",
+          "text": "The map of the sea floor shows nothing smaller than about 100 meters. The beaches, the dunes and the rock ledges are our own, so that the island can be seen at human scale."
+        },
+        "pinares": {
+          "name": "Pines, junipers and scrub",
+          "text": "Caves in Gibraltar hold charcoal and pollen of stone pine, juniper, mastic and wild olive from the Ice Age. That they also grew on this island is a guess: we know of no samples from here."
+        },
+        "ahogados": {
+          "name": "Drowned pines",
+          "text": "In a 50-year lifetime the sea rose about 2 meters and the shore moved some 40 inland. That is our own estimate, from the slope of this island. The dead trunks show how far the woods once reached."
+        },
+        "aves": {
+          "name": "Great auks and gannets",
+          "text": "Bones of both birds, from this same period, were found in Nerja Cave, in Málaga. The great auk could not fly, stood about 75 centimeters tall and died out in the 19th century. That they stopped on this island is our guess."
+        },
+        "focas": {
+          "name": "Monk seals",
+          "text": "Two chambers of Nerja Cave hold one monk seal bone each: the animal lived on this coast. We put them in the calmest cove; the spot is our choice."
+        }
+      }
+    },
+    "platon": {
+      "when": "Around 9600 BC, according to Plato",
+      "intro": "The capital of Atlantis, built to the measurements Plato gives in the Critias: five kilometers from side to side. Where he says nothing, we made the choice. Move the control and it sinks in a day and a night.",
+      "missing": "What does not fit: the outer wall, 9 kilometers from the rings; the mouth of the canal; the plain with its great ditch; and the mountains.",
+      "against": "Atlantis appears only in Plato and in those who quote him, and no trace of it has been found. 11,600 years ago there was no bronze, and there were no horse-drawn chariots or triremes. The floor of the Atlantic is ocean crust, not a sunken continent.",
+      "sea": [
+        {
+          "label": "The city still standing",
+          "note": "This is how the Critias describes it, with the harbors full of ships and noise day and night."
+        },
+        {
+          "label": "The sea comes in",
+          "note": "There were earthquakes and enormous floods, says the Timaeus. The water covers the rings. How fast it rose is not told: we chose it."
+        },
+        {
+          "label": "Only the hill is left",
+          "note": "Only the top of the hill stays above water, with the temple, the palace and the sacred grove, and the tips of the towers."
+        },
+        {
+          "label": "A day and a night later",
+          "note": "The island disappeared beneath the sea and left mud that ships could not get through. In the other model, the real sea takes about 3,000 years to rise 40 meters."
+        }
+      ],
+      "pieces": {
+        "anillos": {
+          "name": "Rings of land and sea",
+          "text": "Poseidon enclosed the hill in two rings of land and three of sea, as round as if turned on a lathe. From the outside in, they measure 3, 3, 2, 2 and 1 stadia. A stadion is about 185 meters."
+        },
+        "mar": {
+          "name": "The sea between the rings",
+          "text": "It comes in through the canal and goes around the island three times. The outer ring, 555 meters wide, is the great harbor. Its depth is our own choice: 20 meters. According to the Timaeus, everything sank in a day and a night."
+        },
+        "colina": {
+          "name": "Cleito’s hill",
+          "text": "It was a mountain, low on every side. Cleito lived here; she and Poseidon had ten sons, the first kings, and he ringed the hill with water to protect her. The text does not give its height: we made it 45 meters."
+        },
+        "puentes": {
+          "name": "Bridges with towers",
+          "text": "They cross the three rings of sea and form the road to the palace. They are one plethron wide, about 31 meters, with towers and gates. The longest spans 555 meters. The arches, and the crossing over the racetrack, are our own."
+        },
+        "pasos": {
+          "name": "Covered passages",
+          "text": "Beside the bridges, a channel was cut through each ring of land, wide enough for a single trireme and roofed over. The banks were high, so the ships pass beneath the people."
+        },
+        "canal": {
+          "name": "Canal to the ocean",
+          "text": "It runs from the sea to the outer ring: 92 meters wide, 31 deep and 9 kilometers long. You can see it cut through at the edge of the disk. The rest lies outside."
+        },
+        "muro-bronce": {
+          "name": "Bronze wall",
+          "text": "The wall of the outer ring was covered in bronze, as if it were a coat of paint. It runs for 12 kilometers. Its height is not given: here it is 24 meters. The towers and the shields are ours too.",
+          "against": "The oldest bronze known is from around 4500 BC, some 5,000 years after Plato’s date."
+        },
+        "muro-estano": {
+          "name": "Tin wall",
+          "text": "The wall of the inner ring was coated with tin, a pale gray metal. It runs for 6 kilometers. Its height is not given either."
+        },
+        "muro-oricalco": {
+          "name": "Orichalcum wall",
+          "text": "The wall of the citadel sparkled “like fire.” Plato says that by his own time orichalcum was only a name. Nobody knows which metal it was: we gave it a reddish gold.",
+          "against": "Off Gela, in Sicily, ingots of copper and zinc were found in a ship that sank around 500 BC. Some scholars call them orichalcum."
+        },
+        "templo": {
+          "name": "Temple of Poseidon",
+          "text": "It is one stadion long and half as wide: 185 by 92 meters, almost three times the Parthenon each way. It was silver with gold pinnacles and had “something barbaric” about it. The height is our choice: 54 meters."
+        },
+        "partenon": {
+          "name": "For comparison: the Parthenon",
+          "text": "The most famous temple of Plato’s Athens, at the same scale: 69.5 meters long and almost 14 high. It was not in Atlantis. We put it here to show how big the other one is."
+        },
+        "estatua": {
+          "name": "The god and the Nereids",
+          "text": "A golden Poseidon drives a chariot with six winged horses and touches the roof with his head. Around him, a hundred Nereids ride dolphins. We opened a huge doorway so you can see him from outside: that part is ours."
+        },
+        "santuario": {
+          "name": "Shrine of Cleito",
+          "text": "At the very center stood a shrine to Cleito and Poseidon, enclosed by a wall of gold, where no one could enter. The family of the ten kings began here."
+        },
+        "estatuas": {
+          "name": "Golden kings and queens",
+          "text": "Around the temple stood golden statues of the descendants of the ten kings and their wives, and offerings sent from other cities. How many is not said: we placed forty."
+        },
+        "columna": {
+          "name": "Pillar of the laws, and bulls",
+          "text": "The laws were engraved on a pillar of orichalcum, and the ten kings met there every fifth or sixth year. Bulls roamed loose in the grounds, and the kings caught them with staves and nooses, without iron weapons."
+        },
+        "palacio": {
+          "name": "Palace of the kings",
+          "text": "Each king made it bigger and finer than the one before, until it was a marvel to see. What it looked like is not told. These courtyards and towers are our invention, in the three colors of stone from the text."
+        },
+        "fuentes": {
+          "name": "Cold spring and hot spring",
+          "text": "Poseidon made them flow. Around them were trees, open-air pools and roofed baths for the winter: some for the kings, others for the people, for women and for horses."
+        },
+        "bosque": {
+          "name": "Sacred grove",
+          "text": "Poseidon’s grove had trees of every kind, of extraordinary height and beauty, and was watered from the springs. Here they grow to 45 meters."
+        },
+        "hipodromo": {
+          "name": "Racetrack",
+          "text": "A track one stadion wide ran all the way around the middle of the large ring: more than 10 kilometers. It was for horse racing. We took the chariots from the list of their army.",
+          "against": "Domestic horses and chariots spread around 2000 BC, thousands of years later."
+        },
+        "guardia": {
+          "name": "Guards’ quarters",
+          "text": "There were barracks on both sides of the track. The more trusted guards lived on the small ring, and the best of all in the citadel, next to the kings."
+        },
+        "jardines": {
+          "name": "Temples, gardens and gymnasiums",
+          "text": "The two rings held many temples, many gardens and exercise grounds, some for men and others for horses. Which ones, and where, was up to us."
+        },
+        "cocheras": {
+          "name": "Ship sheds in the rock",
+          "text": "Cutting the stone left double docks sunk into the rock, with the rock itself as their roof. The warships fit inside.",
+          "against": "They recall the Athens of Plato: its harbor of Zea came to have 196 ship sheds for triremes, some of them double."
+        },
+        "trirremes": {
+          "name": "Triremes",
+          "text": "The dockyards were full of triremes, and the fleet had 1,200 ships. Each one carries 170 rowers. We follow the measurements of the Olympias, a modern replica 37 meters long.",
+          "against": "According to Thucydides, Greek triremes began in Corinth around 700 BC."
+        },
+        "piedra": {
+          "name": "Stone in three colors",
+          "text": "It was quarried from beneath the island and the rings: one kind white, another black and another red. Some buildings were all one color, and others mixed them to please the eye."
+        },
+        "mercaderes": {
+          "name": "Great harbor and merchants",
+          "text": "The canal and the largest harbor were full of ships and merchants from everywhere, with voices, noise and clatter day and night."
+        },
+        "casas": {
+          "name": "Houses packed together",
+          "text": "Around the harbors, all the way to a wall 9 kilometers off, everything was crowded with houses. Plato does not say what they were like: ours are one to four floors high, in stone, whitewash and tile."
+        },
+        "elefantes": {
+          "name": "Elephants",
+          "text": "The island had a great many of them, because there was food to spare even for the largest and hungriest of animals. Plato does not place them in the city: we brought them here so you can see them."
+        },
+        "barro": {
+          "name": "The mud at the end",
+          "text": "After the sinking, says the Timaeus, that sea could no longer be crossed: the way was blocked by shallow mud that the island had left. That it keeps the shape of the rings is our own idea.",
+          "against": "Aristotle also wrote that the sea outside the Strait was shallow because of mud. It is not: the Atlantic is 3,646 meters deep on average."
+        }
+      }
+    }
+  },
+  "sources": {
+    "EMODnet: mapa del fondo del mar, 2024": "EMODnet: map of the sea floor, 2024",
+    "Lambeck y otros, 2014": "Lambeck and others, 2014",
+    "Instituto Español de Oceanografía: sondeos": "Spanish Institute of Oceanography: soundings",
+    "Deschamps y otros, 2012": "Deschamps and others, 2012",
+    "Reseña de Heinz-Günther Nesselrath, 2009": "Review by Heinz-Günther Nesselrath, 2009",
+    "Delgado y otros, 2012": "Delgado and others, 2012",
+    "Carrión y otros, 2018": "Carrión and others, 2018",
+    "Álvarez-Fernández y otros, 2023": "Álvarez-Fernández and others, 2023",
+    "Wikipedia: alca gigante": "Wikipedia: Great auk",
+    "Espada y otros, 2025": "Espada and others, 2025",
+    "Weniger y otros, 2019": "Weniger and others, 2019",
+    "Portero y otros, 2026": "Portero and others, 2026",
+    "Barton y otros, 2008": "Barton and others, 2008",
+    "Simões y otros, 2023": "Simões and others, 2023",
+    "Humphrey y otros, 2014": "Humphrey and others, 2014",
+    "Bradshaw y otros, 2024": "Bradshaw and others, 2024",
+    "Nunn y Reid, 2015": "Nunn and Reid, 2015",
+    "Wikipedia: Atlántida": "Wikipedia: Atlantis",
+    "Radivojević y otros, 2013": "Radivojević and others, 2013",
+    "Librado y otros, 2021": "Librado and others, 2021",
+    "Müller y otros, 2008": "Müller and others, 2008",
+    "Platón, Critias 113d": "Plato, Critias 113d",
+    "Platón, Critias 115e": "Plato, Critias 115e",
+    "Shcheglov, 2018: el estadio": "Shcheglov, 2018: the stadion",
+    "Platón, Critias 117e": "Plato, Critias 117e",
+    "Platón, Timeo 25d": "Plato, Timaeus 25d",
+    "Platón, Critias 113c": "Plato, Critias 113c",
+    "Platón, Critias 113e": "Plato, Critias 113e",
+    "Platón, Critias 115c": "Plato, Critias 115c",
+    "Platón, Critias 116a": "Plato, Critias 116a",
+    "Platón, Critias 115d": "Plato, Critias 115d",
+    "Platón, Critias 116b": "Plato, Critias 116b",
+    "Platón, Critias 116c": "Plato, Critias 116c",
+    "Platón, Critias 114e": "Plato, Critias 114e",
+    "Caponetti y otros, 2017": "Caponetti and others, 2017",
+    "Platón, Critias 116d": "Plato, Critias 116d",
+    "Perseus, Universidad Tufts: el Partenón": "Perseus, Tufts University: the Parthenon",
+    "Platón, Critias 116e": "Plato, Critias 116e",
+    "Platón, Critias 119c": "Plato, Critias 119c",
+    "Platón, Critias 119d": "Plato, Critias 119d",
+    "Platón, Critias 119e": "Plato, Critias 119e",
+    "Platón, Critias 117a": "Plato, Critias 117a",
+    "Platón, Critias 117b": "Plato, Critias 117b",
+    "Platón, Critias 117c": "Plato, Critias 117c",
+    "Platón, Critias 119a": "Plato, Critias 119a",
+    "Platón, Critias 117d": "Plato, Critias 117d",
+    "Bjørn Lovén, 2011: las cocheras de Zea": "Bjørn Lovén, 2011: the ship sheds of Zea",
+    "Platón, Critias 119b": "Plato, Critias 119b",
+    "Revista Animus, Universidad de Chicago: Olympias": "Animus, University of Chicago: Olympias",
+    "Trireme Trust: el trirreme Olympias": "Trireme Trust: the trireme Olympias",
+    "Tucídides, libro 1, capítulo 13": "Thucydides, book 1, chapter 13",
+    "Platón, Critias 115a": "Plato, Critias 115a",
+    "Aristóteles, Meteorológicos, libro 2, capítulo 1": "Aristotle, Meteorology, book 2, chapter 1",
+    "Wikipedia: océano Atlántico": "Wikipedia: Atlantic Ocean"
+  }
+}

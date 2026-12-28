@@ -1,0 +1,61 @@
+"""Pasa a WebP las imágenes de la Atlántida que usa la página.
+
+    .venv/bin/python -I blender/atlantida/images.py [tiles] [platon] [posible] [evidencia]
+
+Cada versión tiene que caber en cinco megas, así que aquí se decide cuánto detalle merece cada imagen: la que se mira
+de cerca se guarda grande, y la que solo da grano o queda detrás de algo, pequeña.
+"""
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent)]
+from comun import images, place  # noqa: E402
+
+DATA = place.DATA
+# Lado en píxeles y calidad.
+STONES = {
+    "gravel": (640, 42), "rock": (768, 46), "waves": (512, 72), "hoja": (512, 46), "muelle": (1024, 42), "sillar": (1024, 42), "losa": (1024, 45), "chapa": (1024, 46), "cobre": (1024, 46),
+    "metal": (1024, 45), "teja": (512, 46), "cal": (512, 46), "arena": (896, 42), "suelo": (896, 40), "roca": (768, 48), "piel": (512, 50),
+}
+EDGE = {"platon": (2048, 40), "posible": (3072, 50), "evidencia": (3072, 50)}  # en la ciudad, delante del corte pintado va la roca de verdad. En la isla se ve
+GROUND = {"platon": (2560, 46), "posible": (3072, 50), "evidencia": (3072, 50)}
+LIGHT = {"ground-a": (1536, 58), "ground-b": (768, 50), "works-a": (2560, 51), "works-b": (1024, 45)}
+
+
+def shrink(im, side):
+    return im if im.width <= side else im.resize((side, round(im.height * side / im.width)), Image.LANCZOS)
+
+
+def write(im, path, quality):
+    im.save(path, quality=quality, method=6)
+    print(path.name, im.size, path.stat().st_size // 1000, "KB")
+
+
+def copy(name, path, quality):
+    stone, _, version = name.partition("-")
+    side, q = EDGE.get(version, (4096, 58)) if stone == "edge" else STONES.get(stone, (1024, quality))
+    write(shrink(Image.open(DATA / f"{name}.png").convert("RGB"), side), path, q)
+
+
+def version(name, out):
+    top = images.peak(name)
+    (DATA / f"{name}-light.json").write_text(json.dumps({"top": top}))
+    print(name, "luz máxima", top)
+    for path in images.lights(name):
+        side, quality = LIGHT[path.stem.removeprefix(f"light-{name}-")]
+        a = images.curve(images.fill(np.load(path)) / top)
+        write(shrink(Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)), side), out / f"{path.stem.removeprefix('light-')}.webp", quality)
+    side, quality = GROUND[name]
+    write(shrink(Image.open(DATA / f"ground-{name}.png").convert("RGB"), side), out / f"{name}-ground.webp", quality)
+
+
+images.copy, images.version = copy, version
+
+if __name__ == "__main__":
+    images.main()
