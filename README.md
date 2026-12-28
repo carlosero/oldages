@@ -21,6 +21,7 @@ Algunos mundos tienen una maqueta 3D hecha para este proyecto. Se gira, se acerc
 | --- | --- |
 | [Giza en plena construcción](https://carlosero.github.io/oldages/#/E10/maqueta) | La Gran Pirámide a medio subir, según lo medido y según el relato de Alterwelt |
 | [La torre de Babel](https://carlosero.github.io/oldages/#/M04/maqueta) | La obra que cuenta el Génesis, y la torre de 2.430 metros del libro de los Jubileos |
+| [Santorini](https://carlosero.github.io/oldages/#/E15/maqueta) | Akrotiri, la ciudad de los frescos, pocos años antes de la gran erupción |
 
 Cuando hay varias versiones de un lugar se cambia de una a otra sin moverse del sitio. Las que son un relato siempre muestran lo que tienen en contra.
 

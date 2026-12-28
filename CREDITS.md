@@ -53,12 +53,13 @@ El suelo, la piedra y el barro de las maquetas salen de fotos de [Poly Haven](ht
 | --- | --- |
 | Giza | Coast Sand 01, Gravelly Sand, Dirt Aerial 03, Marble Cliff 04, Rock Boulder Dry y Sandstone Cracks |
 | La torre de Babel | Clay Plaster, Clay Floor 001, Mud Cracked Dry 03, Dry Mud Field 001, Rough Plaster Broken, White Rough Plaster, Yellow Brick y Reed Roof 03 |
+| Santorini | Castle Wall Slates, Stacked Stone Wall, Broken Wall, Medieval Blocks 03, Clay Plaster, Mixed Rock Tiles, Pebble Cemented Floor, Seaside Rock, Terrain Red 01, Coast Sand 04, Dry Ground Rocks, Moon Dusted 02, Cliff Side y Aerial Grass Rock |
 
-Son de Rob Tuytel, Dario Barresi, Amal Kumar, Dimitrios Savva y Rico Cilliers.
+Son de Rob Tuytel, Dario Barresi, Amal Kumar, Dimitrios Savva, Rico Cilliers, Greg Zaal, Jenelle van Heerden y James Ray Cock.
 
 **Cambios:** se mezclaron, se cambiaron de color y se les pintaron encima juntas y bloques.
 
-Los edificios, barcos, plantas, animales y personas son modelos propios. No se usó ninguno de otra parte.
+Los edificios, barcos, plantas, animales y personas son modelos propios. No se usó ninguno de otra parte. Los frescos de Santorini se volvieron a dibujar, simplificados.
 
 ## Letras
 

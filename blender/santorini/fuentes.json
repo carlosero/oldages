@@ -1,0 +1,125 @@
+{
+  "santorini-materiales": {
+    "title": "Catorce materiales de Poly Haven: muros de piedra, sillería, enlucido, losas, lava, playa, tierra seca y ceniza",
+    "authors": "Poly Haven (Rob Tuytel, Dimitrios Savva, Dario Barresi, Amal Kumar, Greg Zaal, Rico Cilliers, Jenelle van Heerden, James Ray Cock)",
+    "covers": "Color de las casas, las calles y el suelo de las dos maquetas de Santorini",
+    "license": "CC0",
+    "page": "https://polyhaven.com/license",
+    "files": [
+      {
+        "to": "santorini/materiales/castle_wall_slates_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/castle_wall_slates/castle_wall_slates_diff_2k.jpg",
+        "bytes": 2381426,
+        "md5": "abec73c50e2f2052d9c92f7ac10b8dbd"
+      },
+      {
+        "to": "santorini/materiales/stacked_stone_wall_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/stacked_stone_wall/stacked_stone_wall_diff_2k.jpg",
+        "bytes": 2812965,
+        "md5": "f20377a6d0a90386d46a82dfc0e5fc97"
+      },
+      {
+        "to": "santorini/materiales/broken_wall_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/broken_wall/broken_wall_diff_2k.jpg",
+        "bytes": 2382913,
+        "md5": "7ff0ed5c404d7a0a1b36600eb0827fab"
+      },
+      {
+        "to": "santorini/materiales/medieval_blocks_03_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_blocks_03/medieval_blocks_03_diff_2k.jpg",
+        "bytes": 3839924,
+        "md5": "1154ad6a83952dc50e14d27e236caa86"
+      },
+      {
+        "to": "santorini/materiales/clay_plaster_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_plaster/clay_plaster_diff_2k.jpg",
+        "bytes": 1621557,
+        "md5": "8e16660ba21ffad2e5fb93282b28015b"
+      },
+      {
+        "to": "santorini/materiales/mixed_rock_tiles_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mixed_rock_tiles/mixed_rock_tiles_diff_2k.jpg",
+        "bytes": 3103559,
+        "md5": "f6c2f1f7d077757f93c2f7ca419ed53e"
+      },
+      {
+        "to": "santorini/materiales/pebble_cemented_floor_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/pebble_cemented_floor/pebble_cemented_floor_diff_2k.jpg",
+        "bytes": 4738737,
+        "md5": "23e427959f217c7ef07495c1ad12861b"
+      },
+      {
+        "to": "santorini/materiales/seaside_rock_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaside_rock/seaside_rock_diff_2k.jpg",
+        "bytes": 3883057,
+        "md5": "f70bd6084c9b634daaea40b0cee34c20"
+      },
+      {
+        "to": "santorini/materiales/terrain_red_01_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/terrain_red_01/terrain_red_01_diff_2k.jpg",
+        "bytes": 1862559,
+        "md5": "fd5fec2d1bd8676dd8e686d1661b82c4"
+      },
+      {
+        "to": "santorini/materiales/coast_sand_04_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/coast_sand_04/coast_sand_04_diff_2k.jpg",
+        "bytes": 4264697,
+        "md5": "276f7b5eb446550cb7dd2b8217058f5a"
+      },
+      {
+        "to": "santorini/materiales/dry_ground_rocks_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dry_ground_rocks/dry_ground_rocks_diff_2k.jpg",
+        "bytes": 3428360,
+        "md5": "3106a1157ea4c6823b78494988ac0269"
+      },
+      {
+        "to": "santorini/materiales/moon_dusted_02_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/moon_dusted_02/moon_dusted_02_diff_2k.jpg",
+        "bytes": 2066500,
+        "md5": "3bb33da9de8524c19cf1b6e6b68443c0"
+      },
+      {
+        "to": "santorini/materiales/cliff_side_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cliff_side/cliff_side_diff_2k.jpg",
+        "bytes": 3387348,
+        "md5": "6d129836144e271b30071281241e237d"
+      },
+      {
+        "to": "santorini/materiales/aerial_grass_rock_color.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_grass_rock/aerial_grass_rock_diff_2k.jpg",
+        "bytes": 2624635,
+        "md5": "024018554c0002620127749d1f585f3d"
+      }
+    ]
+  },
+  "santorini-emodnet": {
+    "title": "EMODnet Digital Bathymetry (DTM)",
+    "authors": "EMODnet Bathymetry Consortium",
+    "covers": "Fondo del mar alrededor de 36.352, 25.404",
+    "license": "CC BY 4.0",
+    "page": "https://emodnet.ec.europa.eu/en/bathymetry",
+    "files": [
+      {
+        "to": "santorini/emodnet/fondo_36.191_36.512_25.204_25.603.tif",
+        "url": "https://ows.emodnet-bathymetry.eu/wcs?service=WCS&version=2.0.1&request=GetCoverage&CoverageId=emodnet__mean&subset=Lat(36.191,36.512)&subset=Long(25.204,25.603)&format=image/tiff",
+        "bytes": 934288,
+        "md5": "98795c4fe8f534ba79d081e4e7f4b26b"
+      }
+    ]
+  },
+  "santorini-copernicus": {
+    "title": "Copernicus DEM GLO-30",
+    "authors": "ESA; producido con datos WorldDEM-30 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, cedidos a Copernicus por la Unión Europea y la ESA",
+    "covers": "Relieve de hoy alrededor de 36.352, 25.404",
+    "license": "Uso libre con atribución (licencia de Copernicus DEM GLO-30)",
+    "page": "https://registry.opendata.aws/copernicus-dem/",
+    "files": [
+      {
+        "to": "santorini/copernicus/Copernicus_DSM_COG_10_N36_00_E025_00_DEM.tif",
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N36_00_E025_00_DEM/Copernicus_DSM_COG_10_N36_00_E025_00_DEM.tif",
+        "bytes": 3373505,
+        "md5": "e13ba583e1acaff4f794eeef543ba0b6"
+      }
+    ]
+  }
+}

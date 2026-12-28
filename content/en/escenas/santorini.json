@@ -1,0 +1,135 @@
+{
+  "title": "Santorini, before and during the eruption",
+  "versions": {
+    "evidencia": {
+      "when": "Around 1600 BC, a few years before the eruption",
+      "intro": "Akrotiri, a city of sailors and traders in the south of the island. The model is 540 meters across and true to scale. The bare stone walls are what was found; the plastered ones are what we filled in.",
+      "missing": "The damage from the last earthquake and the heaps of rubble it left are not shown: this is the city a little earlier. To the north it went on beyond the edge.",
+      "pieces": {
+        "casa-oeste": {
+          "name": "West House",
+          "text": "A freestanding house of at least two floors. Downstairs they stored and cooked food. Upstairs they wove beside a huge window and had a room with painted walls. We left the roof off so you can see inside."
+        },
+        "pescadores": {
+          "name": "The fishermen",
+          "text": "Two fishermen hold strings of fish, in two corners of the painted room in the West House. We repainted them, greatly simplified and wearing short kilts."
+        },
+        "flota": {
+          "name": "The fleet",
+          "text": "A band about 40 centimeters high ran above the windows. On the south side, decorated ships sail from one port to another. The archaeologist who directed the excavation believes the port of arrival is Akrotiri."
+        },
+        "retrete": {
+          "name": "Toilet with a drain",
+          "text": "A small upstairs room in the West House, connected to the sewer that ran beneath the lane. Other houses had one too. To mask the smell, they burned fragrant substances."
+        },
+        "primavera": {
+          "name": "The Spring Fresco",
+          "text": "Colored rocks, red lilies and swallows cover three walls of a room in the Delta complex. It was found still on its walls and very well preserved. Furniture and pottery had been stored inside."
+        },
+        "monos": {
+          "name": "The blue monkeys",
+          "text": "They climb through a mountain landscape. They were found in pieces in a room of the Beta complex, and most likely fell from the floor above. That is why it is not certain which wall they were on."
+        },
+        "xeste-3": {
+          "name": "Xeste 3",
+          "text": "A three-story building whose main facade is made of large, well-cut blocks. It does not look like a home: the rooms were joined by opening rows of doors, and its paintings speak of ceremonies for young people."
+        },
+        "azafran": {
+          "name": "The saffron gatherers",
+          "text": "Girls picking saffron flowers in the mountains. A blue monkey offers the harvest to a seated woman, perhaps a goddess. Beside her is a griffin, a winged lion with the head of an eagle. The painting was one floor up in Xeste 3."
+        },
+        "xeste-4": {
+          "name": "Xeste 4",
+          "text": "The largest building found: more than 30 meters long, faced with pale blocks. A procession of men, almost life-size, was painted along the staircase. Nearly all of it is still unexcavated."
+        },
+        "delta": {
+          "name": "Delta complex",
+          "text": "Four houses side by side, each with its own entrance. The Spring Fresco, bronze vessels, tablets with writing and a pig stored in a room, perhaps hung from the ceiling, were found here."
+        },
+        "tienda": {
+          "name": "A shop and its mill",
+          "text": "One room held about 400 unused pots, sorted by type, and had a window ten centimeters above the street that may have served as a counter. Next door they ground grain. The same people may have run both."
+        },
+        "beta": {
+          "name": "Beta complex",
+          "text": "Several houses together, badly damaged later by a torrent. Downstairs there was a storeroom of large jars and a pile of three-legged cooking pots. Upstairs, the blue monkeys and some antelopes."
+        },
+        "damas": {
+          "name": "House of the Ladies",
+          "text": "Three floors around a square shaft that let in light. Almost all of it was used for storage, but on the top floor there were walls painted with women and with papyrus."
+        },
+        "tinajas": {
+          "name": "Jar storeroom",
+          "text": "Three rooms full of jars of flour, barley and legumes. They faced the street through a window with three openings. It may have been a place for handing out food, or a food shop."
+        },
+        "otras-casas": {
+          "name": "Partly excavated houses",
+          "text": "Among the known houses, others peek out that have barely been touched, such as the House of the Anchor, Gamma and Xeste 2. We follow the line of their walls; the interiors and almost all the windows are our choice."
+        },
+        "plaza": {
+          "name": "Triangle Square",
+          "text": "It lies between the West House, the Delta complex and the House of the Anchor. When the city was rebuilt after an earthquake, the rubble was dumped here and the ground rose. That is why the ground floors ended up half buried."
+        },
+        "calles": {
+          "name": "Streets and sewer",
+          "text": "Telchines Street and the others had large paving slabs and a slope to carry off the rain. Beneath them ran a sewer that the toilets emptied into. We left a stretch open so you can see it."
+        },
+        "cuernos": {
+          "name": "Double horns",
+          "text": "They are made of pale stone and were found beside the entrance to a house, in the square that bears their name. The archaeologist who directed the excavation believes they crowned it, so that is where we put them."
+        },
+        "pisos-altos": {
+          "name": "Missing floors and roofs",
+          "text": "Many walls still stand several meters high, but the roofs are gone. We completed them with what was found: packed earth over trunks and branches, topped with small beach pebbles. What we added is plastered, to tell it apart."
+        },
+        "ciudad": {
+          "name": "The rest of the city",
+          "text": "A little more than one hectare has been excavated. The city is estimated to have covered about twenty. These houses imitate the ones that were found; how many there are and where they stand is our choice."
+        },
+        "puerto": {
+          "name": "The harbor",
+          "text": "It has not been found. In those days the coast had a cove on each side of the city, sheltered from the north wind. Here the ships are pulled up on the sand, with no docks, as in the fresco."
+        },
+        "barcos": {
+          "name": "Ships",
+          "text": "A long hull, a cabin at the stern and men paddling, as in the frieze. Estimates of their length range from 24 to 34 meters; we use 24. How many there were is our choice. The dolphins come from their painted pottery."
+        },
+        "taller": {
+          "name": "Metal workshop",
+          "text": "A mold, a piece of crucible with copper on it and two bellows nozzles prove that metal was worked here. Where the workshop stood is not known; we chose this spot."
+        },
+        "gente": {
+          "name": "The people",
+          "text": "The men wear a short kilt or a white robe, and the women wear long dresses and jewelry, as in the paintings. How many people lived here is not known; these figures only give an idea."
+        },
+        "animales": {
+          "name": "Animals",
+          "text": "Eight out of every ten livestock bones found are from sheep or goats, and almost all the rest are from pigs. The street corners were built of hard stone, perhaps so that pack animals would not wear them down."
+        },
+        "campos": {
+          "name": "Fields and trees",
+          "text": "They ate barley, legumes, figs and almonds, and made oil and wine. The charcoal that was found points to a wetter island than today’s, with oaks and olive trees. The layout of the fields is ours."
+        },
+        "cabo": {
+          "name": "The headland",
+          "text": "The city stood at the tip of a small headland between two coves. The shoreline follows the map drawn by the excavation team, and we chose the height of the hills. Today the beach is about 120 meters farther out."
+        },
+        "mar": {
+          "name": "The sea",
+          "text": "Metal, pottery and other goods arrived this way. About a quarter of the copper in Crete’s bronzes came from Cyprus, and the archaeologist who directed the excavation believes Akrotiri helped to ship it."
+        }
+      }
+    }
+  },
+  "sources": {
+    "Palyvou (2012): pintura y arquitectura": "Palyvou (2012): painting and architecture",
+    "Dartmouth College: lección sobre Akrotiri": "Dartmouth College: lesson on Akrotiri",
+    "Museo Arqueológico Nacional de Atenas": "National Archaeological Museum, Athens",
+    "Palyvou (1986): el plano de la ciudad": "Palyvou (1986): the town plan",
+    "Trinks y otros (2017): Akrotiri medida con láser": "Trinks and others (2017): Akrotiri measured by laser",
+    "Theodorakopoulou y otros (2017): en busca del puerto": "Theodorakopoulou and others (2017): in search of the harbor",
+    "Shaw (1990): puertos del Egeo": "Shaw (1990): harbors of the Aegean",
+    "Shaw (1999): barcos y cobertizos en Creta": "Shaw (1999): ships and ship sheds in Crete",
+    "Asouti (2003): carbón y paisaje": "Asouti (2003): charcoal and landscape"
+  }
+}

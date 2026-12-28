@@ -1,0 +1,827 @@
+{
+  "world": "E15",
+  "title": "Santorini, antes y durante la erupción",
+  "center": [
+    -10,
+    -5
+  ],
+  "radius": 270,
+  "versions": {
+    "evidencia": {
+      "file": "evidencia",
+      "when": "Hacia 1600 a.C., pocos años antes de la erupción",
+      "intro": "Akrotiri, una ciudad de marinos y comerciantes en el sur de la isla. La maqueta mide 540 metros de ancho y está a escala real. Las paredes de piedra a la vista son lo que se halló; las enlucidas, lo que completamos nosotros.",
+      "missing": "No salen los destrozos del último terremoto ni los montones de escombros que dejó: esta es la ciudad un poco antes. Por el norte seguía más allá del borde.",
+      "center": [
+        -10,
+        -5
+      ],
+      "radius": 270,
+      "view": {
+        "at": [
+          -8,
+          -30,
+          10
+        ],
+        "from": [
+          158,
+          18,
+          400
+        ]
+      },
+      "pieces": [
+        {
+          "id": "casa-oeste",
+          "name": "Casa Oeste",
+          "level": "comprobado",
+          "text": "Una casa suelta de al menos dos pisos. Abajo guardaban y cocinaban. Arriba tejían junto a una ventana enorme y tenían una sala con las paredes pintadas. Va sin techo para que se vea por dentro.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            },
+            {
+              "name": "Palyvou (2012): pintura y arquitectura",
+              "url": "https://books.openedition.org/pucl/2835?lang=en"
+            }
+          ],
+          "pins": [
+            [
+              -21.8,
+              47.9,
+              27.4
+            ]
+          ],
+          "from": [
+            150,
+            42,
+            40
+          ],
+          "main": true
+        },
+        {
+          "id": "pescadores",
+          "name": "Los pescadores",
+          "level": "comprobado",
+          "text": "Dos pescadores sostienen ristras de pescado, en dos esquinas de la sala pintada de la Casa Oeste. Los pintamos de nuevo, muy simplificados y con falda corta.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -27.5,
+              44.8,
+              26.9
+            ],
+            [
+              -26.7,
+              49.0,
+              26.9
+            ]
+          ],
+          "from": [
+            62,
+            42,
+            10.5
+          ]
+        },
+        {
+          "id": "flota",
+          "name": "La flota",
+          "level": "comprobado",
+          "text": "Una banda de unos 40 centímetros de alto corría por encima de las ventanas. En el lado sur, barcos adornados viajan de un puerto a otro. Quien dirigió la excavación cree que el de llegada es Akrotiri.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            },
+            {
+              "name": "Dartmouth College: lección sobre Akrotiri",
+              "url": "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-17-narrative/"
+            }
+          ],
+          "pins": [
+            [
+              -25.9,
+              45.5,
+              27.3
+            ]
+          ],
+          "from": [
+            325,
+            38,
+            9.5
+          ]
+        },
+        {
+          "id": "retrete",
+          "name": "Retrete con desagüe",
+          "level": "comprobado",
+          "text": "Un cuarto pequeño del primer piso de la Casa Oeste, conectado a la alcantarilla que pasaba bajo el callejón. Otras casas también tenían uno. Contra el mal olor quemaban sustancias aromáticas.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -24.7,
+              41.5,
+              25.8
+            ]
+          ],
+          "from": [
+            342,
+            70,
+            6.5
+          ]
+        },
+        {
+          "id": "primavera",
+          "name": "La Primavera",
+          "level": "comprobado",
+          "text": "Rocas de colores, lirios rojos y golondrinas cubren tres paredes de un cuarto del conjunto Delta. Apareció todavía en su pared y muy bien conservada. Dentro habían guardado muebles y vasijas.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            },
+            {
+              "name": "Museo Arqueológico Nacional de Atenas",
+              "url": "https://www.namuseum.gr/en/monthly_artefact/flirtatious-pairs-in-nature/"
+            }
+          ],
+          "pins": [
+            [
+              -3.0,
+              36.0,
+              25.2
+            ]
+          ],
+          "from": [
+            114,
+            56,
+            8
+          ]
+        },
+        {
+          "id": "monos",
+          "name": "Los monos azules",
+          "level": "comprobado",
+          "text": "Trepan por un paisaje de montaña. Aparecieron en pedazos en un cuarto del conjunto Beta, y lo más probable es que cayeran del piso de arriba. Por eso no es seguro en qué pared estaban.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -8.6,
+              10.4,
+              24.5
+            ]
+          ],
+          "from": [
+            137,
+            42,
+            13.5
+          ]
+        },
+        {
+          "id": "xeste-3",
+          "name": "Xeste 3",
+          "level": "comprobado",
+          "text": "Edificio de tres pisos con la fachada principal de bloques grandes y bien tallados. No parece una vivienda: las salas se unían abriendo filas de puertas, y sus pinturas hablan de ceremonias para jóvenes.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            },
+            {
+              "name": "Palyvou (2012): pintura y arquitectura",
+              "url": "https://books.openedition.org/pucl/2835?lang=en"
+            }
+          ],
+          "pins": [
+            [
+              -38,
+              -20,
+              28.2
+            ]
+          ],
+          "from": [
+            78,
+            34,
+            52
+          ],
+          "main": true
+        },
+        {
+          "id": "azafran",
+          "name": "Las recolectoras de azafrán",
+          "level": "comprobado",
+          "text": "Muchachas que recogen flores de azafrán en la montaña. Un mono azul ofrece la cosecha a una mujer sentada, quizá una diosa, y a su lado hay un grifo: un león con alas y cabeza de águila. Estaba en el primer piso de Xeste 3.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -38.6,
+              -15.6,
+              25.8
+            ]
+          ],
+          "from": [
+            226,
+            44,
+            15
+          ]
+        },
+        {
+          "id": "xeste-4",
+          "name": "Xeste 4",
+          "level": "comprobado",
+          "text": "El edificio más grande hallado: más de 30 metros de largo, forrado de bloques claros. En la escalera había pintada una procesión de hombres casi de tamaño real. Está casi todo sin excavar.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              6.5,
+              -22,
+              21.6
+            ]
+          ],
+          "from": [
+            205,
+            34,
+            42
+          ]
+        },
+        {
+          "id": "delta",
+          "name": "Conjunto Delta",
+          "level": "comprobado",
+          "text": "Cuatro casas pegadas, cada una con su entrada. Aquí aparecieron la Primavera, vasijas de bronce, tablillas con escritura y un cerdo guardado en un cuarto, quizá colgado del techo.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -9,
+              38,
+              27.4
+            ]
+          ],
+          "from": [
+            110,
+            44,
+            66
+          ],
+          "main": true
+        },
+        {
+          "id": "tienda",
+          "name": "Una tienda y su molino",
+          "level": "comprobado",
+          "text": "En un cuarto había unas 400 vasijas sin usar, ordenadas por clases, y una ventana a diez centímetros de la calle que pudo servir de mostrador. Al lado molían grano. Quizá lo llevaba la misma gente.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -17.9,
+              25.6,
+              23
+            ],
+            [
+              -18.8,
+              18.2,
+              22.6
+            ]
+          ],
+          "from": [
+            225,
+            34,
+            24
+          ]
+        },
+        {
+          "id": "beta",
+          "name": "Conjunto Beta",
+          "level": "comprobado",
+          "text": "Varias casas juntas, muy dañadas después por un torrente. Abajo había un almacén de tinajas y un montón de ollas de tres patas. Arriba, los monos azules y unos antílopes.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -14,
+              4,
+              25.2
+            ]
+          ],
+          "from": [
+            130,
+            46,
+            42
+          ]
+        },
+        {
+          "id": "damas",
+          "name": "Casa de las Damas",
+          "level": "comprobado",
+          "text": "Tres pisos alrededor de un hueco cuadrado que daba luz. Casi todo servía de almacén, pero en el piso más alto había paredes pintadas con mujeres y con papiros.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -7.2,
+              81.4,
+              30.9
+            ]
+          ],
+          "from": [
+            165,
+            44,
+            36
+          ]
+        },
+        {
+          "id": "tinajas",
+          "name": "Almacén de tinajas",
+          "level": "comprobado",
+          "text": "Tres cuartos llenos de tinajas con harina, cebada y legumbres. Daban a la calle por una ventana de tres huecos. Pudo ser un lugar de reparto o una tienda de comida.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              14.5,
+              103.5,
+              27
+            ]
+          ],
+          "from": [
+            96,
+            38,
+            34
+          ]
+        },
+        {
+          "id": "otras-casas",
+          "name": "Casas a medio excavar",
+          "level": "comprobado",
+          "text": "Entre las casas conocidas asoman otras que apenas se han tocado, como la del Ancla, Gamma y Xeste 2. Seguimos la línea de sus muros; el interior y casi todas las ventanas los elegimos nosotros.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -27.5,
+              -1,
+              26
+            ],
+            [
+              -26.4,
+              35,
+              26.7
+            ],
+            [
+              20,
+              24,
+              24.3
+            ]
+          ],
+          "from": [
+            200,
+            36,
+            70
+          ]
+        },
+        {
+          "id": "plaza",
+          "name": "Plaza triangular",
+          "level": "comprobado",
+          "text": "Queda entre la Casa Oeste, el conjunto Delta y la Casa del Ancla. Al reconstruir la ciudad tras un terremoto echaron aquí los escombros, y el suelo subió. Por eso las plantas bajas quedaron medio hundidas.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -18.5,
+              39.5,
+              22.6
+            ]
+          ],
+          "from": [
+            196,
+            42,
+            44
+          ]
+        },
+        {
+          "id": "calles",
+          "name": "Calles y alcantarilla",
+          "level": "comprobado",
+          "text": "La calle Telchines y las demás tenían losas grandes y pendiente para la lluvia. Debajo corría una alcantarilla a la que daban los retretes. Dejamos un tramo abierto para verla.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              1.6,
+              64,
+              23.4
+            ],
+            [
+              -22.3,
+              17,
+              22.2
+            ]
+          ],
+          "from": [
+            152,
+            40,
+            34
+          ],
+          "main": true
+        },
+        {
+          "id": "cuernos",
+          "name": "Cuernos dobles",
+          "level": "posible",
+          "text": "Son de piedra clara y aparecieron junto a la entrada de una casa, en la plaza que lleva su nombre. Quien dirigió la excavación cree que la coronaban, y ahí los pusimos.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              7.3,
+              31.2,
+              26.3
+            ]
+          ],
+          "from": [
+            84,
+            15,
+            9.5
+          ]
+        },
+        {
+          "id": "pisos-altos",
+          "name": "Pisos y techos que faltan",
+          "level": "posible",
+          "text": "Muchos muros se conservan varios metros de alto, pero no los techos. Los completamos con lo que sí se halló: tierra apisonada sobre troncos y ramas, con piedritas de mar encima. Lo añadido va enlucido, para distinguirlo.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            },
+            {
+              "name": "Palyvou (2012): pintura y arquitectura",
+              "url": "https://books.openedition.org/pucl/2835?lang=en"
+            }
+          ],
+          "pins": [
+            [
+              -27,
+              -8,
+              29.3
+            ],
+            [
+              -42,
+              -24,
+              29.8
+            ],
+            [
+              2,
+              75,
+              34.1
+            ]
+          ],
+          "from": [
+            150,
+            34,
+            150
+          ],
+          "main": true
+        },
+        {
+          "id": "ciudad",
+          "name": "El resto de la ciudad",
+          "level": "posible",
+          "text": "Se ha excavado poco más de una hectárea. Se calcula que la ciudad medía unas veinte. Estas casas imitan a las halladas; cuántas son y dónde están lo elegimos nosotros.",
+          "sources": [
+            {
+              "name": "Palyvou (1986): el plano de la ciudad",
+              "url": "https://www.cambridge.org/core/journals/annual-of-the-british-school-at-athens/article/abs/notes-on-the-town-plan-of-late-cycladic-akrotiri-thera/14849934D207F3498A81BF1B156A4B5D"
+            },
+            {
+              "name": "Trinks y otros (2017): Akrotiri medida con láser",
+              "url": "https://doi.org/10.5194/isprs-archives-XLII-2-W3-631-2017"
+            }
+          ],
+          "pins": [
+            [
+              7,
+              159,
+              39.8
+            ],
+            [
+              30,
+              93,
+              33.0
+            ],
+            [
+              -55,
+              45,
+              33.2
+            ]
+          ],
+          "from": [
+            165,
+            30,
+            330
+          ],
+          "main": true
+        },
+        {
+          "id": "puerto",
+          "name": "El puerto",
+          "level": "posible",
+          "text": "No se ha encontrado. La costa tenía entonces una cala a cada lado de la ciudad, a resguardo del viento del norte. Aquí los barcos varan en la arena, sin muelles, como en el fresco.",
+          "sources": [
+            {
+              "name": "Theodorakopoulou y otros (2017): en busca del puerto",
+              "url": "https://doi.org/10.1007/978-3-319-25316-9_15"
+            },
+            {
+              "name": "Shaw (1990): puertos del Egeo",
+              "url": "https://ancientportsantiques.com/wp-content/uploads/Documents/AUTHORS/Shaw1990-LBAports.pdf"
+            },
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -125,
+              133,
+              7.0
+            ]
+          ],
+          "from": [
+            215,
+            22,
+            60
+          ],
+          "main": true
+        },
+        {
+          "id": "barcos",
+          "name": "Barcos",
+          "level": "posible",
+          "text": "Casco largo, cabina en la popa y hombres remando con pala, como en el friso. Los cálculos de su largo van de 24 a 34 metros; usamos 24. Cuántos había lo elegimos nosotros. Los delfines salen de sus vasijas pintadas.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            },
+            {
+              "name": "Shaw (1999): barcos y cobertizos en Creta",
+              "url": "https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Crete-Cyprus/Kommos-Shaw1999.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -25,
+              -156,
+              5
+            ],
+            [
+              -143,
+              137,
+              4.5
+            ]
+          ],
+          "from": [
+            170,
+            14,
+            78
+          ],
+          "main": true
+        },
+        {
+          "id": "taller",
+          "name": "Taller de metal",
+          "level": "posible",
+          "text": "Un molde, un trozo de crisol con cobre y dos boquillas de fuelle prueban que aquí se trabajaba el metal. Dónde estaba el taller no se sabe; este sitio lo elegimos nosotros.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              46,
+              -3,
+              12.6
+            ]
+          ],
+          "from": [
+            110,
+            34,
+            34
+          ]
+        },
+        {
+          "id": "gente",
+          "name": "La gente",
+          "level": "posible",
+          "text": "Los hombres llevan falda corta o túnica blanca, y las mujeres, vestidos largos y joyas, como en las pinturas. Cuántos vivían aquí no se sabe; estas figuras solo dan una idea.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -19.5,
+              37,
+              23
+            ]
+          ],
+          "from": [
+            200,
+            50,
+            18
+          ]
+        },
+        {
+          "id": "animales",
+          "name": "Animales",
+          "level": "posible",
+          "text": "Ocho de cada diez huesos de ganado hallados son de oveja o cabra, y casi todos los demás, de cerdo. Las esquinas de las calles llevaban piedra dura, quizá contra el roce de los animales de carga.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              -195,
+              166,
+              9
+            ],
+            [
+              -31,
+              -104,
+              6.5
+            ],
+            [
+              183,
+              96,
+              13
+            ]
+          ],
+          "from": [
+            165,
+            26,
+            30
+          ]
+        },
+        {
+          "id": "campos",
+          "name": "Campos y árboles",
+          "level": "posible",
+          "text": "Comían cebada, legumbres, higos y almendras, y hacían aceite y vino. El carbón hallado indica una isla más húmeda que hoy, con robles y olivos. El dibujo de los campos es nuestro.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            },
+            {
+              "name": "Asouti (2003): carbón y paisaje",
+              "url": "https://doi.org/10.1017/S0003598X0009253X"
+            }
+          ],
+          "pins": [
+            [
+              170,
+              140,
+              17
+            ],
+            [
+              -150,
+              185,
+              15.7
+            ]
+          ],
+          "from": [
+            150,
+            28,
+            120
+          ]
+        },
+        {
+          "id": "cabo",
+          "name": "El cabo",
+          "level": "comprobado",
+          "text": "La ciudad ocupaba la punta de un cabo pequeño entre dos calas. La orilla sigue el mapa del equipo que excava, y la altura de las lomas la elegimos nosotros. Hoy la playa queda unos 120 metros más afuera.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            },
+            {
+              "name": "Theodorakopoulou y otros (2017): en busca del puerto",
+              "url": "https://doi.org/10.1007/978-3-319-25316-9_15"
+            }
+          ],
+          "pins": [
+            [
+              -1,
+              -112,
+              5.8
+            ]
+          ],
+          "from": [
+            172,
+            18,
+            250
+          ],
+          "backdrop": true
+        },
+        {
+          "id": "mar",
+          "name": "El mar",
+          "level": "comprobado",
+          "text": "Por aquí llegaban metal, vasijas y otras mercancías. Cerca de una cuarta parte del cobre de los bronces de Creta venía de Chipre, y quien dirigió la excavación cree que Akrotiri ayudaba a transportarlo.",
+          "sources": [
+            {
+              "name": "Doumas (2016): Prehistoric Thera",
+              "url": "https://www.latsis-foundation.org/content/elib/book_28/thera_en.pdf"
+            }
+          ],
+          "pins": [
+            [
+              90,
+              -160,
+              1
+            ]
+          ],
+          "from": [
+            158,
+            14,
+            150
+          ],
+          "backdrop": true
+        }
+      ]
+    }
+  }
+}
