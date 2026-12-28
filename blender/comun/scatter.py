@@ -135,13 +135,13 @@ class Crowd:
     def emit(self, kind, at, piece=None, **more):
         """Humo, vapor, ceniza, fuego, niebla, cascada o salpicadura, que dibuja la página.
 
-        `kind` es smoke, steam, ash, fire, mist, fall o spray. Lo demás es opcional, y lo que falte lo pone la
-        página: `size` (ancho al salir), `height` (lo que sube o cae), `wind` (metros al este y al norte por
-        metro de alto), `amount` (1 es lo normal), `color` ("#rrggbb"), y según el caso `light`, `spread`,
-        `bolts` y `hole`. La tabla está en `blender/README.md`.
+        `kind` es smoke, steam, ash, fire, mist, fall, spray, surge o rain. Lo demás es opcional, y lo que falte
+        lo pone la página: `size` (ancho al salir), `height` (lo que sube o cae), `wind` (metros al este y al
+        norte por metro de alto), `amount` (1 es lo normal), `color` ("#rrggbb"), y según el caso `light`,
+        `spread`, `bolts`, `boltsPiece`, `hole`, `every` y `arc`. La tabla está en `blender/README.md`.
         """
-        wrong = set(more) - {"size", "height", "wind", "amount", "color", "light", "spread", "bolts", "hole"}
-        if kind not in ("smoke", "steam", "ash", "fire", "mist", "fall", "spray") or wrong:
+        wrong = set(more) - {"size", "height", "wind", "amount", "color", "light", "spread", "bolts", "boltsPiece", "hole", "every", "arc"}
+        if kind not in ("smoke", "steam", "ash", "fire", "mist", "fall", "spray", "surge", "rain") or wrong:
             raise ValueError(f"No hay emisor «{kind}» con {sorted(wrong)}")
         tidy = {k: v if isinstance(v, str) else [round(float(c), 3) for c in v] if hasattr(v, "__len__") else round(float(v), 3) for k, v in more.items()}
         self.spots.setdefault("emitters", []).append({"kind": kind, "piece": piece, "at": flat(at, 2), **tidy})

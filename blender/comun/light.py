@@ -61,6 +61,8 @@ def mood():
            "spark": r(m.get("spark", [9 * c for c in arrives]))}
     if "water" in m:  # colores (shallow, deep) y medidas (clear, rough, waves, foam)
         out["water"] = {k: r(c) if hasattr(c, "__len__") else c for k, c in m["water"].items()}
+    if "air" in m:  # el cielo que se ve al bajar: colores (zenith, horizon), metros de bruma (haze) y estrellas (stars)
+        out["air"] = {k: r(c) if hasattr(c, "__len__") else c for k, c in m["air"].items()}
     return out
 
 

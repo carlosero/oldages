@@ -253,6 +253,8 @@ def about(crowd, version):
         data["stage"]["grain"] = P.GRAIN
     if getattr(P, "GREEN", None):
         data["green"] = P.GREEN
+    if getattr(P, "METALS", None):  # qué imágenes de piedra son metal y con qué aspereza: {"bronze": 0.35}
+        data["metals"] = {name: rough for name, rough in P.METALS.items() if name in stones}
     return data
 
 

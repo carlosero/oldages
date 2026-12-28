@@ -117,9 +117,10 @@ mkdir blender/<lugar> && cp blender/comun/plantilla/*.py blender/comun/plantilla
 | `CENTER`, `RADIUS`, `HALF` | Centro del disco, su radio y medio lado del cuadrado de las imágenes: el radio y un 1 o 2 % más |
 | `FLOOR`, `EDGE_TOP` | Cara de abajo del disco, y una altura algo mayor que la del borde más alto |
 | `VERSIONS` | `{versión: {…}}`. La clave es el `file` de la versión en los textos. Dentro va su `LIGHT` y cualquier otro nombre del plan que cambie en ella, hasta el centro y el radio |
-| `LIGHT` | El sol: `azimuth`, `height`, `sun`, `power`, `disc`, `sky` y `glow`. Opcionales: `spark` (brillo en el agua) y `water` (`shallow`, `deep`, `clear`, `rough`, `waves`, `foam`). La página usa estos mismos números |
+| `LIGHT` | El sol: `azimuth`, `height`, `sun`, `power`, `disc`, `sky` y `glow`. Opcionales: `spark` (brillo en el agua), `water` (`shallow`, `deep`, `clear`, `rough`, `waves`, `foam`, `surf`) y `air` (el cielo que se ve al bajar: `zenith`, `horizon`, `haze`, `stars`; sin él sale de los demás). La página usa estos mismos números |
 | `WATER` | Altura del agua, si hay |
 | `TILES` | `{imagen: metros que cubre}` de las piedras que se repiten sobre las obras |
+| `METALS` | Cuáles de esas piedras son metal y con qué aspereza, de 0,2 (casi un espejo) a 0,5 (mate): `{"bronze": 0.35}` |
 | `STEP` | Metros entre una altura y la siguiente. Sin él, el lado del cuadrado entre 1216 |
 | `ZONES` | Trozos de agua que son otra pieza: `{pieza: anillo}`, o varios anillos |
 | `GREEN` | `{"piece": …, "bare": color}`: de qué pieza es el verde pintado en el suelo |
@@ -214,7 +215,9 @@ Para ver modelos de cerca, en fila y con sus triángulos (`--place blender/<luga
 | `kind` | Qué es | Medidas propias |
 | --- | --- | --- |
 | `smoke`, `steam` | Humo de hogueras y vapor | |
-| `ash` | Columna de un volcán | `spread`: cuánto se abre arriba. `bolts`: rayos por minuto |
+| `ash` | Columna de un volcán | `spread`: cuánto se abre arriba. `bolts`: rayos por minuto. `boltsPiece`: de qué pieza son |
+| `surge` | Nube ardiente pegada al suelo, de `size` metros de alcance | `every`: segundos entre una y otra. `arc`: entre qué rumbos corre |
+| `rain` | Lo que cae dentro de un cilindro: lluvia, nieve o piedra pómez | |
 | `fire` | Llama | `light`: metros que alumbra |
 | `mist` | Niebla baja o anillo de nubes | `hole`: radio sin niebla |
 | `fall`, `spray` | Cascada y agua pulverizada | |
