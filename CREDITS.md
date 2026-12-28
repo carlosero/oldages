@@ -45,6 +45,12 @@ Pedersén, O. (2021). *Babylon Maps*. [Zenodo](https://doi.org/10.5281/zenodo.13
 
 **Cambios:** se calcaron y se simplificaron. De ahí salen el sitio y la base de la torre y el cauce del Éufrates.
 
+### Plano de Akrotiri
+
+El trazado de la ciudad de Santorini sigue los planos de la excavación, de Clairy Palyvou, que publica Christos Doumas en *Prehistoric Thera* (2016). Se midieron y se simplificaron.
+
+Para ponerlos a escala se usó el contorno del techo que hoy cubre las ruinas, en [OpenStreetMap](https://www.openstreetmap.org/copyright), © sus colaboradores, con licencia ODbL. Ese contorno no sale en la maqueta.
+
 ## Materiales
 
 El suelo, la piedra y el barro de las maquetas salen de fotos de [Poly Haven](https://polyhaven.com/license), de uso libre (CC0):
