@@ -8,7 +8,7 @@ import { formatAgo, formatCalendar, NEWEST, OLDEST, PERIODS, TICKS, toPosition, 
 import { useFontsReady, useSize } from './hooks';
 import { layOut, type Bar } from './layout';
 import { LevelIcon } from './LevelIcon';
-import { VisitMark } from './Cube';
+import { VisitMark } from './Visits';
 
 const Lanes = memo(function Lanes({ bars, active, named, current }: { bars: Bar[]; active: string; named: boolean; current: string }) {
   const lanes = Math.max(...bars.map((bar) => bar.lane)) + 1;

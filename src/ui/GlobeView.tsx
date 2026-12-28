@@ -5,7 +5,7 @@ import { activeIds, clock, go, hrefTo, insideHref, manifest, route as routeStore
 import { eras, myths, placeOf, type Level } from '../lib/content';
 import { useDerived, useStore } from '../lib/store';
 import { useFontsReady } from './hooks';
-import { VisitMark } from './Cube';
+import { VisitMark } from './Visits';
 import { LevelIcon } from './LevelIcon';
 
 interface Pin {

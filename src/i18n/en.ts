@@ -139,6 +139,7 @@ export const en: Texts = {
     title: 'Worlds you can visit',
     intro: 'They are 3D models made for this site. Turn them, zoom in and touch anything to see what it is and how sure we can be of it.',
     mark: 'can be visited in 3D',
+    others: 'Other worlds to visit',
   },
 
   credits: { deep: 'Terrain: PaleoDEM', recent: 'Terrain: ETOPO 2022. Ice and sea: PaleoMIST', colour: 'Approximate color' },

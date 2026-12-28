@@ -9,6 +9,7 @@ import { useFontsReady } from './hooks';
 import { LanguageLinks } from './LanguageLinks';
 import { LevelIcon, LevelName } from './LevelIcon';
 import { SeaControl } from './SeaControl';
+import { OtherVisits } from './Visits';
 
 interface Props {
   world: World;
@@ -233,7 +234,7 @@ export default function SceneView({ world, version, piece, insets, onArrive }: P
         {chosen ? (
           <PieceText key={chosen.id} piece={chosen} back={() => latest.current.select(null)} />
         ) : (
-          <Overview world={world} version={version} act={act} stop={act.sea?.stops[Math.round(tide)]} onWhole={() => stage.current?.flyTo(shotOf(act))} />
+          <Overview key={`${world.id}/${version.id}`} world={world} version={version} act={act} stop={act.sea?.stops[Math.round(tide)]} onWhole={() => stage.current?.flyTo(shotOf(act))} />
         )}
       </article>
     </>
@@ -329,6 +330,7 @@ function Overview({ world, version, act, stop, onWhole }: { world: World; versio
         <LevelIcon level={version.level} size={12} />
         <span>{t.maquette.whole}</span>
       </button>
+      <OtherVisits world={world} />
     </div>
   );
 }

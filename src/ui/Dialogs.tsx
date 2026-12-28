@@ -1,9 +1,9 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { siteUrl, t } from '../i18n';
+import { t } from '../i18n';
 import { hrefTo, insideHref } from '../lib/app';
 import { canVisit, eras, levelMeaning, LEVELS, myths, worlds, type World } from '../lib/content';
-import { Cube, VisitMark } from './Cube';
 import { LevelIcon, LevelName } from './LevelIcon';
+import { Cover, Cube, visitable, VisitMark } from './Visits';
 
 const REPOSITORY = 'https://github.com/carlosero/oldages';
 
@@ -50,11 +50,11 @@ export function Visits({ onClose }: { onClose: () => void }) {
       <p className="visits-intro">{t.visits.intro}</p>
       <ul className="visits">
         {worlds.filter(canVisit).map((world) => {
-          const versions = world.versions.filter((version) => version.maquette);
+          const versions = visitable(world);
           return (
             <li key={world.id}>
               <a href={insideHref(world, versions[0])} onClick={onClose}>
-                <span className="visit-photo">{world.cover ? <img src={siteUrl(world.cover)} width="640" height="400" alt="" loading="lazy" /> : <Cube size={48} />}</span>
+                <Cover world={world} />
                 <span className="visit-name">{world.name}</span>
                 <span className="visit-when">{world.when}</span>
                 <span className="visit-versions">

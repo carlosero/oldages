@@ -3,7 +3,7 @@ import { t } from '../i18n';
 import { go, HOME, hrefTo, insideHref, MYTHS, neighbours } from '../lib/app';
 import { findNote, isActive, levelMeaning, momentOf, placeOf, type Spot, type Version, type World } from '../lib/content';
 import { formatAgo, formatCalendar, usesCalendar } from '../lib/time';
-import { Cube } from './Cube';
+import { Cube } from './Visits';
 import { LevelIcon, LevelName } from './LevelIcon';
 import { BlockView, NoteView, RichText, TableView } from './RichText';
 

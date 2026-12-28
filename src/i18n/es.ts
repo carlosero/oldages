@@ -141,6 +141,7 @@ export const es = {
     title: 'Mundos que puedes visitar',
     intro: 'Son maquetas en 3D hechas para este sitio. Gíralas, acércate y toca cada cosa para saber qué es y qué tan segura es.',
     mark: 'se puede visitar en 3D',
+    others: 'Otros mundos para visitar',
   },
 
   credits: { deep: 'Relieve: PaleoDEM', recent: 'Relieve: ETOPO 2022. Hielo y mar: PaleoMIST', colour: 'Color aproximado' },

@@ -4,7 +4,7 @@ import { loadScenes, t } from './i18n';
 import { clock, HOME, hrefTo, MYTHS, route as routeStore, startRouter } from './lib/app';
 import { canVisit, myths } from './lib/content';
 import { useDerived, useStore } from './lib/store';
-import { Cube, VisitMark } from './ui/Cube';
+import { Cube, VisitMark } from './ui/Visits';
 import { About, Visits, WorldList } from './ui/Dialogs';
 import { GlobeView } from './ui/GlobeView';
 import { COMPACT, PHONE, useMedia, useSize, useWindowHeight } from './ui/hooks';
