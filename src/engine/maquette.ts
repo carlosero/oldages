@@ -28,7 +28,7 @@ import {
 } from 'three';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { drawBed, drawZones } from './bed';
+import { drawBed, drawZones, leastFlat } from './bed';
 import { drawClouds } from './clouds';
 import { complete, Emitters, emptyFires, type Emitter, type Uniforms } from './emitters';
 import { BEAM, buildGlow, type Beam, type Halo, type Ray } from './glow';
@@ -42,6 +42,7 @@ import {
   FIRES,
   groundFragment,
   groundVertex,
+  soilVertex,
   veilFragment,
   waterEdgeFragment,
   waterFragment,
@@ -521,7 +522,8 @@ export class Maquette {
     tighten(mesh);
     if (stone.startsWith('ground')) {
       const green = this.pieces.get(this.extras.green?.piece ?? '');
-      mesh.material = this.material(piece, groundVertex, groundFragment, { barren: { value: green?.supposed.value ?? 0 } });
+      mesh.geometry.setAttribute('least', leastFlat(mesh));
+      mesh.material = this.material(piece, soilVertex, groundFragment, { barren: { value: green?.supposed.value ?? 0 } });
       this.place(mesh, piece);
     } else if (stone === 'edge') {
       mesh.material = this.material(piece, edgeVertex, edgeFragment);

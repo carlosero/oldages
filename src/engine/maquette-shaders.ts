@@ -144,6 +144,19 @@ export const groundVertex = /* glsl */ `
   }
 `;
 
+/** El terreno lleva además, en cada punto, lo inclinada que está la cara más empinada que lo toca. */
+export const soilVertex = /* glsl */ `
+  ${VERTEX}
+  attribute float least;
+  varying float vLeast;
+  void main() {
+    vec4 world = modelMatrix * vec4(position, 1.0);
+    vAt = world.xyz;
+    vLeast = least;
+    gl_Position = projectionMatrix * viewMatrix * world;
+  }
+`;
+
 export const groundFragment = /* glsl */ `
   ${FRAGMENT}
   ${APPEAR}
@@ -152,6 +165,7 @@ export const groundFragment = /* glsl */ `
   uniform float grain;  // tamaño del grano que se repite: crece con la maqueta
   uniform float barren; // 1 si las plantas son supuestas: al separar, el verde se vuelve suelo pelado
   uniform vec3 bare;
+  varying float vLeast;
   #ifdef SEA
     uniform float level;
   #endif
@@ -170,7 +184,8 @@ export const groundFragment = /* glsl */ `
     base *= mix(1.0, fine, 0.75 * near) * mix(1.0, broad, 0.45);
     // Vista desde arriba, la imagen se estira en las paredes: ahí se pone roca de lado.
     vec2 wall = (abs(n.x) > abs(n.z) ? vAt.zy : vAt.xy) / (vec2(26.0, 17.0) * grain);
-    base = mix(base, texture2D(rock, wall).rgb * 0.82, smoothstep(0.84, 0.62, n.y));
+    // Firefox en un Mac mezcla a veces dos triángulos y ve una pared donde no la hay: nunca es más empinado que lo que tiene cerca.
+    base = mix(base, texture2D(rock, wall).rgb * 0.82, smoothstep(0.84, 0.62, max(n.y, vLeast)));
     #ifdef SEA
       // Una franja mojada sigue a la orilla, esté donde esté.
       base *= 1.0 - 0.45 * smoothstep(1.6 * grain, 0.0, vAt.y - level - 0.5 * grain * broad);

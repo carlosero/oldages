@@ -3,6 +3,7 @@ import { BufferAttribute, BufferGeometry, Color, Mesh, Vector3 } from 'three';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { addFiles, buildScenes, readModel } from '../scripts/build-content.mjs';
 import { Ash } from '../src/engine/ash';
+import { leastFlat } from '../src/engine/bed';
 import { complete, countOf, placePuff, type Emitter, type Puff } from '../src/engine/emitters';
 import { Heights, insideRing } from '../src/engine/heights';
 import { spreadLabels, type Placed } from '../src/engine/labels';
@@ -196,6 +197,15 @@ describe('alturas', () => {
     holed.fill();
     expect(holed.at(10, 10)).toBe(30);
     expect(holed.at(500, 0)).toBe(-Infinity);
+  });
+
+  it('cada punto del terreno sabe lo empinada que es la peor cara que lo toca', () => {
+    const geometry = new BufferGeometry();
+    // Un llano de dos triángulos y una pared que nace en su borde este.
+    geometry.setAttribute('position', new BufferAttribute(new Float32Array([0, 0, 0, 4, 0, 0, 0, 0, -4, 4, 0, -4, 4, 9, 0]), 3));
+    geometry.setIndex([0, 1, 2, 1, 3, 2, 1, 3, 4]);
+    const least = [...leastFlat(new Mesh(geometry)).array];
+    expect(least.map((flat) => Number(flat.toFixed(2)) + 0)).toEqual([0.98, -0.02, 0.98, -0.02, -0.02]);
   });
 
   it('reconoce si un punto cae dentro de una zona', () => {
