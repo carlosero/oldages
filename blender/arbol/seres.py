@@ -225,6 +225,15 @@ def biter(wanted=5200):
 TURNS, PHASE = 1.55, 3.6  # vueltas de Nídhögg y dónde empiezan
 
 
+def aim(a, b):
+    """El giro más corto que lleva la dirección `a` a la `b`, y lo que falta después para llegar a `b`."""
+    far = np.linalg.norm(b) - np.linalg.norm(a)
+    a, b = a / np.linalg.norm(a), b / np.linalg.norm(b)
+    w = np.cross(a, b)
+    k = np.array([[0, -w[2], w[1]], [w[2], 0, -w[0]], [-w[1], w[0], 0]])
+    return np.eye(3) + k + k @ k / (1 + a @ b), b * far
+
+
 def serpents(wanted=17000):
     """Nídhögg, enroscado en la punta de la raíz, que muerde, y seis serpientes más."""
     t0 = time.time()
@@ -319,8 +328,13 @@ def serpents(wanted=17000):
         for q in (-1, 1):
             c[np.linalg.norm(v - (at + w * q * 0.72 * thick + np.array([0, 0, 0.55 * thick])), axis=1) < 0.42 * thick] = [2.4, 1.9, 0.4]
     dressed("serpientes", v, f, c, P.TILES["escamas"], 130)
+    # La cabeza se alza sobre el cuello hasta que la punta de la raíz le entra seis metros en la boca.
+    root = np.load(OUT / "n-niflheim.npz")["v"]
+    root = root[(np.hypot(*(root[:, :2] - tip[:2]).T) < 45) & (root[:, 2] < tip[2] + 128)]
+    turn, push = aim(face * 40 - up * 4.5, root[root[:, 2].argsort()[:4]].mean(0) + [-1.8, 1.4, 5.6] - base)
     for name, (v, f, c) in zip(("cabeza", "dientes"), biter()):
-        dressed(name, path[-1] + v @ np.stack([face, side, up]), f, c, P.TILES["escamas"] * 0.62, 60)
+        # `side` queda a la izquierda, así que la cabeza sale en espejo: se da la vuelta a las caras para que miren hacia fuera.
+        dressed(name, base + push + v @ np.stack([face, side, up]) @ turn.T, f[:, ::-1], c, P.TILES["escamas"] * 0.62, 60)
     print(round(time.time() - t0, 1), "s; largo de Nídhögg", round(float(np.linalg.norm(np.diff(path, axis=0), axis=1).sum())))
 
 
