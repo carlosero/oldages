@@ -12,7 +12,7 @@ import { entryFor, motionOf } from '../src/engine/motions';
 import { ruleFor } from '../src/engine/ruler';
 import { airOf, presenceOf } from '../src/engine/sky';
 import { emptySpot, Track } from '../src/engine/tracks';
-import { levelAt, rimOf, shownAt, WaterRim } from '../src/engine/water';
+import { levelAt, rimOf, seaText, shownAt, WaterRim } from '../src/engine/water';
 import { findWorld, worlds } from '../src/lib/content';
 import { findScene, groundOf, toStage, type MaquetteScene, type SceneVersion } from '../src/lib/scenes';
 
@@ -425,6 +425,15 @@ describe('mar', () => {
   it('entre dos paradas el agua queda a media altura', () => {
     const levels = [-95, -60, 0];
     expect([-1, 0, 0.5, 1, 1.5, 2, 9].map((at) => levelAt(levels, at))).toEqual([-95, -95, -77.5, -60, -30, 0, 0]);
+  });
+
+  it('la altura se lee en metros, con su signo', () => {
+    const coast = [-96, -60, 0, 14];
+    expect([0, 0.5, 1.99, 2, 3].map((at) => seaText(coast, at, 'es'))).toEqual(['−96 m', '−78 m', '−1 m', '0 m', '+14 m']);
+    expect(seaText([0, 1200], 1, 'es')).toBe('+1200 m');
+    // Con pocos metros de por medio, uno a uno iría a saltos.
+    expect([0, 0.5, 1].map((at) => seaText([0, 1.5], at, 'es'))).toEqual(['0 m', '+0,8 m', '+1,5 m']);
+    expect(seaText([0, 1.5], 0.5, 'en')).toBe('+0.8 m');
   });
 
   it('una pieza aparece y se va poco a poco', () => {

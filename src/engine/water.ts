@@ -82,6 +82,14 @@ export function levelAt(levels: number[], position: number): number {
   return levels.length < 2 ? levels[0] : levels[low] + (levels[low + 1] - levels[low]) * (at - low);
 }
 
+/** La altura del mar, para leerla: «−96 m», «+14 m», «0 m». Si entre paradas sube poco, con un decimal. */
+export function seaText(levels: number[], position: number, locale: string): string {
+  const digits = Math.max(...levels) - Math.min(...levels) < 10 ? 1 : 0;
+  const level = Number(levelAt(levels, position).toFixed(digits));
+  const size = Math.abs(level).toLocaleString(locale, { minimumFractionDigits: level && digits, maximumFractionDigits: digits });
+  return `${level < 0 ? '−' : level > 0 ? '+' : ''}${size} m`;
+}
+
 /** Cuánto existe una pieza en ese momento, de 0 a 1. Aparece y se va en un cuarto de parada. */
 export function shownAt(span: readonly [number, number] | undefined, position: number): number {
   if (!span) return 1;

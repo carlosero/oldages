@@ -31,6 +31,7 @@ const measureOf: Record<string, (bulk: Bulk) => number> = {
   WAIST: ({ tall }) => tall * 0.53,
   HOVER: () => 1,
   PACE: () => 1,
+  METAL: () => 0.35,
 };
 
 /** Lo que le toca a un modelo en una lista de la maqueta: gana el nombre más largo por el que empieza. */

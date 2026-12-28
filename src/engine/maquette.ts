@@ -111,6 +111,8 @@ interface Piece {
   shown: { value: number };
   span?: readonly [number, number];
   backdrop: boolean;
+  /** Su marca no se hunde: flota encima. */
+  buoy: boolean;
   /** Solo cambian de altura con el mar las piezas que flotan y la propia agua. */
   afloat: boolean;
 }
@@ -250,6 +252,7 @@ export class Maquette {
       shallow: new Color(...water.shallow),
       deep: new Color(...water.deep),
       clear: water.clear,
+      surf: water.surf ?? water.clear * 0.45,
       rough: water.rough,
       swell: water.waves ?? 41 * clamp(Math.sqrt(scale), 0.2, 6),
       foam: water.foam,
@@ -264,9 +267,9 @@ export class Maquette {
     this.shared = Object.fromEntries(Object.entries(uniforms).map(([name, value]) => [name, { value }]));
     this.sky = new Sky(air, this.shared);
     this.root.add(...this.sky.shown);
-    for (const { id, supposed, color, span, backdrop = false } of looks) {
+    for (const { id, supposed, color, span, backdrop = false, buoy = false } of looks) {
       const piece = { supposed: { value: supposed ? 1 : 0 }, tint: { value: new Color(color) }, picked: { value: 0 }, shown: { value: 1 } };
-      this.pieces.set(id, { ...piece, span, backdrop, afloat: false });
+      this.pieces.set(id, { ...piece, span, backdrop, buoy, afloat: false });
     }
     this.zones = Object.entries(extras.zones).filter(([id]) => this.pieces.has(id));
     this.tracks = Object.fromEntries(Object.entries(extras.paths).map(([name, data]) => [name, new Track(data)]));
@@ -379,18 +382,21 @@ export class Maquette {
 
   /** Dónde va la marca de una pieza ahora, o nada si la pieza no existe todavía o está bajo el agua. */
   markerHeight(piece: string, height: number): number | null {
-    const { shown, afloat } = this.pieces.get(piece) ?? {};
+    const { shown, afloat, buoy } = this.pieces.get(piece) ?? {};
     if (shown && shown.value < 0.5) return null;
     if (!this.sea) return height;
     if (afloat) return height + (this.shared.rise.value as number);
-    return height < (this.shared.level.value as number) - this.extent.radius * 0.002 ? null : height;
+    const level = this.shared.level.value as number;
+    if (buoy) return Math.max(height, level);
+    return height < level - this.extent.radius * 0.002 ? null : height;
   }
 
   /** La pieza que toca ese rayo. Sin el fondo es unas diez veces más rápido: el terreno es lo que más cuesta. */
   touch(ray: Raycaster, backdrop = true): Touch | null {
     const among = backdrop ? this.touchable : this.touchable.filter(({ userData }) => !this.isBackdrop(userData.piece as string));
-    const hits: Intersection[] = ray.intersectObjects(among, false);
-    const seen = hits.filter(({ object: { visible, userData } }) => visible && this.piece(userData.piece as string).shown.value > 0.5);
+    const seen = this.cross(ray, among).filter(
+      ({ object, instanceId }) => object.visible && this.piece(object.userData.piece as string).shown.value > 0.5 && this.stands(object, instanceId),
+    );
     const [first] = seen;
     if (!first) return null;
     // El humo y la niebla dejan pasar el dedo si detrás hay algo hecho, pero ganan al terreno.
@@ -401,6 +407,29 @@ export class Maquette {
       piece = this.zones.find(([, rings]) => rings.some((ring) => insideRing(ring, hit.point.x, hit.point.z)))?.[0] ?? piece;
     }
     return { piece, point: hit.point };
+  }
+
+  /** Lo que cruza ese rayo, de cerca a lejos. A los barcos los sube el sombreador: para tocarlos se baja el rayo lo mismo. */
+  private cross(ray: Raycaster, among: Object3D[]): Intersection[] {
+    const rise = this.shared.rise.value as number;
+    const [boats, rest] = [true, false].map((floats) => among.filter(({ userData }) => (rise !== 0 && userData.floats === true) === floats));
+    const hits: Intersection[] = ray.intersectObjects(rest, false);
+    if (!boats.length) return hits;
+    ray.ray.origin.y -= rise;
+    const above: Intersection[] = ray.intersectObjects(boats, false);
+    ray.ray.origin.y += rise;
+    for (const { point } of above) point.y += rise;
+    return [...hits, ...above].sort((a, b) => a.distance - b.distance);
+  }
+
+  /** ¿Está ahora esa copia? Las que dependen de la orilla se van al ahogarse o al quedar en seco. */
+  private stands(object: Object3D, copy?: number): boolean {
+    const shore = object.userData.shore as number[] | undefined;
+    if (!shore || copy === undefined) return true;
+    const { instanceMatrix, matrixWorld } = object as InstancedMesh;
+    const foot = new Vector3().fromArray(instanceMatrix.array, copy * 16 + 12).applyMatrix4(matrixWorld);
+    const wet = (this.shared.level.value as number) - foot.y;
+    return wet > shore[0] && wet < shore[1];
   }
 
   dispose() {
@@ -557,7 +586,9 @@ export class Maquette {
       this.place(mesh, piece);
     } else if (stone === 'water') this.addWater(mesh, piece);
     else {
-      mesh.material = this.material(piece, worksVertex, worksFragment, { stone: { value: this.textures[stone] ?? this.textures.plain } });
+      const metal = this.extras.metals?.[stone];
+      const defines = metal === undefined ? {} : { METAL: decimal(metal) };
+      mesh.material = this.material(piece, worksVertex, worksFragment, { stone: { value: this.textures[stone] ?? this.textures.plain } }, defines);
       this.place(mesh, piece);
     }
   }
@@ -665,23 +696,28 @@ export class Maquette {
     return { tall: max.y, wide: Math.max(-min.z, max.z) };
   }
 
-  /** Material de unas copias. Las que flotan suben con el mar, y sus marcas también. */
+  /** Material de unas copias y lo que hay que saber para tocarlas. Las que flotan suben con el mar, y sus marcas también. */
   private copyMaterial(kind: string, piece: string, moving: boolean, geometry: BufferGeometry) {
     const { TILT, ...defines } = motionOf(kind, moving, this.bulkOf(geometry), this.extras.motions);
-    if ('FLOAT' in defines) this.piece(piece).afloat = true;
+    const floats = 'FLOAT' in defines;
+    this.piece(piece).afloat ||= floats;
+    const shore = this.sea && defines.SHORE?.split(',').map(Number);
     const uniforms: Uniforms = {};
     const skin = entryFor(kind, this.extras.skins);
     // La imagen está sujeta al sitio, no al modelo: por encima de algo que anda pasaría como una sombra.
     if (skin && !moving) {
       uniforms.stone = { value: this.textures[skin[0]] ?? this.textures.plain };
       defines.SKIN = decimal(skin[1]);
+      const metal = this.extras.metals?.[skin[0]];
+      if (metal !== undefined) defines.METAL ??= decimal(metal);
     }
-    return { material: this.material(piece, copyVertex, copyFragment, uniforms, defines), tilts: TILT !== undefined };
+    return { material: this.material(piece, copyVertex, copyFragment, uniforms, defines), tilts: TILT !== undefined, ways: { floats, shore } };
   }
 
   private addCopies(mesh: InstancedMesh) {
     const { piece, copies } = mesh.userData as { piece: string; copies: string };
-    mesh.material = this.copyMaterial(copies, piece, false, mesh.geometry).material;
+    const { material, ways } = this.copyMaterial(copies, piece, false, mesh.geometry);
+    mesh.material = material;
     mesh.computeBoundingBox();
     const { min, max } = mesh.boundingBox!.clone().applyMatrix4(mesh.matrixWorld);
     this.stretch(0, min.y, max.y);
@@ -689,6 +725,7 @@ export class Maquette {
     // Con el mar cambian de altura: la bola que dice si se ven tiene que cubrir todo el recorrido.
     if (this.sea) mesh.boundingSphere!.radius += Math.max(...this.sea.map((level) => Math.abs(level - this.resting)));
     this.place(mesh, piece);
+    Object.assign(mesh.userData, ways);
   }
 
   private addTroops(models: Map<string, BufferGeometry>) {
@@ -707,13 +744,14 @@ export class Maquette {
         geometry.getAttribute('_LIGHT_A').setW(i, mover.tint / 1.6);
         geometry.getAttribute('_LIGHT_B').setW(i, mover.phase / (2 * Math.PI));
       });
-      const { material, tilts } = this.copyMaterial(kind, piece, true, geometry);
+      const { material, tilts, ways } = this.copyMaterial(kind, piece, true, geometry);
       const mesh = new InstancedMesh(geometry, material, movers.length);
       mesh.instanceMatrix.setUsage(DynamicDrawUsage);
       // Van de un lado a otro: calcular si se ven costaría más que dibujarlos.
       mesh.frustumCulled = false;
       this.troops.push({ mesh, movers, tilts });
       this.place(mesh, piece);
+      Object.assign(mesh.userData, ways);
       const tall = this.bulkOf(geometry).tall;
       for (const path of new Set(movers.map((mover) => mover.path))) {
         const heights = this.extras.paths[path].points.map(([, y]) => y);

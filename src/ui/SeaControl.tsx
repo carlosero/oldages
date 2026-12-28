@@ -1,4 +1,5 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react';
+import { seaText } from '../engine/water';
 import { t } from '../i18n';
 import type { SeaStop } from '../lib/scenes';
 
@@ -12,6 +13,8 @@ interface Props {
 /** Recorre las paradas del mar. Al soltar, el agua sigue hasta la parada más cercana. */
 export function SeaControl({ stops, at, onChange }: Props) {
   const last = stops.length - 1;
+  const { label } = stops[Math.round(at)];
+  const level = seaText(stops.map((stop) => stop.level), at, t.time.locale);
   const input = useRef<HTMLInputElement>(null);
   // El `onChange` de React avisa en cada movimiento. El `change` del navegador llega una vez, al soltar y después del
   // último movimiento: con `pointerup`, en Firefox el agua se quedaba entre dos paradas.
@@ -40,7 +43,10 @@ export function SeaControl({ stops, at, onChange }: Props) {
   return (
     <div className="sea">
       <p>
-        <span>{t.maquette.sea}</span> <strong>{stops[Math.round(at)].label}</strong>
+        <span>
+          {t.maquette.sea} <span className="sea-level">{level}</span>
+        </span>{' '}
+        <strong>{label}</strong>
       </p>
       <input
         ref={input}
@@ -50,7 +56,7 @@ export function SeaControl({ stops, at, onChange }: Props) {
         step="any"
         value={at}
         aria-label={t.maquette.sea}
-        aria-valuetext={stops[Math.round(at)].label}
+        aria-valuetext={`${label}, ${level}`}
         style={{ '--stops': last, '--at': at / last } as React.CSSProperties}
         onChange={(event) => onChange(Number(event.target.value))}
         onKeyDown={step}

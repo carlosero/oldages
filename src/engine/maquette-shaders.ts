@@ -7,7 +7,8 @@
  * Lo que tiene que ver con el cielo y la bruma está en sky.ts.
  *
  * Partes que solo se compilan si la maqueta las usa: SPAN, una pieza que no está en todo el recorrido
- * del mar; SEA, el mar sube y baja; ZONES, trozos del agua que son otra pieza; FIRES, hay fuegos que alumbran.
+ * del mar; SEA, el mar sube y baja; ZONES, trozos del agua que son otra pieza; FIRES, hay fuegos que alumbran;
+ * METAL, la aspereza de lo que es de metal.
  */
 
 import { AIR } from './sky';
@@ -97,6 +98,31 @@ const OWN_LIGHT = /* glsl */ `
   vec3 shine(vec3 lit, vec3 paint) { return mix(lit, paint * 2.1, vOwn); }
 `;
 
+const SHEEN = /* glsl */ `
+  uniform vec3 bounce; // color medio del suelo, que devuelve parte de la luz: arena, hierba, ceniza
+
+  /** Lo que devuelve una cara de ese color. El metal, sobre todo lo que tiene alrededor: cielo, suelo y sol. */
+  vec3 sheen(vec3 paint, vec3 skin, vec3 light, vec3 n) {
+    vec3 hue = paint * skin;
+    #ifdef METAL
+      vec3 r = reflect(normalize(vAt - cameraPosition), n);
+      // Está batido a mano: cada veta de su imagen mira a otro lado, y brilla y se apaga al dar la vuelta.
+      r = normalize(r + vec3(0.0, (grey(skin) - 0.6) * 0.7, 0.0));
+      float open = grey(sun * toSun.y + sky);
+      float lit = clamp(grey(light) / open, 0.0, 1.2);
+      vec3 above = mix(sky * 2.3 + sun * 0.12, sky * 1.2, smoothstep(0.0, 0.6, r.y));
+      if (air > 0.0) above = mix(above, heaven(r), air);
+      vec3 around = mix(bounce * open, above, smoothstep(-METAL, METAL, r.y)) * mix(0.35, 1.0, lit);
+      // El sol, en ancho y en estrecho. Cuanto más áspero, más se abre su destello; a la sombra no hay.
+      float near = max(dot(r, toSun), 0.0), narrow = 0.5 / pow(METAL, 4.0);
+      vec3 flash = sun * (0.7 * pow(near, 3.0) + min(0.16 * (narrow + 1.0), 4.0) * pow(near, narrow)) * smoothstep(0.35, 0.8, lit);
+      return hue * (around + light * 0.45 + flash);
+    #else
+      return hue * light;
+    #endif
+  }
+`;
+
 // --- Obras: piedra que se repite, color por cara e imagen de luz --------------------------------
 export const worksVertex = /* glsl */ `
   ${VERTEX}
@@ -121,6 +147,7 @@ export const worksFragment = /* glsl */ `
   ${FRAGMENT}
   ${APPEAR}
   ${OWN_LIGHT}
+  ${SHEEN}
   uniform sampler2D stone, lightA, lightB;
   uniform float lightTop;
   varying vec2 vTile, vLight;
@@ -132,7 +159,7 @@ export const worksFragment = /* glsl */ `
     // Sin lo supuesto tampoco está su sombra: para eso hay dos luces.
     vec3 light = mix(texture2D(lightA, vLight).rgb, texture2D(lightB, vLight).rgb, split * (1.0 - supposed)) * lightTop;
     light += firelight(n);
-    gl_FragColor = finish(shine(vPaint * texture2D(stone, vTile).rgb * light, vPaint), n);
+    gl_FragColor = finish(shine(sheen(vPaint, texture2D(stone, vTile).rgb, light, n), vPaint), n);
     ${OUTPUT}
   }
 `;
@@ -255,6 +282,7 @@ export const waterFragment = /* glsl */ `
   uniform float clear;            // metros a los que deja de verse el fondo
   uniform float rough, swell;     // fuerza de las olas y metros que cubre su imagen
   uniform float foam;             // espuma en la orilla
+  uniform float surf;             // metros de hondo hasta donde llega, y donde empiezan a calmarse las olas
   // ABYSS: a cuántas veces \`clear\` empieza lo hondo; FOAM: hay espuma. Solo se compilan si la maqueta los usa.
   #ifdef ZONES
     uniform sampler2D zones;
@@ -275,7 +303,7 @@ export const waterFragment = /* glsl */ `
     // Dos capas de olas que se cruzan. De lejos la propia imagen se aplana y no parpadea.
     vec2 s = texture2D(waves, vAt.xz / swell + time * vec2(0.006, 0.021)).rg - 0.5;
     s += texture2D(waves, vAt.zx / (swell * 2.756) + time * vec2(0.007, -0.005)).rg - 0.5;
-    s *= rough * smoothstep(0.0, 2.7 * clear, depth);
+    s *= rough * smoothstep(0.0, 6.0 * surf, depth);
     vec3 n = normalize(vec3(-s.x, 1.0, -s.y));
 
     vec3 light = mix(texture2D(groundA, at).rgb, texture2D(groundB, at).rgb, split) * lightTop;
@@ -305,9 +333,8 @@ export const waterFragment = /* glsl */ `
     #ifdef FOAM
       // Olas que llegan a la orilla en franjas y se deshacen.
       float grit = texture2D(waves, vAt.zx / (swell * 0.31) + time * 0.02).g * 0.65 + texture2D(waves, vAt.xz / (swell * 0.83)).r * 0.65;
-      float reachOf = clear * 0.45;
-      float wash = 0.5 + 0.5 * sin(depth / reachOf * 5.0 + time * 0.9 + grit * 5.0);
-      float line = smoothstep(reachOf, 0.0, depth) * smoothstep(0.35, 0.95, wash * 0.6 + grit * 0.75);
+      float wash = 0.5 + 0.5 * sin(depth / surf * 5.0 + time * 0.9 + grit * 5.0);
+      float line = smoothstep(surf, 0.0, depth) * smoothstep(0.35, 0.95, wash * 0.6 + grit * 0.75);
       c = mix(c, light * 0.86, foam * line);
     #endif
     #ifdef BEAMS
@@ -355,7 +382,7 @@ export const copyVertex = /* glsl */ `
   #ifdef SKIN
     varying vec3 vSkin; // el sitio de cada punto antes de que lo mueva el viento: así la imagen no resbala
   #endif
-  #if defined(SEA) && defined(FLOAT)
+  #ifdef SEA
     uniform sampler2D bed;
     uniform float side, bedBase, level, rise; // cuánto ha subido el agua desde donde se colocaron los barcos
   #endif
@@ -423,10 +450,16 @@ export const copyVertex = /* glsl */ `
 
   void main() {
     vec3 p = stir(position, _LIGHT_B.w);
-    #if defined(SEA) && defined(FLOAT)
-      // Los barcos suben con el mar, y donde no hay agua bastante no están.
-      vec2 berth = (modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xz / side + 0.5;
-      p *= smoothstep(0.3, 1.5, level - bedBase - texture2D(bed, berth).r);
+    #ifdef SEA
+      vec3 foot = (modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+      #ifdef FLOAT
+        // Los barcos suben con el mar, y donde no hay agua bastante no están.
+        p *= smoothstep(0.3, 1.5, level - bedBase - texture2D(bed, foot.xz / side + 0.5).r);
+      #endif
+      #ifdef SHORE
+        // Solo está con cierta agua por encima del pie: un pino hasta que se moja, una foca siempre en la orilla.
+        p *= smoothstep(-0.3, 0.3, level - foot.y - vec2(SHORE).x) - smoothstep(-0.3, 0.3, level - foot.y - vec2(SHORE).y);
+      #endif
     #endif
     vec4 world = modelMatrix * instanceMatrix * vec4(p, 1.0);
     #if defined(SEA) && defined(FLOAT)
@@ -447,7 +480,7 @@ export const copyFragment = /* glsl */ `
   ${FRAGMENT}
   ${APPEAR}
   ${OWN_LIGHT}
-  uniform vec3 bounce; // color medio del suelo, que devuelve parte de la luz: arena, hierba, ceniza
+  ${SHEEN}
   varying vec3 vPaint, vLight;
 
   // SKIN: metros que cubre una imagen que se repite. Cae por los tres lados y en cada cara gana el que la ve de frente.
@@ -472,7 +505,7 @@ export const copyFragment = /* glsl */ `
     vec3 rest = vLight - dome - beam;
     vec3 light = dome * (0.5 + 0.5 * n.y) + beam * max(dot(n, toSun), 0.0) / toSun.y + rest * 0.85;
     light += vLight * bounce * (0.5 - 0.5 * n.y) + firelight(n);
-    gl_FragColor = finish(shine(vPaint * skin(n) * light, vPaint), n);
+    gl_FragColor = finish(shine(sheen(vPaint, skin(n), light, n), vPaint), n);
     ${OUTPUT}
   }
 `;
