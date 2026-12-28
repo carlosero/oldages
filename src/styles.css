@@ -537,7 +537,7 @@ th:last-child, td:last-child { padding-right: 0; min-width: 9em; }
 .sea { width: min(420px, 100vw - var(--card-width) - 2 * var(--edge) - 16px); padding: 10px 18px 12px; background: rgb(17 23 26 / 0.92); border: 1px solid var(--line); border-radius: 18px; }
 .sea p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; font-size: 16px; color: var(--paper-soft); }
 .sea strong { font-weight: 700; color: var(--paper); }
-.sea-level { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--paper); }
+.sea-level { font-weight: 500; font-variant-numeric: lining-nums tabular-nums; color: var(--paper); }
 .sea input {
   --thumb: 24px;
   appearance: none;
