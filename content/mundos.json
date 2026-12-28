@@ -72,6 +72,7 @@
     "from": 14500, "to": 11500, "moment": 12500,
     "place": { "name": "Costas del Atlántico", "lat": 38, "lon": -16 },
     "zoom": 1.6,
+    "caveat": "El globo usa la reconstrucción PaleoMIST, que calcula el mar 81 m más abajo hace 14.500 años. La maqueta sigue el estudio citado en la ficha, que da unos 100 m.",
     "versions": [
       { "id": "evidencia", "name": "Lo medido", "level": "comprobado", "scene": "Escena real", "moment": 14500, "place": { "name": "Banco Majuán, estrecho de Gibraltar", "lat": 35.91, "lon": -5.97 } },
       { "id": "posible", "name": "Lo posible", "level": "posible", "scene": "La versión posible", "moment": 14500, "place": { "name": "Banco Majuán, estrecho de Gibraltar", "lat": 35.91, "lon": -5.97 } },

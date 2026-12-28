@@ -1,10 +1,7 @@
 {
   "world": "E07",
   "title": "La Atlántida y la costa que se hunde",
-  "center": [
-    0,
-    0
-  ],
+  "center": [0, 0],
   "radius": 2700,
   "versions": {
     "evidencia": {
@@ -13,16 +10,8 @@
       "intro": "El banco Majuán, en la boca del estrecho de Gibraltar. El relieve está medido desde barcos y va a escala real. Mueve el control: el mar sube, la isla se parte, queda en una roca y desaparece.",
       "missing": "En este banco nadie ha hallado restos de gente, así que aquí no sale nadie. España y Marruecos quedan fuera del disco, a unos 14 y 9 kilómetros de la isla.",
       "view": {
-        "at": [
-          -60,
-          -60,
-          -125
-        ],
-        "from": [
-          128,
-          21,
-          5100
-        ]
+        "at": [-60, -60, -125],
+        "from": [128, 21, 5100]
       },
       "sea": {
         "start": 0,
@@ -35,7 +24,7 @@
           {
             "label": "Hace unos 14.300 años",
             "level": -96,
-            "note": "Con 5 metros más, el agua corta el paso bajo del sur: ya son dos islas. El mar sube unos 4 centímetros por año."
+            "note": "Con 5 metros más, el agua corta el paso bajo del sur: ya son dos islas. Hace unos 14.500 años el mar se aceleró: ahora sube unos 4 centímetros por año."
           },
           {
             "label": "Hace unos 14.000 años",
@@ -45,7 +34,7 @@
           {
             "label": "Hace unos 13.300 años",
             "level": -75,
-            "note": "Solo asoma una roca de unos 400 metros. La fecha es aproximada: en esta costa el mar pudo ir hasta 20 metros por delante de la media del planeta."
+            "note": "Solo asoma una roca de unos 400 metros. La fecha sigue la media del planeta: si en esta costa el mar iba 20 metros por delante, la roca se hundió mil años antes, o más."
           },
           {
             "label": "Hace unos 11.600 años, la fecha de Platón",
@@ -64,7 +53,7 @@
           "id": "isla",
           "name": "La isla",
           "level": "posible",
-          "text": "Con el mar tan bajo, lo alto del banco era una isla de 6 kilómetros cuadrados. Sale de cruzar el fondo de hoy con la curva del mar. La orilla exacta de cada siglo no se conoce.",
+          "text": "Con el mar tan bajo, lo alto del banco era una isla de 6 kilómetros cuadrados. Sale de cruzar el fondo de hoy, como si no se hubiera movido, con la curva mundial del mar. En esta costa pudo hundirse mil años antes, o más.",
           "sources": [
             {
               "name": "Collina-Girard, 2002",
@@ -77,20 +66,14 @@
             {
               "name": "Lambeck y otros, 2014",
               "url": "https://doi.org/10.1073/pnas.1411762111"
+            },
+            {
+              "name": "Delgado y otros, 2012",
+              "url": "https://doi.org/10.1016/j.quascirev.2011.12.002"
             }
           ],
-          "pins": [
-            [
-              -700,
-              -300,
-              -78
-            ]
-          ],
-          "from": [
-            128,
-            22,
-            2200
-          ],
+          "pins": [[-700, -300, -78]],
+          "from": [128, 22, 2200],
           "main": true,
           "unseen": true
         },
@@ -113,18 +96,8 @@
               "url": "https://journals.openedition.org/pm/248"
             }
           ],
-          "pins": [
-            [
-              1500,
-              -1500,
-              -101
-            ]
-          ],
-          "from": [
-            140,
-            9,
-            3000
-          ],
+          "pins": [[1500, -1500, -101]],
+          "from": [140, 9, 3000],
           "backdrop": true,
           "buoy": true
         },
@@ -143,18 +116,8 @@
               "url": "https://doi.org/10.1038/nature10902"
             }
           ],
-          "pins": [
-            [
-              900,
-              -150,
-              -101
-            ]
-          ],
-          "from": [
-            120,
-            16,
-            1500
-          ],
+          "pins": [[900, -150, -101]],
+          "from": [120, 16, 1500],
           "main": true,
           "backdrop": true
         },
@@ -180,18 +143,8 @@
               "url": "https://bmcr.brynmawr.edu/2009/2009.09.64/"
             }
           ],
-          "pins": [
-            [
-              -1170,
-              -600,
-              -76
-            ]
-          ],
-          "from": [
-            125,
-            16,
-            1500
-          ],
+          "pins": [[-1170, -600, -76]],
+          "from": [125, 16, 1500],
           "main": true,
           "unseen": true,
           "buoy": true
@@ -200,7 +153,7 @@
           "id": "paso",
           "name": "El paso que se corta",
           "level": "posible",
-          "text": "Una lengua baja une la isla con la roca del sureste. Es lo primero que se traga el mar: con 3 metros de subida quedan separadas. Al ritmo de entonces son unos 75 años.",
+          "text": "Una lengua baja une la isla con la roca del sureste. Es lo primero que se traga el mar: con 3 metros de subida quedan separadas. Ya en pleno tirón, a 4 centímetros por año, son unos 75 años.",
           "sources": [
             {
               "name": "EMODnet: mapa del fondo del mar, 2024",
@@ -211,23 +164,10 @@
               "url": "https://doi.org/10.1073/pnas.1411762111"
             }
           ],
-          "pins": [
-            [
-              125,
-              -810,
-              -97
-            ]
-          ],
-          "from": [
-            165,
-            22,
-            700
-          ],
+          "pins": [[125, -810, -97]],
+          "from": [165, 22, 700],
           "main": true,
-          "span": [
-            0,
-            0.7
-          ],
+          "span": [0, 0.7],
           "unseen": true
         },
         {
@@ -249,18 +189,8 @@
               "url": "https://doi.org/10.1016/j.quascirev.2011.12.002"
             }
           ],
-          "pins": [
-            [
-              1040,
-              -845,
-              -71
-            ]
-          ],
-          "from": [
-            95,
-            14,
-            800
-          ],
+          "pins": [[1040, -845, -71]],
+          "from": [95, 14, 800],
           "main": true,
           "buoy": true
         },
@@ -275,18 +205,8 @@
               "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
             }
           ],
-          "pins": [
-            [
-              1222,
-              -406,
-              -99
-            ]
-          ],
-          "from": [
-            345,
-            12,
-            75
-          ]
+          "pins": [[1222, -406, -99]],
+          "from": [345, 12, 75]
         },
         {
           "id": "pinares",
@@ -299,18 +219,8 @@
               "url": "https://doi.org/10.1016/j.revpalbo.2018.09.007"
             }
           ],
-          "pins": [
-            [
-              1306,
-              -474,
-              -86
-            ]
-          ],
-          "from": [
-            40,
-            10,
-            95
-          ]
+          "pins": [[1306, -474, -86]],
+          "from": [40, 10, 95]
         },
         {
           "id": "ahogados",
@@ -327,18 +237,8 @@
               "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
             }
           ],
-          "pins": [
-            [
-              1172,
-              -452,
-              -98
-            ]
-          ],
-          "from": [
-            330,
-            10,
-            50
-          ]
+          "pins": [[1172, -452, -98]],
+          "from": [330, 10, 50]
         },
         {
           "id": "aves",
@@ -355,23 +255,8 @@
               "url": "https://en.wikipedia.org/wiki/Great_auk"
             }
           ],
-          "pins": [
-            [
-              1037.8,
-              -866.5,
-              -70.2
-            ],
-            [
-              1414.7,
-              -813.3,
-              -99.4
-            ]
-          ],
-          "from": [
-            105,
-            9,
-            28
-          ],
+          "pins": [[1037.8, -866.5, -70.2], [1414.7, -813.3, -99.4]],
+          "from": [105, 9, 28],
           "main": true
         },
         {
@@ -385,18 +270,8 @@
               "url": "https://doi.org/10.4000/paleo.7713"
             }
           ],
-          "pins": [
-            [
-              943,
-              636,
-              -99.6
-            ]
-          ],
-          "from": [
-            150,
-            12,
-            40
-          ]
+          "pins": [[943, 636, -99.6]],
+          "from": [150, 12, 40]
         },
         {
           "id": "barco-de-hoy",
@@ -409,43 +284,22 @@
               "url": "https://doi.org/10.3390/jmse13112156"
             }
           ],
-          "pins": [
-            [
-              1040,
-              -760,
-              34
-            ]
-          ],
-          "from": [
-            150,
-            9,
-            620
-          ],
+          "pins": [[1040, -760, 34]],
+          "from": [150, 9, 620],
           "main": true,
-          "span": [
-            4.7,
-            5
-          ]
+          "span": [4.7, 5]
         }
       ]
     },
     "posible": {
       "file": "posible",
       "fly": true,
-      "when": "Hace unos 14.600 años",
+      "when": "Hace unos 14.600 a 11.600 años",
       "intro": "La misma isla, al atardecer, con la gente que pudo vivir en ella: cazadores y pescadores, sin tecnología avanzada. El mar sube, el campamento se muda y al final hay que irse.",
       "missing": "En el banco no se ha hallado ningún resto de gente: todo el campamento es una suposición. No salen ciervos ni caballos, porque en esa época la isla no estuvo unida a tierra firme.",
       "view": {
-        "at": [
-          1246,
-          -466,
-          -89.5
-        ],
-        "from": [
-          20,
-          9,
-          190
-        ]
+        "at": [1246, -466, -89.5],
+        "from": [20, 9, 190]
       },
       "sea": {
         "start": 0,
@@ -453,7 +307,7 @@
           {
             "label": "Hace unos 14.600 años",
             "level": -101,
-            "note": "Un grupo acampa en la playa, al pie del cabo. Hay orilla para mariscar y pinos para el fuego."
+            "note": "Un grupo acampa en la playa, al pie del cabo. Hay orilla para mariscar y pinos para el fuego. La fecha sigue la media del planeta; aquí pudo ser antes."
           },
           {
             "label": "Hace unos 14.300 años",
@@ -493,23 +347,10 @@
               "url": "https://journals.openedition.org/pm/248"
             }
           ],
-          "pins": [
-            [
-              1262,
-              -427,
-              -96.5
-            ]
-          ],
-          "from": [
-            14,
-            11,
-            62
-          ],
+          "pins": [[1262, -427, -96.5]],
+          "from": [14, 11, 62],
           "main": true,
-          "span": [
-            0,
-            0.45
-          ]
+          "span": [0, 0.45]
         },
         {
           "id": "chozas",
@@ -522,22 +363,9 @@
               "url": "https://doi.org/10.1371/journal.pone.0362403"
             }
           ],
-          "pins": [
-            [
-              1254.5,
-              -439.5,
-              -95.6
-            ]
-          ],
-          "from": [
-            22,
-            9,
-            24
-          ],
-          "span": [
-            0,
-            0.45
-          ]
+          "pins": [[1254.5, -439.5, -95.6]],
+          "from": [22, 9, 24],
+          "span": [0, 0.45]
         },
         {
           "id": "gente",
@@ -557,23 +385,10 @@
               "url": "https://doi.org/10.1038/s41586-023-06166-6"
             }
           ],
-          "pins": [
-            [
-              1250.5,
-              -551,
-              -80
-            ]
-          ],
-          "from": [
-            20,
-            10,
-            17
-          ],
+          "pins": [[1250.5, -551, -80]],
+          "from": [20, 10, 17],
           "main": true,
-          "span": [
-            0,
-            2.4
-          ]
+          "span": [0, 2.4]
         },
         {
           "id": "bellotas",
@@ -586,22 +401,9 @@
               "url": "https://doi.org/10.1073/pnas.1318176111"
             }
           ],
-          "pins": [
-            [
-              1271.2,
-              -425.4,
-              -97
-            ]
-          ],
-          "from": [
-            350,
-            14,
-            13
-          ],
-          "span": [
-            0,
-            0.45
-          ]
+          "pins": [[1271.2, -425.4, -97]],
+          "from": [350, 14, 13],
+          "span": [0, 0.45]
         },
         {
           "id": "conchero",
@@ -614,22 +416,9 @@
               "url": "https://doi.org/10.4000/paleo.7713"
             }
           ],
-          "pins": [
-            [
-              1281.5,
-              -417.5,
-              -97.6
-            ]
-          ],
-          "from": [
-            10,
-            14,
-            17
-          ],
-          "span": [
-            0,
-            0.3
-          ]
+          "pins": [[1281.5, -417.5, -97.6]],
+          "from": [10, 14, 17],
+          "span": [0, 0.3]
         },
         {
           "id": "pesca",
@@ -642,51 +431,25 @@
               "url": "https://doi.org/10.4000/paleo.7713"
             }
           ],
-          "pins": [
-            [
-              1254,
-              -401,
-              -99
-            ]
-          ],
-          "from": [
-            355,
-            9,
-            42
-          ],
-          "span": [
-            0,
-            1.6
-          ]
+          "pins": [[1254, -401, -99]],
+          "from": [355, 9, 42],
+          "span": [0, 1.6]
         },
         {
           "id": "canoas",
           "name": "Canoas",
           "level": "especulativo",
-          "text": "Llegar a la isla pedía cruzar unos 9 kilómetros de mar. En el Estrecho no se ha hallado ningún barco tan antiguo; a Chipre sí llegó gente hace entre 14.300 y 13.200 años. La forma de estas la inventamos.",
+          "text": "Llegar a la isla pedía cruzar unos 9 kilómetros de mar. En el Estrecho no se ha hallado ningún barco tan antiguo; a Chipre sí llegó gente, según un cálculo, hace entre 14.300 y 13.200 años. La forma de estas la inventamos.",
           "sources": [
             {
               "name": "Bradshaw y otros, 2024",
               "url": "https://doi.org/10.1073/pnas.2318293121"
             }
           ],
-          "pins": [
-            [
-              1246,
-              -411,
-              -97.4
-            ]
-          ],
-          "from": [
-            340,
-            11,
-            30
-          ],
+          "pins": [[1246, -411, -97.4]],
+          "from": [340, 11, 30],
           "main": true,
-          "span": [
-            0,
-            1.6
-          ]
+          "span": [0, 1.6]
         },
         {
           "id": "segundo-campamento",
@@ -703,23 +466,10 @@
               "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
             }
           ],
-          "pins": [
-            [
-              1256,
-              -482,
-              -88
-            ]
-          ],
-          "from": [
-            14,
-            12,
-            52
-          ],
+          "pins": [[1256, -482, -88]],
+          "from": [14, 12, 52],
           "main": true,
-          "span": [
-            0.55,
-            1.6
-          ]
+          "span": [0.55, 1.6]
         },
         {
           "id": "ultimo-fuego",
@@ -736,52 +486,26 @@
               "url": "https://doi.org/10.1371/journal.pone.0225049"
             }
           ],
-          "pins": [
-            [
-              1240,
-              -558,
-              -79.4
-            ]
-          ],
-          "from": [
-            20,
-            11,
-            46
-          ],
+          "pins": [[1240, -558, -79.4]],
+          "from": [20, 11, 46],
           "main": true,
-          "span": [
-            1.7,
-            2.6
-          ]
+          "span": [1.7, 2.6]
         },
         {
           "id": "partida",
           "name": "La marcha",
           "level": "especulativo",
-          "text": "Cuatro canoas salen hacia la costa de África con lo que cabe: pieles, brasas y niños. No hay rastro de un viaje así. Es lo que imaginamos si alguien vivió aquí hasta el final.",
+          "text": "Cuatro canoas salen hacia la costa de África con lo que cabe. No hay rastro de un viaje así. Es lo que imaginamos si alguien vivió aquí hasta el final.",
           "sources": [
             {
               "name": "Bradshaw y otros, 2024",
               "url": "https://doi.org/10.1073/pnas.2318293121"
             }
           ],
-          "pins": [
-            [
-              1345,
-              -428,
-              -84.6
-            ]
-          ],
-          "from": [
-            25,
-            8,
-            62
-          ],
+          "pins": [[1345, -428, -84.6]],
+          "from": [25, 8, 62],
           "main": true,
-          "span": [
-            1.8,
-            2.9
-          ]
+          "span": [1.8, 2.9]
         },
         {
           "id": "memoria",
@@ -801,28 +525,15 @@
               "url": "https://bmcr.brynmawr.edu/2009/2009.09.64/"
             }
           ],
-          "pins": [
-            [
-              1250.7,
-              -421.3,
-              -96.2
-            ]
-          ],
-          "from": [
-            60,
-            10,
-            13
-          ],
-          "span": [
-            0,
-            0.45
-          ]
+          "pins": [[1250.7, -421.3, -96.2]],
+          "from": [60, 10, 13],
+          "span": [0, 0.45]
         },
         {
           "id": "isla",
           "name": "La isla",
           "level": "posible",
-          "text": "Con el mar tan bajo, lo alto del banco era una isla de 6 kilómetros cuadrados. Sale de cruzar el fondo de hoy con la curva del mar. La orilla exacta de cada siglo no se conoce.",
+          "text": "Con el mar tan bajo, lo alto del banco era una isla de 6 kilómetros cuadrados. Sale de cruzar el fondo de hoy, como si no se hubiera movido, con la curva mundial del mar. En esta costa pudo hundirse mil años antes, o más.",
           "sources": [
             {
               "name": "Collina-Girard, 2002",
@@ -835,20 +546,14 @@
             {
               "name": "Lambeck y otros, 2014",
               "url": "https://doi.org/10.1073/pnas.1411762111"
+            },
+            {
+              "name": "Delgado y otros, 2012",
+              "url": "https://doi.org/10.1016/j.quascirev.2011.12.002"
             }
           ],
-          "pins": [
-            [
-              -700,
-              -300,
-              -78
-            ]
-          ],
-          "from": [
-            128,
-            22,
-            2200
-          ],
+          "pins": [[-700, -300, -78]],
+          "from": [128, 22, 2200],
           "main": true,
           "unseen": true
         },
@@ -871,18 +576,8 @@
               "url": "https://journals.openedition.org/pm/248"
             }
           ],
-          "pins": [
-            [
-              1500,
-              -1500,
-              -101
-            ]
-          ],
-          "from": [
-            140,
-            9,
-            3000
-          ],
+          "pins": [[1500, -1500, -101]],
+          "from": [140, 9, 3000],
           "backdrop": true,
           "buoy": true
         },
@@ -901,18 +596,8 @@
               "url": "https://doi.org/10.1038/nature10902"
             }
           ],
-          "pins": [
-            [
-              900,
-              -150,
-              -101
-            ]
-          ],
-          "from": [
-            120,
-            16,
-            1500
-          ],
+          "pins": [[900, -150, -101]],
+          "from": [120, 16, 1500],
           "main": true,
           "backdrop": true
         },
@@ -935,18 +620,8 @@
               "url": "https://doi.org/10.1016/j.quascirev.2011.12.002"
             }
           ],
-          "pins": [
-            [
-              1040,
-              -845,
-              -71
-            ]
-          ],
-          "from": [
-            95,
-            14,
-            800
-          ],
+          "pins": [[1040, -845, -71]],
+          "from": [95, 14, 800],
           "main": true,
           "buoy": true
         },
@@ -961,42 +636,22 @@
               "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
             }
           ],
-          "pins": [
-            [
-              1222,
-              -406,
-              -99
-            ]
-          ],
-          "from": [
-            345,
-            12,
-            75
-          ]
+          "pins": [[1222, -406, -99]],
+          "from": [345, 12, 75]
         },
         {
           "id": "pinares",
           "name": "Pinos, enebros y matorral",
           "level": "posible",
-          "text": "En las cuevas de Gibraltar hay carbón y polen de pino piñonero, enebro, lentisco y acebuche de la Edad de Hielo. Que crecieran también en esta isla es una suposición: no conocemos muestras de aquí.",
+          "text": "En las cuevas de Gibraltar hay carbón y polen de pino piñonero, enebro, encina o coscoja, lentisco y acebuche de la Edad de Hielo. Que crecieran también en esta isla es una suposición: no conocemos muestras de aquí.",
           "sources": [
             {
               "name": "Carrión y otros, 2018",
               "url": "https://doi.org/10.1016/j.revpalbo.2018.09.007"
             }
           ],
-          "pins": [
-            [
-              1306,
-              -474,
-              -86
-            ]
-          ],
-          "from": [
-            40,
-            10,
-            95
-          ]
+          "pins": [[1306, -474, -86]],
+          "from": [40, 10, 95]
         },
         {
           "id": "ahogados",
@@ -1013,18 +668,8 @@
               "url": "https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1"
             }
           ],
-          "pins": [
-            [
-              1172,
-              -452,
-              -98
-            ]
-          ],
-          "from": [
-            330,
-            10,
-            50
-          ]
+          "pins": [[1172, -452, -98]],
+          "from": [330, 10, 50]
         },
         {
           "id": "aves",
@@ -1041,23 +686,8 @@
               "url": "https://en.wikipedia.org/wiki/Great_auk"
             }
           ],
-          "pins": [
-            [
-              1037.8,
-              -866.5,
-              -70.2
-            ],
-            [
-              1414.7,
-              -813.3,
-              -99.4
-            ]
-          ],
-          "from": [
-            105,
-            9,
-            28
-          ],
+          "pins": [[1037.8, -866.5, -70.2], [1414.7, -813.3, -99.4]],
+          "from": [105, 9, 28],
           "main": true
         },
         {
@@ -1071,26 +701,13 @@
               "url": "https://doi.org/10.4000/paleo.7713"
             }
           ],
-          "pins": [
-            [
-              943,
-              636,
-              -99.6
-            ]
-          ],
-          "from": [
-            150,
-            12,
-            40
-          ]
+          "pins": [[943, 636, -99.6]],
+          "from": [150, 12, 40]
         }
       ]
     },
     "platon": {
-      "center": [
-        0,
-        0
-      ],
+      "center": [0, 0],
       "radius": 3000,
       "file": "platon",
       "when": "Hacia 9600 a.C., según Platón",
@@ -1122,16 +739,8 @@
         ]
       },
       "view": {
-        "at": [
-          0,
-          -870,
-          0
-        ],
-        "from": [
-          167,
-          19.5,
-          4350
-        ]
+        "at": [0, -870, 0],
+        "from": [167, 19.5, 4350]
       },
       "sea": {
         "start": 0,
@@ -1178,18 +787,8 @@
               "url": "https://doi.org/10.1515/klio-2018-0005"
             }
           ],
-          "pins": [
-            [
-              1299,
-              -750,
-              14
-            ]
-          ],
-          "from": [
-            160,
-            40,
-            3400
-          ],
+          "pins": [[1299, -750, 14]],
+          "from": [160, 40, 3400],
           "main": true,
           "buoy": true
         },
@@ -1212,18 +811,8 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DTim.%3Asection%3D25d"
             }
           ],
-          "pins": [
-            [
-              -759,
-              -2086,
-              0
-            ]
-          ],
-          "from": [
-            200,
-            18,
-            900
-          ],
+          "pins": [[-759, -2086, 0]],
+          "from": [200, 18, 900],
           "backdrop": true
         },
         {
@@ -1245,18 +834,8 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D113e"
             }
           ],
-          "pins": [
-            [
-              300,
-              -180,
-              30
-            ]
-          ],
-          "from": [
-            150,
-            20,
-            900
-          ]
+          "pins": [[300, -180, 30]],
+          "from": [150, 20, 900]
         },
         {
           "id": "puentes",
@@ -1273,18 +852,8 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116a"
             }
           ],
-          "pins": [
-            [
-              1427,
-              -1701,
-              18
-            ]
-          ],
-          "from": [
-            165,
-            16,
-            620
-          ]
+          "pins": [[1427, -1701, 18]],
+          "from": [165, 16, 620]
         },
         {
           "id": "pasos",
@@ -1297,42 +866,22 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D115e"
             }
           ],
-          "pins": [
-            [
-              1191,
-              -1536,
-              8
-            ]
-          ],
-          "from": [
-            150,
-            8,
-            170
-          ]
+          "pins": [[1191, -1536, 8]],
+          "from": [150, 8, 170]
         },
         {
           "id": "canal",
           "name": "Canal al océano",
           "level": "relato",
-          "text": "Va del mar al anillo de fuera: 92 metros de ancho, 31 de hondo y 9 kilómetros de largo. En el borde del disco se ve su corte. El resto queda fuera.",
+          "text": "Va del mar al anillo de fuera: 92 metros de ancho, 31 de hondo y 9 kilómetros de largo. En el borde del disco se ve su corte. El resto queda fuera. Los dos faros de la entrada son nuestros.",
           "sources": [
             {
               "name": "Platón, Critias 115d",
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D115d"
             }
           ],
-          "pins": [
-            [
-              0,
-              -2720,
-              0
-            ]
-          ],
-          "from": [
-            185,
-            14,
-            640
-          ],
+          "pins": [[0, -2720, 0]],
+          "from": [185, 14, 640],
           "main": true
         },
         {
@@ -1353,18 +902,8 @@
               "url": "https://doi.org/10.1017/S0003598X0004984X"
             }
           ],
-          "pins": [
-            [
-              270,
-              -1919,
-              30
-            ]
-          ],
-          "from": [
-            178,
-            7,
-            420
-          ]
+          "pins": [[270, -1919, 30]],
+          "from": [178, 7, 420]
         },
         {
           "id": "muro-estano",
@@ -1377,18 +916,8 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116b"
             }
           ],
-          "pins": [
-            [
-              129,
-              -1005,
-              30
-            ]
-          ],
-          "from": [
-            176,
-            9,
-            400
-          ]
+          "pins": [[129, -1005, 30]],
+          "from": [176, 9, 400]
         },
         {
           "id": "muro-oricalco",
@@ -1412,25 +941,15 @@
               "url": "https://doi.org/10.5281/zenodo.581716"
             }
           ],
-          "pins": [
-            [
-              32,
-              -456,
-              34
-            ]
-          ],
-          "from": [
-            178,
-            11,
-            420
-          ],
+          "pins": [[32, -456, 34]],
+          "from": [178, 11, 420],
           "main": true
         },
         {
           "id": "templo",
           "name": "Templo de Poseidón",
           "level": "relato",
-          "text": "Mide un estadio de largo y medio de ancho: 185 por 92 metros, casi el triple que el Partenón por cada lado. Era de plata con remates de oro y tenía «algo de bárbaro». La altura la ponemos nosotros: 54 metros.",
+          "text": "Mide un estadio de largo y medio de ancho: 185 por 92 metros, casi el triple que el Partenón por cada lado. Iba recubierto de plata, con remates de oro, y tenía «algo de bárbaro». La altura la ponemos nosotros: 54 metros.",
           "sources": [
             {
               "name": "Platón, Critias 116d",
@@ -1441,43 +960,23 @@
               "url": "https://www.perseus.tufts.edu/hopper/artifact?name=Athens,+Parthenon&object=building"
             }
           ],
-          "pins": [
-            [
-              0,
-              176,
-              104
-            ]
-          ],
-          "from": [
-            165,
-            14,
-            520
-          ],
+          "pins": [[0, 176, 104]],
+          "from": [165, 14, 520],
           "main": true
         },
         {
           "id": "partenon",
           "name": "Para comparar: el Partenón",
           "level": "comprobado",
-          "text": "Es el templo más famoso de la Atenas de Platón, a la misma escala: 69,5 metros de largo y casi 14 de alto. No estaba en la Atlántida. Lo ponemos para que se note el tamaño del otro.",
+          "text": "Es el templo más famoso de la Atenas de Platón, a la misma escala: 69,5 metros de largo y unos 17 de alto hasta la punta del tejado. No estaba en la Atlántida. Lo ponemos para que se note el tamaño del otro.",
           "sources": [
             {
               "name": "Perseus, Universidad Tufts: el Partenón",
               "url": "https://www.perseus.tufts.edu/hopper/artifact?name=Athens,+Parthenon&object=building"
             }
           ],
-          "pins": [
-            [
-              -108,
-              176,
-              62
-            ]
-          ],
-          "from": [
-            205,
-            14,
-            330
-          ],
+          "pins": [[-108, 176, 62]],
+          "from": [205, 14, 330],
           "compare": true
         },
         {
@@ -1495,18 +994,8 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116e"
             }
           ],
-          "pins": [
-            [
-              0,
-              84,
-              62
-            ]
-          ],
-          "from": [
-            178,
-            9.6,
-            119
-          ]
+          "pins": [[0, 84, 62]],
+          "from": [178, 9.6, 119]
         },
         {
           "id": "santuario",
@@ -1519,18 +1008,8 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116c"
             }
           ],
-          "pins": [
-            [
-              0,
-              0,
-              58
-            ]
-          ],
-          "from": [
-            150,
-            22,
-            160
-          ]
+          "pins": [[0, 0, 58]],
+          "from": [150, 22, 160]
         },
         {
           "id": "estatuas",
@@ -1543,18 +1022,8 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116e"
             }
           ],
-          "pins": [
-            [
-              -68,
-              118,
-              63
-            ]
-          ],
-          "from": [
-            200,
-            9,
-            74
-          ]
+          "pins": [[-68, 118, 63]],
+          "from": [200, 9, 74]
         },
         {
           "id": "columna",
@@ -1575,22 +1044,9 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D119e"
             }
           ],
-          "pins": [
-            [
-              -58,
-              52,
-              62
-            ]
-          ],
-          "from": [
-            150,
-            12,
-            64
-          ],
-          "span": [
-            0,
-            2.3
-          ]
+          "pins": [[-58, 52, 62]],
+          "from": [150, 12, 64],
+          "span": [0, 2.3]
         },
         {
           "id": "palacio",
@@ -1611,18 +1067,8 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116b"
             }
           ],
-          "pins": [
-            [
-              -206,
-              4,
-              97
-            ]
-          ],
-          "from": [
-            205,
-            17,
-            330
-          ]
+          "pins": [[-206, 4, 97]],
+          "from": [205, 17, 330]
         },
         {
           "id": "fuentes",
@@ -1643,22 +1089,9 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117b"
             }
           ],
-          "pins": [
-            [
-              212,
-              26,
-              50
-            ]
-          ],
-          "from": [
-            130,
-            18,
-            190
-          ],
-          "span": [
-            0,
-            2.3
-          ]
+          "pins": [[212, 26, 50]],
+          "from": [130, 18, 190],
+          "span": [0, 2.3]
         },
         {
           "id": "bosque",
@@ -1671,24 +1104,14 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117b"
             }
           ],
-          "pins": [
-            [
-              170,
-              165,
-              92
-            ]
-          ],
-          "from": [
-            110,
-            16,
-            380
-          ]
+          "pins": [[170, 165, 92]],
+          "from": [110, 16, 380]
         },
         {
           "id": "hipodromo",
           "name": "Hipódromo",
           "level": "relato",
-          "text": "Una pista de un estadio de ancho daba la vuelta entera por el centro del anillo grande: más de 10 kilómetros. Era para carreras de caballos. Los carros salen de la lista que Platón da de su ejército.",
+          "text": "Una pista de un estadio de ancho daba la vuelta entera por el centro del anillo grande: más de 10 kilómetros. Era para carreras de caballos. Los carros salen de la lista que Platón da de su ejército. Las gradas son nuestras.",
           "against": "Los caballos domésticos y los carros se extendieron hacia 2000 a.C., miles de años después.",
           "sources": [
             {
@@ -1706,18 +1129,8 @@
               "url": "https://doi.org/10.1038/s41586-021-04018-9"
             }
           ],
-          "pins": [
-            [
-              431,
-              -1608,
-              13
-            ]
-          ],
-          "from": [
-            170,
-            14,
-            420
-          ],
+          "pins": [[431, -1608, 13]],
+          "from": [170, 14, 420],
           "main": true
         },
         {
@@ -1735,18 +1148,8 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117d"
             }
           ],
-          "pins": [
-            [
-              -128,
-              -1838,
-              20
-            ]
-          ],
-          "from": [
-            185,
-            16,
-            260
-          ]
+          "pins": [[-128, -1838, 20]],
+          "from": [185, 16, 260]
         },
         {
           "id": "jardines",
@@ -1759,18 +1162,8 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117c"
             }
           ],
-          "pins": [
-            [
-              27,
-              -741,
-              32
-            ]
-          ],
-          "from": [
-            190,
-            20,
-            380
-          ]
+          "pins": [[27, -741, 32]],
+          "from": [190, 20, 380]
         },
         {
           "id": "cocheras",
@@ -1794,24 +1187,14 @@
               "url": "https://tidsskrift.dk/MoDIA/article/view/122900"
             }
           ],
-          "pins": [
-            [
-              -503,
-              -1876,
-              8
-            ]
-          ],
-          "from": [
-            195,
-            7,
-            170
-          ]
+          "pins": [[-503, -1876, 8]],
+          "from": [195, 7, 170]
         },
         {
           "id": "trirremes",
           "name": "Trirremes",
           "level": "relato",
-          "text": "Los astilleros estaban llenos de trirremes, y la flota tenía 1.200 barcos. Cada uno lleva 170 remeros. Seguimos las medidas de Olympias, una réplica moderna de 37 metros.",
+          "text": "Los astilleros estaban llenos de trirremes, y la flota tenía 1.200 barcos. Platón no dice cómo eran: seguimos a Olympias, una réplica moderna de 37 metros con 170 remeros.",
           "against": "Según Tucídides, los trirremes griegos empezaron en Corinto hacia 700 a.C.",
           "sources": [
             {
@@ -1837,23 +1220,10 @@
               "url": "https://www.gutenberg.org/ebooks/7142"
             }
           ],
-          "pins": [
-            [
-              1051,
-              -1663,
-              9
-            ]
-          ],
-          "from": [
-            163,
-            11,
-            100
-          ],
+          "pins": [[1051, -1663, 9]],
+          "from": [163, 11, 100],
           "main": true,
-          "span": [
-            0,
-            1.4
-          ]
+          "span": [0, 1.4]
         },
         {
           "id": "piedra",
@@ -1870,18 +1240,9 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D116b"
             }
           ],
-          "pins": [
-            [
-              -690,
-              1195,
-              14
-            ]
-          ],
-          "from": [
-            150,
-            12,
-            190
-          ]
+          "pins": [[-690, 1195, 14]],
+          "from": [150, 12, 190],
+          "span": [0, 0.9]
         },
         {
           "id": "mercaderes",
@@ -1894,23 +1255,10 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117e"
             }
           ],
-          "pins": [
-            [
-              361,
-              -2413,
-              9
-            ]
-          ],
-          "from": [
-            190,
-            14,
-            330
-          ],
+          "pins": [[361, -2413, 9]],
+          "from": [190, 14, 330],
           "main": true,
-          "span": [
-            0,
-            1.4
-          ]
+          "span": [0, 1.4]
         },
         {
           "id": "casas",
@@ -1923,18 +1271,8 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D117e"
             }
           ],
-          "pins": [
-            [
-              -900,
-              -2560,
-              18
-            ]
-          ],
-          "from": [
-            200,
-            18,
-            480
-          ],
+          "pins": [[-900, -2560, 18]],
+          "from": [200, 18, 480],
           "backdrop": true
         },
         {
@@ -1952,18 +1290,8 @@
               "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DCriti.%3Asection%3D115a"
             }
           ],
-          "pins": [
-            [
-              450,
-              -796,
-              12
-            ]
-          ],
-          "from": [
-            352,
-            13,
-            130
-          ],
+          "pins": [[450, -796, 12]],
+          "from": [352, 13, 130],
           "main": true
         },
         {
@@ -1988,22 +1316,9 @@
               "url": "https://en.wikipedia.org/wiki/Atlantic_Ocean"
             }
           ],
-          "pins": [
-            [
-              0,
-              -1665,
-              114
-            ]
-          ],
-          "from": [
-            172,
-            10,
-            760
-          ],
-          "span": [
-            2.85,
-            3
-          ]
+          "pins": [[0, -1665, 114]],
+          "from": [172, 10, 760],
+          "span": [2.85, 3]
         }
       ]
     }

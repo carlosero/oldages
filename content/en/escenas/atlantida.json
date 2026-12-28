@@ -12,7 +12,7 @@
         },
         {
           "label": "About 14,300 years ago",
-          "note": "With 5 more meters, the water cuts the low pass in the south: now there are two islands. The sea is rising about 4 centimeters a year."
+          "note": "With 5 more meters, the water cuts the low pass in the south: now there are two islands. Around 14,500 years ago the sea sped up: it now rises about 4 centimeters a year."
         },
         {
           "label": "About 14,000 years ago",
@@ -20,7 +20,7 @@
         },
         {
           "label": "About 13,300 years ago",
-          "note": "Only a rock some 400 meters long still shows. The date is approximate: on this coast the sea may have run up to 20 meters ahead of the global average."
+          "note": "Only a rock some 400 meters long still shows. The date follows the global average: if the sea ran 20 meters ahead on this coast, the rock went under a thousand years earlier, or more."
         },
         {
           "label": "About 11,600 years ago, Plato’s date",
@@ -34,7 +34,7 @@
       "pieces": {
         "isla": {
           "name": "The island",
-          "text": "With the sea this low, the top of the bank was an island of 6 square kilometers. We get it by crossing today’s sea floor with the sea-level curve. The exact shoreline of each century is not known."
+          "text": "With the sea this low, the top of the bank was an island of 6 square kilometers. We get it by crossing today’s sea floor, as if it had never moved, with the global sea-level curve. On this coast it may have drowned a thousand years earlier, or more."
         },
         "banco": {
           "name": "Majuán Bank",
@@ -51,7 +51,7 @@
         },
         "paso": {
           "name": "The pass that is cut",
-          "text": "A low neck of land joins the island to the southeastern rock. It is the first thing the sea swallows: once it rises 3 meters, they are apart. At the pace of that time, that takes about 75 years."
+          "text": "A low neck of land joins the island to the southeastern rock. It is the first thing the sea swallows: once it rises 3 meters, they are apart. Once the jump began, at 4 centimeters a year, that takes about 75 years."
         },
         "ultima-roca": {
           "name": "The last rock",
@@ -84,13 +84,13 @@
       }
     },
     "posible": {
-      "when": "About 14,600 years ago",
+      "when": "About 14,600 to 11,600 years ago",
       "intro": "The same island at sunset, with the people who may have lived on it: hunters and fishers, with no advanced technology. The sea rises, the camp moves and in the end they have to leave.",
       "missing": "No trace of people has been found on the bank: the whole camp is a guess. There are no deer or horses, because at that time the island was not joined to the mainland.",
       "sea": [
         {
           "label": "About 14,600 years ago",
-          "note": "A group camps on the beach, at the foot of the cape. There is a shore for gathering shellfish and there are pines for the fire."
+          "note": "A group camps on the beach, at the foot of the cape. There is a shore for gathering shellfish and there are pines for the fire. The date follows the global average; here it may have been earlier."
         },
         {
           "label": "About 14,300 years ago",
@@ -137,7 +137,7 @@
         },
         "canoas": {
           "name": "Canoes",
-          "text": "Reaching the island meant crossing about 9 kilometers of sea. No boat this old has been found in the Strait; people did reach Cyprus between 14,300 and 13,200 years ago. We invented the shape of these."
+          "text": "Reaching the island meant crossing about 9 kilometers of sea. No boat this old has been found in the Strait; people did reach Cyprus, by one estimate between 14,300 and 13,200 years ago. We invented the shape of these."
         },
         "segundo-campamento": {
           "name": "Camp on the slope",
@@ -149,7 +149,7 @@
         },
         "partida": {
           "name": "Leaving",
-          "text": "Four canoes set out for the coast of Africa with whatever fits: hides, embers and children. There is no trace of any such journey. It is what we imagine if anyone lived here to the end."
+          "text": "Four canoes set out for the coast of Africa with whatever fits. There is no trace of any such journey. It is what we imagine if anyone lived here to the end."
         },
         "memoria": {
           "name": "A story passed on by word of mouth",
@@ -158,7 +158,7 @@
         },
         "isla": {
           "name": "The island",
-          "text": "With the sea this low, the top of the bank was an island of 6 square kilometers. We get it by crossing today’s sea floor with the sea-level curve. The exact shoreline of each century is not known."
+          "text": "With the sea this low, the top of the bank was an island of 6 square kilometers. We get it by crossing today’s sea floor, as if it had never moved, with the global sea-level curve. On this coast it may have drowned a thousand years earlier, or more."
         },
         "banco": {
           "name": "Majuán Bank",
@@ -178,7 +178,7 @@
         },
         "pinares": {
           "name": "Pines, junipers and scrub",
-          "text": "Caves in Gibraltar hold charcoal and pollen of stone pine, juniper, mastic and wild olive from the Ice Age. That they also grew on this island is a guess: we know of no samples from here."
+          "text": "Caves in Gibraltar hold charcoal and pollen of stone pine, juniper, holm or kermes oak, mastic and wild olive from the Ice Age. That they also grew on this island is a guess: we know of no samples from here."
         },
         "ahogados": {
           "name": "Drowned pines",
@@ -240,7 +240,7 @@
         },
         "canal": {
           "name": "Canal to the ocean",
-          "text": "It runs from the sea to the outer ring: 92 meters wide, 31 deep and 9 kilometers long. You can see it cut through at the edge of the disk. The rest lies outside."
+          "text": "It runs from the sea to the outer ring: 92 meters wide, 31 deep and 9 kilometers long. You can see it cut through at the edge of the disk. The rest lies outside. The two beacons at the entrance are ours."
         },
         "muro-bronce": {
           "name": "Bronze wall",
@@ -258,11 +258,11 @@
         },
         "templo": {
           "name": "Temple of Poseidon",
-          "text": "It is one stadion long and half as wide: 185 by 92 meters, almost three times the Parthenon each way. It was silver with gold pinnacles and had “something barbaric” about it. The height is our choice: 54 meters."
+          "text": "It is one stadion long and half as wide: 185 by 92 meters, almost three times the Parthenon each way. It was covered in silver, with gold pinnacles, and had “something barbaric” about it. The height is our choice: 54 meters."
         },
         "partenon": {
           "name": "For comparison: the Parthenon",
-          "text": "The most famous temple of Plato’s Athens, at the same scale: 69.5 meters long and almost 14 high. It was not in Atlantis. We put it here to show how big the other one is."
+          "text": "The most famous temple of Plato’s Athens, at the same scale: 69.5 meters long and about 17 high to the tip of the roof. It was not in Atlantis. We put it here to show how big the other one is."
         },
         "estatua": {
           "name": "The god and the Nereids",
@@ -294,7 +294,7 @@
         },
         "hipodromo": {
           "name": "Racetrack",
-          "text": "A track one stadion wide ran all the way around the middle of the large ring: more than 10 kilometers. It was for horse racing. The chariots come from Plato’s list of their army.",
+          "text": "A track one stadion wide ran all the way around the middle of the large ring: more than 10 kilometers. It was for horse racing. The chariots come from Plato’s list of their army. The stands are ours.",
           "against": "Domestic horses and chariots spread around 2000 BC, thousands of years later."
         },
         "guardia": {
@@ -312,7 +312,7 @@
         },
         "trirremes": {
           "name": "Triremes",
-          "text": "The dockyards were full of triremes, and the fleet had 1,200 ships. Each one carries 170 rowers. We follow the measurements of the Olympias, a modern replica 37 meters long.",
+          "text": "The dockyards were full of triremes, and the fleet had 1,200 ships. Plato does not describe them: we follow the Olympias, a modern replica 37 meters long with 170 rowers.",
           "against": "According to Thucydides, Greek triremes began in Corinth around 700 BC."
         },
         "piedra": {

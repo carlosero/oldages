@@ -54,6 +54,7 @@
     }
   },
   "E07": {
+    "caveat": "The globe uses the PaleoMIST reconstruction, which puts the sea 81 m lower 14,500 years ago. The model follows the study cited on this card, which gives about 100 m.",
     "place": "Atlantic coasts",
     "versions": {
       "evidencia": { "name": "The evidence", "place": "Majuán Bank, Strait of Gibraltar" },

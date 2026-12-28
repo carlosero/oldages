@@ -20,7 +20,7 @@
 | E05 Second high civilization | Until 32,000 years ago | Flying craft, cities in orbit and a final war | Story |
 | E06 Lost lands of the ice | 29,000 to 16,500 years ago | Continents now underwater, with the sea 134 m lower | Proven |
 | E14 The Persian Gulf valley | 30,000 to 5,000 years ago | A valley with four rivers that the sea slowly covers | Proven |
-| E07 The great thaw and Atlantis | 14,500 to 11,500 years ago | Coasts that vanish and a city of rings | Possible |
+| E07 The great thaw and Atlantis | 14,500 to 11,500 years ago | Coasts the sea swallows; the city of rings is a story told by Plato | Possible |
 | E08 The first temples | 9500 to 8000 BC | Pillars carved with animals, and no cities around them | Proven |
 | E09 Green Sahara and floods | 11,000 to 5,000 years ago | Lakes in the desert and lands that go under | Proven |
 | E10 The age of the pyramids | From 2627 BC | Pyramids on several continents | Proven |

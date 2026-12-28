@@ -29,7 +29,7 @@ Las escenas son reconstrucciones hechas a partir de los datos y relatos de cada 
 | E05 Segunda alta civilización | Hasta hace 32.000 años | Naves, ciudades en órbita y una guerra final | Relato |
 | E06 Tierras perdidas del hielo | Hace 29.000 a 16.500 años | Continentes hoy sumergidos, con el mar 134 m más abajo | Comprobado |
 | E14 El valle del Golfo Pérsico | Hace 30.000 a 5.000 años | Un valle con cuatro ríos que el mar va cubriendo | Comprobado |
-| E07 El gran deshielo y la Atlántida | Hace 14.500 a 11.500 años | Costas que desaparecen y una ciudad de anillos | Posible |
+| E07 El gran deshielo y la Atlántida | Hace 14.500 a 11.500 años | Costas que el mar se traga; la ciudad de anillos es un relato de Platón | Posible |
 | E08 Los primeros templos | 9500 a 8000 a.C. | Pilares tallados con animales, sin ciudades alrededor | Comprobado |
 | E09 Sahara verde y diluvios | Hace 11.000 a 5.000 años | Lagos en el desierto y tierras que se hunden | Comprobado |
 | E10 La era de las pirámides | Desde 2627 a.C. | Pirámides en varios continentes | Comprobado |
