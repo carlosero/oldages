@@ -12,6 +12,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage as ndi
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
@@ -43,13 +44,40 @@ def copy(name, path, quality):
     write(shrink(Image.open(DATA / f"{name}.png").convert("RGB"), side), path, q)
 
 
+def calm(light, top, reach, keep=0.004):
+    """El color de la luz, según su claridad: en cada sitio, el sol es cálido y la sombra, azul. Lo que no cuadra con eso es ruido.
+
+    Con el sol bajo, el grano del cálculo dejaba manchas rosas y verdes en el suelo. La claridad no se toca. Es la misma cuenta que en Göbekli.
+    """
+    weights = np.array([0.3, 0.59, 0.11], np.float32)
+    grey = light @ weights
+    hue = light / np.maximum(grey, 1e-3)[..., None]
+    guide = images.curve(grey / top).astype(np.float32)
+    count = np.clip(grey / top, 0.002, 0.25)  # lo casi negro no tiene color fiable: que no manche a lo de al lado
+    box = lambda a: ndi.uniform_filter(a, 2 * reach + 1, mode="nearest")  # noqa: E731
+    total = box(count)
+    mean = lambda a: box(a * count) / total  # noqa: E731
+    middle = mean(guide)
+    spread = mean(guide * guide) - middle**2 + keep
+    out = np.empty_like(hue)
+    for k in range(3):
+        around = mean(hue[..., k])
+        tilt = (mean(guide * hue[..., k]) - middle * around) / spread
+        out[..., k] = mean(tilt) * guide + mean(around - tilt * middle)
+    out = np.clip(out, 0.2, 3.0)
+    return grey[..., None] * out / (out @ weights)[..., None]
+
+
 def version(name, out):
     top = images.peak(name)
     (DATA / f"{name}-light.json").write_text(json.dumps({"top": top}))
     print(name, "luz máxima", top)
     for path in images.lights(name):
         side, quality = LIGHT[path.stem.removeprefix(f"light-{name}-")]
-        a = images.curve(images.fill(np.load(path)) / top)
+        a = images.fill(np.load(path))
+        if name != "platon" or "ground" in path.stem:  # en la ciudad, junto a un muro va otro de otro color
+            a = calm(a, top, 7)
+        a = images.curve(a / top)
         write(shrink(Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)), side), out / f"{path.stem.removeprefix('light-')}.webp", quality)
     side, quality = GROUND[name]
     write(shrink(Image.open(DATA / f"ground-{name}.png").convert("RGB"), side), out / f"{name}-ground.webp", quality)
