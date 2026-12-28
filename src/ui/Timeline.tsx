@@ -89,8 +89,10 @@ const Scale = memo(function Scale({ width }: { width: number }) {
 
 function Handle({ hint }: { hint: boolean }) {
   const { years } = useStore(clock);
+  const at = toPosition(years);
+  // Cerca de hoy la pista no cabe a la derecha.
   return (
-    <div className="handle" style={{ left: `${toPosition(years) * 100}%` }} aria-hidden="true">
+    <div className="handle" style={{ left: `${at * 100}%` }} data-late={at > 0.8 || undefined} aria-hidden="true">
       {hint && <span>{t.timeline.hint}</span>}
     </div>
   );

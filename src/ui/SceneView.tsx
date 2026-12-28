@@ -41,7 +41,7 @@ export default function SceneView({ world, version, piece, insets: panels, onArr
   const holder = useRef<HTMLDivElement>(null);
   const pinBox = useRef<HTMLDivElement>(null);
   const controls = useRef<HTMLDivElement>(null);
-  const seaBox = useRef<HTMLDivElement>(null);
+  const tools = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage>(null);
   const [status, setStatus] = useState<Status>('loading');
   const [split, setSplit] = useState(false);
@@ -54,10 +54,10 @@ export default function SceneView({ world, version, piece, insets: panels, onArr
   }
   const ruler = useRef<HTMLParagraphElement>(null);
   const fontsReady = useFontsReady();
-  // En un teléfono el mando del mar cruza toda la pantalla: lo que se mira va por encima.
+  // En un teléfono los mandos cruzan toda la pantalla: lo que se mira va por encima.
   const phone = useMedia(PHONE);
-  const { height: seaHeight } = useSize(seaBox);
-  const insets = useMemo(() => (phone ? { ...panels, bottom: panels.bottom + seaHeight } : panels), [panels, phone, seaHeight]);
+  const { height: toolsHeight } = useSize(tools);
+  const insets = useMemo(() => (phone ? { ...panels, bottom: panels.bottom + toolsHeight } : panels), [panels, phone, toolsHeight]);
   const chosen = act.pieces.find(({ id }) => id === piece) ?? null;
 
   const select = (id: string | null) => swap(insideHref(world, version, id));
@@ -200,8 +200,8 @@ export default function SceneView({ world, version, piece, insets: panels, onArr
           {t.maquette.back}
         </a>
         <LanguageLinks />
-        <div className="tools" hidden={status === 'failed' || status === 'offline'}>
-          <div ref={seaBox}>{act.sea && <SeaControl stops={act.sea.stops} at={tide} onChange={setTide} />}</div>
+        <div className="tools" ref={tools} hidden={status === 'failed' || status === 'offline'}>
+          {act.sea && <SeaControl stops={act.sea.stops} at={tide} onChange={setTide} />}
           <SplitSwitch levels={act.pieces} on={split} onChange={setSplit}>
             {/* La escala solo vale para quien ve el dibujo. */}
             <p className="scale" ref={ruler} aria-hidden="true" />

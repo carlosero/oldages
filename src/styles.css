@@ -314,6 +314,7 @@ h1, h2, h4 { font-weight: 500; line-height: 1.2; text-wrap: balance; }
   pointer-events: none;
 }
 .handle span { position: absolute; top: -4px; left: 9px; white-space: nowrap; font-size: 15px; line-height: 1; }
+.handle[data-late] span { left: auto; right: 9px; }
 .handle::after {
   content: '';
   position: absolute;
@@ -485,7 +486,7 @@ th:last-child, td:last-child { padding-right: 0; min-width: 9em; }
 .maquette-status { z-index: 1; }
 /* La ficha tapa el lado derecho: el aviso va en medio de lo que queda. */
 @media (min-width: 760px) { .maquette-status { left: calc((100vw - var(--card-width) - 16px) / 2); max-width: min(34ch, 100vw - var(--card-width) - 48px); } }
-.pin.is-chosen .pin-label { font-weight: 700; color: var(--level); }
+.pin.is-chosen .pin-label { font-weight: 700; text-decoration: underline 2px var(--level); text-underline-offset: 4px; }
 
 /* Dentro puede haber un cielo claro detrás: cada botón lleva su fondo y no hace falta oscurecer la imagen. */
 .is-inside::before { content: none; }

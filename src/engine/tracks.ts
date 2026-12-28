@@ -35,7 +35,7 @@ export interface Spot {
 }
 
 /** Metros que tarda en aparecer y en irse, si el recorrido es largo. */
-const EDGE = 4;
+const EDGE = 2.5;
 
 export class Track {
   readonly length: number;

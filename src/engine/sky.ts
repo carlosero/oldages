@@ -284,8 +284,8 @@ export class Sky {
     if (stars) stars.visible = air > 0;
     // Entre el negro de lejos y el cielo claro se pasa por el azul de arriba, y no por un gris.
     (this.shared.horizon.value as Color).lerpColors(this.ends.zenith, this.ends.horizon, air * air);
-    // Muy cerca del suelo la bruma de fuera del disco se cerraría de golpe bajo el horizonte.
-    this.own.up.value = Math.max(up, (this.shared.radius.value as number) * 0.06);
+    // Cerca del suelo, la bruma de fuera del disco se cerraría de golpe: una franja oscura bajo el horizonte.
+    this.own.up.value = Math.max(up, (this.shared.radius.value as number) * 0.24);
     this.own.pixel.value = pixel;
   }
 
