@@ -61,7 +61,8 @@ h1, h2, h4 { font-weight: 500; line-height: 1.2; text-wrap: balance; }
 
 /* ---------- Estructura ---------- */
 
-.app { position: fixed; inset: 0; overflow: hidden; }
+/* Con `clip` tampoco se desliza sola cuando el navegador trae algo a la vista; `hidden` queda para los más viejos. */
+.app { position: fixed; inset: 0; overflow: hidden; overflow: clip; }
 
 /* Sombra a la izquierda: no se nota sobre el espacio y deja leer los textos sobre el mapa. */
 .app::before {

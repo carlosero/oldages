@@ -146,7 +146,7 @@ mkdir blender/<lugar> && cp blender/comun/plantilla/*.py blender/comun/plantilla
 /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P blender/<lugar>/build.py -- <versión> --view general 150,12,60,0,20,6 --width 900
 ```
 
-**6. Los textos.** Cada objeto y cada copia lleva el id de una pieza. Mientras no exista `content/escenas/<lugar>.json`, los niveles salen de `escena.json`, junto al plan. `build.py` avisa de las piezas que no tienen texto.
+**6. Los textos.** Cada objeto y cada copia lleva el id de una pieza. Mientras no exista `content/escenas/<lugar>.json`, los niveles salen de `escena.json`, junto al plan. Cuando exista, ese borrador se borra. `build.py` avisa de las piezas que no tienen texto.
 
 **7. La luz.** Con `--samples 48` para probar y `512` para la buena.
 

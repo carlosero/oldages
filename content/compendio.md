@@ -173,7 +173,7 @@ En la franja caen Göbekli Tepe, la Atlántida de Platón y la fecha de Alterwel
 - **La versión posible:** un pueblo costero sin tecnología avanzada que perdió su tierra, y una memoria que creció al pasar de boca en boca.
 - **En contra:** la Atlántida [solo aparece en Platón](https://en.wikipedia.org/wiki/Atlantis) y en quienes lo citan. El fondo del Atlántico [es corteza de océano](https://doi.org/10.1029/2007gc001743), no un continente hundido. El filólogo Heinz-Günther Nesselrath, que [revisó la idea de la isla del Estrecho](https://bmcr.brynmawr.edu/2009/2009.09.64/), ve más probable que Platón inventara la historia.
 - **En disputa:** un [impacto cósmico hace 12.900 años](https://doi.org/10.1073/pnas.0706977104). Una [revisión de 2023](https://doi.org/10.1016/j.earscirev.2023.104502) lo rechaza por completo.
-- **Dos lecturas que acercan la fecha:** en 1572, Sarmiento de Gamboa contó los 9.000 años como «lunares» y puso el hundimiento en [1320 a.C.](https://www.gutenberg.org/ebooks/20218) Para él, América era lo que quedó de la Atlántida. La otra lectura está en la ficha E15.
+- **Dos lecturas que acercan la fecha:** en 1572, Sarmiento de Gamboa contó los 9.000 años como «lunares» y puso el hundimiento en [1320 a.C.](https://www.gutenberg.org/ebooks/20218) Para él, América era lo que quedó de la Atlántida. La otra lectura está en la ficha de Santorini.
 
 ### E08 · Los primeros templos
 
@@ -250,7 +250,7 @@ La comparación entre pirámides del mundo está en la pestaña Pirámides y obj
 
 - **Escena:** el barrio real, junto al mar. Los sabios viven y comen juntos, pagados por el rey. Cuando atraca un barco, le quitan los libros, los copian y [devuelven la copia](https://en.wikipedia.org/wiki/Library_of_Alexandria). El original se queda.
 - **Tamaño:** [entre 40.000 y 700.000 rollos](https://en.wikipedia.org/wiki/Library_of_Alexandria), según la fuente.
-- **Qué se logró ahí:** [Eratóstenes calculó el tamaño de la Tierra](https://en.wikipedia.org/wiki/Library_of_Alexandria). Zenódoto usó el orden alfabético, y Calímaco hizo un catálogo de 120 libros.
+- **Qué se logró ahí:** [Eratóstenes calculó el tamaño de la Tierra](https://en.wikipedia.org/wiki/Library_of_Alexandria). Zenódoto usó el orden alfabético, y Calímaco hizo un catálogo que ocupaba 120 libros.
 - **Cómo terminó:** no fue un solo incendio, sino [siglos de golpes y abandono](https://en.wikipedia.org/wiki/Library_of_Alexandria).
   - 145 a.C.: el rey expulsa a los sabios extranjeros.
   - 48 a.C.: el fuego de Julio César quema sobre todo almacenes del puerto.
@@ -413,7 +413,7 @@ La idea tiene lógica: con la misma masa, una Tierra más grande tendría menos 
 - **Escena quiché:** muchos pueblos esperan a oscuras, vestidos con pieles y mirando al oriente. Sale la estrella de la mañana y luego el Sol, [como si fuera un hombre](https://github.com/Multepal/SPAN7559/blob/master/textos/recinos.txt). La tierra, que era lodo, se seca. Los dioses y las fieras se vuelven piedra.
 - **Escena inca:** Viracocha hace un mundo oscuro y lo puebla de gigantes. Después del diluvio, el Sol, la Luna y las estrellas [salen de una isla del Titicaca](https://www.gutenberg.org/ebooks/20218). En Tiahuanaco talla en piedra a las naciones, que nacen de lagos, cuevas y árboles.
 - **Escena hopi:** la gente sube cuatro niveles [por una caña mágica, cantando](https://www.gutenberg.org/ebooks/15888). El primero es oscuro y húmedo; el último es esta tierra. Cuando acaba el canto, nadie más pasa.
-- **Qué podría haber detrás:** años de cielo tapado por ceniza, como los de la ficha E16. Es una comparación de este compendio, no un dato.
+- **Qué podría haber detrás:** años de cielo tapado por ceniza, como los de la ficha «El invierno sin sol». Es una comparación de este compendio, no un dato.
 - **Cuidado:** la versión hopi de cuatro mundos destruidos viene de un libro popular de 1963, y [un especialista la discutió](https://openalex.org/W7114201846).
 
 ### M09 · Islas pescadas y hundidas

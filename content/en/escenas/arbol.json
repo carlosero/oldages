@@ -3,14 +3,14 @@
   "versions": {
     "pemon": {
       "when": "In the time of the story",
-      "intro": "Mount Roraima, where Venezuela, Brazil and Guyana meet. The peoples who live around it tell that it is the stump of a tree that bore every fruit. Press “Separate what is supposed” and only the mountain will remain. The disc is 17 kilometers across.",
+      "intro": "Mount Roraima, where Venezuela, Brazil and Guyana meet. The peoples who live around it say that it is the stump of a tree that bore every fruit. Press “Fade the unproven” and only the mountain will remain. The disk is 17 kilometers across.",
       "missing": "Not shown: the other two trees that fell with this one, the great fire that came after the water, and the new people, made of clay.",
       "against": "The mountain is sand turned to rock, in layers that are almost level. Beneath it lies volcanic ash 1.873 billion years old. It is not wood: it has no rings and no grain.",
       "pieces": {
         "arbol": {
           "name": "The tree of every fruit",
           "text": "It bore every good fruit there is. The Arekuna and the Macuxi call it Wazaká; the Taurepang, Wadaka; the Ingarikó, Wayaka. Nobody gave its measurements: we drew it growing from the real outline of the mountain, which is the stump that was left.",
-          "against": "The tallest tree known in 2004 stood 112.7 meters high, and one study put the limit between 122 and 130. This one would be over 9,000. And the mountain is sand turned to rock, not wood."
+          "against": "The tallest tree known in 2004 stood 112.7 meters high, and one study put the limit between 122 and 130. This one would be over 9,000 meters. And the mountain is sand turned to rock, not wood."
         },
         "hermanos": {
           "name": "The brothers and the axe",
@@ -49,7 +49,7 @@
         },
         "casa": {
           "name": "A living mountain",
-          "text": "For the Ingarikó, Roraima is the home of Imé, the mother, and there are places of respect that nobody visits. For Jaider Esbell, a Macuxi artist, Makunaima was his grandfather, and cutting down the tree gave life to the world of today."
+          "text": "For the Ingarikó, Roraima is the home of Imé, the mother, and there are places of respect that nobody visits. For Jaider Esbell, a Macuxi artist, Makunaima was his grandfather, and cutting down the tree gave life to today’s world."
         },
         "roraima": {
           "name": "Mount Roraima",
@@ -57,7 +57,7 @@
         },
         "arenisca": {
           "name": "Layers, not rings",
-          "text": "The edge of the disc cuts through Mount Kukenán and shows the rock these mountains are made of: sand from coasts, dunes and rivers, turned to stone and stacked in layers. A trunk would have rings. The pattern of the layers is approximate."
+          "text": "The edge of the disk cuts through Mount Kukenán and shows the rock these mountains are made of: sand from coasts, dunes and rivers, turned to stone and stacked in layers. A trunk would have rings. The pattern of the layers is approximate."
         },
         "ceniza": {
           "name": "Ash 1.873 billion years old",
@@ -65,7 +65,7 @@
         },
         "cima": {
           "name": "The real summit",
-          "text": "Bare rock, at about 2,700 meters. The terrain maps we use have it sunk by more than 400; we raised it with laser and GPS measurements, and it could be off by 40. The loose crags are ours. The marker shows where Venezuela, Brazil and Guyana meet."
+          "text": "Bare rock, at about 2,700 meters. The terrain data we use puts it more than 400 meters too low; we raised it using laser and GPS measurements, and it may still be off by 40 meters. The loose crags are ours. The marker shows where Venezuela, Brazil and Guyana meet."
         },
         "vida": {
           "name": "What lives up there",
@@ -77,7 +77,7 @@
         },
         "kukenan": {
           "name": "Mount Kukenán",
-          "text": "Another table of the same rock, with its summit at about 2,650 meters. The disc cuts it in half. There are more around it, and in the story two of them are stumps as well: Elú-tepe and Yuluwazaluima-tepe."
+          "text": "Another table of the same rock, with its summit at about 2,650 meters. The disk cuts it in half. There are more around it, and in the story two of them are stumps as well: Elú-tepe and Yuluwazaluima-tepe."
         },
         "roraiminha": {
           "name": "Roraiminha, or Wei-Assipu",
@@ -85,7 +85,7 @@
         },
         "selva": {
           "name": "The rainforest",
-          "text": "It covers almost two thirds of the disc. In the valleys the trees reach about 30 meters; higher up, near the walls, they stay at 8 or 12. The patches follow a map made with satellites in 2021."
+          "text": "It covers almost two thirds of the disk. In the valleys the trees reach about 30 meters; higher up, near the walls, they stay at 8 or 12. The patches follow a map made with satellites in 2021."
         },
         "sabana": {
           "name": "The savanna",

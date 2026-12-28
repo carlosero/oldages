@@ -3,8 +3,8 @@
   "versions": {
     "evidencia": {
       "when": "407 million years ago",
-      "intro": "Rhynie, Scotland, beside a group of hot springs. The tallest things here were not trees but leafless columns, made by a kind of life that has died out. We bring together in 80 meters, true to scale, what was found in several places.",
-      "missing": "There are no trees, grass, flowers, winged insects or four-legged animals: their oldest remains are later. The mountains lay beyond this disc. No one knows the colors of that time: we chose them.",
+      "intro": "Rhynie, Scotland, beside a group of hot springs. The tallest things here were not trees but leafless columns: living things of a kind that has since died out. Here, in 80 meters and true to scale, we bring together finds from several places.",
+      "missing": "There are no trees, grass, flowers, winged insects or four-legged animals: their oldest remains are later. The mountains lay beyond this disk. No one knows the colors of that time: we chose them.",
       "pieces": {
         "columnas": {
           "name": "Prototaxites columns",
@@ -20,7 +20,7 @@
         },
         "fragmento": {
           "name": "The piece from Rhynie",
-          "text": "It measures 7 centimeters and is the largest one found in Rhynie’s silica rock. According to a 2026 study, it does not fit with any fungus and would belong to an extinct lineage. Another researcher disputed this and the authors replied, in letters that were not peer reviewed."
+          "text": "It measures 7 centimeters and is the largest one found in Rhynie’s silica rock. According to a 2026 study, it matches no fungus and seems to belong to an extinct lineage. Another researcher disputed this and the authors replied, in letters that were not peer reviewed."
         },
         "tronco-rhynie": {
           "name": "Cast of a trunk from Rhynie",
@@ -28,7 +28,7 @@
         },
         "huellas": {
           "name": "Tracks of many legs",
-          "text": "A trail about 5 centimeters wide, pressed into the sand of a river at Rhynie. It was probably left by a large relative of the millipedes. Which one is not known, so we do not draw it."
+          "text": "A trail about 5 centimeters wide, pressed into the sand of a river at Rhynie. It was probably left by a large relative of millipedes. Which one is not known, so we do not draw it."
         },
         "rhynia": {
           "name": "Rhynia",
@@ -47,20 +47,20 @@
           "text": "It grew in wet soil, often on its own and in patches. It reached 20 centimeters, on stems 2 millimeters thick. Its base was a round, buried bulb, and its spore capsules branched."
         },
         "tapete": {
-          "name": "Mats of microbes",
-          "text": "Layers of cyanobacteria, bacteria that live on light, covered the wet soil and the edge of the hot water: they are preserved in the rock. They are the dark red, orange and blackish patches on the plain. We chose where they go, and their colors copy mats of today."
+          "name": "Microbial mats",
+          "text": "Layers of cyanobacteria, bacteria that live on light, covered the wet soil and the edge of the hot water: they are preserved in the rock. They are the dark red, orange and blackish patches on the plain. We chose where they go, and their colors copy those of modern mats."
         },
         "silice": {
           "name": "Silica crust",
-          "text": "The hot water carried dissolved silica, the stuff of sand and glass. As it cooled, it left white crusts and coated the plants until they turned to stone, which is why they survive. The steps follow hot springs of today."
+          "text": "The hot water carried dissolved silica, the stuff of sand and glass. As it cooled, it left white crusts and coated the plants until they turned to stone, which is why they survive. The steps follow modern hot springs."
         },
         "charca": {
           "name": "Hot spring",
-          "text": "The rock at Rhynie was made by water from hot springs, so there must have been some. The place, the size and the colors of this one are ours: it imitates one at Yellowstone, blue and about 75 degrees Celsius in the middle, orange toward the edge."
+          "text": "The rock at Rhynie was made by water from hot springs, so there must have been some. The place, the size and the colors of this one are ours: it imitates one at Yellowstone, blue and about 75 °C in the middle, orange toward the edge."
         },
         "vapor": {
           "name": "Steam at dawn",
-          "text": "Steam shows more when the air is cool, and that is why we chose dawn. According to a model of the Moon’s orbit, a day back then lasted a little less than 22 hours."
+          "text": "Steam is easier to see when the air is cool, and that is why we chose dawn. According to a model of the Moon’s orbit, a day back then lasted a little less than 22 hours."
         },
         "laguna": {
           "name": "Cold-water pond",
@@ -80,22 +80,22 @@
         },
         "opilion": {
           "name": "Harvestman",
-          "text": "A relative of the spiders, with very long legs. The body of the female that was found measures about 6 millimeters. It is the oldest harvestman known, and it looks a lot like the ones alive today."
+          "text": "A relative of spiders, with very long legs. The body of the female that was found measures about 6 millimeters. It is the oldest harvestman known, and it looks a lot like the ones alive today."
         },
         "colembolos": {
           "name": "Springtails and mites",
-          "text": "The smallest creatures you will see here. Rhyniella, a wingless relative of the insects, measured between 1 and 2 millimeters and jumped with a forked tail. The mites were under half a millimeter."
+          "text": "The smallest creatures you will see here. Rhyniella, a wingless relative of insects, measured between 1 and 2 millimeters and jumped with a forked tail. The mites were under half a millimeter."
         },
         "ciempies": {
           "name": "Centipede",
-          "text": "Only pieces of Crussolum have been found: ridged legs, parts of the mouth and the tip of an antenna. It is estimated to have been 3.5 centimeters long. We filled in the rest of the body from long-legged centipedes of today."
+          "text": "Only pieces of Crussolum have been found: ridged legs, parts of the mouth and the tip of an antenna. It is estimated to have been 3.5 centimeters long. We filled in the rest of the body from modern long-legged centipedes."
         },
         "suelo": {
           "name": "Sand and mud of the plain",
           "text": "The rocks at Rhynie are sand and mud from a river, from ponds and from floods, among mountains that were wearing away. There is no map from that time: we drew this terrain, and it brings together in 80 meters things that were farther apart."
         },
         "persona": {
-          "name": "A person of today, for comparison",
+          "name": "A modern person, for comparison",
           "text": "They are 1.70 meters tall and never lived here: people were still about 400 million years away. They are only here so you can see how big everything else is."
         }
       }
@@ -110,7 +110,7 @@
     "Comentario de Dufey, 2026": "Comment by Dufey, 2026",
     "Respuesta de los autores, 2026": "Reply from the authors, 2026",
     "Universidad de Aberdeen: geología de Rhynie": "University of Aberdeen: geology of Rhynie",
-    "Universidad de Aberdeen: Rhynie y las fuentes termales de hoy": "University of Aberdeen: Rhynie and the hot springs of today",
+    "Universidad de Aberdeen: Rhynie y las fuentes termales de hoy": "University of Aberdeen: Rhynie and modern hot springs",
     "Universidad de Aberdeen: plantas de Rhynie": "University of Aberdeen: plants of Rhynie",
     "Kerp y otros, 2003": "Kerp and others, 2003",
     "Hetherington y otros, 2021": "Hetherington and others, 2021",

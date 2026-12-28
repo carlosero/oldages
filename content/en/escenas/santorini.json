@@ -44,7 +44,7 @@
         },
         "delta": {
           "name": "Delta complex",
-          "text": "Four houses side by side, each with its own entrance. The Spring Fresco, bronze vessels, tablets with writing and a pig stored in a room, perhaps hung from the ceiling, were found here."
+          "text": "Four houses side by side, each with its own entrance. Finds here include the Spring Fresco, bronze vessels, tablets with writing, and a pig stored in a room, perhaps hung from the ceiling."
         },
         "tienda": {
           "name": "A shop and its mill",
@@ -122,7 +122,7 @@
     },
     "erupcion": {
       "when": "Around 1600 BC, an early summer afternoon",
-      "intro": "The whole island at true scale, a few hours into the great eruption. The column rises about 30 kilometers, and the model is 22 across. Head for the south coast: that is where Akrotiri is.",
+      "intro": "The whole island at true scale, a few hours into the great eruption. The column rises about 30 kilometers, and the model is 22 kilometers across. Head for the south coast: that is where Akrotiri is.",
       "missing": "The ending is not shown: later the middle of the island sank, forming today’s bay. The cloud spread far beyond the edge; here it is cut off.",
       "pieces": {
         "columna": {

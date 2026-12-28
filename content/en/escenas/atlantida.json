@@ -3,8 +3,8 @@
   "versions": {
     "evidencia": {
       "when": "From about 14,600 years ago to today",
-      "intro": "Majuán Bank, at the mouth of the Strait of Gibraltar. The relief was measured from ships and is at true scale. Move the control: the sea rises, the island splits, shrinks to a rock and disappears.",
-      "missing": "Nobody has found human remains on this bank, so no one appears here. Spain and Morocco lie outside the disk, about 14 and 9 kilometers from the island.",
+      "intro": "Majuán Bank, at the mouth of the Strait of Gibraltar. The relief was measured from ships and is at true scale. Move the slider: the sea rises, the island splits, shrinks to a rock and disappears.",
+      "missing": "No trace of people has been found on this bank, so no one appears here. Spain and Morocco lie outside the disk, about 14 and 9 kilometers from the island.",
       "sea": [
         {
           "label": "About 14,600 years ago",
@@ -67,7 +67,7 @@
         },
         "ahogados": {
           "name": "Drowned pines",
-          "text": "In a 50-year lifetime the sea rose about 2 meters and the shore moved some 40 inland. That is our own estimate, from the slope of this island. The dead trunks show how far the woods once reached."
+          "text": "In a 50-year lifetime the sea rose about 2 meters and the shore moved some 40 meters inland. That is our own estimate, from the slope of this island. The dead trunks show how far the woods once reached."
         },
         "aves": {
           "name": "Great auks and gannets",
@@ -78,7 +78,7 @@
           "text": "Two chambers of Nerja Cave hold one monk seal bone each: the animal lived on this coast. We put them in the calmest cove; the spot is our choice."
         },
         "barco-de-hoy": {
-          "name": "A ship of today",
+          "name": "A modern ship",
           "text": "This cargo ship is 300 meters long and gives the scale. Between 110,000 and 120,000 ships a year pass through the Strait. Below its hull there are still more than 50 meters of water down to the top of the bank."
         }
       }
@@ -86,7 +86,7 @@
     "posible": {
       "when": "About 14,600 years ago",
       "intro": "The same island at sunset, with the people who may have lived on it: hunters and fishers, with no advanced technology. The sea rises, the camp moves and in the end they have to leave.",
-      "missing": "No human remains have been found on the bank: the whole camp is a guess. There are no deer or horses, because at that time the island was not joined to the mainland.",
+      "missing": "No trace of people has been found on the bank: the whole camp is a guess. There are no deer or horses, because at that time the island was not joined to the mainland.",
       "sea": [
         {
           "label": "About 14,600 years ago",
@@ -182,7 +182,7 @@
         },
         "ahogados": {
           "name": "Drowned pines",
-          "text": "In a 50-year lifetime the sea rose about 2 meters and the shore moved some 40 inland. That is our own estimate, from the slope of this island. The dead trunks show how far the woods once reached."
+          "text": "In a 50-year lifetime the sea rose about 2 meters and the shore moved some 40 meters inland. That is our own estimate, from the slope of this island. The dead trunks show how far the woods once reached."
         },
         "aves": {
           "name": "Great auks and gannets",
@@ -196,7 +196,7 @@
     },
     "platon": {
       "when": "Around 9600 BC, according to Plato",
-      "intro": "The capital of Atlantis, built to the measurements Plato gives in the Critias: five kilometers from side to side. Where he says nothing, we made the choice. Move the control and it sinks in a day and a night.",
+      "intro": "The capital of Atlantis, built to the measurements Plato gives in the Critias: five kilometers from side to side. Where he says nothing, we made the choice. Move the slider and it sinks in a day and a night.",
       "missing": "What does not fit: the outer wall, 9 kilometers from the rings; the mouth of the canal; the plain with its great ditch; and the mountains.",
       "against": "Atlantis appears only in Plato and in those who quote him, and no trace of it has been found. 11,600 years ago there was no bronze, and there were no horse-drawn chariots or triremes. The floor of the Atlantic is ocean crust, not a sunken continent.",
       "sea": [
@@ -294,7 +294,7 @@
         },
         "hipodromo": {
           "name": "Racetrack",
-          "text": "A track one stadion wide ran all the way around the middle of the large ring: more than 10 kilometers. It was for horse racing. We took the chariots from the list of their army.",
+          "text": "A track one stadion wide ran all the way around the middle of the large ring: more than 10 kilometers. It was for horse racing. The chariots come from Plato’s list of their army.",
           "against": "Domestic horses and chariots spread around 2000 BC, thousands of years later."
         },
         "guardia": {
@@ -308,7 +308,7 @@
         "cocheras": {
           "name": "Ship sheds in the rock",
           "text": "Cutting the stone left double docks sunk into the rock, with the rock itself as their roof. The warships fit inside.",
-          "against": "They recall the Athens of Plato: its harbor of Zea came to have 196 ship sheds for triremes, some of them double."
+          "against": "They recall Plato’s Athens: its harbor of Zea came to have 196 ship sheds for triremes, some of them double."
         },
         "trirremes": {
           "name": "Triremes",

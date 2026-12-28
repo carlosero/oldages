@@ -117,14 +117,14 @@
 **14,500 to 11,500 years ago. Possible.**
 
 - **The real scene:** the sea rises [4 centimeters or more a year](https://doi.org/10.1073/pnas.1411762111) for five centuries or less. That makes between [14](https://doi.org/10.1038/nature10902) and 20 meters in all. In a lifetime of 50 years it comes to about 2 meters: enough to lose the beach you grew up on.
-- **A real island:** at the mouth of the Strait of Gibraltar, the Majuán Bank was once an island of about 6 square kilometers, by our own calculation from the [European map of the sea floor](https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1). The geologist Jacques Collina-Girard [proposed it as Atlantis](https://journals.openedition.org/pm/248) in 2001. Its summit now lies about 71 meters down: it went under about 13,000 years ago or earlier, more than a thousand years before Plato’s date.
+- **A real island:** at the mouth of the Strait of Gibraltar, Majuán Bank was once an island of about 6 square kilometers, by our own calculation from the [European map of the sea floor](https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1). The geologist Jacques Collina-Girard [proposed it as Atlantis](https://journals.openedition.org/pm/248) in 2001. Its summit now lies about 71 meters down: it went under about 13,000 years ago or earlier, more than a thousand years before Plato’s date.
 - **Plato’s scene:** a hill surrounded by [two rings of land and three of sea](https://gutenberg.org/cache/epub/1571/pg1571-images.html), with a canal to the ocean. The temple has an ivory ceiling with gold, silver and orichalcum. There are mines, forests and elephants.
 - **The Alterwelt scene:** Atlantis is no longer a continent but the last island left, off the coast of Africa. There are harbors, sailing ships and airships. The island sinks 12,300 years ago and raises a wave hundreds of meters high.
 - **The strongest match:** Plato places the war with Atlantis [9,000 years before](https://classics.mit.edu/Plato/critias.html) Solon, around 9600 BC. That is almost the date when the Ice Age ends and Göbekli Tepe begins. The sinking, in [a single day and night](https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0180%3Atext%3DTim.%3Asection%3D25d), came later and has no date.
 - **The possible version:** a coastal people with no advanced technology who lost their land, and a memory that grew as it was passed on by word of mouth.
-- **Against:** Atlantis [appears only in Plato](https://en.wikipedia.org/wiki/Atlantis) and in those who quote him. The floor of the Atlantic [is ocean crust](https://doi.org/10.1029/2007gc001743), not a sunken continent. The philologist Heinz-Günther Nesselrath, who [reviewed the idea of the island in the Strait](https://bmcr.brynmawr.edu/2009/2009.09.64/), thinks it more likely that Plato made the story up.
+- **Against:** Atlantis [appears only in Plato](https://en.wikipedia.org/wiki/Atlantis) and in those who quote him. The floor of the Atlantic [is ocean crust](https://doi.org/10.1029/2007gc001743), not a sunken continent. The classicist Heinz-Günther Nesselrath, who [reviewed the idea of the island in the Strait](https://bmcr.brynmawr.edu/2009/2009.09.64/), thinks it more likely that Plato made the story up.
 - **Disputed:** a [cosmic impact 12,900 years ago](https://doi.org/10.1073/pnas.0706977104). A [2023 review](https://doi.org/10.1016/j.earscirev.2023.104502) rejects it entirely.
-- **Two readings that bring the date closer:** in 1572, Sarmiento de Gamboa counted the 9,000 years as “lunar” and put the sinking in [1320 BC](https://www.gutenberg.org/ebooks/20218). For him, America was what was left of Atlantis. The other reading is in the card E15.
+- **Two readings that bring the date closer:** in 1572, Sarmiento de Gamboa counted the 9,000 years as “lunar” and put the sinking in [1320 BC](https://www.gutenberg.org/ebooks/20218). For him, America was what was left of Atlantis. The other reading is on the card “Santorini, the island that exploded”.
 
 ### E08 · The first temples
 
@@ -134,7 +134,7 @@
 - **Who lived then:** hunters and gatherers who already [ground wild cereals](https://doi.org/10.1371/journal.pone.0215214). The [houses found since 2015](https://doi.org/10.34780/efb.v0i2.1012) suggest that some of them lived there.
 - **Why it changes history:** Göbekli Tepe put monuments [before farming](https://doi.org/10.1017/s0003598x00047840). The order used to be taught the other way around.
 - **Stories that match:** Plato’s date, and the survivors who rebuild after the disaster.
-- **What has changed:** the excavators no longer speak of “temples” but of [“special buildings”](https://doi.org/10.34780/efb.v0i2.1012). Nor do they think that they were buried on purpose: they find it more likely that [the hillside slid and covered them](https://doi.org/10.34780/n42qpb15). Another researcher thinks that they could have been [very large houses](https://doi.org/10.1515/opar-2022-0317).
+- **What has changed:** the excavators no longer speak of “temples” but of [“special buildings.”](https://doi.org/10.34780/efb.v0i2.1012) Nor do they think that they were buried on purpose: they find it more likely that [the hillside slid and covered them](https://doi.org/10.34780/n42qpb15). Another researcher thinks that they could have been [very large houses](https://doi.org/10.1515/opar-2022-0317).
 - **Disputed:** one study reads the Vulture Stone as [the date of a comet impact, around 10,950 BC](https://doi.org/10.5281/zenodo.400780). The excavators [reject it](https://doi.org/10.5281/zenodo.581724): that is at least 700 years earlier than the enclosures.
 
 * **Sister site:** [Karahan Tepe](https://dergipark.org.tr/en/download/article-file/1683122), [37 km](https://doi.org/10.34780/n42qpb15) away, from the same period. It has rooms carved into the rock, and a human head juts out from the wall of one of them.
@@ -199,7 +199,7 @@
 
 - **Scene:** the royal quarter, beside the sea. The scholars live and eat together, paid by the king. When a ship docks, its books are taken and copied, and [the copy is what goes back](https://en.wikipedia.org/wiki/Library_of_Alexandria). The original stays.
 - **Size:** [between 40,000 and 700,000 scrolls](https://en.wikipedia.org/wiki/Library_of_Alexandria), depending on the source.
-- **What was achieved there:** [Eratosthenes calculated the size of the Earth](https://en.wikipedia.org/wiki/Library_of_Alexandria). Zenodotus used alphabetical order, and Callimachus made a catalog of 120 books.
+- **What was achieved there:** [Eratosthenes calculated the size of the Earth](https://en.wikipedia.org/wiki/Library_of_Alexandria). Zenodotus used alphabetical order, and Callimachus compiled a catalog that itself filled 120 books.
 - **How it ended:** not in a single fire, but over [centuries of blows and neglect](https://en.wikipedia.org/wiki/Library_of_Alexandria).
   - 145 BC: the king expels the foreign scholars.
   - 48 BC: Julius Caesar’s fire burns mostly warehouses in the harbor.
@@ -216,7 +216,7 @@
 - **Scene:** a [dark summer](https://doi.org/10.1017/s0003598x00062852). In northern Europe the villages empty out and people go looking for other lands.
 - **What happened:** [several enormous eruptions](https://doi.org/10.1057/978-1-137-43020-5_32) cooled the planet. It was not one bad year but a decade and a half of cold. The worst summers came around 536, 540 and 545.
 - **How long it lasted:** the [tree rings](https://doi.org/10.1038/ngeo2652) show a little ice age that lasted until about 660.
-- **A story that matches:** the [Norse Fimbulwinter](https://www.gutenberg.org/ebooks/18947), three winters in a row with no summer, with snow on every side and a sun with no strength. It announces Ragnarök.
+- **A story that matches:** the [Norse Fimbulwinter](https://www.gutenberg.org/ebooks/18947), three winters in a row with no summer, with snow on every side and a sun with no strength. It heralds Ragnarök.
 - **The Ragnarök scene:** two wolves swallow the Sun and the Moon. A ship made of dead men’s nails sails the overflowing sea, and the giant Surt burns the world. The earth sinks and then [rises again, green](https://www.gutenberg.org/ebooks/73533). In the grass lie the golden tables of the gods.
 - **In favor:** [two archaeologists](https://doi.org/10.1017/s0003598x00062852) argue that this horror left its mark on Norse poetry.
 - **Against:** the Eddas were written in Iceland some 700 years later.
@@ -229,8 +229,8 @@
 **Mythic time. A story of the Pemon and Kapon peoples. The mountain is sandstone, not wood.**
 
 - **Scene:** a tree that bears every fruit towers over the jungle. Makunaima and his brothers cut it down, [water full of fish](https://archive.org/details/b29827917_0002) pours from the stump, and a flood begins. Who strikes the blow depends on who tells it: Makunaima for the Arekuna, Ma’nápe for the Taurepang, [Siikë for the Ingarikó](https://pib.socioambiental.org/pt/Povo:Ingarik%C3%B3).
-- **The coincidence:** for the [Arekuna and Taurepang](https://archive.org/details/b29827917_0002), the [Macuxi](https://pib.socioambiental.org/pt/Povo:Macuxi) and the [Ingarikó](https://cnuc-backend.mma.gov.br/api/v1/anexo/atolegal/72684/2), the stump left standing is Roraima. It was written down in 1911, a century before the 2016 video that made the [giant tree theory](https://www.iflscience.com/flatearthers-have-a-wild-theory-about-trees--52772) popular. As early as 1842 [Schomburgk heard](https://archive.org/details/reiseninbritisch02scho) the story of a tree cut down by Makunaima, but it was about another rock nearby.
-- **What still stands:** the story, which is local, still alive and very visual. As a mythic world it is one of the strongest in the compendium.
+- **The coincidence:** for the [Arekuna and Taurepang](https://archive.org/details/b29827917_0002), the [Macuxi](https://pib.socioambiental.org/pt/Povo:Macuxi) and the [Ingarikó](https://cnuc-backend.mma.gov.br/api/v1/anexo/atolegal/72684/2), the stump left standing is Roraima. It was written down in 1911, a century before the 2016 video that made the [giant tree theory](https://www.iflscience.com/flatearthers-have-a-wild-theory-about-trees--52772) popular. As early as 1842 [Schomburgk heard](https://archive.org/details/reiseninbritisch02scho) the story of a tree cut down by Makunaima, but it was about a different crag nearby.
+- **What still stands:** the story is local, still alive and very vivid. As a mythic world it is one of the strongest in the compendium.
 - **Another world tree:** the [Norse Yggdrasil](https://www.gutenberg.org/ebooks/18947), an ash with branches above the sky and three roots. It is home to an eagle, a messenger squirrel, four stags and a serpent that gnaws at it. [The poems disagree](https://www.gutenberg.org/ebooks/73533) on where the roots go and on how many stags there are.
 
 #### Could it all have been erased in 1.8 billion years?
@@ -311,10 +311,10 @@ The idea has its logic: with the same mass, a larger Earth would have less gravi
 
 **Mythic time. Hebrew story, with a real tower behind it.**
 
-- **Scene:** a plain where everyone speaks the same language. They bake bricks and join them with [asphalt](https://www.gutenberg.org/ebooks/8001) to climb up to heaven. Genesis gives no measurements and does not say that the tower falls: what they leave unfinished is the city.
+- **Scene:** a plain where everyone speaks the same language. They bake bricks and join them with [bitumen](https://www.gutenberg.org/ebooks/8001) to climb up to heaven. Genesis gives no measurements and does not say that the tower falls: what they leave unfinished is the city.
 - **The tower in Jubilees:** [43 years of work](https://github.com/scrollmapper/bible_databases_deuterocanonical/blob/master/sources/en/book-of-jubilees/book-of-jubilees.md) and 5,433 cubits high, about 2.4 km. That is almost three times the Burj Khalifa. A mighty wind knocks it down, and the ruin is called Overthrow. The other measurements change from one translation to another.
-- **The tower in Josephus:** Nimrod wants it [higher than the Flood](https://www.gutenberg.org/ebooks/2848), with bitumen to keep out the water, so that nobody ever drowns again.
-- **The real tower:** [Etemenanki](https://en.wikipedia.org/wiki/Etemenanki), in Babylon. Its base has been excavated: 91.5 meters on each side. How high it rose is disputed. A [stele attributed to the king who finished it](https://doi.org/10.1017/irq.2024.4) suggests another 91.5, and a [2010 calculation](https://cadmo.letras.ulisboa.pt/wp-content/uploads/2022/06/20_16.pdf), about 60. It was already a ruin when Alexander the Great ordered [the rubble cleared away](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/16A%2A.html) so that he could rebuild it, and he died first.
+- **The tower in Josephus:** Nimrod wants it [higher than any flood could reach](https://www.gutenberg.org/ebooks/2848), with bitumen to keep out the water, so that nobody ever drowns again.
+- **The real tower:** [Etemenanki](https://en.wikipedia.org/wiki/Etemenanki), in Babylon. Its base has been excavated: 91.5 meters on each side. How high it rose is disputed. A [stele attributed to the king who finished it](https://doi.org/10.1017/irq.2024.4) suggests 91.5 meters for the height too, and a [2010 calculation](https://cadmo.letras.ulisboa.pt/wp-content/uploads/2022/06/20_16.pdf), about 60. It was already a ruin when Alexander the Great ordered [the rubble cleared away](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/16A%2A.html) so that he could rebuild it, but he died before he could.
 - **Stories that match:** languages also part ways at Tulan, according to the [Popol Vuh](https://github.com/Multepal/SPAN7559/blob/master/textos/recinos.txt), and at Tiwanaku, according to [the Incas](https://www.gutenberg.org/ebooks/20218).
 - **The Alterwelt version:** it is the memory of a thinking machine, off the coast of Africa. It failed 75,000 years ago and brought down the first civilization.
 
@@ -358,9 +358,9 @@ The idea has its logic: with the same mass, a larger Earth would have less gravi
 **Mythic time. K’iche’, Inca and Hopi stories.**
 
 - **The K’iche’ scene:** many peoples wait in the dark, dressed in skins and facing east. The morning star comes out and then the Sun, [as if it were a man](https://github.com/Multepal/SPAN7559/blob/master/textos/recinos.txt). The earth, which was mud, dries out. The gods and the wild beasts turn to stone.
-- **The Inca scene:** Viracocha makes a dark world and fills it with giants. After the flood, the Sun, the Moon and the stars [come out of an island in Lake Titicaca](https://www.gutenberg.org/ebooks/20218). At Tiwanaku he carves the nations in stone, and they are born from lakes, caves and trees.
+- **The Inca scene:** Viracocha makes a dark world and fills it with giants. After the Flood, the Sun, the Moon and the stars [come out of an island in Lake Titicaca](https://www.gutenberg.org/ebooks/20218). At Tiwanaku he carves the nations in stone, and they are born from lakes, caves and trees.
 - **The Hopi scene:** the people climb four levels [up a magic reed, singing](https://www.gutenberg.org/ebooks/15888). The first is dark and damp; the last is this earth. When the song ends, nobody else gets through.
-- **What could be behind it:** years of sky choked with ash, like those of E16. This is a comparison made by this compendium, not a fact.
+- **What could be behind it:** years of sky choked with ash, like those of “The sunless winter”. This is a comparison made by this compendium, not a fact.
 - **A word of caution:** the Hopi version with four destroyed worlds comes from a popular book of 1963, and [a specialist has disputed it](https://openalex.org/W7114201846).
 
 ### M09 · Fished-up and sunken islands
@@ -370,6 +370,6 @@ The idea has its logic: with the same mass, a larger Earth would have less gravi
 - **Scene:** [Maui](https://www.gutenberg.org/ebooks/32601) fishes islands up from the bottom of the sea with a hook made from a jawbone. He raises the sky and lassoes the Sun to slow it down.
 - **The land that sinks:** on Easter Island they say that their first king came from [a land the sea was swallowing](https://www.gutenberg.org/ebooks/69807). When the sea went down, few died; when it rose, many.
 - **Islands that may really have disappeared:** in the Solomons people remember [Teonimanu](https://openalex.org/W1574738302), which probably slid into a trench. In Vanuatu they tell of [three others](https://doi.org/10.1080/03014223.2006.9517798).
-- **In favor:** according to one geographer, the “fished-up” islands would be [undersea volcanoes and earthquakes](https://doi.org/10.1111/1467-8306.9302006) that people saw.
+- **In favor:** according to one geographer, the “fished-up” islands may record [undersea volcanoes and earthquakes](https://doi.org/10.1111/1467-8306.9302006) that people saw.
 - **Little people:** in Hawaii, the [menehune](https://www.gutenberg.org/ebooks/18450) finish every job in a single night, and almost nobody sees them.
 - **Against:** they were separate islands, not a continent. People came late to the eastern Pacific, [between 1025 and 1290 AD](https://doi.org/10.1073/pnas.1015876108).

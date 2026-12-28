@@ -8,7 +8,7 @@
       "pieces": {
         "piramide": {
           "name": "Great Pyramid",
-          "text": "Its base measures 230 meters on each side, and when it was finished it stood about 146.5 meters high. Here it has reached about 60 and already holds almost four fifths of its stone. How high it was in any given year is not known: we chose this one."
+          "text": "Its base measures 230 meters on each side, and when it was finished it stood about 146.5 meters high. Here it has reached about 60 meters and already has almost four fifths of its stone. How high it was in any given year is not known: we chose this one."
         },
         "camara": {
           "name": "Granite chamber",
@@ -44,7 +44,7 @@
         },
         "darsena": {
           "name": "Excavated walls of the harbor basin",
-          "text": "These are three stretches of limestone and basalt wall that came to light in digs beneath the city of today. They are where they were found."
+          "text": "These are three stretches of limestone and basalt wall that came to light in digs beneath the modern city. They are where they were found."
         },
         "recinto": {
           "name": "The rest of the harbor basin",

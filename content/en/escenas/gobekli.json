@@ -4,7 +4,7 @@
     "evidencia": {
       "when": "Around 9000 BC",
       "intro": "Göbekli Tepe at sunset, in early fall, around 9000 BC. The model is 320 meters across and true to scale. The mound of rubble that covers almost all of it today was only beginning to form: the enclosures stand on the bedrock.",
-      "missing": "Enclosure A and the rectangular houses are not here because they seem to be later, and neither are today’s roofs and paths. Nor are the painted stone boar and the graves, which are centuries younger. The excavators now prefer “special buildings” to “temples.”",
+      "missing": "Not shown: Enclosure A and the rectangular houses, which seem to be later, and today’s roofs and paths. Also left out are the painted stone boar and the graves, which are centuries younger. The excavators now prefer “special buildings” to “temples.”",
       "pieces": {
         "recinto-d": {
           "name": "Enclosure D",
@@ -16,7 +16,7 @@
         },
         "piedra-del-buitre": {
           "name": "Vulture Stone",
-          "text": "A vulture raises a circle, perhaps a human head. Below are a scorpion and a man without a head. What they tell is not known. The drawings are ours, simplified. The wall that holds the stone was rebuilt centuries later, between 8600 and 8370 BC."
+          "text": "A vulture holds up a circle, perhaps a human head. Below are a scorpion and a man without a head. What story they tell is not known. The drawings are ours, simplified. The wall that holds the stone was rebuilt centuries later, between 8600 and 8370 BC."
         },
         "cometa": {
           "name": "The date of a comet?",
@@ -53,7 +53,7 @@
         },
         "techos": {
           "name": "Roofs",
-          "text": "None survives. The excavators draw the three enclosures with roofs, with beams resting on the pillars, although this is not settled. Here B is covered and entered from above, C is half done, and D has only three beams, so that the carvings can be seen."
+          "text": "None survives. The excavators draw the three enclosures with roofs, with beams resting on the pillars, although this is not settled. Here B is covered and entered from above, C is only half roofed, and D has just three beams, so that the carvings can be seen."
         },
         "completado": {
           "name": "What we filled in",
@@ -61,10 +61,10 @@
         },
         "casas": {
           "name": "Round houses",
-          "text": "Several houses built against one another, right on the bedrock, with hearths beside them, bone tools and half-finished beads. From their shape and their chipped stone tools, they would date to between 9500 and 8700 BC. They changed the idea that nobody lived here."
+          "text": "Several houses built against one another, right on the bedrock, with hearths beside them, bone tools and half-finished beads. Their shape and their chipped stone tools suggest a date between 9500 and 8700 BC. They changed the idea that nobody lived here."
         },
         "aldea": {
-          "name": "More houses around",
+          "name": "More houses nearby",
           "text": "The excavators draw about twenty round houses next to the enclosures, and we follow their idea. Some stand where there are curved walls with no date. How many people lived here, and whether it was all year round, is not known."
         },
         "pozo": {
@@ -130,7 +130,7 @@
         },
         "loma": {
           "name": "The bedrock, without the mound",
-          "text": "Today it is covered by a mound of rubble several meters deep, which we removed: it was only beginning. It was once thought that the enclosures were buried on purpose; the excavators now see a landslide as more likely. The bedrock has barely been seen: its shape is estimated."
+          "text": "Today it is covered by a mound of rubble several meters deep, which we removed: it had only begun to form. It was once thought that the enclosures were buried on purpose; the excavators now see a landslide as more likely. The bedrock has barely been seen: its shape is estimated."
         }
       }
     }

@@ -69,7 +69,7 @@
       "when": "Year 43 of the work, according to the story",
       "intro": "The same plain, with the tower told of in the Book of Jubilees: 5,433 cubits and two palms, about 2,430 meters. Nearby, drawn in lines of light, the real tower and the Burj Khalifa.",
       "missing": "The wind that knocks it down is not shown, and neither is the ruin, which they call Overthrow. The walls of 13 and 30 stadia that a Greek quotation adds are not here either: they do not fit in the model.",
-      "against": "The real tower was about 91 meters high at most. According to the engineer J. E. Gordon, a straight brick tower could reach 2.1 kilometers before crushing itself; a tapered one, more. But another calculation says that the ground of Babylon could not bear even one of 90.",
+      "against": "The real tower was about 91 meters high at most. According to the engineer J. E. Gordon, a straight brick tower could reach 2.1 kilometers before crushing itself; a tapered one, more. But another calculation says that the ground of Babylon could not bear even a 90-meter one.",
       "pieces": {
         "torre": {
           "name": "5,433 cubits and two palms",
@@ -94,7 +94,7 @@
         },
         "betun": {
           "name": "Bitumen from the sea and the springs",
-          "text": "Here the text does give details: the asphalt came from the sea and from the springs of water in the land of Shinar. The pools, the boats and the cauldrons on the bank are our addition."
+          "text": "Here the text does give details: the bitumen came from the sea and from the springs of water in the land of Shinar. The pools, the boats and the cauldrons on the bank are our addition."
         },
         "cuadrillas": {
           "name": "People at their real size",
@@ -149,7 +149,7 @@
         },
         "esagil": {
           "name": "Esagil, the temple of Marduk",
-          "text": "The temple of the city’s god. It was about 80 meters on each side, with walls up to 8 thick. It ended up under a hill 20 meters high, and its plan was traced through shafts and tunnels."
+          "text": "The temple of the city’s god. It was about 80 meters on each side, with walls up to 8 meters thick. It ended up under a hill 20 meters high, and its plan was traced through shafts and tunnels."
         },
         "esagil-alto": {
           "name": "The upper part of Esagil",
@@ -157,7 +157,7 @@
         },
         "via": {
           "name": "The Processional Way",
-          "text": "The god Marduk went out along this street at the New Year festival. The king kept raising it, to about 15 meters beside the Ishtar Gate, and paved it with slabs of limestone and breccia."
+          "text": "The god Marduk went out along this street at the New Year festival. The king kept raising it, until it stood about 15 meters high by the Ishtar Gate, and paved it with slabs of limestone and breccia."
         },
         "puerta": {
           "name": "The Ishtar Gate",
@@ -193,7 +193,7 @@
         },
         "altos": {
           "name": "Upper walls and roofs",
-          "text": "Almost always, only the lower walls were found. We completed the rest. According to the excavator, an ordinary house had one floor and a flat roof; Herodotus speaks of houses with three and four. The blue battlements of the palaces are named in the king’s inscriptions."
+          "text": "In most cases, only the lower walls were found. We completed the rest. According to the excavator, an ordinary house had one floor and a flat roof; Herodotus speaks of houses with three and four. The blue battlements of the palaces are named in the king’s inscriptions."
         },
         "barrios": {
           "name": "The rest of the city",

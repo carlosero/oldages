@@ -77,9 +77,9 @@ export const en: Texts = {
 
   maquette: {
     enter: 'Enter the model',
-    enterNote: 'Turn it, zoom in and touch its pieces',
+    enterNote: 'Turn it, zoom in and select its pieces',
     back: 'Back to the globe',
-    label: 'Three-dimensional model. Drag to turn it, use the wheel or two fingers to zoom in, and touch a piece to find out what it is. The arrow keys and the plus and minus keys also work.',
+    label: 'Three-dimensional model. Drag to turn it, use the wheel or two fingers to zoom in, and select a piece to find out what it is. The arrow keys and the plus and minus keys also work.',
     loading: 'Building the model',
     failed: 'This browser could not draw the model, which needs WebGL 2. You can still read the texts.',
     offline: 'The model could not be loaded. Check your connection and reload the page.',
@@ -141,7 +141,7 @@ export const en: Texts = {
 
   visits: {
     title: 'Worlds you can visit',
-    intro: 'They are 3D models made for this site. Turn them, zoom in and touch anything to see what it is and how sure we can be of it.',
+    intro: 'They are 3D models made for this site. Turn them, zoom in and select anything to see what it is and how sure we can be of it.',
     mark: 'can be visited in 3D',
     others: 'Other worlds to visit',
   },
