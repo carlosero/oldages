@@ -10,7 +10,7 @@ import numpy as np
 import plan as P
 from comun.scatter import Crowd, loop, mask, path_length
 from comun.shapes import resample
-from works import ramp_path
+from works import on_landing, ramp_path
 
 MEN = ["man-stand", "man-walk", "man-carry", "man-work", "man-push", "man-carry-jar"]
 
@@ -194,9 +194,9 @@ def traffic(c):
     for k in range(6):
         s = size * (k + 0.8) / 6
         team(c, "arrastre", s, -lane - 0.3, -1.2, False)
-    c.path("ciudad-muelle", [(632, -800), (560, -772), (470, -760), (404, -690), (338, -604), (210, -622), (60, -628), (-74, -592), (-136, -500), (-148, -330), (-150, -160), (-134, 40)])
-    c.path("templo-muelle", [(880, 190), (826, 40), (806, -110), (770, -300), (640, -418), (470, -418), (404, -470)])
-    c.path("taller-patio", [(735, -372), (640, -330), (520, -300), (400, -270), (250, -232), (120, -186), (0, -168), (-78, -190)])
+    c.path("ciudad-muelle", [(632, -800), (560, -772), (470, -760), (404, -690), (338, -604), (210, -622), (60, -628), (-74, -592), (-136, -500), (-148, -330), (-150, -160), (-134, 40)], 3.0, lid=2.4)
+    c.path("templo-muelle", [(880, 190), (826, 40), (806, -110), (770, -300), (640, -418), (470, -418), (404, -470)], 3.0, lid=2.4)
+    c.path("taller-patio", [(735, -372), (640, -330), (520, -300), (400, -270), (250, -232), (120, -186), (0, -168), (-78, -190)], 3.0, lid=2.4)
     for name, count, speed in (("ciudad-muelle", 34, 0.95), ("templo-muelle", 20, 0.9), ("taller-patio", 20, 0.95)):
         size = path_length(c.paths[name])
         for _ in range(count):
@@ -240,6 +240,8 @@ def measured(relief, half):
     line = resample(pts, 4.4)
     d = np.gradient(line[:, :2], axis=0)
     for (x, y, z), (dx, dy) in zip(line[2:-2], d[2:-2]):
+        if on_landing(x, y):
+            continue
         c.put("sleeper", x, y, degrees(atan2(dy, dx)), "rampas", 1.0, c.floor(x, y) + 0.02, 1.0)
     summit(c)
     yards(c)

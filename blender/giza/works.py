@@ -56,7 +56,7 @@ def great_pyramid():
         q = h - 1.0
         for ax, ay, bx, by in ((-below, -below, below, -q), (-below, q, below, below), (-below, -q, -q, q), (q, -q, below, q)):
             core.add([(ax, ay, base + z), (bx, ay, base + z), (bx, by, base + z), (ax, by, base + z)], [(0, 1, 2, 3)], shade(rng))
-        core.prism(ring, base + z, base + top, shade(rng), top=top >= P.BUILT - 0.01)
+        core.prism(ring, base + z, base + top, shade(rng), top=False)
         z, below = top, h
     # Superficie de trabajo: paños de bloques a distinta altura alrededor del foso de la cámara.
     h, n = P.half_at(P.BUILT) - 3.4, 24
@@ -96,12 +96,10 @@ def great_pyramid():
     granite.box((cx - 12.0, cy + 17.4, base + P.BUILT + 0.5), (1.4, 8.0, 1.7), 95, 0.985, stone())
     to_object(granite, "camara", "plain", "camara")
 
-    # El foso se recorta en la cubierta: la tapa del último anillo se cambia por cuatro franjas.
-    h = P.half_at(P.BUILT - 1e-6) - 2.3 + 0.35
-    t = base + P.BUILT + 0.03
+    # La cubierta llega justo al borde de la última hilada y deja abierto el foso: cuatro franjas.
+    h, t = below, base + P.BUILT
     for ax, ay, bx, by in ((-h, -h, h, y0), (-h, y1, h, h), (-h, y0, x0, y1), (x1, y0, h, y1)):
         core.add([(ax, ay, t), (bx, ay, t), (bx, by, t), (ax, by, t)], [(0, 1, 2, 3)], shade(rng, 0.95, 1.05))
-    drop_cap(core, base + P.BUILT)
     to_object(core, "piramide-nucleo", "masonry", "piramide")
 
     # Solado blanco alrededor de la base. Al norte queda oculto por la rampa y sin terminar.
@@ -109,16 +107,6 @@ def great_pyramid():
     for x0, y0, x1, y1 in ((-b, -b, b, -a), (a, -a, b, b * 0.4), (-b, -a, -a, -20)):
         floor.box(((x0 + x1) / 2, (y0 + y1) / 2, base - 1.2), (x1 - x0, y1 - y0, 1.55), 0, 1.0, shade(rng, 0.94, 1.0))
     to_object(floor, "solado", "casing", "piramide")
-
-
-def drop_cap(part, level):
-    """Quita la tapa entera del último anillo, que taparía el foso."""
-    v = np.vstack(part.v)
-    for i, f in enumerate(part.f):
-        z = v[f][:, 2]
-        if len(f) == 4 and np.all(np.abs(z - level) < 1e-3) and np.ptp(v[f][:, 0]) > 100:
-            del part.f[i], part.c[i], part.t[i]
-            return
 
 
 def ramp_path():
@@ -136,13 +124,34 @@ def ramp_path():
     h2 = P.half_at(P.RAMP_NEXT)
     for t in np.linspace(0, 1, 15)[1:]:
         z = P.RAMP_CORNER + (P.RAMP_NEXT - P.RAMP_CORNER) * t
-        pts.append((-(P.half_at(z) + w), -h1 + (h2 + w + h1) * t, base + z))
+        pts.append((-(P.half_at(z) + w), -h1 + (h2 + h1) * t, base + z))
         foot.append(base + z - 25)
-    for t in np.linspace(0, 1, 11)[1:]:
+    # La esquina es un rellano llano: en cuesta, el piso se retuerce y se hunde bajo la piedra.
+    pts.append((-(h2 + w), h2 + w, base + P.RAMP_NEXT))
+    foot.append(base + P.RAMP_NEXT - 25)
+    for t in np.linspace(0, 1, 11):
         z = P.RAMP_NEXT + (P.BUILT - P.RAMP_NEXT) * t
-        pts.append((-(h2 + w) + (h2 + w + 24) * t, P.half_at(z) + w, base + z))
+        pts.append((-h2 + (h2 + 24) * t, P.half_at(z) + w, base + z))
         foot.append(base + z - 25)
     return np.array(pts), foot
+
+
+def on_landing(x, y):
+    """Si cae en el rellano de la esquina noroeste, donde los trineos dan la vuelta."""
+    h = P.half_at(P.RAMP_NEXT)
+    return x < -h and y > h
+
+
+def beside(path, distance):
+    """Línea paralela con las esquinas a escuadra: `offset` las recorta y ahí deja el piso corto."""
+    p = np.array(path, float)
+    d = np.diff(p[:, :2], axis=0)
+    d /= np.linalg.norm(d, axis=1, keepdims=True)
+    side = np.c_[-d[:, 1], d[:, 0]]
+    miter = np.vstack([side[:1], side[:-1] + side[1:], side[-1:]])
+    miter /= np.linalg.norm(miter, axis=1, keepdims=True)
+    p[:, :2] += miter * (distance / (miter * np.vstack([side, side[-1:]])).sum(1))[:, None]
+    return p
 
 
 def ramps(relief):
@@ -157,9 +166,9 @@ def ramps(relief):
     lean = sum(f is None for f in foot)
     for run, batter in ((slice(0, lean + 1), 0.27), (slice(lean, None), 0.16)):
         walls.wall(pts[run], P.RAMP_WIDTH, pts[run, 2], low[run], batter, (0.93, 0.87, 0.78))
-    top.sheet(np.stack([offset(pts, P.RAMP_WIDTH / 2 - 0.3) + [0, 0, 0.06], offset(pts, -P.RAMP_WIDTH / 2 + 0.3) + [0, 0, 0.06]]), (1.02, 1.0, 0.96), flip=True)
+    top.sheet(np.stack([beside(pts, P.RAMP_WIDTH / 2 - 0.3) + [0, 0, 0.06], beside(pts, -P.RAMP_WIDTH / 2 + 0.3) + [0, 0, 0.06]]), (1.02, 1.0, 0.96), flip=True)
     for d in (P.RAMP_WIDTH / 2 - 0.4, -P.RAMP_WIDTH / 2 + 0.4):
-        line = offset(pts, d)
+        line = beside(pts, d)
         walls.wall(line, 0.9, line[:, 2] + 0.75, line[:, 2] - 0.4, 0.05, (0.97, 0.9, 0.8))
     to_object(walls, "rampa-muros", "masonry", "rampas")
     to_object(top, "rampa-piso", "earth", "rampas")

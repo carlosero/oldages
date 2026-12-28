@@ -85,8 +85,8 @@ def ring(c, a, b, n=6):
 def person(pose="stand", dress="kilt", seed=0, skin=None, cloth=None, hair=HAIR, load=None):
     """Figura de 1,7 m. `pose` decide piernas y brazos; `dress`, la ropa.
 
-    Posturas: stand, walk, carry, work, sit, dance (brazos en alto), row (rema), pull, push y staff
-    (con bastón). Ropa: kilt (falda de lino), gown (vestido largo), robe (bata), tunic (túnica a la
+    Posturas: stand, walk, carry, work (en cuclillas), sit (hace falta un asiento a 0,45 m), dance (brazos
+    en alto), row (rema), pull, push y staff (con bastón). Ropa: kilt (falda de lino), gown (vestido largo), robe (bata), tunic (túnica a la
     rodilla), hide (de piel) y bare (casi desnuda). `skin`, `cloth` y `hair` son colores de `srgb`.
     `load` es lo que lleva en la cabeza quien carga: basket, jar, bricks o wood.
     """
@@ -94,8 +94,9 @@ def person(pose="stand", dress="kilt", seed=0, skin=None, cloth=None, hair=HAIR,
     cloth = cloth or {"robe": CHALK, "tunic": WOOL, "hide": HIDE, "bare": HIDE}.get(dress, LINEN)
     lean = {"pull": 34, "push": 26, "carry": 3, "work": 24, "row": 12}.get(pose, 2)
     step = {"walk": 0.30, "pull": 0.42, "push": 0.36, "carry": 0.24}.get(pose, 0.07)
-    low = pose in ("sit", "work", "row")
-    hip = vec(0, 0, 0.52 if low else 0.90)
+    squat = pose == "work"
+    low = squat or pose in ("sit", "row")
+    hip = vec(0, 0, 0.30 if squat else 0.52 if low else 0.90)
     up = vec(sin(radians(lean)), 0, cos(radians(lean)))
     chest, neck = hip + up * 0.42, hip + up * 0.56
     head = hip + up * 0.74 + vec(0.03, 0, 0)
@@ -103,9 +104,9 @@ def person(pose="stand", dress="kilt", seed=0, skin=None, cloth=None, hair=HAIR,
     for side in (-1, 1):
         foot = vec(side * step - (0.12 if pose == "pull" else 0), side * 0.10, 0.03)
         if low:
-            knee = vec(0.34, side * 0.17, 0.50)
+            knee = vec(0.34, side * 0.17, 0.46 if squat else 0.50)
             limb(p, hip + vec(0, side * 0.09, 0), knee, 0.085, 0.065, skin)
-            limb(p, knee, vec(0.22, side * 0.17, 0.03), 0.062, 0.045, skin)
+            limb(p, knee, vec(0.14 if squat else 0.22, side * 0.17, 0.03), 0.062, 0.045, skin)
         elif side == raised:
             knee = vec(0.36, side * 0.14, 0.78)
             limb(p, hip + vec(0, side * 0.08, -0.05), knee, 0.085, 0.065, skin)
@@ -114,11 +115,11 @@ def person(pose="stand", dress="kilt", seed=0, skin=None, cloth=None, hair=HAIR,
             limb(p, hip + vec(0, side * 0.08, -0.05), foot, 0.085, 0.05, skin)
     # Ropa y torso.
     if dress in ("kilt", "bare"):
-        hem = (0.30 if low else 0.50) if dress == "kilt" else (0.42 if low else 0.72)
+        hem = 0.14 if squat else (0.30 if low else 0.50) if dress == "kilt" else (0.42 if low else 0.72)
         p.sheet([ring(vec(0.10 if low else 0, 0, hem), 0.21 + step * 0.35, 0.18), ring(hip + up * 0.12, 0.135, 0.165)], cloth, closed=True)
         p.sheet([ring(hip + up * 0.10, 0.12, 0.155), ring(chest, 0.125, 0.20), ring(neck, 0.05, 0.075)], skin, closed=True)
     elif dress in ("tunic", "hide"):
-        hem = (0.34 if low else 0.46) if dress == "tunic" else (0.38 if low else 0.60)
+        hem = 0.14 if squat else (0.34 if low else 0.46) if dress == "tunic" else (0.38 if low else 0.60)
         skirt = ring(vec(0.10 if low else 0, 0, hem), 0.20 + step * 0.35, 0.19)
         if dress == "hide":  # borde desigual
             skirt = [q + vec(0, 0, 0.07 * (-1) ** k) for k, q in enumerate(skirt)]
@@ -132,7 +133,9 @@ def person(pose="stand", dress="kilt", seed=0, skin=None, cloth=None, hair=HAIR,
     else:
         # Sentada, la falda cae por delante de las rodillas.
         skirt = [ring(vec(0.23, 0, 0.09), 0.18, 0.29), ring(vec(0.19, 0, 0.46), 0.32, 0.31), ring(vec(0.15, 0, 0.62), 0.27, 0.25)] if low else [ring(vec(0, 0, 0.12), 0.20, 0.19)]
-        p.sheet([*skirt, ring(hip + up * 0.18 * low, 0.15, 0.17), ring(chest, 0.13, 0.20), ring(neck, 0.05, 0.07)], cloth, closed=True)
+        if squat:
+            skirt = [ring(vec(0.18, 0, 0.04), 0.26, 0.28), ring(vec(0.18, 0, 0.38), 0.31, 0.30), ring(vec(0.16, 0, 0.50), 0.26, 0.25)]
+        p.sheet([*skirt, ring(hip + up * (0.27 if squat else 0.18 * low), 0.15, 0.17), ring(chest, 0.13, 0.20), ring(neck, 0.05, 0.07)], cloth, closed=True)
     # Brazos.
     for side in (-1, 1):
         shoulder = chest + up * 0.08 + vec(0, side * 0.19, 0)
