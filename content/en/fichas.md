@@ -296,7 +296,7 @@ The idea has its logic: with the same mass, a larger Earth would have less gravi
 **Mythic time. Stories from Mesopotamia, Judea and Arabia.**
 
 - **The Watchers’ scene:** [two hundred beings come down on Mount Hermon](https://ccat.sas.upenn.edu/psco/year41/areed3.shtml) and take human wives, and their children are giants. They teach metals, weapons and astrology.
-- **The Sumerian scene:** kingship comes down from heaven to the city of Eridu. [Eight kings rule five cities for 241,200 years](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm), and then the Flood comes.
+- **The Sumerian scene:** kingship comes down from heaven to the city of Eridu. [Eight kings rule five cities for 241,200 years](https://web.archive.org/web/20250116174625/https://etcsl.orinst.ox.ac.uk/section2/tr211.htm), and then the Flood comes.
 - **The Arabian scene:** the people of ʿĀd, in [Iram of the Pillars](https://quran.com/89/7), famous for their height and their buildings. A [wind that blows for a week](https://wikipedia.com/wiki/A%27ad) destroys them, and only the buildings are left.
 - **In favor:** [Eridu and other cities on the Sumerian list](https://en.wikipedia.org/wiki/Eridu) are real and have been excavated.
 - **Unsolved:** the lengths of time cannot be literal, and there are no remains of giant humans.

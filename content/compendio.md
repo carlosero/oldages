@@ -349,7 +349,7 @@ La idea tiene lógica: con la misma masa, una Tierra más grande tendría menos 
 **Tiempo mítico. Relatos de Mesopotamia, Judea y Arabia.**
 
 - **Escena de los Vigilantes:** [doscientos seres bajan al monte Hermón](https://ccat.sas.upenn.edu/psco/year41/areed3.shtml), toman esposas humanas y sus hijos son gigantes. Enseñan metales, armas y astrología.
-- **Escena sumeria:** la realeza baja del cielo a la ciudad de Eridu. [Ocho reyes gobiernan cinco ciudades durante 241.200 años](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm), y luego llega el diluvio.
+- **Escena sumeria:** la realeza baja del cielo a la ciudad de Eridu. [Ocho reyes gobiernan cinco ciudades durante 241.200 años](https://web.archive.org/web/20250116174625/https://etcsl.orinst.ox.ac.uk/section2/tr211.htm), y luego llega el diluvio.
 - **Escena árabe:** el pueblo de ʿĀd, en [Iram de las columnas](https://quran.com/89/7), famoso por su estatura y sus edificios. Un [viento de una semana](https://wikipedia.com/wiki/A%27ad) lo destruye y solo quedan las construcciones.
 - **A favor:** [Eridu y otras ciudades de la lista sumeria](https://en.wikipedia.org/wiki/Eridu) son reales y se han excavado.
 - **Sin resolver:** las duraciones no pueden ser literales, y no hay restos de humanos gigantes.
@@ -600,7 +600,7 @@ El libro de Enoc quedó fuera de casi todas las Biblias, aunque [la Iglesia etí
 | [Jubileos](https://github.com/scrollmapper/bible_databases_deuterocanonical/blob/master/sources/en/book-of-jubilees/book-of-jubilees.md), siglo II a.C., con un [estudio del capítulo 8](https://www.thetorah.com/article/antediluvian-knowledge) | El mundo repartido por sorteo, la torre de 2,4 km y el escrito que Cainán halla en la roca | M03, M04 |
 | [Génesis 1 a 11](https://www.gutenberg.org/ebooks/8001) | El Edén y sus cuatro ríos, los nefilim, el arca y Babel | E14, M03, M04 |
 | [Corán](https://www.gutenberg.org/ebooks/16955), con ʿĀd en [89:6-9](https://quran.com/89/7) | Noé y el horno, ʿĀd, Tamud, la muralla de hierro y el palacio de Salomón | M03 |
-| [Lista Real Sumeria](https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) | Ocho reyes, cinco ciudades y 241.200 años antes del diluvio | M03 |
+| [Lista Real Sumeria](https://web.archive.org/web/20250116174625/https://etcsl.orinst.ox.ac.uk/section2/tr211.htm) | Ocho reyes, cinco ciudades y 241.200 años antes del diluvio | M03 |
 | [Vendidad, capítulo 2](https://www.avesta.org/vendidad/vd2sbe.htm), Persia | Un invierno mortal y un recinto con semillas de cada especie y [luz propia](https://jainqq.org/explore/007671/113) | E06 |
 | [Leyenda de los Soles](https://nahuatl.historicas.unam.mx/index.php/ecn/article/download/78558/69503/231625), 1558 | Cuatro mundos anteriores y sus finales | M02 |
 | [Popol Vuh](https://github.com/Multepal/SPAN7559/blob/master/textos/recinos.txt), siglo XVI | Gente de barro y de madera, Xibalbá, las lenguas que se separan y el primer amanecer | M02, M07, M08 |
